@@ -1,0 +1,17 @@
+# Program name : .gitignore
+# Description  : Keeps installed packages, the build and Astro's cache out of git.
+# Author       : Exanes, Evan Prens
+# Date Compiled: 2026-11-22
+#
+# History
+# Date          Description                       Programmer name
+# 2026-11-22    Initial Implementation            EPPE
+
+# Packages that npm installs from package-lock.json.
+node_modules/
+
+# The built site, made by astro build.
+dist/
+
+# Astro's generated types and cache.
+.astro/

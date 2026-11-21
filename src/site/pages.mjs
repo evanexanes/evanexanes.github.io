@@ -1,0 +1,50 @@
+/*
+Program name : pages.mjs
+Description  : The site's page list, page paths, menu state and sister sites.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-22
+
+History
+Date          Description                       Programmer name
+2026-11-22    Initial Implementation            EPPE
+*/
+
+/* The ten pages carried over from today's site, in today's sitemap order. */
+export const PORTED_PAGES = [
+  '02-case-study-corporate',
+  '03-case-study-blog',
+  '04-case-study-ecommerce',
+  '05-case-study-personal',
+  '08-case-study-tecadvance-blog',
+  '09-case-study-motopulse',
+  '10-case-study-nctn-bank',
+  '11-case-study-seo',
+  '06-about',
+  '07-contact',
+];
+
+/* Every page in the sitemap: Home first, then the carried-over pages. */
+export const SITEMAP_PAGES = ['index', ...PORTED_PAGES];
+
+/* The account's other GitHub Pages repos. GitHub serves them under this site's
+   domain at /<repo>/, so they never exist in this repo's build. */
+export const PROJECT_SITES = [
+  'corporate-website',
+  'blog-website',
+  'ecommerce-website',
+  'personal-website',
+  'webprog-activity3-term-by-term',
+];
+
+/* Returns a page's address path: "/" for Home, "/<slug>.html" for every other page. */
+export function pathFor(slug) {
+  return slug === 'index' ? '/' : `/${slug}.html`;
+}
+
+/* Returns the menu item a page marks as current. Every case study marks Work. */
+export function navCurrent(slug) {
+  if (slug === 'index') return 'home';
+  if (slug === '06-about') return 'about';
+  if (slug === '07-contact') return 'contact';
+  return 'work';
+}

@@ -1,0 +1,13 @@
+/*
+Program name : global.css
+Description  : Loads Tailwind CSS on every page; the brand styles come in Plan 2.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-22
+
+History
+Date          Description                       Programmer name
+2026-11-22    Initial Implementation            EPPE
+*/
+
+/* Tailwind CSS 4: its base layer and utility classes. */
+@import "tailwindcss";
