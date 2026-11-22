@@ -7,6 +7,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-22    Add robots and sitemap tests      EPPE
 */
 
 import { test } from 'node:test';
@@ -74,4 +75,16 @@ test("the theme is set before paint, with today's script word for word", () => {
   const theme = (html) => parse(html).querySelector('head script:not([type])').textContent.trim();
   assert.match(theme(read('02-case-study-corporate.html')), /localStorage\.getItem\('theme'\)/);
   assert.equal(theme(read('02-case-study-corporate.html')), theme(gitShow('main', '06-about.html')));
+});
+test('robots.txt allows everything and points at the sitemap at the site address', () => {
+  assert.match(read('robots.txt'), /^User-agent: \*\nAllow: \/\n/m);
+  assert.match(read('robots.txt'), new RegExp(`^Sitemap: ${SITE.replaceAll('.', '\\.')}/sitemap\\.xml$`, 'm'));
+});
+test('the built sitemap lists the eleven pages at the site address, Home first', () => {
+  /* Every <loc> in the built sitemap, in order. */
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 11);
+  assert.equal(locs[0], `${SITE}/`);
+  assert.ok(locs.every((l) => l.startsWith(`${SITE}/`)));
+  assert.deepEqual(locs, SITEMAP_PAGES.map((s) => (s === 'index' ? `${SITE}/` : `${SITE}/${s}.html`)));
 });
