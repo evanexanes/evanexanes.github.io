@@ -6,12 +6,14 @@
 # History
 # Date          Description                       Programmer name
 # 2026-11-22    Initial Implementation            EPPE
+# 2026-11-22    Anchor dist to the repo root      EPPE
 
 # Packages that npm installs from package-lock.json.
 node_modules/
 
-# The built site, made by astro build.
-dist/
+# The built site, made by astro build. Anchored to the repo root, so the
+# tests in tests/dist/ are still tracked.
+/dist/
 
-# Astro's generated types and cache.
-.astro/
+# Astro's generated types and cache, at the repo root.
+/.astro/

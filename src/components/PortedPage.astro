@@ -1,0 +1,39 @@
+---
+/*
+Program name : PortedPage.astro
+Description  : Renders a ported page from HTML and JSON content.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-22
+
+History
+Date          Description                       Programmer name
+2026-11-22    Initial Implementation            EPPE
+*/
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Component properties passed to the page.
+const { slug } = Astro.props;
+
+// Eagerly imports raw HTML contents of all ported pages.
+const htmlFiles = import.meta.glob('../content/ported/*.html', { query: '?raw', import: 'default', eager: true });
+
+// Eagerly imports parsed JSON metadata of all ported pages.
+const metaFiles = import.meta.glob('../content/ported/*.json', { import: 'default', eager: true });
+
+// Resolves file paths for the requested slug.
+const htmlPath = `../content/ported/${slug}.html`;
+const metaPath = `../content/ported/${slug}.json`;
+
+const html = htmlFiles[htmlPath];
+if (!html) {
+  throw new Error(`Missing HTML file for slug "${slug}": ${htmlPath}`);
+}
+
+const meta = metaFiles[metaPath];
+if (!meta) {
+  throw new Error(`Missing metadata file for slug "${slug}": ${metaPath}`);
+}
+---
+{/* Wraps the raw ported HTML inside the base layout with its metadata. */}
+<BaseLayout slug={slug} meta={meta}><Fragment set:html={html} /></BaseLayout>

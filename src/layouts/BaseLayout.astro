@@ -1,0 +1,71 @@
+---
+/*
+Program name : BaseLayout.astro
+Description  : Base layout template for portfolio pages.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-22
+
+History
+Date          Description                       Programmer name
+2026-11-22    Initial Implementation            EPPE
+*/
+
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { pathFor, navCurrent } from '../site/pages.mjs';
+
+// Page properties passed to the layout.
+const { slug, meta } = Astro.props;
+
+// Computes the canonical URL for the current page.
+const canonical = new URL(pathFor(slug), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {/* Core document, SEO, Open Graph, and Twitter meta tags. */}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{meta.title}</title>
+  <meta name="description" content={meta.description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content={meta.ogType}>
+  <meta property="og:site_name" content="Evan Exanes">
+  <meta property="og:title" content={meta.ogTitle}>
+  <meta property="og:description" content={meta.ogDescription}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary">
+  {/* Page-specific extra meta tags. */}
+  {meta.extraMeta.map((tag) => <Fragment set:html={tag} />)}
+  {/* Site favicon. */}
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  {/* Inline theme initialization script to prevent flash of wrong theme. */}
+  <!-- Theme before first paint, so a dark-theme visitor never sees a light flash.
+     Order: stored choice, then ?theme=dark|light (used to capture frames),
+     then the system preference. Storage can throw (private mode) — ignored. -->
+<script is:inline>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  var q = /[?&]theme=(dark|light)\b/.exec(location.search);
+  if (q) { t = q[1]; }
+  if (t !== 'dark' && t !== 'light') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+  {/* Structured data JSON-LD blocks. */}
+  {meta.jsonLd.map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
+</head>
+<body>
+  {/* Site header and mobile navigation drawer. */}
+  <SiteHeader current={navCurrent(slug)} />
+  {/* Main page content slot. */}
+  <main id="main"><slot /></main>
+  {/* Site footer. */}
+  <SiteFooter />
+</body>
+</html>

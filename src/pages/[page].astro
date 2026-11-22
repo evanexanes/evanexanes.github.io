@@ -1,0 +1,22 @@
+---
+/*
+Program name : [page].astro
+Description  : Dynamic route for the ten ported pages.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-22
+
+History
+Date          Description                       Programmer name
+2026-11-22    Initial Implementation            EPPE
+*/
+
+import { PORTED_PAGES } from '../site/pages.mjs';
+import PortedPage from '../components/PortedPage.astro';
+
+// Returns static route parameters for every ported page slug.
+export function getStaticPaths() {
+  return PORTED_PAGES.map((page) => ({ params: { page } }));
+}
+---
+{/* Renders the ported page matching the route slug. */}
+<PortedPage slug={Astro.params.page} />
