@@ -7,11 +7,13 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-22    Rewrite origin to SITE            EPPE
 */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE } from '../../src/site/address.mjs';
 import { HINT_LIVE, HINT_BUILT, DATED_LINE } from '../../src/site/agreed.mjs';
 import { SITEMAP_PAGES } from '../../src/site/pages.mjs';
 import { parse, gitShow } from '../gates/lib.mjs';
@@ -143,9 +145,11 @@ export function extractMeta(html) {
   };
 }
 
-/* Rewrites legacy GitHub Pages URLs to the new production domain. */
-export function rewriteOrigin(s) {
-  return s.replace(/https?:\/\/evanexanes\.github\.io(?=[\/"'#?\s<]|$)/g, 'https://evanexanes.com');
+/* Rewrites today's GitHub Pages address, http or https, to the site's address: `to`,
+   SITE by default. The repo link github.com/evanexanes/evanexanes.github.io is not an
+   address of the site, so the pattern leaves it alone. */
+export function rewriteOrigin(s, to = SITE) {
+  return s.replace(/https?:\/\/evanexanes\.github\.io(?=[\/"'#?\s<]|$)/g, () => to);
 }
 
 /* Transforms main content according to the agreed porting rules for each page. */

@@ -7,11 +7,13 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-22    Test rewrite to any address       EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { extractMain, extractMeta, rewriteOrigin, transformMain } from '../../scripts/port/extract.mjs';
+import { SITE } from '../../src/site/address.mjs';
 
 // No Home main: for pages whose transform does not need it.
 const none = { homeMain: '' };
@@ -34,10 +36,13 @@ test('WordPress popup text is left alone', () => {
   const p = '<p>A Hire Me popup opens from any Hire Me button.</p>';
   assert.equal(transformMain(p, '05-case-study-personal', none), p);
 });
-test('the old address moves, the repo link stays', () => {
-  assert.equal(rewriteOrigin('href="https://evanexanes.github.io/11-case-study-seo.html"'), 'href="https://evanexanes.com/11-case-study-seo.html"');
-  assert.equal(rewriteOrigin('href="https://github.com/evanexanes/evanexanes.github.io"'), 'href="https://github.com/evanexanes/evanexanes.github.io"');
-  assert.equal(rewriteOrigin('"https://evanexanes.github.io/corporate-website/"'), '"https://evanexanes.com/corporate-website/"');
+test('the old address moves to the site address, the repo link stays', () => {
+  // A target other than SITE proves the rewrite runs while SITE is still the old address.
+  const to = 'https://example.test';
+  assert.equal(rewriteOrigin('href="https://evanexanes.github.io/11-case-study-seo.html"', to), 'href="https://example.test/11-case-study-seo.html"');
+  assert.equal(rewriteOrigin('href="https://github.com/evanexanes/evanexanes.github.io"', to), 'href="https://github.com/evanexanes/evanexanes.github.io"');
+  assert.equal(rewriteOrigin('"http://evanexanes.github.io/corporate-website/"', to), '"https://example.test/corporate-website/"');
+  assert.equal(rewriteOrigin('"https://evanexanes.github.io/corporate-website/"'), `"${SITE}/corporate-website/"`);
 });
 test('Home loses the testimonials and the first-year block, keeps #work', () => {
   const out = transformMain(home, 'index', { homeMain: home });
@@ -60,6 +65,6 @@ test('extractMeta reads the head, keeps extra meta tags, finds JSON-LD in head a
   assert.equal(m.extraMeta.length, 1);
   assert.match(m.extraMeta[0], /name="google-site-verification"/);
   assert.equal(m.jsonLd.length, 2);
-  assert.equal(JSON.parse(m.jsonLd[0]).url, 'https://evanexanes.com/06-about.html');
+  assert.equal(JSON.parse(m.jsonLd[0]).url, `${SITE}/06-about.html`);
   assert.equal(JSON.parse(m.jsonLd[1])['@type'], 'Person');
 });

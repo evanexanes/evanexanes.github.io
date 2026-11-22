@@ -6,6 +6,6 @@
   "ogType": "profile",
   "extraMeta": [],
   "jsonLd": [
-    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ProfilePage\",\n  \"url\": \"https://evanexanes.com/06-about.html\",\n  \"mainEntity\": {\n    \"@type\": \"Person\",\n    \"@id\": \"https://evanexanes.com/#person\",\n    \"name\": \"Evan Prens P. Exanes\",\n    \"alternateName\": \"Evan Exanes\",\n    \"url\": \"https://evanexanes.com/\",\n    \"image\": \"https://evanexanes.com/assets/evan-exanes-portrait-1080.webp\"\n  }\n}"
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ProfilePage\",\n  \"url\": \"https://evanexanes.github.io/06-about.html\",\n  \"mainEntity\": {\n    \"@type\": \"Person\",\n    \"@id\": \"https://evanexanes.github.io/#person\",\n    \"name\": \"Evan Prens P. Exanes\",\n    \"alternateName\": \"Evan Exanes\",\n    \"url\": \"https://evanexanes.github.io/\",\n    \"image\": \"https://evanexanes.github.io/assets/evan-exanes-portrait-1080.webp\"\n  }\n}"
   ]
 }
