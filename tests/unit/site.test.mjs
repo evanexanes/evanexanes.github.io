@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-26    Test all seven modules            EPPE
 */
 
 import { test } from 'node:test';
@@ -33,4 +34,7 @@ test('a private window whose storage throws still starts every module, and the s
   assert.equal(startAll(win.document, win), MODULES.length);
   win.document.querySelector('[data-theme-toggle]').click();
   assert.equal(win.document.documentElement.getAttribute('data-theme'), 'dark');
+});
+test('the runner starts all seven modules', () => {
+  assert.deepEqual(MODULES, ['menu', 'theme', 'maps', 'faq', 'certificates', 'stats', 'contact-form']);
 });
