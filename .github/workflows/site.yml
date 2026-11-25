@@ -1,0 +1,34 @@
+# Program name : site.yml
+# Description  : Runs the tests and every gate on each push to astro.
+# Author       : Exanes, Evan Prens
+# Date Compiled: 2026-11-26
+#
+# History
+# Date          Description                       Programmer name
+# 2026-11-26    Initial Implementation            EPPE
+
+# Runs the tests and every gate on each push to astro. Never deploys.
+name: site
+on:
+  push:
+    branches: [astro]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history, so the gates can read today's site from main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: git branch main origin/main
+      # The Node major that fnm uses locally.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Build, dist tests and gates. The names check skips: its list lives in the vault.
+      - run: npm run check
