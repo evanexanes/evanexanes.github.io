@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-26    FAQPage needs questions           EPPE
 */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -242,8 +243,16 @@ export function checkJsonLd(slug, html, site = SITE) {
         ? rawQuestions
         : (rawQuestions && typeof rawQuestions === 'object' ? [rawQuestions] : []);
 
+      // An FAQPage with nothing in it is not a visible FAQ.
+      if (questions.length === 0) {
+        problems.push('FAQPage has no questions');
+      }
+
       for (const q of questions) {
-        if (!q || typeof q !== 'object') continue;
+        if (!q || typeof q !== 'object') {
+          problems.push('FAQPage has an entry that is not a question');
+          continue;
+        }
 
         const hasName = typeof q.name === 'string' && q.name.trim() !== '';
         const questionLabel = hasName ? `question "${q.name}"` : 'a question with no name';

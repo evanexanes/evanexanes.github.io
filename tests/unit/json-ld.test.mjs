@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-26    Test FAQPage without questions    EPPE
 */
 
 import { test } from 'node:test';
@@ -118,6 +119,12 @@ test('FAQ questions and answers must be visible on the page', () => {
   assert.match(checkJsonLd('07-contact', html([faq('Do you work remotely?', 'Yes, from Metro Manila.')], '<p>No FAQ here.</p>')).join(), /remotely/);
   assert.match(checkJsonLd('07-contact', html([faq('Do you work remotely?', 'Yes, from Cebu.')], shown)).join(), /Cebu/);
   assert.match(checkJsonLd('07-contact', html([{ '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: 'Do you work remotely?' }] }], shown)).join(), /answer/);
+});
+
+test('an FAQPage with no questions, or with an entry that is not a question, fails', () => {
+  assert.match(checkJsonLd('07-contact', html([{ '@type': 'FAQPage' }], '<p>Write to me.</p>')).join(), /no questions/);
+  assert.match(checkJsonLd('07-contact', html([{ '@type': 'FAQPage', mainEntity: [] }], '<p>Write to me.</p>')).join(), /no questions/);
+  assert.match(checkJsonLd('07-contact', html([{ '@type': 'FAQPage', mainEntity: ['Do you work remotely?'] }], '<p>Do you work remotely?</p>')).join(), /not a question/);
 });
 
 test('inline markup on the page does not hide a visible question or answer', () => {

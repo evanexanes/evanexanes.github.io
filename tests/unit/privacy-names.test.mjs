@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-26    Test empty dist, page-08 links    EPPE
 */
 
 import { test } from 'node:test';
@@ -120,6 +121,17 @@ test('on a new page Tecadvance must sit in a card that links to page 08, and now
   assert.equal(checkTecadvance('work', '<html><head><script type="application/ld+json">{"worksFor":"Tecadvance"}</script></head><body></body></html>', null).length, 1);
 });
 
+test('only a link to page 08 on this site makes a card: not another host, not mailto:, not a longer file name', () => {
+  /* A new-page card naming Tecadvance whose only link is `href`. */
+  const card = (href) => `<body><article><p>Tecadvance</p><a href="${href}">Read</a></article></body>`;
+  for (const href of ['08-case-study-tecadvance-blog.html?x=1#top', '/08-case-study-tecadvance-blog.html', `${SITE}/08-case-study-tecadvance-blog.html`]) {
+    assert.deepEqual(checkTecadvance('work', card(href), null), [], href);
+  }
+  for (const href of ['https://other.example/08-case-study-tecadvance-blog.html', 'mailto:08-case-study-tecadvance-blog.html', 'old-08-case-study-tecadvance-blog.html']) {
+    assert.equal(checkTecadvance('work', card(href), null).length, 1, href);
+  }
+});
+
 // The deny list of other names.
 
 test("the deny list skips comments and blank lines and keeps each phrase's line number", () => {
@@ -175,6 +187,14 @@ test('the command checks names from --deny or PORTFOLIO_DENY_FILE, and never pri
   const ok = runGate(['--dist', makeDir({ 'work.html': '<html><body><main><p>Hello.</p></main></body></html>' }), '--deny', deny]);
   assert.equal(ok.code, 0, ok.out);
   assert.match(ok.out, /^names: 0 problems$/m);
+});
+
+test('a missing or empty build folder fails instead of reporting nothing found', () => {
+  for (const dist of [join(makeDir({}), 'no-such-folder'), makeDir({})]) {
+    const r = runGate(['--dist', dist]);
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /^FAIL dist: no built pages in /m);
+  }
 });
 
 test('a deny file that cannot be read fails, and a bad option prints the usage', () => {

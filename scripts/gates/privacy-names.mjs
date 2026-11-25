@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-26    Fail on empty dist, strict links  EPPE
 */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -320,7 +321,9 @@ function isPage08Card(startEl) {
     if (href) {
       try {
         const u = new URL(href, 'https://placeholder.invalid/');
-        if (u.pathname.endsWith('08-case-study-tecadvance-blog.html')) {
+        // Only a relative, root-relative or same-site link counts, and only to that exact file.
+        const onThisSite = u.origin === 'https://placeholder.invalid' || u.origin === new URL(SITE).origin;
+        if (onThisSite && /(?:^|\/)08-case-study-tecadvance-blog\.html$/.test(u.pathname)) {
           return true;
         }
       } catch {}
@@ -558,6 +561,13 @@ function main() {
   }
   htmlFiles.sort();
   cssFiles.sort();
+
+  // A build folder with no pages is a failure, never an empty pass.
+  if (htmlFiles.length === 0) {
+    console.log(`FAIL dist: no built pages in ${distDir}`);
+    process.exitCode = 1;
+    return;
+  }
 
   // Read all page contents once for use across gate checks.
   const pageContents = new Map();
