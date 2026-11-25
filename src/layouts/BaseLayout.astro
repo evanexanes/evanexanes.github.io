@@ -8,6 +8,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-26    Load the site scripts             EPPE
 */
 
 import '../styles/global.css';
@@ -67,5 +68,6 @@ const canonical = new URL(pathFor(slug), Astro.site).href;
   <main id="main"><slot /></main>
   {/* Site footer. */}
   <SiteFooter />
+  <script>import '../scripts/site.js';</script>
 </body>
 </html>
