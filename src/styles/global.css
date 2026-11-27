@@ -1,13 +1,54 @@
 /*
 Program name : global.css
-Description  : Loads Tailwind CSS on every page; the brand styles come in Plan 2.
+Description  : Entry stylesheet loading Tailwind CSS, Direction 2 tokens and ported styles.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Load tokens & ported styles       EPPE
 */
 
-/* Tailwind CSS 4: its base layer and utility classes. */
-@import "tailwindcss";
+/* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
+@import "tailwindcss" source("../");
+@import "./tokens.css";
+@import "./ported.css";
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--heading);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  strong { color: var(--heading); }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 0.14em; }
+  a[href], button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+}
+
+@layer components {
+  /* Explicit .container wrapper overriding Tailwind's breakpoint container utility for ported pages. */
+  .container {
+    width: 100%;
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  @media (max-width: 39.99rem) {
+    .container { padding-inline: 1rem; }
+  }
+}

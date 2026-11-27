@@ -1,0 +1,93 @@
+/*
+Program name : tokens.css
+Description  : Direction 2 (Ledger) self-hosted fonts, Light/Dark tokens and Tailwind theme.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-28
+
+History
+Date          Description                       Programmer name
+2026-11-28    Initial Implementation            EPPE
+*/
+
+/* Self-hosted Latin variable subsets under public/assets/fonts/ (zero external font calls). */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("/assets/fonts/newsreader-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+/* Direction 2 (Ledger) semantic tokens: Light theme (default). */
+:root {
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-alt: #ECEAE3;
+  --heading: #171918;
+  --text: #2E3330;
+  --muted: #525B56;
+  --border: #D4D2C9;
+  --border-ui: #6E746F;
+  --link: #1F5C42;
+  --action: #14532D;
+  --action-hover: #0E3D21;
+  --action-text: #FFFFFF;
+  --danger: #9B1C1C;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 2px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --tap: 44px;
+  --gutter: 24px;
+  --maxw: 72rem;
+  --t-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+/* Direction 2 (Ledger) semantic tokens: Dark theme. */
+html[data-theme="dark"] {
+  --bg: #111513;
+  --surface: #191F1C;
+  --surface-alt: #202824;
+  --heading: #F2F4F2;
+  --text: #D1D8D3;
+  --muted: #96A39B;
+  --border: #2C3631;
+  --border-ui: #6F8076;
+  --link: #7DD3A8;
+  --action: #52C98A;
+  --action-hover: #74D8A2;
+  --action-text: #091F13;
+  --danger: #F87171;
+  color-scheme: dark;
+}
+
+/* Tailwind CSS v4 theme mappings bound to semantic tokens. */
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-ui: var(--border-ui);
+  --color-link: var(--link);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-text: var(--action-text);
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
