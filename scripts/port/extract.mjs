@@ -8,13 +8,14 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-22    Rewrite origin to SITE            EPPE
+2026-11-28    Extend agreed port differences    EPPE
 */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/site/address.mjs';
-import { HINT_LIVE, HINT_BUILT, DATED_LINE } from '../../src/site/agreed.mjs';
+import { HINT_LIVE, HINT_BUILT, BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT, DATED_LINE, CONTACT_INTRO } from '../../src/site/agreed.mjs';
 import { SITEMAP_PAGES } from '../../src/site/pages.mjs';
 import { parse, gitShow } from '../gates/lib.mjs';
 
@@ -46,22 +47,31 @@ function removeCalAttributes(root) {
   }
 }
 
-/* Replaces the live booking calendar screen-reader hint with the built hint. */
-function replaceHintText(root) {
-  /* Recursively walks child nodes to replace hint text. */
-  function walk(node) {
+/* Replaces the live booking hint and Cal.com link label with the built wording. */
+function replaceBookingText(root) {
+  /* Recursively walks child nodes, swapping the label only inside Cal.com anchors. */
+  function walk(node, inCalLink) {
     if (!node) return;
+    const isCal = inCalLink || (node.tagName && node.tagName.toLowerCase() === 'a'
+      && (node.getAttribute('href') || '').includes('cal.com'));
     if (node.nodeType === 3) {
-      if (node.nodeValue && node.nodeValue.includes(HINT_LIVE)) {
-        node.nodeValue = node.nodeValue.replaceAll(HINT_LIVE, HINT_BUILT);
+      let val = node.nodeValue || '';
+      if (val.includes(HINT_LIVE)) {
+        val = val.replaceAll(HINT_LIVE, HINT_BUILT);
+      }
+      if (isCal && val.includes(BOOKING_LABEL_LIVE)) {
+        val = val.replaceAll(BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT);
+      }
+      if (val !== node.nodeValue) {
+        node.nodeValue = val;
       }
       return;
     }
     for (const child of node.childNodes) {
-      walk(child);
+      walk(child, isCal);
     }
   }
-  walk(root);
+  walk(root, false);
 }
 
 /* Changes an element's tag name while preserving attributes and children. */
@@ -163,8 +173,8 @@ export function transformMain(mainHtml, slug, ctx) {
   // Step 1: remove booking calendar attributes.
   removeCalAttributes(main);
 
-  // Step 2: replace booking hint text in text nodes.
-  replaceHintText(main);
+  // Step 2: replace booking hint and Cal.com booking label text in text nodes.
+  replaceBookingText(main);
 
   // Step 3: index page cleanup (remove testimonials and first-year block).
   if (slug === 'index') {
@@ -218,7 +228,7 @@ export function transformMain(mainHtml, slug, ctx) {
 
     for (const clone of [cloneFirstYear, cloneWorkList]) {
       removeCalAttributes(clone);
-      replaceHintText(clone);
+      replaceBookingText(clone);
     }
 
     const closingCta = main.querySelector('section.closing-cta');
@@ -240,7 +250,24 @@ export function transformMain(mainHtml, slug, ctx) {
     closingCta.parentNode.insertBefore(section, closingCta);
   }
 
-  // Step 5: page 11 dated line insertion.
+  // Step 5: strip old closing CTA panels on ported pages (replaced by shared PreFooter outside <main>).
+  if (slug !== 'index') {
+    for (const cta of main.querySelectorAll('section.closing-cta')) {
+      cta.remove();
+    }
+  }
+
+  // Step 6: Contact page agreed intro swap.
+  if (slug === '07-contact') {
+    const support = main.querySelector('p.hero-support');
+    if (!support) {
+      throw new Error('missing p.hero-support');
+    }
+    support.setAttribute('data-agreed', 'contact-intro');
+    support.textContent = CONTACT_INTRO;
+  }
+
+  // Step 7: page 11 dated line insertion.
   if (slug === '11-case-study-seo') {
     const container = main.querySelector('section.case-header .container');
     if (!container) {

@@ -1,16 +1,17 @@
 /*
 Program name : urls.mjs
-Description  : Gate 10: checks expected URLs, missing dist files, and broken links.
+Description  : Gate 2: checks expected URLs, missing dist files, and broken links.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Fix Gate 2 label & edge guards    EPPE
 */
 
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, gitShow } from './lib.mjs';
@@ -87,6 +88,9 @@ export function brokenInternalLinks(distDir) {
     return docCache.get(filePath);
   }
 
+  if (!existsSync(distDir)) {
+    return problems;
+  }
   // Collect all HTML files under distDir recursively.
   const entries = readdirSync(distDir, { recursive: true });
   const htmlFiles = [];
@@ -180,7 +184,13 @@ export function brokenInternalLinks(distDir) {
 
       // 4. Validate non-empty fragment anchors on HTML target files.
       if (resolved.hash && resolved.hash !== '#' && resolved.hash !== '#top' && relTarget.endsWith('.html')) {
-        const hashText = decodeURIComponent(resolved.hash.slice(1));
+        let hashText;
+        try {
+          hashText = decodeURIComponent(resolved.hash.slice(1));
+        } catch {
+          problems.push({ page, ref, reason: 'malformed anchor' });
+          continue;
+        }
         const targetDoc = getDoc(fullTarget);
         if (!hasAnchor(targetDoc, hashText)) {
           problems.push({ page, ref, reason: 'missing anchor' });

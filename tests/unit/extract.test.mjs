@@ -8,12 +8,14 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-22    Test rewrite to any address       EPPE
+2026-11-28    Extend agreed port differences    EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { extractMain, extractMeta, rewriteOrigin, transformMain } from '../../scripts/port/extract.mjs';
 import { SITE } from '../../src/site/address.mjs';
+import { BOOKING_LABEL_BUILT, CONTACT_INTRO } from '../../src/site/agreed.mjs';
 
 // No Home main: for pages whose transform does not need it.
 const none = { homeMain: '' };
@@ -25,9 +27,11 @@ const home = '<section id="work"><div class="work-list"><article>08</article></d
 test('extractMain returns only the inside of main', () => {
   assert.equal(extractMain('<header>H</header><main id="main"><p>X</p></main>'), '<p>X</p>');
 });
-test('booking links lose data-cal-* and keep href, target and the new hint', () => {
+test('booking links lose data-cal-*, switch to Book a 30-minute call and keep href, target and the new hint', () => {
   const out = transformMain(booking, '06-about', none);
   assert.doesNotMatch(out, /data-cal-/);
+  assert.doesNotMatch(out, /Schedule a call/);
+  assert.match(out, new RegExp(BOOKING_LABEL_BUILT));
   assert.match(out, /href="https:\/\/cal\.com\/evan-exanes\/30min"/);
   assert.match(out, /target="_blank"/);
   assert.match(out, /\(opens a booking calendar in a new tab\)/);
@@ -50,9 +54,14 @@ test('Home loses the testimonials and the first-year block, keeps #work', () => 
   assert.match(out, /id="work"/);
   assert.match(out, /<article>08<\/article>/);
 });
-test('About gains the block before the closing panel, marked and re-levelled', () => {
-  const out = transformMain('<section id="certificates"></section><section class="closing-cta"></section>', '06-about', { homeMain: home });
-  assert.match(out, /data-agreed="where-i-started"[\s\S]*<h2 class="section-title">Where I started: first-year code<\/h2>[\s\S]*<h3 class="work-title">MotoPulse<\/h3>[\s\S]*class="closing-cta"/);
+test('About gains the block at the end and strips closing-cta; Contact swaps intro', () => {
+  const out = transformMain('<section id="certificates"></section><section class="closing-cta"><p>Old CTA</p></section>', '06-about', { homeMain: home });
+  assert.match(out, /data-agreed="where-i-started"[\s\S]*<h2 class="section-title">Where I started: first-year code<\/h2>[\s\S]*<h3 class="work-title">MotoPulse<\/h3>/);
+  assert.doesNotMatch(out, /closing-cta|Old CTA/);
+  const contact = transformMain('<section class="hero"><p class="hero-support">Old contact intro</p></section>', '07-contact', none);
+  assert.match(contact, /data-agreed="contact-intro"/);
+  assert.ok(contact.includes(CONTACT_INTRO));
+  assert.doesNotMatch(contact, /Old contact intro/);
 });
 test('page 11 opens with the dated line', () => {
   const out = transformMain('<section class="case-header"><div class="container"><h1>SEO</h1></div></section>', '11-case-study-seo', none);

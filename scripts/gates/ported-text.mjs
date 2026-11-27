@@ -7,14 +7,33 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Extend agreed port differences    EPPE
 */
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HINT_LIVE, HINT_BUILT, DATED_LINE, AGREED_BLOCKS } from '../../src/site/agreed.mjs';
+import { HINT_LIVE, HINT_BUILT, BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT, DATED_LINE, CONTACT_INTRO, AGREED_BLOCKS } from '../../src/site/agreed.mjs';
 import { PORTED_PAGES } from '../../src/site/pages.mjs';
 import { parse, textOf, gitShow } from './lib.mjs';
+
+/* Normalizes booking button labels inside Cal.com links on the live baseline DOM. */
+function normalizeLiveBookingLabels(root) {
+  for (const link of root.querySelectorAll('a[href*="cal.com"]')) {
+    /* Recursively replaces the live booking label inside text nodes of this anchor. */
+    function walk(node) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        if (node.nodeValue && node.nodeValue.includes(BOOKING_LABEL_LIVE)) {
+          node.nodeValue = node.nodeValue.replaceAll(BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT);
+        }
+        return;
+      }
+      for (const child of node.childNodes) walk(child);
+    }
+    walk(link);
+  }
+}
 
 /* Computes the first-difference description between two strings. */
 function diffText(a, b) {
@@ -77,6 +96,12 @@ export function compareMain(liveHtml, builtHtml, slug, ctx) {
         if (actual !== expected) {
           problems.push(`agreed block "${id}" differs from the agreed words: ${diffText(expected, actual)}`);
         }
+      } else if (id === 'contact-intro') {
+        const expected = CONTACT_INTRO;
+        const actual = textOf(thatElement);
+        if (actual !== expected) {
+          problems.push(`agreed block "${id}" differs from the agreed words: ${diffText(expected, actual)}`);
+        }
       } else if (id === 'where-i-started') {
         if (!ctx || !ctx.homeHtml) {
           problems.push('no homeHtml given, cannot check "where-i-started"');
@@ -102,7 +127,15 @@ export function compareMain(liveHtml, builtHtml, slug, ctx) {
     }
   }
 
-  // 4. Compare normalized main text, accounting for the booking hint rewording.
+  // 4. Compare normalized main text, accounting for stripped closing-cta, Contact intro, and booking wording.
+  for (const cta of liveMain.querySelectorAll('section.closing-cta')) {
+    cta.remove();
+  }
+  if (slug === '07-contact') {
+    const liveSupport = liveMain.querySelector('p.hero-support');
+    if (liveSupport) liveSupport.remove();
+  }
+  normalizeLiveBookingLabels(liveMain);
   const liveText = textOf(liveMain).replaceAll(HINT_LIVE, HINT_BUILT);
   const builtText = textOf(builtMain, { stripAgreed: true });
   if (liveText !== builtText) {

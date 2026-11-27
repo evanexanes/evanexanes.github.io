@@ -7,12 +7,14 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Extend agreed port rules          EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mainText } from '../../scripts/gates/lib.mjs';
 import { compareMain } from '../../scripts/gates/ported-text.mjs';
+import { BOOKING_LABEL_BUILT, CONTACT_INTRO } from '../../src/site/agreed.mjs';
 
 /* Wraps inner HTML in a page with a header, main and footer. */
 const page = (inner) => `<html><body><header>Menu</header><main id="main">${inner}</main><footer>F</footer></body></html>`;
@@ -36,9 +38,22 @@ test('a changed word fails and says where', () => {
   assert.equal(r.ok, false);
   assert.match(r.detail, /Fast|Quick/);
 });
-test('the booking hint may change, only to the new wording', () => {
-  assert.equal(compareMain(page(hint), page(hint.replace('in a pop-up or a new tab', 'in a new tab')), '07-contact').ok, true);
-  assert.equal(compareMain(page(hint), page(hint.replace('pop-up', 'modal')), '07-contact').ok, false);
+test('the booking hint and Cal.com label may change only to the agreed wording', () => {
+  const updated = hint
+    .replace('in a pop-up or a new tab', 'in a new tab')
+    .replace('Schedule a call', BOOKING_LABEL_BUILT);
+  assert.equal(compareMain(page(hint), page(updated), '02-case-study-corporate').ok, true);
+  assert.equal(compareMain(page(hint), page(hint.replace('pop-up', 'modal')), '02-case-study-corporate').ok, false);
+  assert.equal(compareMain(page('<p>Schedule a call today</p>'), page(`<p>${BOOKING_LABEL_BUILT} today</p>`), '02-case-study-corporate').ok, false);
+});
+test('closing-cta may be stripped from ported pages, and Contact swaps intro', () => {
+  const live = page('<p>Body</p><section class="closing-cta"><p>Closing</p></section>');
+  assert.equal(compareMain(live, page('<p>Body</p>'), '02-case-study-corporate').ok, true);
+  const liveContact = page('<p class="hero-support">Old contact intro</p>');
+  const builtContact = page(`<p class="hero-support" data-agreed="contact-intro">${CONTACT_INTRO}</p>`);
+  assert.equal(compareMain(liveContact, builtContact, '07-contact').ok, true);
+  assert.equal(compareMain(liveContact, builtContact.replace(CONTACT_INTRO, 'Wrong intro'), '07-contact').ok, false);
+  assert.equal(compareMain(liveContact, builtContact, '02-case-study-corporate').ok, false);
 });
 test('an agreed block passes only on its own page', () => {
   const built = page(`<p>Same</p>${started}`);

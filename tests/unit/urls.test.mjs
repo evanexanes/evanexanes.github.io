@@ -7,14 +7,17 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Test missing dist & bad percent   EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { expectedPaths, missingInDist, brokenInternalLinks, checkHttp } from '../../scripts/gates/urls.mjs';
 import { SITE } from '../../src/site/address.mjs';
 
@@ -86,4 +89,13 @@ test('checkHttp reports non-200 only, asks for Home as /, and waits for a server
   await new Promise((r) => setTimeout(r, 700));
   await new Promise((r) => late.listen(port, '127.0.0.1', r));
   try { assert.deepEqual(await pending, []); } finally { await new Promise((r) => late.close(r)); }
+});
+test('malformed percent hash is reported as broken instead of throwing, and missing dist exits 1 cleanly', () => {
+  const dir = makeDist({ 'index.html': '<main><a href="index.html#%E0%A4%A">Bad</a></main>' });
+  assert.deepEqual(broken(dir), ['index.html#%E0%A4%A:malformed anchor']);
+  const cli = fileURLToPath(new URL('../../scripts/gates/urls.mjs', import.meta.url));
+  const res = spawnSync(process.execPath, [cli, '--dist', join(tmpdir(), 'no-such-dist-dir-12345')], { encoding: 'utf8' });
+  assert.equal(res.status, 1);
+  assert.doesNotMatch(res.stderr, /ENOENT/);
+  assert.match(res.stdout, /FAIL|missing/i);
 });
