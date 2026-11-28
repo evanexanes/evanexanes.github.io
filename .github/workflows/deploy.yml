@@ -1,0 +1,48 @@
+# Program name : deploy.yml
+# Description  : Manually triggered workflow to build, gate-check and deploy dist to GitHub Pages.
+# Author       : Exanes, Evan Prens
+# Date Compiled: 2026-11-28
+#
+# History
+# Date          Description                       Programmer name
+# 2026-11-28    Initial Implementation            EPPE
+
+# Triggered only manually via workflow_dispatch so pushes stay check-only.
+name: deploy
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Cancels superseded manual runs while preserving an in-progress deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # Full history lets Gate 1 compare against today's site on main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: git branch main origin/main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
