@@ -6,6 +6,7 @@
 # History
 # Date          Description                       Programmer name
 # 2026-11-28    Initial Implementation            EPPE
+# 2026-11-28    Split build and deploy on v5      EPPE
 
 # Triggered only manually via workflow_dispatch so pushes stay check-only.
 name: deploy
@@ -17,16 +18,14 @@ permissions:
   pages: write
   id-token: write
 
-# Cancels superseded manual runs while preserving an in-progress deploy.
+# Queues manual runs instead of cancelling an in-progress deploy.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Builds and gate-checks dist, then uploads the Pages artifact.
+  build:
     runs-on: ubuntu-latest
     steps:
       # Full history lets Gate 1 compare against today's site on main.
@@ -41,8 +40,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Deploys the uploaded Pages artifact in a separate job for artifact visibility.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
