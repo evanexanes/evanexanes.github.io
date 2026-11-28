@@ -7,13 +7,14 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-11-28    Fill live measured speed values   EPPE
 */
 
-// Pre-launch placeholders filled after the first live Pages deploy (Task 11 Step 2).
+// Live 3-run median mobile Lighthouse values measured on 2026-11-28 (Task 11 Step 2).
 export const LIVE_SPEED = {
-  perf: '{{perf}}',
-  lcp: '{{lcp}}',
-  measuredOn: '{{measured_on}}',
+  perf: '100/100',
+  lcp: '1.2 s',
+  measuredOn: '28 November 2026',
 };
 
 /* Returns true if built HTML still contains any unfilled speed placeholder token. */

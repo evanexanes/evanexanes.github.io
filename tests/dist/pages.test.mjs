@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-22    Add robots and sitemap tests      EPPE
 2026-11-28    Verify 14-page Ledger dist build  EPPE
+2026-11-28    Assert zero speed placeholders    EPPE
 */
 
 import { test } from 'node:test';
@@ -17,6 +18,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { SITEMAP_PAGES, PORTED_PAGES } from '../../src/site/pages.mjs';
 import { SITE, OLD_ORIGIN } from '../../src/site/address.mjs';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
+import { hasUnfilledSpeed } from '../../src/site/speed.mjs';
 import { parse, textOf, gitShow } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built file from dist. */
@@ -106,6 +108,8 @@ test('Index builds approved Home variant b without PreFooter or page-11 links', 
   assert.equal(doc.querySelector('.pre-footer'), null, 'Home uses Closer instead of PreFooter');
   assert.equal(doc.querySelector('meta[name="google-site-verification"]').getAttribute('content'), 'V8Ij0IRw4OIReeMF7ARoFBfzGRkun07FTJAzCcN3qXA');
   assert.equal(doc.querySelectorAll('a[href*="11-case-study-seo.html"]').length, 0, 'Home must not link to page 11 before launch re-measurement');
+  assert.equal(hasUnfilledSpeed(html), false, 'Home must have live speed numbers filled');
+  assert.equal(html.includes('{{'), false, 'Home must contain zero {{ placeholders');
 });
 
 test('Services builds approved variant a with Service/Offer USD 600 and visible FAQPage', () => {
