@@ -143,6 +143,17 @@ test('Privacy renders the full 8-paragraph notice and PreFooter outside main', (
   assert.equal(doc.querySelector('.pre-footer').closest('main'), null, 'PreFooter sits outside <main>');
 });
 
+test('Ported case studies and About include PreFooter outside main while Contact omits it', () => {
+  for (const slug of ['02-case-study-corporate', '06-about', '08-case-study-tecadvance-blog', '11-case-study-seo']) {
+    const doc = parse(read(`${slug}.html`));
+    const preFooter = doc.querySelector('.pre-footer');
+    assert.ok(preFooter, `${slug} renders PreFooter`);
+    assert.equal(preFooter.closest('main'), null, `${slug} PreFooter sits outside <main>`);
+  }
+  const contactDoc = parse(read('07-contact.html'));
+  assert.equal(contactDoc.querySelector('.pre-footer'), null, 'Contact omits duplicate PreFooter');
+});
+
 test("the theme is set before paint, with today's script word for word", () => {
   /* The text of the first head script that has no type: the theme-start script. */
   const theme = (html) => parse(html).querySelector('head script:not([type])').textContent.trim();

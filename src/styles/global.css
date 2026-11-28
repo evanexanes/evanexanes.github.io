@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    Load tokens & ported styles       EPPE
 2026-11-28    Import conversion Ledger CSS    EPPE
+2026-11-28    Unlayer .container over TW4     EPPE
 */
 
 /* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
@@ -42,15 +43,13 @@ Date          Description                       Programmer name
   img { display: block; max-width: 100%; height: auto; }
 }
 
-@layer components {
-  /* Explicit .container wrapper overriding Tailwind's breakpoint container utility for ported pages. */
-  .container {
-    width: 100%;
-    max-width: var(--maxw);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
-  @media (max-width: 39.99rem) {
-    .container { padding-inline: 1rem; }
-  }
+/* Explicit unlayered .container wrapper beating Tailwind utilities at >= 1280px. */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (max-width: 39.99rem) {
+  .container { padding-inline: 1rem; }
 }

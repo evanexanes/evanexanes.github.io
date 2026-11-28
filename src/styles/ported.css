@@ -7,6 +7,7 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-11-28    Fix mobile grid & tap targets   EPPE
 */
 
 @layer components {
@@ -885,8 +886,9 @@ Date          Description                       Programmer name
     align-items: flex-start;
     justify-content: center;
     gap: 0.65rem;
+    width: 100%;
     aspect-ratio: 4 / 3;
-    min-height: 240px;
+    min-height: 200px;
     padding: 1.5rem;
     border: 1px solid var(--border-ui);
     border-radius: var(--radius-card);
@@ -944,23 +946,33 @@ Date          Description                       Programmer name
   .faq-answer { padding: 0 0 1.25rem; max-width: 44rem; color: var(--text); }
   .faq-answer p + p { margin-top: 0.75rem; }
 
+  /* Ensure standalone links and narrow-screen grids preserve 44px targets and zero overflow. */
+  .stat-proof a,
+  .work-title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .contact-grid > *,
+  .form-field { min-width: 0; }
+
   /* Responsive stacking for tablet and phone widths on ported pages. */
   @media (max-width: 900px) {
-    .about-intro, .contact-grid, .cert-head, .cert-groups, .cert-assess ul { grid-template-columns: 1fr; gap: 2rem; }
+    .about-intro, .contact-grid, .cert-head, .cert-groups, .cert-assess ul { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .about-portrait { justify-self: start; max-width: 340px; }
     .cert-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .case-facts { grid-template-columns: 1fr; }
+    .case-facts { grid-template-columns: minmax(0, 1fr); }
     .case-facts > div { border-left: 0; border-top: 1px solid var(--border); }
     .case-facts > div:first-child { border-top: 0; }
-    .ledger-row, .edu-row { grid-template-columns: 1fr; gap: 0.65rem; }
+    .ledger-row, .edu-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
   }
   @media (max-width: 639px) {
     .hero { padding: 2rem 0 2.25rem; }
     .section { padding: 2.75rem 0; }
-    .about-stats { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: minmax(0, 1fr); }
     .about-stat + .about-stat { border-left: 0; border-top: 1px solid var(--border); }
-    .work-item { grid-template-columns: 1fr; gap: 0.9rem; }
-    .cert-topics { grid-template-columns: 1fr; }
+    .work-item { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .cert-topics { grid-template-columns: minmax(0, 1fr); }
     .cert-group li { grid-template-columns: minmax(0, 1fr) auto auto; }
   }
 

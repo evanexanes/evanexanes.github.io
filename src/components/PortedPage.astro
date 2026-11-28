@@ -8,6 +8,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Pass PreFooter outside Contact    EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -36,4 +37,4 @@ if (!meta) {
 }
 ---
 {/* Wraps the raw ported HTML inside the base layout with its metadata. */}
-<BaseLayout slug={slug} meta={meta}><Fragment set:html={html} /></BaseLayout>
+<BaseLayout slug={slug} meta={meta} showPreFooter={slug !== '07-contact'}><Fragment set:html={html} /></BaseLayout>
