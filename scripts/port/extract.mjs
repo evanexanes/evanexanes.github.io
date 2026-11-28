@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-22    Rewrite origin to SITE            EPPE
 2026-11-28    Extend agreed port differences    EPPE
+2026-11-28    Export EXTRACT_SLUGS for port     EPPE
 */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,8 +17,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/site/address.mjs';
 import { HINT_LIVE, HINT_BUILT, BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT, DATED_LINE, CONTACT_INTRO } from '../../src/site/agreed.mjs';
-import { SITEMAP_PAGES } from '../../src/site/pages.mjs';
+import { PORTED_PAGES } from '../../src/site/pages.mjs';
 import { parse, gitShow } from '../gates/lib.mjs';
+
+/* Slugs backed by main for extraction; excludes new Plan 2 Astro-only pages. */
+export const EXTRACT_SLUGS = ['index', ...PORTED_PAGES];
 
 /* Standard meta tag names managed by layout. */
 const EXCLUDED_NAMES = new Set(['viewport', 'description', 'twitter:card']);
@@ -297,8 +301,8 @@ export function run(opts = {}) {
   const homeHtml = gitShow(baseline, 'index.html');
   const homeMain = extractMain(homeHtml);
 
-  // Process each page in sitemap order.
-  for (const slug of SITEMAP_PAGES) {
+  // Process each main-backed page in order.
+  for (const slug of EXTRACT_SLUGS) {
     const html = gitShow(baseline, `${slug}.html`);
     const mainHtml = extractMain(html);
     const transformed = transformMain(mainHtml, slug, { homeMain });
@@ -310,7 +314,7 @@ export function run(opts = {}) {
   }
 
   // Print summary of ported pages and written files.
-  console.log(`port: ${SITEMAP_PAGES.length} pages, ${SITEMAP_PAGES.length * 2} files written to ${outDir}`);
+  console.log(`port: ${EXTRACT_SLUGS.length} pages, ${EXTRACT_SLUGS.length * 2} files written to ${outDir}`);
 }
 
 /* Parses command-line arguments for the extract script. */

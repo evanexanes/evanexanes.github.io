@@ -9,13 +9,15 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-22    Test rewrite to any address       EPPE
 2026-11-28    Extend agreed port differences    EPPE
+2026-11-28    Verify EXTRACT_SLUGS omits new  EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractMain, extractMeta, rewriteOrigin, transformMain } from '../../scripts/port/extract.mjs';
+import { EXTRACT_SLUGS, extractMain, extractMeta, rewriteOrigin, transformMain } from '../../scripts/port/extract.mjs';
 import { SITE } from '../../src/site/address.mjs';
 import { BOOKING_LABEL_BUILT, CONTACT_INTRO } from '../../src/site/agreed.mjs';
+import { NEW_PAGES, PORTED_PAGES } from '../../src/site/pages.mjs';
 
 // No Home main: for pages whose transform does not need it.
 const none = { homeMain: '' };
@@ -26,6 +28,13 @@ const home = '<section id="work"><div class="work-list"><article>08</article></d
 
 test('extractMain returns only the inside of main', () => {
   assert.equal(extractMain('<header>H</header><main id="main"><p>X</p></main>'), '<p>X</p>');
+});
+
+test('EXTRACT_SLUGS covers index plus PORTED_PAGES only, excluding new Astro pages', () => {
+  assert.deepEqual(EXTRACT_SLUGS, ['index', ...PORTED_PAGES]);
+  for (const slug of NEW_PAGES) {
+    assert.ok(!EXTRACT_SLUGS.includes(slug), slug);
+  }
 });
 test('booking links lose data-cal-*, switch to Book a 30-minute call and keep href, target and the new hint', () => {
   const out = transformMain(booking, '06-about', none);
