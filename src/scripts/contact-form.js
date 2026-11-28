@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-28    Replace em dash in thanks copy    EPPE
 */
 
 /* Submits contact form via AJAX, managing status feedback and preventing duplicate submissions. */
@@ -55,7 +56,7 @@ export function initContactForm(doc = typeof document !== 'undefined' ? document
       .then((data) => {
         if (data && data.success) {
           form.reset();
-          show('Thanks — your message has been sent. I reply within one working day.');
+          show('Thanks, your message has been sent. I reply within one working day.');
         } else {
           show('Sorry, that did not send. Please email me directly at exanesevan@gmail.com.');
         }

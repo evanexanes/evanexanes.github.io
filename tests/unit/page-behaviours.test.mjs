@@ -7,6 +7,7 @@ Date Compiled: 2026-11-26
 History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
+2026-11-28    Update thanks message assertion   EPPE
 */
 
 import { test } from 'node:test';
@@ -139,5 +140,5 @@ test('a confirmed send resets the form and says thanks', async () => {
   submit(win);
   await settle();
   assert.equal(win.document.querySelector('textarea').value, '');
-  assert.equal(status(win), 'Thanks — your message has been sent. I reply within one working day.');
+  assert.equal(status(win), 'Thanks, your message has been sent. I reply within one working day.');
 });
