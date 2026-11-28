@@ -8,6 +8,7 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-11-28    Use aria-label for CTA hint     EPPE
 */
 
 import { HINT_BUILT } from '../site/agreed.mjs';
@@ -43,8 +44,9 @@ const {
           target="_blank"
           rel="noopener noreferrer"
           aria-describedby={`fud-${ns}-hero`}
+          aria-label={`${hero.ctaLabel} ${HINT_BUILT}`}
           data-key={hero.ctaKey}
-        >{hero.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span></a>
+        >{hero.ctaLabel}</a>
         <span class="cue" aria-hidden="true">
           <svg width="34" height="24" viewBox="0 0 34 24" fill="none">
             <path d="M31 6C24 6 16 12 5 12M5 12L11 7M5 12L11 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -94,8 +96,8 @@ const {
             <img src="assets/logo-mda.webp" width="256" height="256" alt="Monlimar Development Academy logo" loading="lazy" decoding="async" />
           </figure>
           <div class="cta-row">
-            <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-proof`} data-key={`${ns}.proof.cta`}>
-              {proof.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+            <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-proof`} aria-label={`${proof.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.proof.cta`}>
+              {proof.ctaLabel}
             </a>
           </div>
           <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-proof`}>{proof.fudShort}</p>
@@ -111,8 +113,8 @@ const {
     <h2 data-key={`${ns}.pain.h2`}>{pain.h2}</h2>
     <p class="measure" data-key={`${ns}.pain.body`}>{pain.body}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-pain`} data-key={`${ns}.pain.cta`}>
-        {pain.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-pain`} aria-label={`${pain.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.pain.cta`}>
+        {pain.ctaLabel}
       </a>
     </div>
     <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-pain`}>{pain.fudShort}</p>
@@ -138,8 +140,8 @@ const {
             <img src="assets/logo-mda.webp" width="256" height="256" alt="Monlimar Development Academy logo" loading="lazy" decoding="async" />
           </figure>
           <div class="cta-row">
-            <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-proof`} data-key={`${ns}.proof.cta`}>
-              {proof.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+            <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-proof`} aria-label={`${proof.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.proof.cta`}>
+              {proof.ctaLabel}
             </a>
           </div>
           <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-proof`}>{proof.fudShort}</p>
@@ -166,8 +168,8 @@ const {
       ))}
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-value`} data-key={`${ns}.value.cta`}>
-        {value.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-value`} aria-label={`${value.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.value.cta`}>
+        {value.ctaLabel}
       </a>
     </div>
     <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-value`}>{value.fudShort}</p>
@@ -192,8 +194,8 @@ const {
       ))}
     </ol>
     <div class="cta-row">
-      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-how`} data-key={`${ns}.how.cta`}>
-        {how.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-how`} aria-label={`${how.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.how.cta`}>
+        {how.ctaLabel}
       </a>
     </div>
     <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-how`}>{how.fudShort}</p>
@@ -223,8 +225,8 @@ const {
       <h2 data-key={`${ns}.team.h2`}>{team.h2}</h2>
       <p data-key={`${ns}.team.body`} set:html={team.bodyHtml} />
       <div class="cta-row">
-        <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-team`} data-key={`${ns}.team.cta`}>
-          {team.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+        <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-team`} aria-label={`${team.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.team.cta`}>
+          {team.ctaLabel}
         </a>
       </div>
       <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-team`}>{team.fudShort}</p>
@@ -240,8 +242,8 @@ const {
       <p data-key={`${ns}.guarantee.body`}>{guarantee.body}</p>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-guarantee`} data-key={`${ns}.guarantee.cta`}>
-        {guarantee.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+      <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-guarantee`} aria-label={`${guarantee.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.guarantee.cta`}>
+        {guarantee.ctaLabel}
       </a>
     </div>
     <p class="fud fud-short" data-key={`${ns}.cta.fudshort`} id={`fud-${ns}-guarantee`}>{guarantee.fudShort}</p>
@@ -282,8 +284,8 @@ const {
       </ul>
       <p class="proof-line" data-key={`${ns}.closer.proof`}>{closer.proofLine}</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-closer`} data-key={`${ns}.closer.cta`}>
-          {closer.ctaLabel}<span class="visually-hidden"> {HINT_BUILT}</span>
+        <a class="btn btn-primary btn-lg" href={calUrl} target="_blank" rel="noopener noreferrer" aria-describedby={`fud-${ns}-closer`} aria-label={`${closer.ctaLabel} ${HINT_BUILT}`} data-key={`${ns}.closer.cta`}>
+          {closer.ctaLabel}
         </a>
       </div>
       <p class="fud" data-key={`${ns}.cta.fud`} id={`fud-${ns}-closer`} set:html={closer.fudHtml} />

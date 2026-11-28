@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-11-28    Fix mobile grid & tap targets   EPPE
+2026-11-28    Footer link 44px min-width      EPPE
 */
 
 @layer components {
@@ -359,7 +360,7 @@ Date          Description                       Programmer name
   .footer-heading { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #F2F4F2; margin: 0 0 0.75rem; }
   .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .footer-links li { display: flex; align-items: center; gap: 8px; min-height: var(--tap); font-size: 0.9375rem; color: #D1D8D3; }
-  .footer-links a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); color: #D1D8D3; text-decoration: none; }
+  .footer-links a { display: inline-flex; align-items: center; gap: 8px; min-width: var(--tap); min-height: var(--tap); color: #D1D8D3; text-decoration: none; }
   .footer-links a:hover { color: #7DD3A8; text-decoration: underline; }
   .footer-links svg { width: 16px; height: 16px; flex: none; color: #7DD3A8; }
   .site-footer .social-link {

@@ -9,13 +9,15 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    New Ledger Home variant b         EPPE
+2026-11-28    Align Home CTA hook labels      EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ConversionSections from '../components/ConversionSections.astro';
 import { SITE } from '../site/address.mjs';
-import { BOOKING_LABEL_BUILT } from '../site/agreed.mjs';
 import { LIVE_SPEED } from '../site/speed.mjs';
+
+const HERO_CTA = 'Book a site check call';
 
 const REPO = 'https://github.com/evanexanes/evanexanes.github.io';
 const PSI_HOME = 'https://pagespeed.web.dev/report?url=https%3A%2F%2Fevanexanes.github.io%2F';
@@ -129,7 +131,7 @@ const meta = {
 };
 ---
 {/* Renders Home variant b without the shared pre-footer because Closer is the final ask. */}
-<BaseLayout slug="index" meta={meta} showPreFooter={false}>
+<BaseLayout slug="index" meta={meta} showPreFooter={false} headerCtaLabel={HERO_CTA}>
   <ConversionSections
     ns="home"
     proofFirst={false}
@@ -152,7 +154,7 @@ const meta = {
     pain={{
       h2: 'A website should get you business, not sit there feeling fragile',
       body: "Your website may run on WordPress, Wix or an older template that someone set up years ago and nobody has looked after since. Pages crawl on a phone, the layout feels fragile or falls over when visitors arrive, and your contact details are hard to reach on a small screen. When a site keeps crashing or can't be found on Google, enquiries dry up, and you're left fixing pages in your own evenings or paying a monthly retainer where nothing can be checked for months. Handing logins to a stranger feels risky too, when one careless edit can break working pages or cost you search rankings. The Website Fix is fixed technical work on the site you already have, done on a copy first and measured on handover day.",
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     proof={{
@@ -167,7 +169,7 @@ const meta = {
         'Download <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a> (PDF)',
         'Browse the WordPress builds labelled Practice project on <a href="work.html">the Work page</a>',
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     value={{
@@ -185,7 +187,7 @@ const meta = {
           html: '<strong>Fixed scope, timeline and payment:</strong> covers sites of 10 pages or fewer in 14 days from site access for USD 600, paid as USD 300 when we agree the written scope and USD 300 at handover after you review the working copy and see the before-and-after readings. Full details, exclusions and when a Rebuild applies sit on <a href="services.html">the Services page</a>.',
         },
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     compare={{
@@ -200,19 +202,19 @@ const meta = {
         '<strong>Technical fixes with written progress notes:</strong> I repair speed, mobile pages, search basics, the details Google reads to show your business, and your enquiry path on the working copy, sending plain-English written updates as milestones finish.',
         '<strong>Review, live switch and handover:</strong> within 14 days of receiving site access, you review the working copy and the before-and-after readings you can re-run yourself. Once you approve it, I switch it live, walk you through what changed, and the remaining USD 300 falls due.',
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     team={{
       h2: 'Who does the work: Evan Exanes',
       bodyHtml: `I'm Evan Exanes, a web developer and SEO specialist based in Metro Manila. I do every Fix myself and never pass your website to anyone else. I take two Fixes a month, so each job gets my direct attention, plain-English written progress notes, and call windows from 07:00 to 09:00 and 16:00 to 19:00 Manila time. You can look through <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a>, my 33 certificates on <a href="06-about.html">the About page</a> and this site's <a href="${REPO}" target="_blank" rel="noopener noreferrer">public code on GitHub</a> before we ever speak.`,
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     guarantee={{
       h2: 'Plain terms: pay on acceptance, backed by a full backup',
       body: "Booking the 30-minute call costs nothing and commits you to nothing. If we go ahead with a Website Fix, the USD 600 fee is split: USD 300 when we agree the written scope, and USD 300 at handover only after you have inspected the working copy and seen the before-and-after readings in PageSpeed Insights and Google's Rich Results Test. If any item in the written scope is not finished on the working copy by handover day, you keep everything already done and owe no remaining USD 300 (or receive it back if paid early). If anything the Fix changed breaks a page, form or feature that worked on the pre-work backup within 14 days of going live, I restore the affected part from the backup right away and repair it within 3 working days at no charge. You keep every login, account and file from start to finish.",
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     faq={{
@@ -228,7 +230,7 @@ const meta = {
         'Clear acceptance terms: owe no remaining USD 300 if an agreed scope item is missed by handover day, and any Fix-caused break within 14 days is restored from the backup and repaired within 3 working days.',
       ],
       proofLine: "Check this site's speed in PageSpeed Insights, look through its public code on GitHub, or open the 33 certificates on the About page before you book.",
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudHtml,
     }}
   />

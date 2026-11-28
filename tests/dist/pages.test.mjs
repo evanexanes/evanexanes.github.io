@@ -99,7 +99,9 @@ test('Index builds approved Home variant b without PreFooter or page-11 links', 
   const html = read('index.html');
   const doc = parse(html);
   assert.equal(textOf(doc.querySelector('h1')), 'Fix your current website on a copy first in 14 days, with results you can test.');
-  assert.equal(textOf(doc.querySelector('[data-key="home.hero.b.cta"]')), `Book a site check call ${HINT_BUILT}`);
+  const heroCta = doc.querySelector('[data-key="home.hero.b.cta"]');
+  assert.equal(textOf(heroCta), 'Book a site check call');
+  assert.equal(heroCta.getAttribute('aria-label'), `Book a site check call ${HINT_BUILT}`);
   assert.ok(doc.querySelector('section#work'), 'Proof section preserves #work');
   assert.equal(doc.querySelector('.pre-footer'), null, 'Home uses Closer instead of PreFooter');
   assert.equal(doc.querySelector('meta[name="google-site-verification"]').getAttribute('content'), 'V8Ij0IRw4OIReeMF7ARoFBfzGRkun07FTJAzCcN3qXA');
@@ -110,7 +112,9 @@ test('Services builds approved variant a with Service/Offer USD 600 and visible 
   const html = read('services.html');
   const doc = parse(html);
   assert.equal(textOf(doc.querySelector('h1')), 'Fix your current website in 14 days for USD 600, with results you can check.');
-  assert.equal(textOf(doc.querySelector('[data-key="services.hero.a.cta"]')), `Book a 30-minute site call ${HINT_BUILT}`);
+  const svcCta = doc.querySelector('[data-key="services.hero.a.cta"]');
+  assert.equal(textOf(svcCta), 'Book a 30-minute site call');
+  assert.equal(svcCta.getAttribute('aria-label'), `Book a 30-minute site call ${HINT_BUILT}`);
   assert.equal(doc.querySelector('.pre-footer'), null, 'Services uses Closer instead of PreFooter');
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'Service' && b.offers?.price === '600' && b.offers?.priceCurrency === 'USD'));

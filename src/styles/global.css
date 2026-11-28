@@ -36,7 +36,7 @@ Date          Description                       Programmer name
     text-wrap: balance;
   }
   strong { color: var(--heading); }
-  a { color: var(--link); text-underline-offset: 0.2em; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
   a:hover { text-decoration-thickness: 0.14em; }
   a[href], button, summary { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }

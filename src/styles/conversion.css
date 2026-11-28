@@ -7,6 +7,7 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-11-28    Set 44px height on proof links  EPPE
 */
 
 @layer components {
@@ -106,10 +107,12 @@ Date          Description                       Programmer name
     list-style: none;
     border-top: 1px solid var(--border);
   }
-  .proof-links li { border-bottom: 1px solid var(--border); padding: 0.55rem 0; }
+  .proof-links li { border-bottom: 1px solid var(--border); padding: 0.35rem 0; }
   .proof-links a {
-    display: inline-block;
-    padding: 0.35rem 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0.45rem 0;
     font-weight: 500;
   }
   .logos {

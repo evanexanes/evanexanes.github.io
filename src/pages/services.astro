@@ -8,12 +8,14 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-11-28    Align Services CTA hook labels  EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ConversionSections from '../components/ConversionSections.astro';
 import { SITE } from '../site/address.mjs';
-import { BOOKING_LABEL_BUILT } from '../site/agreed.mjs';
+
+const HERO_CTA = 'Book a 30-minute site call';
 
 const REPO = 'https://github.com/evanexanes/evanexanes.github.io';
 const PSI_HOME = 'https://pagespeed.web.dev/report?url=https%3A%2F%2Fevanexanes.github.io%2F';
@@ -92,7 +94,7 @@ const meta = {
 };
 ---
 {/* Renders Services variant a in Proof-before-Pain section order with Closer as final CTA. */}
-<BaseLayout slug="services" meta={meta} showPreFooter={false}>
+<BaseLayout slug="services" meta={meta} showPreFooter={false} headerCtaLabel={HERO_CTA}>
   <ConversionSections
     ns="services"
     proofFirst={true}
@@ -123,13 +125,13 @@ const meta = {
         'Download <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a> (PDF)',
         'Browse WordPress builds labelled Practice project on <a href="work.html">the Work page</a>',
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     pain={{
       h2: 'Why small business websites stall even after someone built them',
       body: 'An ageing WordPress, Wix or template site often looks acceptable on an office monitor while quietly costing you enquiries on a phone. Heavy pages load slowly, layouts shift or feel fragile, search engines miss key business details, and the contact route makes visitors hunt for a way to reach you. Owners hesitate to touch anything because a careless update can cause crashing, downtime during a busy week or lost search rankings, while hiring a retainer agency means paying monthly fees with no checkable technical finish line. You do not always need a brand-new website to fix those problems; often you need a specialist to repair the site you already own under a clear written scope.',
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     value={{
@@ -155,7 +157,7 @@ const meta = {
           html: '<strong>The Rebuild (only when a Fix will not get there):</strong> if my pre-call check shows an in-place Fix cannot reliably make your site fast and steady, for example a site that keeps crashing under normal traffic, sits on a locked-down builder, carries fragile legacy code, runs a product catalogue or exceeds 10 pages, I recommend a Rebuild on the 30-minute call and explain why. You never pick a Rebuild blind from a menu; its price and timeline are quoted after the call, with the same separate build environment, protected URLs, owner login retention, written updates and technical-work-only rules.',
         },
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     compare={{
@@ -170,19 +172,19 @@ const meta = {
         '<strong>Technical execution with written updates:</strong> I carry out the speed, mobile, search-basics and enquiry-path repairs on the working copy while your live site stays untouched, sending plain-English written progress notes along the way.',
         '<strong>Working copy review, live switch and handover:</strong> within 14 days of site access, you inspect the working copy and the before-and-after PageSpeed Insights and Rich Results Test readings you can re-run yourself. After your approval, I switch the changes live, walk you through what changed, and the remaining USD 300 is due.',
       ],
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     team={{
       h2: 'Delivered directly by Evan Exanes',
       bodyHtml: `I carry out every Website Fix and Rebuild myself, from Metro Manila, with no agency hand-off and no subcontracting. My education (BSIT studies at Asia Pacific College, after the ICT track at Monlimar Development Academy) and 33 certificates with downloadable PDFs are on <a href="06-about.html">the About page</a>, with <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a>. I take two Fixes a month, so each site is finished within the 14 days, with written progress notes and call windows at 07:00 to 09:00 and 16:00 to 19:00 Manila time.`,
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     guarantee={{
       h2: 'Acceptance terms and backup protection',
       body: "Booking the 30-minute call costs nothing and carries no obligation. For a Website Fix, the USD 600 fee is paid in equal parts: USD 300 when the written scope is agreed, and USD 300 at handover only after you inspect the working copy and see the before-and-after readings in PageSpeed Insights and Google's Rich Results Test. If any item in the written scope is not finished on the working copy by the agreed handover day, you keep everything already done and do not pay the remaining USD 300 (or get it back if it was paid early). If within 14 days of going live a page, form or feature that worked on the pre-work backup breaks because of the Fix, I restore the affected part from the backup right away and repair it within 3 working days at no charge. You keep every login, account and file throughout.",
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudShort,
     }}
     faq={{
@@ -198,7 +200,7 @@ const meta = {
         'Clear acceptance terms: owe no remaining USD 300 if an agreed scope item is missed by handover day, and any Fix-caused break within 14 days is restored and repaired within 3 working days.',
       ],
       proofLine: "Check this site's speed in PageSpeed Insights, read how this site was made findable, or look through its public code on GitHub.",
-      ctaLabel: BOOKING_LABEL_BUILT,
+      ctaLabel: HERO_CTA,
       fudHtml,
     }}
   />
