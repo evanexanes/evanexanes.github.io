@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
 2026-11-26    Test FAQPage without questions    EPPE
 2026-11-28    14 pages in makeDist            EPPE
+2026-11-28    Services Service and Offer      EPPE
 */
 
 import { test } from 'node:test';
@@ -46,6 +47,7 @@ const makeDist = (extra = {}) => {
   const dir = mkdtempSync(join(tmpdir(), 'json-ld-'));
   const files = {
     'index.html': html([{ '@type': 'WebSite' }, { '@type': 'Person' }]),
+    'services.html': html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'USD' } }]),
     '06-about.html': about(),
     '07-contact.html': html([faq('Do you work remotely?', 'Yes.')], '<h3>Do you work remotely?</h3><p>Yes.</p>'),
   };
@@ -97,6 +99,16 @@ test('About needs a ProfilePage whose mainEntity is a Person, inline or by @id',
 
 test('Contact needs a FAQPage', () => {
   assert.match(checkJsonLd('07-contact', html([], '<p>Write to me.</p>')).join(), /FAQPage/);
+});
+
+test('Services needs a Service and an Offer of USD 600', () => {
+  const validOffer = { '@type': 'Offer', price: '600', priceCurrency: 'USD' };
+  assert.deepEqual(checkJsonLd('services', html([{ '@type': 'Service', offers: validOffer }])), []);
+  assert.deepEqual(checkJsonLd('services', html([{ '@graph': [{ '@type': 'Service' }, { '@type': 'Offer', price: 600, priceCurrency: 'USD' }] }])), []);
+  assert.match(checkJsonLd('services', html([validOffer])).join(), /Service/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service' }])).join(), /Offer/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '500', priceCurrency: 'USD' } }])).join(), /Offer/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'PHP' } }])).join(), /Offer/);
 });
 
 test('a case study with no structured data has nothing to answer for', () => {

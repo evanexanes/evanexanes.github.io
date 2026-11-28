@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
 2026-11-26    FAQPage needs questions           EPPE
+2026-11-28    Services Service and Offer      EPPE
 */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -215,6 +216,19 @@ export function checkJsonLd(slug, html, site = SITE) {
     });
     if (!hasValidProfile) {
       problems.push('missing ProfilePage whose mainEntity is a Person');
+    }
+  }
+
+  // Services needs a Service and an Offer at USD 600.
+  if (slug === 'services') {
+    if (!allTypes.has('Service')) {
+      problems.push('missing required type "Service"');
+    }
+    const hasFixedOffer = findNodesOfType(blocks, 'Offer').some(
+      (offer) => String(offer.price) === '600' && offer.priceCurrency === 'USD',
+    );
+    if (!hasFixedOffer) {
+      problems.push('missing Offer with price 600 USD');
     }
   }
 
