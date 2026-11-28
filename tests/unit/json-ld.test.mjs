@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
 2026-11-26    Test FAQPage without questions    EPPE
+2026-11-28    14 pages in makeDist            EPPE
 */
 
 import { test } from 'node:test';
@@ -173,12 +174,12 @@ test('strings at any depth are checked; the repo link and other hosts are not si
 test('the command passes a good build and fails a bad page anywhere under dist, or a missing one', () => {
   const good = runGate('--dist', makeDist());
   assert.equal(good.code, 0, good.out);
-  assert.match(good.out, /^json-ld: 11 pages, 0 problems$/m);
+  assert.match(good.out, /^json-ld: 14 pages, 0 problems$/m);
 
   const bad = runGate('--dist', makeDist({ 'notes/extra.html': html([{ '@type': 'Review' }]) }));
   assert.equal(bad.code, 1, bad.out);
   assert.match(bad.out, /^FAIL notes\/extra: .*Review/m);
-  assert.match(bad.out, /^json-ld: 12 pages, 1 problems?$/m);
+  assert.match(bad.out, /^json-ld: 15 pages, 1 problems?$/m);
 
   const missing = runGate('--dist', makeDist({ '07-contact.html': null }));
   assert.equal(missing.code, 1, missing.out);

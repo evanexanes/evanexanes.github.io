@@ -7,6 +7,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    14-page sitemap                 EPPE
 */
 
 import { test } from 'node:test';
@@ -19,12 +20,16 @@ const SITE_X = 'https://example.test';
 /* The <loc> values of a sitemap, in order. */
 const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-test('the sitemap lists the eleven pages at the given address, Home first, in order', () => {
+test('the sitemap lists the fourteen pages at the given address, Home first, in order', () => {
   const locs = locsOf(buildSitemap(SITE_X, SITEMAP_PAGES));
-  assert.equal(locs.length, 11);
+  assert.equal(locs.length, 14);
   assert.equal(locs[0], 'https://example.test/');
-  assert.equal(locs[1], 'https://example.test/02-case-study-corporate.html');
+  assert.equal(locs[1], 'https://example.test/services.html');
+  assert.ok(locs.includes('https://example.test/02-case-study-corporate.html'));
   assert.ok(locs.includes('https://example.test/07-contact.html'));
+  assert.ok(locs.includes('https://example.test/services.html'));
+  assert.ok(locs.includes('https://example.test/work.html'));
+  assert.ok(locs.includes('https://example.test/privacy.html'));
 });
 test('the sitemap has no lastmod and no other address', () => {
   const xml = buildSitemap(SITE_X, SITEMAP_PAGES);

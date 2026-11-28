@@ -1,71 +1,78 @@
 ---
 /*
 Program name : SiteFooter.astro
-Description  : Site footer with navigation links and contact info.
+Description  : Site footer listing all 14 pages, CV download and contact details.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    List 14 pages & Direction 2 CTA   EPPE
 */
+
+import { BOOKING_LABEL_BUILT, HINT_BUILT } from '../site/agreed.mjs';
 ---
-{/* Site footer with brand info, navigation links, and contact details. */}
+{/* Site footer with brand mark, all 14 pages, contact info and native back-to-top link. */}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-columns">
-      {/* Brand wordmark, bio blurb, and social profile links. */}
+      {/* Brand wordmark, summary blurb, and social profile links. */}
       <div class="footer-about">
-        <a class="footer-brand" href="index.html" aria-label="Evan Exanes — home">
-          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+        <a class="footer-brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 8 L5 20 L13 32" /><path d="M19 9h14M19 20h10M19 31h14M19 9v22" /></svg>
           <span>Evan Exanes</span>
         </a>
-        <p class="footer-blurb">Web developer and SEO specialist in Metro Manila. I build business websites that stay fast and get found.</p>
+        <p class="footer-blurb">Web developer and SEO specialist in Metro Manila. Fixed-scope website repairs and builds measured before and after.</p>
         <ul class="social-list" aria-label="Social profiles">
-          <li><a class="social-link" href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg></a></li>
-          <li><a class="social-link" href="https://github.com/evanexanes" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a></li>
-          <li><a class="social-link" href="https://www.facebook.com/eekswiii" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg></a></li>
+          <li><a class="social-link" href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z" /></svg></a></li>
+          <li><a class="social-link" href="https://github.com/evanexanes" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" /></svg></a></li>
+          <li><a class="social-link" href="https://www.facebook.com/eekswiii" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z" /></svg></a></li>
         </ul>
       </div>
-      <!-- Footer link lists. -->
+
+      {/* Footer link lists covering all 14 pages. */}
       <nav class="footer-nav-lists" aria-label="Footer">
-        {/* Site pages link column. */}
         <div>
           <h2 class="footer-heading">Pages</h2>
           <ul class="footer-links">
-            <li><a href="index.html#work">Work</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="work.html">Work</a></li>
             <li><a href="06-about.html">About</a></li>
             <li><a href="07-contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
             <li><a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">Download CV (PDF)</a></li>
           </ul>
         </div>
-        {/* Case studies link column. */}
         <div>
-          <h2 class="footer-heading">Work</h2>
+          <h2 class="footer-heading">Work &amp; Case Studies</h2>
           <ul class="footer-links" data-footer-work>
+            <li><a href="08-case-study-tecadvance-blog.html">Tecadvance blog articles</a></li>
+            <li><a href="11-case-study-seo.html">SEO on this site</a></li>
             <li><a href="02-case-study-corporate.html">Company site in Elementor</a></li>
             <li><a href="03-case-study-blog.html">Travel blog</a></li>
             <li><a href="04-case-study-ecommerce.html">WooCommerce store</a></li>
             <li><a href="05-case-study-personal.html">One-page personal site</a></li>
-            <li><a href="08-case-study-tecadvance-blog.html">Tecadvance blog articles</a></li>
             <li><a href="09-case-study-motopulse.html">MotoPulse (Python)</a></li>
             <li><a href="10-case-study-nctn-bank.html">NCTN Bank (Java)</a></li>
-            <li><a href="11-case-study-seo.html">SEO on this site</a></li>
           </ul>
         </div>
       </nav>
+
       {/* Direct contact details and call booking link. */}
       <div>
         <h2 class="footer-heading">Contact</h2>
         <ul class="footer-links footer-contact">
-          <li><a href="mailto:exanesevan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>exanesevan@gmail.com</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Taguig City, Metro Manila</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Replies within one working day</li>
-          <li><a href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule a call<span class="visually-hidden"> (opens a booking calendar in a new tab)</span></a></li>
+          <li><a href="mailto:exanesevan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>exanesevan@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>Taguig City, Metro Manila</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Replies within one working day</li>
+          <li><a href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>{BOOKING_LABEL_BUILT}<span class="visually-hidden"> {HINT_BUILT}</span></a></li>
         </ul>
       </div>
     </div>
-    {/* Copyright notice and back-to-top link. */}
+
+    {/* Copyright notice and native back-to-top anchor. */}
     <div class="footer-bottom">
       <p class="footer-note">© 2026 Evan Prens P. Exanes</p>
       <a class="footer-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>

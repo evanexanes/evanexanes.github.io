@@ -7,6 +7,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-11-28    Add services, work and privacy    EPPE
 */
 
 /* The ten pages carried over from today's site, in today's sitemap order. */
@@ -23,8 +24,11 @@ export const PORTED_PAGES = [
   '07-contact',
 ];
 
-/* Every page in the sitemap: Home first, then the carried-over pages. */
-export const SITEMAP_PAGES = ['index', ...PORTED_PAGES];
+/* New Astro pages added in Plan 2. */
+export const NEW_PAGES = ['services', 'work', 'privacy'];
+
+/* Every page in the sitemap: Home first, then new pages, then carried-over pages. */
+export const SITEMAP_PAGES = ['index', ...NEW_PAGES, ...PORTED_PAGES];
 
 /* The account's other GitHub Pages repos. GitHub serves them under this site's
    domain at /<repo>/, so they never exist in this repo's build. */
@@ -44,6 +48,9 @@ export function pathFor(slug) {
 /* Returns the menu item a page marks as current. Every case study marks Work. */
 export function navCurrent(slug) {
   if (slug === 'index') return 'home';
+  if (slug === 'services') return 'services';
+  if (slug === 'work') return 'work';
+  if (slug === 'privacy') return 'privacy';
   if (slug === '06-about') return 'about';
   if (slug === '07-contact') return 'contact';
   return 'work';

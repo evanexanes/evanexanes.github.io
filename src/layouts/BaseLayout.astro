@@ -9,21 +9,24 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-26    Load the site scripts             EPPE
+2026-11-28    Ledger OG tags & PreFooter slot   EPPE
 */
 
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import PreFooter from '../components/PreFooter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { pathFor, navCurrent } from '../site/pages.mjs';
 
 // Page properties passed to the layout.
-const { slug, meta } = Astro.props;
+const { slug, meta, showPreFooter = false } = Astro.props;
 
-// Computes the canonical URL for the current page.
+// Computes canonical and social preview URLs for the current page.
 const canonical = new URL(pathFor(slug), Astro.site).href;
+const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   {/* Core document, SEO, Open Graph, and Twitter meta tags. */}
   <meta charset="UTF-8">
@@ -36,10 +39,12 @@ const canonical = new URL(pathFor(slug), Astro.site).href;
   <meta property="og:title" content={meta.ogTitle}>
   <meta property="og:description" content={meta.ogDescription}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:locale" content="en_PH">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content={socialImage}>
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={socialImage}>
   {/* Page-specific extra meta tags. */}
-  {meta.extraMeta.map((tag) => <Fragment set:html={tag} />)}
+  {(meta.extraMeta ?? []).map((tag) => <Fragment set:html={tag} />)}
   {/* Site favicon. */}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   {/* Inline theme initialization script to prevent flash of wrong theme. */}
@@ -59,13 +64,15 @@ const canonical = new URL(pathFor(slug), Astro.site).href;
 })();
 </script>
   {/* Structured data JSON-LD blocks. */}
-  {meta.jsonLd.map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
+  {(meta.jsonLd ?? []).map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
 </head>
 <body>
   {/* Site header and mobile navigation drawer. */}
   <SiteHeader current={navCurrent(slug)} />
   {/* Main page content slot. */}
   <main id="main"><slot /></main>
+  {/* Shared pre-footer booking band outside <main> so Gate 1 checks ported main unchanged. */}
+  {showPreFooter && <PreFooter />}
   {/* Site footer. */}
   <SiteFooter />
   <script>import '../scripts/site.js';</script>
