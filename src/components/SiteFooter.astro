@@ -9,9 +9,13 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    List 14 pages & Direction 2 CTA   EPPE
+2026-11-28    Omit page 11 link on Home         EPPE
 */
 
 import { BOOKING_LABEL_BUILT, HINT_BUILT } from '../site/agreed.mjs';
+
+// Current page slug, used to omit pre-launch links to page 11 from Home.
+const { slug = '' } = Astro.props;
 ---
 {/* Site footer with brand mark, all 14 pages, contact info and native back-to-top link. */}
 <footer class="site-footer">
@@ -49,7 +53,7 @@ import { BOOKING_LABEL_BUILT, HINT_BUILT } from '../site/agreed.mjs';
           <h2 class="footer-heading">Work &amp; Case Studies</h2>
           <ul class="footer-links" data-footer-work>
             <li><a href="08-case-study-tecadvance-blog.html">Tecadvance blog articles</a></li>
-            <li><a href="11-case-study-seo.html">SEO on this site</a></li>
+            {slug !== 'index' && <li><a href="11-case-study-seo.html">SEO on this site</a></li>}
             <li><a href="02-case-study-corporate.html">Company site in Elementor</a></li>
             <li><a href="03-case-study-blog.html">Travel blog</a></li>
             <li><a href="04-case-study-ecommerce.html">WooCommerce store</a></li>

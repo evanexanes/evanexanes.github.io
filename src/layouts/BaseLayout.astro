@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-26    Load the site scripts             EPPE
 2026-11-28    Ledger OG tags & PreFooter slot   EPPE
+2026-11-28    Pass slug to SiteFooter         EPPE
 */
 
 import '../styles/global.css';
@@ -74,7 +75,7 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
   {/* Shared pre-footer booking band outside <main> so Gate 1 checks ported main unchanged. */}
   {showPreFooter && <PreFooter />}
   {/* Site footer. */}
-  <SiteFooter />
+  <SiteFooter slug={slug} />
   <script>import '../scripts/site.js';</script>
 </body>
 </html>
