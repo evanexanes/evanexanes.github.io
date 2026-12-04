@@ -8,12 +8,13 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    Extend agreed port differences    EPPE
+2026-12-04    Apply agreed corrections          EPPE
 */
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HINT_LIVE, HINT_BUILT, BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT, DATED_LINE, CONTACT_INTRO, AGREED_BLOCKS } from '../../src/site/agreed.mjs';
+import { HINT_LIVE, HINT_BUILT, BOOKING_LABEL_LIVE, BOOKING_LABEL_BUILT, DATED_LINE, CONTACT_INTRO, AGREED_BLOCKS, CORRECTIONS } from '../../src/site/agreed.mjs';
 import { PORTED_PAGES } from '../../src/site/pages.mjs';
 import { parse, textOf, gitShow } from './lib.mjs';
 
@@ -136,7 +137,13 @@ export function compareMain(liveHtml, builtHtml, slug, ctx) {
     if (liveSupport) liveSupport.remove();
   }
   normalizeLiveBookingLabels(liveMain);
-  const liveText = textOf(liveMain).replaceAll(HINT_LIVE, HINT_BUILT);
+  let liveText = textOf(liveMain).replaceAll(HINT_LIVE, HINT_BUILT);
+  // Agreed corrections: a wording that is not on main exactly once fails, so none goes stale.
+  for (const [before, after] of ctx?.corrections?.[slug] ?? []) {
+    const found = liveText.split(before).length - 1;
+    if (found === 1) liveText = liveText.replace(before, () => after);
+    else problems.push(`correction «${before.slice(0, 40)}» found ${found} times on main`);
+  }
   const builtText = textOf(builtMain, { stripAgreed: true });
   if (liveText !== builtText) {
     problems.push(diffText(liveText, builtText));
@@ -205,7 +212,7 @@ function main() {
     }
 
     const built = readFileSync(builtPath, 'utf8');
-    const result = compareMain(live, built, slug, { homeHtml });
+    const result = compareMain(live, built, slug, { homeHtml, corrections: CORRECTIONS });
     if (result.ok) {
       console.log(`PASS ${slug}`);
     } else {

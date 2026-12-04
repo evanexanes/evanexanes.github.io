@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    Extend agreed port rules          EPPE
+2026-12-04    Test agreed corrections           EPPE
 */
 
 import { test } from 'node:test';
@@ -71,4 +72,13 @@ test('page 11 must open with the dated line, word for word', () => {
   assert.equal(compareMain(page('<h1>SEO</h1>'), page(`${dated}<h1>SEO</h1>`), '11-case-study-seo').ok, true);
   assert.equal(compareMain(page('<h1>SEO</h1>'), page('<h1>SEO</h1>'), '11-case-study-seo').ok, false);
   assert.equal(compareMain(page('<h1>SEO</h1>'), page(`${dated.replace('5 October', '6 October')}<h1>SEO</h1>`), '11-case-study-seo').ok, false);
+});
+// A correction swaps one agreed wording; any other change, or a wording no longer there, still fails.
+test('an agreed correction replaces only its own wording, and a stale one fails', () => {
+  const ctx = { corrections: { '05-case-study-personal': [['six bars', 'six names']] } };
+  const live = page('<p>It has six bars today</p>');
+  const run = (a, b) => compareMain(a, page(b), '05-case-study-personal', ctx).ok;
+  assert.equal(run(live, '<p>It has six names today</p>'), true);
+  assert.equal(run(live, '<p>It has six names now</p>'), false);
+  assert.equal(run(page('<p>Nothing</p>'), '<p>Nothing</p>'), false);
 });

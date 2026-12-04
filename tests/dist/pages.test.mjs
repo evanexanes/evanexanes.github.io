@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-11-22    Add robots and sitemap tests      EPPE
 2026-11-28    Verify 14-page Ledger dist build  EPPE
 2026-11-28    Assert zero speed placeholders    EPPE
+2026-12-04    Apply agreed meta corrections     EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +18,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { SITEMAP_PAGES, PORTED_PAGES } from '../../src/site/pages.mjs';
 import { SITE, OLD_ORIGIN } from '../../src/site/address.mjs';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
+import { HINT_BUILT, BOOKING_LABEL_BUILT, META_CORRECTIONS } from '../../src/site/agreed.mjs';
 import { hasUnfilledSpeed } from '../../src/site/speed.mjs';
 import { parse, textOf, gitShow } from '../../scripts/gates/lib.mjs';
 
@@ -51,7 +52,9 @@ test('every page uses en-GB, preserves ported meta tags, and includes OG/Twitter
   for (const s of PORTED_PAGES) {
     assert.deepEqual(
       portedMetas(read(`${s}.html`), { dropSocialImage: true }),
-      portedMetas(gitShow('main', `${s}.html`), { dropSocialImage: true }),
+      portedMetas(gitShow('main', `${s}.html`), { dropSocialImage: true })
+        .map((entry) => (META_CORRECTIONS[s] ?? []).reduce((e, [before, after]) => e.replace(before, after), entry))
+        .sort(),
       s,
     );
   }
