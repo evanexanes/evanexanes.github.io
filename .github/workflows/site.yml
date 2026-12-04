@@ -1,17 +1,18 @@
 # Program name : site.yml
-# Description  : Runs the tests and every gate on each push to astro.
+# Description  : Runs the tests and every gate on each push to astro or redesign.
 # Author       : Exanes, Evan Prens
 # Date Compiled: 2026-11-26
 #
 # History
 # Date          Description                       Programmer name
 # 2026-11-26    Initial Implementation            EPPE
+# 2026-12-04    Check redesign branch too         EPPE
 
-# Runs the tests and every gate on each push to astro. Never deploys.
+# Runs the tests and every gate on each push to astro or redesign. Never deploys.
 name: site
 on:
   push:
-    branches: [astro]
+    branches: [astro, redesign]
 permissions:
   contents: read
 jobs:

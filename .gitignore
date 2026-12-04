@@ -7,6 +7,7 @@
 # Date          Description                       Programmer name
 # 2026-11-22    Initial Implementation            EPPE
 # 2026-11-22    Anchor dist to the repo root      EPPE
+# 2026-12-04    Ignore the render check cache     EPPE
 
 # Packages that npm installs from package-lock.json.
 node_modules/
@@ -17,3 +18,6 @@ node_modules/
 
 # Astro's generated types and cache, at the repo root.
 /.astro/
+
+# Screenshots and logs written by the page render check.
+/.hallmark/
