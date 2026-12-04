@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-11-22    Add robots and sitemap tests      EPPE
 2026-11-28    Verify 14-page Ledger dist build  EPPE
 2026-11-28    Assert zero speed placeholders    EPPE
+2026-12-04    Guard: no React on plain pages    EPPE
 */
 
 import { test } from 'node:test';
@@ -181,4 +182,14 @@ test('the built sitemap lists the fourteen pages at the site address, Home first
   assert.equal(locs[0], `${SITE}/`);
   assert.ok(locs.every((l) => l.startsWith(`${SITE}/`)));
   assert.deepEqual(locs, SITEMAP_PAGES.map((s) => (s === 'index' ? `${SITE}/` : `${SITE}/${s}.html`)));
+});
+
+// Pages with no interactive component must not pay for React in the browser.
+test('privacy and work ship no React island or React script', () => {
+  for (const f of ['privacy.html', 'work.html']) {
+    const doc = parse(read(f));
+    assert.equal(doc.querySelectorAll('astro-island').length, 0, f);
+    const sources = [...doc.querySelectorAll('script[src]')].map((el) => el.getAttribute('src'));
+    assert.deepEqual(sources.filter((src) => /react|client/i.test(src)), [], f);
+  }
 });
