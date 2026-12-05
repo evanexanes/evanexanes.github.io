@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Keep focused field below header   EPPE
 */
 
 import { useId, useRef, useState } from 'react';
@@ -124,7 +125,7 @@ export default function ContactForm({
   }
 
   const inputCls =
-    'w-full max-w-full min-w-0 min-h-[44px] px-[14px] py-[10px] border rounded-xl bg-card text-ink placeholder:text-slate placeholder:opacity-100 font-sans text-[16px] leading-[1.4] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2';
+    'scroll-mt-48 w-full max-w-full min-w-0 min-h-[44px] px-[14px] py-[10px] border rounded-xl bg-card text-ink placeholder:text-slate placeholder:opacity-100 font-sans text-[16px] leading-[1.4] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2';
 
   const isSending = status === 'sending';
 
