@@ -7,6 +7,7 @@ Date Compiled: 2026-12-04
 History
 Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
+2026-12-05    Add table heads and search view   EPPE
 */
 
 /* Structured section copy drawn verbatim from the approved Home copy deck. */
@@ -48,6 +49,10 @@ export const homeCopy = {
         slug: 'search-basics',
         title: 'Search had little to show',
         body: 'No page had a description, and titles said little more than the page name and "Corporate Website".',
+        preview: [
+          { slug: 'about', title: 'About – Corporate Website', description: 'No description' },
+          { slug: 'services', title: 'Services – Corporate Website', description: 'No description' },
+        ],
       },
       {
         slug: 'no-enquiry',
@@ -59,6 +64,7 @@ export const homeCopy = {
   proof: {
     h2: 'Before and after, measured the same day',
     body: 'Same practice site, same tests, 4 December 2026.',
+    columns: ['Reading', 'Before', 'After'],
     stats: [
       {
         slug: 'pagespeed',
@@ -87,6 +93,14 @@ export const homeCopy = {
     body: 'Its GitHub page lists the speed readings before and after, and links to a frozen copy of the old site that you can test yourself. Those are Lighthouse readings from a laptop, so they differ from the PageSpeed figures above.',
     link: 'See the readings on GitHub',
     href: 'https://github.com/evanexanes/corporate-website#readme',
+    readings: {
+      caption: 'Lighthouse, mobile settings, 4 December 2026',
+      columns: ['Performance', 'Largest contentful paint'],
+      rows: [
+        { slug: 'before', label: 'Before', note: '(frozen copy)', performance: '71', paint: '5.3 s' },
+        { slug: 'now', label: 'Now', performance: '86', paint: '2.7 s' },
+      ],
+    },
   },
   steps: {
     h2: 'How the 14 days run',
@@ -168,6 +182,7 @@ export const homeCopy = {
     skip: 'Skip to main content',
     links: [
       { slug: 'services', label: 'Services', href: 'services.html' },
+      { slug: 'sample-fix', label: 'Sample Fix', href: '#sample-fix' },
       { slug: 'work', label: 'Work', href: 'work.html' },
       { slug: 'about', label: 'About', href: '06-about.html' },
       { slug: 'contact', label: 'Contact', href: '07-contact.html' },

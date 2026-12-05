@@ -12,23 +12,32 @@ Date          Description                       Programmer name
 2026-11-28    Ledger OG tags & PreFooter slot   EPPE
 2026-11-28    Pass slug to SiteFooter         EPPE
 2026-11-28    Pass headerCtaLabel to header   EPPE
+2026-12-05    Add chrome and fonts props      EPPE
 */
 
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import PreFooter from '../components/PreFooter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteScripts from '../components/SiteScripts.astro';
 import { pathFor, navCurrent } from '../site/pages.mjs';
 
 // Page properties passed to the layout.
-const { slug, meta, showPreFooter = false, headerCtaLabel } = Astro.props;
+const {
+  slug,
+  meta,
+  showPreFooter = false,
+  headerCtaLabel,
+  chrome = true,
+  fonts = ['assets/fonts/newsreader-latin.woff2', 'assets/fonts/dm-sans-latin.woff2'],
+} = Astro.props;
 
 // Computes canonical and social preview URLs for the current page.
 const canonical = new URL(pathFor(slug), Astro.site).href;
 const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-page={chrome ? undefined : 'home'}>
 <head>
   {/* Core document, SEO, Open Graph, and Twitter meta tags. */}
   <meta charset="UTF-8">
@@ -49,8 +58,9 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
   {(meta.extraMeta ?? []).map((tag) => <Fragment set:html={tag} />)}
   {/* Site favicon and preloaded self-hosted variable fonts for zero layout shift. */}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin.woff2" crossorigin>
+  {fonts.map((href) => (
+    <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>
+  ))}
   {/* Inline theme initialization script to prevent flash of wrong theme. */}
   <!-- Theme before first paint, so a dark-theme visitor never sees a light flash.
      Order: stored choice, then ?theme=dark|light (used to capture frames),
@@ -71,14 +81,24 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
   {(meta.jsonLd ?? []).map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
 </head>
 <body>
-  {/* Site header and mobile navigation drawer. */}
-  <SiteHeader current={navCurrent(slug)} ctaLabel={headerCtaLabel} />
-  {/* Main page content slot. */}
-  <main id="main"><slot /></main>
-  {/* Shared pre-footer booking band outside <main> so Gate 1 checks ported main unchanged. */}
-  {showPreFooter && <PreFooter />}
-  {/* Site footer. */}
-  <SiteFooter slug={slug} />
-  <script>import '../scripts/site.js';</script>
+  {chrome ? (
+    <>
+      {/* Site header and mobile navigation drawer. */}
+      <SiteHeader current={navCurrent(slug)} ctaLabel={headerCtaLabel} />
+      {/* Main page content slot. */}
+      <main id="main"><slot /></main>
+      {/* Shared pre-footer booking band outside <main> so Gate 1 checks ported main unchanged. */}
+      {showPreFooter && <PreFooter />}
+      {/* Site footer. */}
+      <SiteFooter slug={slug} />
+      <SiteScripts />
+    </>
+  ) : (
+    <>
+      <slot name="header" />
+      <main id="main"><slot /></main>
+      <slot name="footer" />
+    </>
+  )}
 </body>
 </html>

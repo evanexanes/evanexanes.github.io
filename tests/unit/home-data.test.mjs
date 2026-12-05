@@ -7,6 +7,7 @@ Date Compiled: 2026-12-04
 History
 Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
+2026-12-05    Allow the quoted page titles    EPPE
 */
 
 import { test } from 'node:test';
@@ -94,6 +95,15 @@ test('no phone number in any text', () => {
   for (const s of text) assert.doesNotMatch(s, /\+?\d[\d\s-]{7,}/, s);
 });
 
+// The search preview quotes real page titles (WordPress puts an en dash in them), so it is not our copy.
 test('no dash characters in the copy', () => {
-  for (const s of strings([homeCopy, projects, skills, steps])) assert.doesNotMatch(s, /[–—]/, s);
+  const cards = homeCopy.problems.cards.map(({ preview, ...card }) => card);
+  const copy = { ...homeCopy, problems: { ...homeCopy.problems, cards } };
+  for (const s of strings([copy, projects, skills, steps])) assert.doesNotMatch(s, /[–—]/, s);
+});
+
+// Pins the exempt strings to the two recorded "before" titles, so nothing else hides there.
+test('the search preview quotes the two recorded page titles', () => {
+  const previews = homeCopy.problems.cards.flatMap((card) => card.preview ?? []);
+  assert.deepEqual(previews.map((r) => r.title), ['About – Corporate Website', 'Services – Corporate Website']);
 });

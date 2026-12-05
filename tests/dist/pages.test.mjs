@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-11-28    Verify 14-page Ledger dist build  EPPE
 2026-11-28    Assert zero speed placeholders    EPPE
 2026-12-04    Guard: no React on plain pages    EPPE
+2026-12-05    Guard: old fonts off Home only    EPPE
 */
 
 import { test } from 'node:test';
@@ -191,5 +192,15 @@ test('privacy and work ship no React island or React script', () => {
     assert.equal(doc.querySelectorAll('astro-island').length, 0, f);
     const sources = [...doc.querySelectorAll('script[src]')].map((el) => el.getAttribute('src'));
     assert.deepEqual(sources.filter((src) => /react|client/i.test(src)), [], f);
+  }
+});
+
+// Only Home takes the new look; every other page keeps its fonts and has no page marker.
+test('the other thirteen pages keep the old font preloads and carry no data-page', () => {
+  for (const f of pages.filter((name) => name !== 'index.html')) {
+    const doc = parse(read(f));
+    const preloads = [...doc.querySelectorAll('link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
+    assert.deepEqual(preloads, ['assets/fonts/newsreader-latin.woff2', 'assets/fonts/dm-sans-latin.woff2'], f);
+    assert.equal(doc.documentElement.getAttribute('data-page'), null, f);
   }
 });
