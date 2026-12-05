@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-11-28    Assert zero speed placeholders    EPPE
 2026-12-04    Guard: no React on plain pages    EPPE
 2026-12-05    Guard: old fonts off Home only    EPPE
+2026-12-05    Move Home checks to home.test   EPPE
 */
 
 import { test } from 'node:test';
@@ -20,7 +21,6 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { SITEMAP_PAGES, PORTED_PAGES } from '../../src/site/pages.mjs';
 import { SITE, OLD_ORIGIN } from '../../src/site/address.mjs';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
-import { hasUnfilledSpeed } from '../../src/site/speed.mjs';
 import { parse, textOf, gitShow } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built file from dist. */
@@ -87,10 +87,11 @@ test('header and drawer expose the 4-item menu and mark active pages cleanly', (
   /* Nav item hrefs inside one chrome region. */
   const navHrefs = (f, part) => [...parse(read(f)).querySelectorAll(`${part} nav a, ${part} .drawer-nav a`)].map((a) => a.getAttribute('href'));
 
-  assert.equal(parse(read('index.html')).querySelector('header a.wordmark').getAttribute('aria-current'), 'page');
+  // Home's 3-item header is tested in home.test.mjs.
   for (const part of ['header', '#site-drawer']) {
-    assert.deepEqual(navHrefs('index.html', part), ['services.html', 'work.html', '06-about.html', '07-contact.html'], part);
-    assert.deepEqual(cur('index.html', part), [], part);
+    for (const s of SITEMAP_PAGES.filter((p) => p !== 'index')) {
+      assert.deepEqual(navHrefs(`${s}.html`, part), ['services.html', 'work.html', '06-about.html', '07-contact.html'], `${s} ${part}`);
+    }
     assert.deepEqual(cur('services.html', part), ['services.html=page'], part);
     assert.deepEqual(cur('work.html', part), ['work.html=page'], part);
     assert.deepEqual(cur('06-about.html', part), ['06-about.html=page'], part);
@@ -99,20 +100,7 @@ test('header and drawer expose the 4-item menu and mark active pages cleanly', (
   }
 });
 
-test('Index builds approved Home variant b without PreFooter or page-11 links', () => {
-  const html = read('index.html');
-  const doc = parse(html);
-  assert.equal(textOf(doc.querySelector('h1')), 'Fix your current website on a copy first in 14 days, with results you can test.');
-  const heroCta = doc.querySelector('[data-key="home.hero.b.cta"]');
-  assert.equal(textOf(heroCta), 'Book a site check call');
-  assert.equal(heroCta.getAttribute('aria-label'), `Book a site check call ${HINT_BUILT}`);
-  assert.ok(doc.querySelector('section#work'), 'Proof section preserves #work');
-  assert.equal(doc.querySelector('.pre-footer'), null, 'Home uses Closer instead of PreFooter');
-  assert.equal(doc.querySelector('meta[name="google-site-verification"]').getAttribute('content'), 'V8Ij0IRw4OIReeMF7ARoFBfzGRkun07FTJAzCcN3qXA');
-  assert.equal(doc.querySelectorAll('a[href*="11-case-study-seo.html"]').length, 0, 'Home must not link to page 11 before launch re-measurement');
-  assert.equal(hasUnfilledSpeed(html), false, 'Home must have live speed numbers filled');
-  assert.equal(html.includes('{{'), false, 'Home must contain zero {{ placeholders');
-});
+// Home structure, copy parity and schema are tested in tests/dist/home.test.mjs.
 
 test('Services builds approved variant a with Service/Offer USD 600 and visible FAQPage', () => {
   const html = read('services.html');
