@@ -10,10 +10,12 @@ Date          Description                       Programmer name
 2026-11-28    Load tokens & ported styles       EPPE
 2026-11-28    Import conversion Ledger CSS    EPPE
 2026-11-28    Unlayer .container over TW4     EPPE
+2026-12-05    Pin Tailwind source globs         EPPE
 */
 
 /* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
-@import "tailwindcss" source("../");
+@import "tailwindcss" source(none);
+@source "../**/*.{astro,jsx,js}";
 @import "./tokens.css";
 @import "./ported.css";
 @import "./conversion.css";

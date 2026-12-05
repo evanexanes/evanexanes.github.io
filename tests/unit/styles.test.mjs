@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-11-28    Assert unlayered .container     EPPE
+2026-12-05    Pin Tailwind source globs         EPPE
 */
 
 import { test } from 'node:test';
@@ -20,7 +21,8 @@ const readCss = (name) => readFileSync(`src/styles/${name}`, 'utf8');
 
 test('global.css limits Tailwind scan to src and pins unlayered .container to --maxw', () => {
   const css = readCss('global.css');
-  assert.match(css, /@import\s+"tailwindcss"\s+source\("\.\.\/"\)\s*;/);
+  assert.match(css, /@import\s+"tailwindcss"\s+source\(none\)\s*;/);
+  assert.match(css, /@source\s+"\.\.\/\*\*\/\*\.\{astro,jsx,js\}"\s*;/);
   assert.match(css, /\.container\s*\{[\s\S]*?max-width:\s*var\(--maxw\)\s*;/);
   assert.doesNotMatch(css, /@layer\s+components\s*\{[\s\S]*?\.container\s*\{/);
 });

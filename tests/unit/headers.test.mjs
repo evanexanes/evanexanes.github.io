@@ -7,11 +7,12 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-12-05    Cover .jsx files                  EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseHeader, checkHeader, checkFunctionComments } from '../../scripts/gates/headers.mjs';
+import { inScope, checksFunctions, parseHeader, checkHeader, checkFunctionComments } from '../../scripts/gates/headers.mjs';
 
 const first = '2026-11-23    Initial Implementation            EPPE';
 /* Builds a source file whose header names `name` and carries `rows`. */
@@ -59,4 +60,17 @@ test('a newest row older than the last commit fails', () => {
 test('a function without a comment is reported', () => {
   assert.match(checkFunctionComments('export function bare() {}\n').join(), /bare/);
   assert.deepEqual(checkFunctionComments('/* Says hi. */\nexport function hi() {}\n'), []);
+});
+test('.jsx is in scope and gets the function-comment check', () => {
+  assert.equal(inScope('src/components/Navbar.jsx'), true);
+  assert.equal(checksFunctions('src/components/Navbar.jsx'), true);
+  assert.equal(checksFunctions('src/styles/tokens.css'), false);
+});
+test('a .jsx file with no header fails', () => {
+  assert.match(checkHeader('src/components/Hero.jsx', 'export const x = 1;\n').join(), /no rule 10a header/);
+});
+test('an exported default component without a comment is reported', () => {
+  assert.match(checkFunctionComments('export default function Hero() {}\n').join(), /Hero/);
+  assert.match(checkFunctionComments('export default async function Repos() {}\n').join(), /Repos/);
+  assert.deepEqual(checkFunctionComments('/* The hero. */\nexport default function Hero() {}\n'), []);
 });

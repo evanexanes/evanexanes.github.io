@@ -7,6 +7,7 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-12-05    Cover .jsx and default exports    EPPE
 */
 
 import { execFileSync } from 'node:child_process';
@@ -39,7 +40,12 @@ export function inScope(path) {
   const name = basename(path);
   if (name === '.gitignore' || name === 'robots.txt') return true;
   if (name.endsWith('.d.ts')) return false;
-  return /\.(astro|js|mjs|cjs|ts|css|yml|yaml)$/.test(name);
+  return /\.(astro|js|jsx|mjs|cjs|ts|css|yml|yaml)$/.test(name);
+}
+
+/* True for the script files whose functions must each carry a comment. */
+export function checksFunctions(path) {
+  return /\.(astro|js|jsx|mjs|cjs|ts)$/.test(path);
 }
 
 /* True for files whose comments start with "#": YAML, .gitignore and robots.txt. */
@@ -140,7 +146,7 @@ export function checkFunctionComments(source) {
   const lines = source.split(/\r?\n/);
   const problems = [];
   lines.forEach((line, i) => {
-    const found = /^(?:export\s+)?(?:async\s+)?function\s*\*?\s*([\w$]+)/.exec(line)
+    const found = /^(?:export\s+(?:default\s+)?)?(?:async\s+)?function\s*\*?\s*([\w$]+)/.exec(line)
       ?? /^(?:export\s+)?const\s+([\w$]+)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/.exec(line);
     if (!found) return;
     let j = i - 1;
@@ -170,7 +176,7 @@ function main() {
   for (const path of files) {
     const source = readFileSync(path, 'utf8');
     const problems = checkHeader(path, source, lastCommitDay(path));
-    if (/\.(astro|js|mjs|cjs|ts)$/.test(path)) {
+    if (checksFunctions(path)) {
       problems.push(...checkFunctionComments(source).map((p) => `${path}: ${p}`));
     }
     if (problems.length) {

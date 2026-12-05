@@ -7,6 +7,7 @@ Date Compiled: 2026-11-28
 History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
+2026-12-05    Add Home page tokens and fonts    EPPE
 */
 
 /* Self-hosted Latin variable subsets under public/assets/fonts/ (zero external font calls). */
@@ -24,6 +25,25 @@ Date          Description                       Programmer name
   font-weight: 400 700;
   font-display: swap;
   src: url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+/* Home-only self-hosted display and body fonts under public/assets/fonts/. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/outfit-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Direction 2 (Ledger) semantic tokens: Light theme (default). */
@@ -74,6 +94,106 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* Home-only tokens (light theme), remapping shared base-layer variables. */
+html[data-page="home"] {
+  --bone: #EFECE3;
+  --card: #F7F5F0;
+  --rule: #D8D3C5;
+  --rule-strong: #B9B2A0;
+  --border-ui: #827D70;
+
+  --black: #000000;
+  --ink: #13161C;
+  --slate: #4A5260;
+
+  --denim-brand: #4A70A9;
+  --denim: #3B5F99;
+  --denim-dark: #2F4C7C;
+  --clay: #9C4526;
+
+  --emerald: #2F6B4F;
+  --crimson: #A32E2E;
+  --soft-blue: #8FABD4;
+  --paper: #FFFFFF;
+  --on-brand: #FFFFFF;
+  --footer-solid: #243B61;
+  --on-brand-soft: #EFECE3;
+  --btn-ink: #13161C;
+  --brand-solid: #4A70A9;
+  --on-brand-rule: rgba(255, 255, 255, 0.35);
+
+  --header-bg: rgba(239, 236, 227, 0.92);
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body);
+
+  --gutter: 24px;
+  --maxw: 1200px;
+  --tap: 44px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+
+  --t-fast: 0.15s ease;
+  --grad-brand: linear-gradient(120deg, #243B61 0%, #3B5F99 55%, #4A70A9 100%);
+  --grad-footer: linear-gradient(135deg, #13161C 0%, #1C2C48 55%, #243B61 100%);
+  --shadow-xs: 0 1px 2px rgba(19, 22, 28, 0.05);
+  --shadow-sm: 0 1px 3px rgba(19, 22, 28, 0.08), 0 1px 2px rgba(19, 22, 28, 0.04);
+  --shadow-float: 0 6px 18px rgba(19, 22, 28, 0.06);
+  --shadow-lift: 0 10px 24px rgba(19, 22, 28, 0.12);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-enter: 200ms var(--ease-out);
+  --t-exit: 130ms ease;
+
+  --bg: var(--bone);
+  --surface: var(--card);
+  --surface-alt: var(--paper);
+  --heading: var(--black);
+  --text: var(--ink);
+  --muted: var(--slate);
+  --border: var(--rule);
+  --link: var(--denim);
+  --action: var(--brand-solid);
+  --action-hover: var(--denim-dark);
+  --action-text: var(--on-brand);
+  --danger: var(--crimson);
+  color-scheme: light;
+}
+
+@media (max-width: 560px) {
+  html[data-page="home"] {
+    --gutter: 16px;
+  }
+}
+
+/* Home-only tokens (dark theme). */
+html[data-page="home"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bone: #12151B;
+  --card: #1A1F28;
+  --rule: #2A303B;
+  --rule-strong: #3D4555;
+  --border-ui: #7A8496;
+
+  --black: #FFFFFF;
+  --ink: #EFECE3;
+  --slate: #A9B2C0;
+
+  --denim: #8FABD4;
+  --denim-dark: #B4C8E6;
+  --clay: #E0906B;
+  --emerald: #5FBF92;
+  --crimson: #F08A8A;
+
+  --header-bg: rgba(18, 21, 27, 0.92);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-float: 0 6px 18px rgba(0, 0, 0, 0.30);
+  --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
 /* Tailwind CSS v4 theme mappings bound to semantic tokens. */
 @theme {
   --color-bg: var(--bg);
@@ -88,6 +208,28 @@ html[data-theme="dark"] {
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-action-text: var(--action-text);
+  --color-bone: var(--bone);
+  --color-card: var(--card);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-denim-brand: var(--denim-brand);
+  --color-denim: var(--denim);
+  --color-denim-dark: var(--denim-dark);
+  --color-clay: var(--clay);
+  --color-emerald: var(--emerald);
+  --color-crimson: var(--crimson);
+  --color-soft-blue: var(--soft-blue);
+  --color-paper: var(--paper);
+  --color-on-brand: var(--on-brand);
+  --color-footer-solid: var(--footer-solid);
+  --color-on-brand-soft: var(--on-brand-soft);
+  --color-btn-ink: var(--btn-ink);
+  --color-brand-solid: var(--brand-solid);
+  --color-on-brand-rule: var(--on-brand-rule);
+  --color-header-bg: var(--header-bg);
+  --shadow-lift: var(--shadow-lift);
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
