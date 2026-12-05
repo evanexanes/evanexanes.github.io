@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    One-row header, Menu stays put    EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -68,11 +69,11 @@ export default function Navbar({
         {skipLabel}
       </a>
 
-      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap md:flex-nowrap items-center gap-4 max-[960px]:gap-[10px] max-[420px]:gap-2 min-h-[64px] py-2">
+      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap md:flex-nowrap items-center gap-4 max-[960px]:gap-[10px] max-[480px]:gap-[6px] py-[10px]">
         {/* Brand link showing text above 360px and logo mark below 360px. */}
         <a
           href="./"
-          className="inline-flex items-center min-h-[44px] mr-auto text-heading hover:text-denim font-display text-[1.125rem] max-[420px]:text-base font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+          className="inline-flex items-center min-h-[44px] mr-auto text-heading hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
         >
           <span className="max-[359px]:sr-only">{copy.logo}</span>
           <img
@@ -112,16 +113,24 @@ export default function Navbar({
         </nav>
 
         {/* Mobile menu trigger and primary header booking link. */}
-        <div className="flex flex-wrap items-center gap-2 max-[420px]:gap-[6px] min-w-0 max-w-full shrink-0">
+        <div className="flex flex-wrap items-center gap-2 max-[480px]:gap-[6px] min-w-0 max-w-full shrink-0">
           <button
             ref={menuBtnRef}
             type="button"
             onClick={handleToggle}
             aria-expanded={menuOpen}
             aria-controls={navId}
-            className="inline-flex md:hidden items-center justify-center min-h-[44px] px-[14px] py-[9px] max-[420px]:px-[10px] max-[420px]:py-2 rounded-xl bg-transparent hover:bg-card text-ink border border-border-ui hover:border-heading font-sans text-[15px] max-[420px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+            className="inline-flex md:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-xl bg-transparent hover:bg-card text-ink border border-border-ui hover:border-heading font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
           >
-            {menuOpen ? copy.menuClose : copy.menu}
+            {/* Short visible word keeps the width; the rest is for screen readers. */}
+            {menuOpen ? (
+              <>
+                {copy.menuCloseShort}
+                <span className="sr-only">{copy.menuClose.slice(copy.menuCloseShort.length)}</span>
+              </>
+            ) : (
+              copy.menu
+            )}
           </button>
           <BookButton placement="header" />
         </div>

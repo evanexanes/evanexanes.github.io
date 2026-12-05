@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
 2026-12-05    Add table heads and search view   EPPE
+2026-12-05    Add short Close menu label        EPPE
 */
 
 /* Structured section copy drawn verbatim from the approved Home copy deck. */
@@ -20,6 +21,7 @@ export const homeCopy = {
     logo: 'Evan Exanes',
     menu: 'Menu',
     menuClose: 'Close menu',
+    menuCloseShort: 'Close',
     themeDark: 'Switch to dark theme',
     themeLight: 'Switch to light theme',
   },

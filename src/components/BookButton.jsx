@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Compact header size under 480px   EPPE
 */
 
 import { CAL_URL } from '../data/booking.js';
@@ -15,7 +16,7 @@ import { BOOKING_LABEL_BUILT, HINT_BUILT } from '../site/agreed.mjs';
 /* Styling variants keyed by button placement in header, hero or closing card. */
 const PLACEMENT_CLASSES = {
   header:
-    'inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] max-[420px]:px-[11px] max-[420px]:py-2 max-[420px]:text-[14px] rounded-xl bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand hover:text-on-brand font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-[filter,transform] duration-[130ms] hover:brightness-[1.06] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2',
+    'inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[14px] rounded-xl bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand hover:text-on-brand font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-[filter,transform] duration-[130ms] hover:brightness-[1.06] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2',
   hero:
     'inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-xl bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand hover:text-on-brand font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-[filter,transform] duration-[130ms] hover:brightness-[1.06] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2',
   closing:
