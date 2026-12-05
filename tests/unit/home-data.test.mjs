@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
 2026-12-05    Allow the quoted page titles    EPPE
+2026-12-05    Check Home media image data     EPPE
 */
 
 import { test } from 'node:test';
@@ -19,6 +20,7 @@ import { projects, CATEGORIES } from '../../src/data/projects.js';
 import { skills, SKILL_GROUPS } from '../../src/data/skills.js';
 import { steps } from '../../src/data/steps.js';
 import { repoDenylist } from '../../src/data/repoDenylist.js';
+import { heroImage, whoForScenes } from '../../src/data/homeMedia.js';
 
 /* Every string inside a value, however deeply it is nested. */
 const strings = (value) => (typeof value === 'string' ? [value]
@@ -106,4 +108,16 @@ test('no dash characters in the copy', () => {
 test('the search preview quotes the two recorded page titles', () => {
   const previews = homeCopy.problems.cards.flatMap((card) => card.preview ?? []);
   assert.deepEqual(previews.map((r) => r.title), ['About – Corporate Website', 'Services – Corporate Website']);
+});
+
+test('homeMedia supplies the hero image and four audience scenes', () => {
+  assert.ok(heroImage.src && heroImage.width > 0 && heroImage.height > 0 && heroImage.alt);
+  assert.deepEqual(whoForScenes.map((s) => s.slug), ['clinic', 'workshop', 'cafe', 'office']);
+  for (const scene of whoForScenes) {
+    assert.ok(scene.src && scene.width === 640 && scene.height === 480 && scene.alt, scene.slug);
+  }
+  for (const s of strings([heroImage, whoForScenes])) {
+    assert.doesNotMatch(s, /tecadvance/i, s);
+    assert.doesNotMatch(s, /[–—]/, s);
+  }
 });

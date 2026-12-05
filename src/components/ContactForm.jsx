@@ -8,9 +8,11 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    Keep focused field below header   EPPE
+2026-12-05    Add no-JS action and autofill     EPPE
+2026-12-05    Sync hydration, status, novalid   EPPE
 */
 
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { homeCopy } from '../data/homeCopy.js';
 import { sendContact, validateContact, WEB3FORMS_KEY } from '../lib/contact.js';
 
@@ -68,11 +70,36 @@ export default function ContactForm({
   const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+  const [hydrated, setHydrated] = useState(false);
 
   const sendingRef = useRef(false);
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const messageRef = useRef(null);
+
+  /* Enables custom validation after hydration and preserves pre-hydration input values. */
+  useEffect(() => {
+    setHydrated(true);
+    if (nameRef.current?.value) setName(nameRef.current.value);
+    if (emailRef.current?.value) setEmail(emailRef.current.value);
+    if (messageRef.current?.value) setMessage(messageRef.current.value);
+  }, []);
+
+  /* Syncs sibling inputs populated by browser autofill and clears stale submit status. */
+  function syncSiblingFields(changedField) {
+    if (changedField !== 'name' && nameRef.current && nameRef.current.value !== name) {
+      setName(nameRef.current.value);
+    }
+    if (changedField !== 'email' && emailRef.current && emailRef.current.value !== email) {
+      setEmail(emailRef.current.value);
+    }
+    if (changedField !== 'message' && messageRef.current && messageRef.current.value !== message) {
+      setMessage(messageRef.current.value);
+    }
+    if (status === 'sent' || status === 'failed') {
+      setStatus('idle');
+    }
+  }
 
   const baseId = useId();
   const nameId = `${baseId}-name`;
@@ -91,9 +118,21 @@ export default function ContactForm({
       return;
     }
 
-    const nextErrors = validateContact({ name, email, message });
+    const currentName = nameRef.current?.value ?? name;
+    const currentEmail = emailRef.current?.value ?? email;
+    const currentMessage = messageRef.current?.value ?? message;
+    if (currentName !== name) setName(currentName);
+    if (currentEmail !== email) setEmail(currentEmail);
+    if (currentMessage !== message) setMessage(currentMessage);
+
+    const nextErrors = validateContact({
+      name: currentName,
+      email: currentEmail,
+      message: currentMessage,
+    });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
+      setStatus('idle');
       if (nextErrors.name) nameRef.current?.focus();
       else if (nextErrors.email) emailRef.current?.focus();
       else if (nextErrors.message) messageRef.current?.focus();
@@ -103,7 +142,11 @@ export default function ContactForm({
     sendingRef.current = true;
     setStatus('sending');
 
-    const fields = { name, email, message };
+    const fields = {
+      name: currentName,
+      email: currentEmail,
+      message: currentMessage,
+    };
     if (botcheck) {
       fields.botcheck = true;
     }
@@ -114,6 +157,9 @@ export default function ContactForm({
         setName('');
         setEmail('');
         setMessage('');
+        if (nameRef.current) nameRef.current.value = '';
+        if (emailRef.current) emailRef.current.value = '';
+        if (messageRef.current) messageRef.current.value = '';
         setBotcheck(false);
         setStatus('sent');
       } else {
@@ -137,7 +183,15 @@ export default function ContactForm({
       </h3>
       <p className="text-slate mb-5 max-w-[64ch]">{copy.intro}</p>
 
-      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form
+        action="https://api.web3forms.com/submit"
+        method="post"
+        noValidate={hydrated}
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-4"
+      >
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="from_name" value="Portfolio contact form" />
         {/* Name field with inline validation error. */}
         <div className="flex flex-col gap-[6px]">
           <label
@@ -151,11 +205,13 @@ export default function ContactForm({
             id={nameId}
             type="text"
             name="name"
+            required
             autoComplete="name"
             placeholder={copy.namePlaceholder}
             value={name}
             onChange={(event) => {
               setName(event.target.value);
+              syncSiblingFields('name');
               if (errors.name) {
                 setErrors((prev) => ({ ...prev, name: undefined }));
               }
@@ -193,11 +249,13 @@ export default function ContactForm({
             id={emailId}
             type="email"
             name="email"
+            required
             autoComplete="email"
             placeholder={copy.emailPlaceholder}
             value={email}
             onChange={(event) => {
               setEmail(event.target.value);
+              syncSiblingFields('email');
               if (errors.email) {
                 setErrors((prev) => ({ ...prev, email: undefined }));
               }
@@ -236,10 +294,12 @@ export default function ContactForm({
             ref={messageRef}
             id={messageId}
             name="message"
+            required
             rows={4}
             value={message}
             onChange={(event) => {
               setMessage(event.target.value);
+              syncSiblingFields('message');
               if (errors.message) {
                 setErrors((prev) => ({ ...prev, message: undefined }));
               }

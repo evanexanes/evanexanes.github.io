@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Ensure 44px link target width     EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -25,7 +26,7 @@ export default function Footer({ copy = homeCopy.footer }) {
             <li key={link.slug} className="max-w-[64ch]">
               <a
                 href={link.href}
-                className="inline-flex items-center min-h-[44px] text-on-brand hover:text-on-brand-soft text-[15px] underline underline-offset-[3px] transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+                className="inline-flex items-center min-h-[44px] min-w-[44px] text-on-brand hover:text-on-brand-soft text-[15px] underline underline-offset-[3px] transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
               >
                 {link.label}
               </a>

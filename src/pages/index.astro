@@ -11,6 +11,8 @@ Date          Description                       Programmer name
 2026-11-28    New Ledger Home variant b         EPPE
 2026-11-28    Align Home CTA hook labels      EPPE
 2026-12-05    Assemble new Home page          EPPE
+2026-12-05    Pass Home hero and scene images   EPPE
+2026-12-05    Drop redundant island props       EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -30,8 +32,7 @@ import ContactForm from '../components/ContactForm.jsx';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
 import { homeCopy } from '../data/homeCopy.js';
-import { navLinks } from '../data/navLinks.js';
-import { projects, CATEGORIES } from '../data/projects.js';
+import { heroImage, whoForScenes } from '../data/homeMedia.js';
 
 // Preserves today's Search Console verification tag plus WebSite and Person schema.
 const meta = {
@@ -101,10 +102,10 @@ const meta = {
   fonts={['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2']}
 >
   {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
-  <Navbar slot="header" client:load links={navLinks} />
+  <Navbar slot="header" client:load />
 
   {/* Hero section with value proposition, booking action and first practice readings. */}
-  <Hero />
+  <Hero image={heroImage} />
 
   {/* Three website faults measured on the practice company site. */}
   <Problems />
@@ -119,11 +120,11 @@ const meta = {
   <Steps />
 
   {/* Audience fit summary, exclusions and four service business scene slots. */}
-  <WhoFor />
+  <WhoFor scenes={whoForScenes} />
 
   {/* Portfolio projects showcase with interactive filter/search and repository loader islands. */}
   <Projects>
-    <ProjectGrid client:visible projects={projects} categories={CATEGORIES} copy={homeCopy.projects} />
+    <ProjectGrid client:visible />
     <RepoList client:visible />
   </Projects>
 

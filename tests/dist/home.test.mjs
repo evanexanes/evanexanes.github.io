@@ -7,6 +7,9 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Check hero and scene images       EPPE
+2026-12-05    Check form action and skip link   EPPE
+2026-12-05    Guard review fixes in dist HTML   EPPE
 */
 
 import { test } from 'node:test';
@@ -268,4 +271,75 @@ test('Home title and meta description match home.meta in the deck', () => {
 
 test('dist/index.html contains no unfilled placeholders', () => {
   assert.equal(read('index.html').includes('{{'), false, 'Home must contain no {{ placeholders');
+});
+
+test('Hero and WhoFor ship real WebP images with dimensions, alt text and no dashed boxes', () => {
+  const doc = parse(read('index.html'));
+  const heroImg = doc.querySelector('#hero img');
+  assert.ok(heroImg, 'hero image missing');
+  assert.equal(heroImg.getAttribute('src'), 'assets/shots/hero-desk.webp');
+  assert.equal(heroImg.getAttribute('loading'), 'eager');
+  assert.equal(
+    heroImg.getAttribute('fetchpriority') ?? heroImg.getAttribute('fetchPriority'),
+    'high',
+  );
+  assert.ok(Number(heroImg.getAttribute('width')) > 0);
+  assert.ok(Number(heroImg.getAttribute('height')) > 0);
+  assert.ok((heroImg.getAttribute('alt') || '').trim().length > 10);
+
+  const sceneImgs = [...doc.querySelectorAll('#who-for img')];
+  assert.equal(sceneImgs.length, 4, 'expected 4 scene images in #who-for');
+  for (const img of sceneImgs) {
+    assert.match(img.getAttribute('src') || '', /^assets\/shots\/scene-[a-z]+\.webp$/);
+    assert.equal(img.getAttribute('loading'), 'lazy');
+    assert.equal(Number(img.getAttribute('width')), 640);
+    assert.equal(Number(img.getAttribute('height')), 480);
+    assert.ok((img.getAttribute('alt') || '').trim().length > 10);
+  }
+
+  assert.equal(doc.querySelectorAll('.border-dashed').length, 0, 'empty dashed picture boxes remain');
+});
+
+test('Contact form posts to Web3Forms with JS off and skip link stays hidden until focused', () => {
+  const doc = parse(read('index.html'));
+  const form = doc.querySelector('#contact form');
+  assert.ok(form, 'contact form missing');
+  assert.equal(form.getAttribute('action'), 'https://api.web3forms.com/submit');
+  assert.equal((form.getAttribute('method') || '').toLowerCase(), 'post');
+  assert.equal(form.hasAttribute('novalidate') || form.hasAttribute('noValidate'), false, 'SSR form must omit novalidate for no-JS fallback');
+  assert.ok(form.querySelector('input[type="hidden"][name="access_key"]')?.getAttribute('value'));
+  assert.equal(form.querySelector('input[type="hidden"][name="from_name"]')?.getAttribute('value'), 'Portfolio contact form');
+  for (const name of ['name', 'email', 'message']) {
+    const field = form.querySelector(`[name="${name}"]`);
+    assert.ok(field?.hasAttribute('required'), `${name} should carry required for no-JS fallback`);
+  }
+
+  const skip = doc.querySelector('header a[href="#main"]');
+  assert.ok(skip, 'skip link missing');
+  const classes = (skip.getAttribute('class') || '').split(/\s+/);
+  assert.equal(classes.includes('px-4'), false, 'skip link padding must be focus-only');
+  assert.equal(classes.includes('py-[10px]'), false, 'skip link padding must be focus-only');
+});
+
+test('Review fixes: RepoList live region, clean island props and scrollable readings tables', () => {
+  const doc = parse(read('index.html'));
+  assert.equal(
+    doc.querySelectorAll('#projects [role="status"]').length,
+    2,
+    'ProjectGrid and RepoList must both mount persistent role="status" regions in SSR HTML',
+  );
+  for (const island of doc.querySelectorAll('astro-island')) {
+    assert.doesNotMatch(
+      island.getAttribute('props') || '',
+      /tecadvance/i,
+      'astro-island props must not serialize redundant project data',
+    );
+  }
+  for (const id of ['work', 'sample-fix']) {
+    const wrap = doc.querySelector(`#${id} table`)?.parentElement;
+    assert.ok(wrap, `#${id} table wrapper missing`);
+    const cls = (wrap.getAttribute('class') || '').split(/\s+/);
+    assert.ok(cls.includes('overflow-x-auto'), `#${id} table wrapper must use overflow-x-auto`);
+    assert.equal(cls.includes('overflow-hidden'), false, `#${id} table wrapper must not clip with overflow-hidden`);
+  }
 });

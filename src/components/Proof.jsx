@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Allow horizontal table scroll     EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -65,7 +66,7 @@ export default function Proof({ copy = homeCopy.proof }) {
             </figure>
           </div>
 
-          <div className="border border-rule-strong rounded-2xl bg-card overflow-hidden p-2">
+          <div className="border border-rule-strong rounded-2xl bg-card overflow-x-auto p-2">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="bg-bone text-slate font-sans text-[14px] font-semibold">

@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    One-row header, Menu stays put    EPPE
+2026-12-05    Fix skip link and 320 logo hit    EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -64,7 +65,7 @@ export default function Navbar({
     <header className="sticky top-0 z-[100] bg-header-bg border-b border-rule">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[200] px-4 py-[10px] bg-card text-heading border border-border-ui rounded-xl font-semibold no-underline focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-4 focus:py-[10px] bg-card text-heading border border-border-ui rounded-xl font-semibold no-underline focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
       >
         {skipLabel}
       </a>
@@ -73,7 +74,7 @@ export default function Navbar({
         {/* Brand link showing text above 360px and logo mark below 360px. */}
         <a
           href="./"
-          className="inline-flex items-center min-h-[44px] mr-auto text-heading hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+          className="inline-flex items-center max-[359px]:justify-center max-[359px]:min-w-[44px] min-h-[44px] mr-auto text-heading hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
         >
           <span className="max-[359px]:sr-only">{copy.logo}</span>
           <img

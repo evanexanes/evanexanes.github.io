@@ -7,9 +7,10 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Preserve focus and search sync    EPPE
 */
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { homeCopy } from '../data/homeCopy.js';
 import { CATEGORIES, projects as defaultProjects } from '../data/projects.js';
 import { filterProjects } from '../lib/filterProjects.js';
@@ -27,6 +28,13 @@ export default function ProjectGrid({
   const searchInputRef = useRef(null);
   const filterLabelId = useId();
 
+  /* Preserves any text typed into the search input before hydration finished. */
+  useEffect(() => {
+    if (searchInputRef.current?.value) {
+      setQuery(searchInputRef.current.value);
+    }
+  }, []);
+
   const filteredProjects = useMemo(
     () => filterProjects(projects, { category: activeCategory, query }),
     [projects, activeCategory, query]
@@ -43,10 +51,11 @@ export default function ProjectGrid({
     searchInputRef.current?.focus();
   }
 
-  /* Resets both active category and search query to show every project. */
+  /* Resets category and search query, returning keyboard focus to the search box. */
   function handleShowAll() {
     setActiveCategory(defaultCategory);
     setQuery('');
+    searchInputRef.current?.focus();
   }
 
   return (

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Keep persistent status region     EPPE
 */
 
 import { useEffect, useState } from 'react';
@@ -91,12 +92,34 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
         <p className="text-slate text-[15px] max-w-[64ch]">{copy.note}</p>
       </div>
 
-      {/* Loading indicator shown while the GitHub request is in flight. */}
-      {status === 'loading' && (
-        <p role="status" className="mt-3 text-slate text-[15px] max-w-[64ch]">
-          {copy.loading}
-        </p>
-      )}
+      {/* Persistent live region announcing loading, loaded count and error states. */}
+      <div role="status" aria-live="polite">
+        {status === 'loading' && (
+          <p className="mt-3 text-slate text-[15px] max-w-[64ch]">
+            {copy.loading}
+          </p>
+        )}
+        {status === 'loaded' && repos.length > 0 && (
+          <p className="sr-only">
+            {repos.length === 1
+              ? 'Loaded 1 repository.'
+              : `Loaded ${repos.length} repositories.`}
+          </p>
+        )}
+        {status === 'error' && (
+          <div className="mt-[14px] px-[18px] py-[14px] bg-card border border-rule-strong rounded-xl text-ink">
+            <p className="max-w-[64ch]">
+              {copy.error}{' '}
+              <a
+                href={GITHUB_PROFILE_URL}
+                className="font-semibold text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+              >
+                {copy.errorLink}
+              </a>
+            </p>
+          </div>
+        )}
+      </div>
 
       {/* Repository cards rendered under an h3 heading once loaded. */}
       {status === 'loaded' && repos.length > 0 && (
@@ -135,24 +158,6 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
               );
             })}
           </ul>
-        </div>
-      )}
-
-      {/* Fallback message and GitHub profile link for rate-limit or network errors. */}
-      {status === 'error' && (
-        <div
-          role="status"
-          className="mt-[14px] px-[18px] py-[14px] bg-card border border-rule-strong rounded-xl text-ink"
-        >
-          <p className="max-w-[64ch]">
-            {copy.error}{' '}
-            <a
-              href={GITHUB_PROFILE_URL}
-              className="font-semibold text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
-            >
-              {copy.errorLink}
-            </a>
-          </p>
         </div>
       )}
     </div>

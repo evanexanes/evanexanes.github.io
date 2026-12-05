@@ -7,9 +7,11 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Wire hero image and priority      EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
+import { heroImage } from '../data/homeMedia.js';
 import BookButton from './BookButton.jsx';
 
 /* Parses the strip sentence into its two link phrases without duplicating copy. */
@@ -53,7 +55,7 @@ function splitReading(line) {
 }
 
 /* Renders the Home hero section with value proposition, CTA and practice readings card. */
-export default function Hero({ copy = homeCopy.hero, image }) {
+export default function Hero({ copy = homeCopy.hero, image = heroImage }) {
   const [cardLabel, ...readingLines] = copy.benefits;
 
   return (
@@ -89,10 +91,13 @@ export default function Hero({ copy = homeCopy.hero, image }) {
           {image?.src ? (
             <img
               src={image.src}
+              srcSet={image.srcSet}
+              sizes={image.sizes}
               width={image.width}
               height={image.height}
               alt={image.alt}
               loading="eager"
+              fetchPriority="high"
               className="aspect-[4/5] max-[560px]:aspect-[4/3] w-full object-cover rounded-2xl border border-rule-strong block"
             />
           ) : (

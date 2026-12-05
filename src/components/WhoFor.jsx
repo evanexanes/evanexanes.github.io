@@ -7,20 +7,14 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Wire four scene images            EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
-
-/* Empty picture slots representing small service business environments. */
-const DEFAULT_SCENES = [
-  { slug: 'clinic' },
-  { slug: 'workshop' },
-  { slug: 'cafe' },
-  { slug: 'office' },
-];
+import { whoForScenes } from '../data/homeMedia.js';
 
 /* Renders who the Website Fix fits, what it excludes and four scene boxes. */
-export default function WhoFor({ copy = homeCopy.whoFor, scenes = DEFAULT_SCENES }) {
+export default function WhoFor({ copy = homeCopy.whoFor, scenes = whoForScenes }) {
   return (
     /* Audience fit and exclusions section. */
     <section
@@ -46,6 +40,7 @@ export default function WhoFor({ copy = homeCopy.whoFor, scenes = DEFAULT_SCENES
                 height={scene.height}
                 alt={scene.alt}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover rounded-2xl border border-rule block"
               />
             ) : (

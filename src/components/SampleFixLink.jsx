@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-05    Allow horizontal table scroll     EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -37,7 +38,7 @@ export default function SampleFixLink({ copy = homeCopy.sampleFix }) {
           </div>
         </div>
 
-        <div className="w-full bg-bone border border-rule-strong rounded-2xl p-2 overflow-hidden">
+        <div className="w-full bg-bone border border-rule-strong rounded-2xl p-2 overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <caption className="px-4 py-3 max-[560px]:px-2 max-[560px]:py-[10px] border-b border-rule text-slate text-[14px] max-[560px]:text-[14px] font-semibold text-left [caption-side:top]">
               {readings.caption}
@@ -76,7 +77,7 @@ export default function SampleFixLink({ copy = homeCopy.sampleFix }) {
                       {row.note && (
                         <>
                           {' '}
-                          <span className="max-[560px]:block max-[560px]:text-slate max-[560px]:text-[13px] max-[560px]:whitespace-nowrap">
+                          <span className="max-[560px]:block max-[560px]:text-slate max-[560px]:text-[13px]">
                             {row.note}
                           </span>
                         </>
