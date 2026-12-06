@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Relabel page 05 next link         EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Add live figures to page 11       EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -970,6 +971,11 @@ export const caseStudies = [
           slug: 'speed-compare',
           label: 'Speed comparison (old vs tagged)',
           value: 'Held: 99 before, 98 after (tags add bytes)',
+        },
+        {
+          slug: 'rebuilt',
+          label: 'Rebuilt site, Lighthouse 13.6 mobile (7 Dec)',
+          value: '100 in all 4 categories on all 15 pages; Home LCP 1.80 s (362 KB), other pages 0.9 s (171 to 317 KB)',
         },
         {
           slug: 'field',
