@@ -8,6 +8,9 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-12-05    Add Home page tokens and fonts    EPPE
+2026-12-06    Add themed panel surface token    EPPE
+2026-12-06    Lift soft text on the brand band  EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 /* Self-hosted Latin variable subsets under public/assets/fonts/ (zero external font calls). */
@@ -115,9 +118,10 @@ html[data-page="home"] {
   --crimson: #A32E2E;
   --soft-blue: #8FABD4;
   --paper: #FFFFFF;
+  --panel: #FFFFFF;
   --on-brand: #FFFFFF;
   --footer-solid: #243B61;
-  --on-brand-soft: #EFECE3;
+  --on-brand-soft: #F7F5EF;
   --btn-ink: #13161C;
   --brand-solid: #4A70A9;
   --on-brand-rule: rgba(255, 255, 255, 0.35);
@@ -173,6 +177,7 @@ html[data-page="home"][data-theme="dark"] {
 
   --bone: #12151B;
   --card: #1A1F28;
+  --panel: #1A1F28;
   --rule: #2A303B;
   --rule-strong: #3D4555;
   --border-ui: #7A8496;
@@ -222,6 +227,7 @@ html[data-page="home"][data-theme="dark"] {
   --color-crimson: var(--crimson);
   --color-soft-blue: var(--soft-blue);
   --color-paper: var(--paper);
+  --color-panel: var(--panel);
   --color-on-brand: var(--on-brand);
   --color-footer-solid: var(--footer-solid);
   --color-on-brand-soft: var(--on-brand-soft);

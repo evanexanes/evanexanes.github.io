@@ -1,0 +1,46 @@
+cs02.page.mode: direct
+cs02.page.role: service
+cs02.page.traffic: mixed
+cs02.page.awareness: warm
+cs02.page.register: Conservative B2B (DACH)
+cs02.page.language: en-GB
+cs02.meta.title: Case Study: Four-Page Company Site in Elementor | Evan Exanes
+cs02.meta.description: Four-page WordPress and Elementor practice company site on OceanWP, later used as the site for the measured Sample Website Fix.
+cs02.cta.button: Book a 30-minute call
+cs02.cta.fud: Free 30-minute call with a pre-call check of your site.
+cs02.header.logo: Evan Exanes
+cs02.header.nav: Services; Sample Fix; Work; About
+cs02.header.cta: Book a 30-minute call
+cs02.hero.prooftop: Practice project: sample company content, not a client
+cs02.hero.h1: A four-page company site, built in Elementor
+cs02.hero.sub: Home, About, Services and Contact for a made-up company, built from Elementor's standard widgets on the OceanWP theme. Later used for the measured Sample Website Fix.
+cs02.hero.strip: View live site | https://evanexanes.github.io/corporate-website/ ; View on GitHub | https://github.com/evanexanes/corporate-website ; Read the Sample Fix | sample-fix.html
+cs02.hero.visual: assets/shots/corporate-home-desktop.webp | assets/shots/corporate-home-phone.webp | Cleaned desktop and phone captures of the four-page corporate practice site
+cs02.proof.h2: At a glance
+cs02.proof.fact1: Role | Solo build
+cs02.proof.fact2: Build size | 4 pages
+cs02.proof.fact3: Stack | WordPress, Elementor, OceanWP, Contact Form 7
+cs02.proof.fact4: Status | Practice project (sample content; static copy on GitHub Pages)
+cs02.proof.visual: none: structured four-item facts row (Spec section 8)
+cs02.value.h2: What I built
+cs02.value.body: A small company website covering the four core pages most local service businesses start with. The point was practising clean page structure in Elementor, not representing a real firm.
+cs02.value.shot1: assets/shots/corporate-about-desktop.webp | About page using two native accordions inside OceanWP's shared header and footer.
+cs02.value.shot2: assets/shots/corporate-services-desktop.webp | Services page arranged as headed service blocks using standard Elementor widgets.
+cs02.value.shot3: assets/shots/corporate-contact-desktop.webp | Contact page pairing an icon list of business details with a Contact Form 7 form (routed through Web3Forms on the static copy).
+cs02.value.visual: Three cleaned desktop screenshots (corporate-about-desktop.webp, corporate-services-desktop.webp, corporate-contact-desktop.webp) each with a one-line caption
+cs02.compare.h2: Results and live-copy limits
+cs02.compare.body: The live version is a static copy because GitHub Pages cannot run PHP, so Contact Form 7 routes through Web3Forms instead. In December 2026 I ran the measured Sample Website Fix on this static copy (before a separate content clean-up removed its made-up counters, team and testimonial).
+cs02.compare.metric1: Mobile PageSpeed (Fix-only) | 78 before to 85 after
+cs02.compare.metric2: Lighthouse mobile LCP (Fix-only) | 5.3 s before to 3.1 s after
+cs02.compare.metric3: First phone screen enquiry | None to visible Free Consultation button
+cs02.compare.link: See full before-and-after evidence on Sample Fix | sample-fix.html
+cs02.compare.visual: assets/shots/samplefix-after-pagespeed-mobile.webp | Google PageSpeed Insights mobile capture after the Fix-only pass (4 December 2026, score 85)
+cs02.how.h2: What I would do differently
+cs02.how.body: Every page here was built one by one with no saved Elementor templates, so adding a fifth page meant starting from a blank canvas. My later WooCommerce store build uses Elementor's theme builder with one reusable template per page type, and this company site would have been easier to maintain built the same way.
+cs02.how.visual: none: short retrospective reflection (Spec section 8)
+cs02.closer.h2: Want a technical check on your own site?
+cs02.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
+cs02.closer.cta: Book a 30-minute call
+cs02.closer.prev: Back to Work | work.html
+cs02.closer.next: Next: Travel blog in WordPress | 03-case-study-blog.html
+cs02.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)

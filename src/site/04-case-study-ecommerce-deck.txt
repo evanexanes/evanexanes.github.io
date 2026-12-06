@@ -1,0 +1,44 @@
+cs04.page.mode: direct
+cs04.page.role: service
+cs04.page.traffic: mixed
+cs04.page.awareness: warm
+cs04.page.register: Conservative B2B (DACH)
+cs04.page.language: en-GB
+cs04.meta.title: Case Study: OneStopShop WooCommerce Store | Evan Exanes
+cs04.meta.description: Practice WooCommerce store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates.
+cs04.cta.button: Book a 30-minute call
+cs04.cta.fud: Free 30-minute call with a pre-call check of your site.
+cs04.header.logo: Evan Exanes
+cs04.header.nav: Services; Sample Fix; Work; About
+cs04.header.cta: Book a 30-minute call
+cs04.hero.prooftop: Practice project: sample catalogue data only, nothing is for sale
+cs04.hero.h1: A WooCommerce store with a template for every page type
+cs04.hero.sub: OneStopShop is a practice store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates across shop, product, cart and account pages.
+cs04.hero.strip: View live site | https://evanexanes.github.io/ecommerce-website/ ; View on GitHub | https://github.com/evanexanes/ecommerce-website
+cs04.hero.visual: [NEEDED: Phase 5 cleaned shop capture] | Cleaned desktop and phone captures of the practice store front
+cs04.proof.h2: At a glance
+cs04.proof.fact1: Role | Solo build
+cs04.proof.fact2: Build size | 30 products, 44 variations, 14 Elementor templates
+cs04.proof.fact3: Stack | WordPress, WooCommerce, Hello Elementor, Themify Product Filter
+cs04.proof.fact4: Status | Practice project (sample data; clean-up queued in Phase 4)
+cs04.proof.visual: none: structured four-item facts row (Spec section 8)
+cs04.value.h2: What I built
+cs04.value.body: A template-driven WooCommerce catalogue designed so WooCommerce holds every product attribute while Elementor theme-builder templates render every page layout consistently.
+cs04.value.shot1: [NEEDED: Phase 5 cleaned shop capture] | 30 products with size and colour variations (44 total), grouped across 14 categories, 8 sample brands and 3 collections (men, women, office).
+cs04.value.shot2: [NEEDED: Phase 5 cleaned shop capture] | 14 Elementor theme-builder templates covering 2 single-product layouts, 4 archive templates, 2 product-card designs and a header with mega menu and mini cart.
+cs04.value.shot3: [NEEDED: Phase 5 cleaned shop capture] | Surrounding purchase templates: empty cart, account dashboard, thank-you page, search popup, customer-support popup form, product filter and PayPal checkout plugin.
+cs04.value.visual: [NEEDED: Phase 5 cleaned shop capture]
+cs04.compare.h2: Results and live-copy limits
+cs04.compare.body: Not measured for speed or conversion. The live GitHub Pages export lets you browse every shop, category and product page, and sends the support popup through Web3Forms. Cart, checkout, account pages, live filtering and search require PHP and WordPress, so the static copy states that plainly when clicked.
+cs04.compare.metric1: Speed and search readings | Not measured
+cs04.compare.metric2: Theme-builder coverage | 14 reusable templates across shop flows
+cs04.compare.visual: [NEEDED: Phase 5 cleaned shop capture]
+cs04.how.h2: What I would do differently
+cs04.how.body: All 14 categories sit flat at the top level, mixing three levels of detail in one row: Aquatic, Citrus, Woody and Spicy belong under Fragrance; Desktop, Mobile and Laptops under Electronics; Shirts, Bottoms and Shoes under Clothing. Next time I would design the category hierarchy first and import products afterwards.
+cs04.how.visual: none: short retrospective reflection (Spec section 8)
+cs04.closer.h2: Want a technical check on your own site?
+cs04.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
+cs04.closer.cta: Book a 30-minute call
+cs04.closer.prev: Back to Work | work.html
+cs04.closer.next: Next: One-page personal site | 05-case-study-personal.html
+cs04.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)

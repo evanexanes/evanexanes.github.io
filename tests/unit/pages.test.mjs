@@ -8,31 +8,39 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    Add services, work and privacy    EPPE
+2026-12-06    Add sample-fix to sitemap tests   EPPE
+2026-12-06    Split case studies from ported    EPPE
+2026-12-06    Update ported count to zero     EPPE
+2026-12-06    Drop the ported count             EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { NEW_PAGES, PORTED_PAGES, SITEMAP_PAGES, PROJECT_SITES, pathFor, navCurrent } from '../../src/site/pages.mjs';
+import { NEW_PAGES, CASE_STUDY_PAGES, REBUILT_PAGES, SITEMAP_PAGES, PROJECT_SITES, pathFor, navCurrent } from '../../src/site/pages.mjs';
 
-test('ten ported pages plus three new pages, Home first in the 14-page sitemap', () => {
-  assert.equal(PORTED_PAGES.length, 10);
-  assert.deepEqual(NEW_PAGES, ['services', 'work', 'privacy']);
-  assert.equal(SITEMAP_PAGES.length, 14);
-  assert.deepEqual(SITEMAP_PAGES.slice(0, 4), ['index', 'services', 'work', 'privacy']);
+test('four new pages, eight case studies and two rebuilt pages in the 15-page sitemap', () => {
+  assert.deepEqual(NEW_PAGES, ['services', 'sample-fix', 'work', 'privacy']);
+  assert.equal(CASE_STUDY_PAGES.length, 8);
+  assert.deepEqual(REBUILT_PAGES, ['06-about', '07-contact']);
+  assert.equal(SITEMAP_PAGES.length, 15);
+  assert.deepEqual(SITEMAP_PAGES.slice(0, 5), ['index', 'services', 'sample-fix', 'work', 'privacy']);
 });
-test('every ported slug plus index is a page on main', () => {
+test('every case study and rebuilt slug plus index is a page on main', () => {
   const onMain = execFileSync('git', ['ls-tree', '--name-only', 'main']).toString().split('\n');
-  for (const s of ['index', ...PORTED_PAGES]) assert.ok(onMain.includes(`${s}.html`), s);
+  for (const s of ['index', ...CASE_STUDY_PAGES, ...REBUILT_PAGES]) assert.ok(onMain.includes(`${s}.html`), s);
 });
 test('paths and the current menu item', () => {
   assert.equal(pathFor('index'), '/');
   assert.equal(pathFor('services'), '/services.html');
+  assert.equal(pathFor('sample-fix'), '/sample-fix.html');
   assert.equal(pathFor('work'), '/work.html');
   assert.equal(pathFor('privacy'), '/privacy.html');
   assert.equal(pathFor('06-about'), '/06-about.html');
   assert.equal(navCurrent('index'), 'home');
   assert.equal(navCurrent('services'), 'services');
+  assert.equal(navCurrent('sample-fix'), 'sample-fix');
   assert.equal(navCurrent('work'), 'work');
   assert.equal(navCurrent('privacy'), 'privacy');
   assert.equal(navCurrent('06-about'), 'about');

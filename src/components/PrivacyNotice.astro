@@ -1,0 +1,56 @@
+---
+/*
+Program name : PrivacyNotice.astro
+Description  : Renders the Privacy notice heading band and eight approved paragraphs on Denim tokens.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Add new-tab hint to links         EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { privacyCopy } from '../data/privacyCopy.js';
+
+// Privacy notice copy passed from privacy.astro or defaulted to privacyCopy.
+const { copy = privacyCopy } = Astro.props;
+const linkCls =
+  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 font-semibold transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+---
+{/* Page intro band with single H1 heading. */}
+<section id="intro" class="bg-bone border-b border-rule py-[clamp(32px,4vw,52px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance]">
+      {copy.hero.h1}
+    </h1>
+  </div>
+</section>
+
+{/* Eight-paragraph plain-English privacy notice sourced verbatim from Shared Copy. */}
+<section id="details" aria-label={copy.detailsAriaLabel} class="bg-card py-[clamp(44px,5.5vw,72px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <div class="max-w-[68ch] grid gap-4 text-ink">
+      {copy.paragraphs.map((item) => (
+        <p class="m-0">
+          {item.text ? (
+            item.text
+          ) : item.contactHref ? (
+            <>
+              {item.before}<a href={item.contactHref} class={linkCls}>{item.contactLabel}</a>{item.middle}<a href={item.policyHref} target="_blank" rel="noopener noreferrer" class={linkCls}>{item.policyLabel}<span class="sr-only"> {copy.newTabHint}</span></a>{item.after}
+            </>
+          ) : item.external ? (
+            <>
+              {item.before}<a href={item.linkHref} target="_blank" rel="noopener noreferrer" class={linkCls}>{item.linkLabel}<span class="sr-only"> {copy.newTabHint}</span></a>{item.after}
+            </>
+          ) : (
+            <>
+              {item.before}<a href={item.linkHref} class={linkCls}>{item.linkLabel}</a>{item.after}
+            </>
+          )}
+        </p>
+      ))}
+    </div>
+  </div>
+</section>

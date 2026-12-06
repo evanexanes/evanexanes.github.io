@@ -9,6 +9,8 @@ Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-11-28    Assert unlayered .container     EPPE
 2026-12-05    Pin Tailwind source globs         EPPE
+2026-12-06    Stop reading ported.css           EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -28,7 +30,7 @@ test('global.css limits Tailwind scan to src and pins unlayered .container to --
 });
 
 test('no stylesheet loads remote fonts or uses forbidden typefaces or colours', () => {
-  for (const name of ['global.css', 'tokens.css', 'ported.css', 'conversion.css']) {
+  for (const name of ['global.css', 'tokens.css', 'conversion.css']) {
     const css = readCss(name);
     assert.doesNotMatch(css, /fonts\.googleapis\.com|fonts\.gstatic\.com/i, name);
     assert.doesNotMatch(css, /Fraunces|Public Sans|Space Grotesk|#b8422e/i, name);

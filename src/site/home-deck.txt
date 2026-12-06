@@ -9,7 +9,7 @@ home.meta.description: Slow or fragile WordPress or Wix website? I fix speed, mo
 home.cta.button: Book a 30-minute call
 home.cta.fud: USD 600 for up to 10 pages. The call is free, and I check your site before we talk.
 home.header.logo: Evan Exanes
-home.header.nav: Services; Work; About
+home.header.nav: Services; Sample Fix; Work; About
 home.header.cta: Book a 30-minute call
 home.header.menu: Menu
 home.header.menuclose: Close menu
@@ -35,8 +35,7 @@ home.pain.card3h3: No clear way to get in touch
 home.pain.card3body: The first phone screen offered no way to enquire, and the "Free Consultation" button led nowhere.
 home.pain.visual: Three real "before" pictures from the Sample Fix: the PageSpeed reading, the page titles, the first phone screen
 home.proof.h2: Before and after, measured the same day
-home.proof.body: Same practice site, same tests, 4 December 2026.
-home.proof.bodylater: Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.
+home.proof.body: Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.
 home.proof.stat1label: PageSpeed score on a phone
 home.proof.stat1before: 78
 home.proof.stat1after: 85
@@ -49,14 +48,10 @@ home.proof.stat3after: A button
 home.proof.note: A practice company site of mine, not a client. PageSpeed Insights, one run each; single runs vary.
 home.proof.caption: Pictures taken before the content clean-up, so the made-up figures and placeholder logo still show.
 home.proof.visual: Before and after phone screenshots of the practice site
-home.value.h2: Test the practice site yourself
-home.value.body: Its GitHub page lists the speed readings before and after, and links to a frozen copy of the old site that you can test yourself. Those are Lighthouse readings from a laptop, so they differ from the PageSpeed figures above.
-home.value.link: See the readings on GitHub
-home.value.visual: Drawn card of the README's readings table
-home.value.h2later: Read a whole Fix before you book
-home.value.bodylater: The Sample Fix page sets out the readings, what changed for speed, phones and search, and what I would fix next.
-home.value.linklater: Read the Sample Fix
-home.value.visuallater: [NEEDED: Phase 5 picture of the Sample Fix page on a laptop]
+home.value.h2: Read a whole Fix before you book
+home.value.body: The Sample Fix page sets out the readings, what changed for speed, phones and search, and what I would fix next.
+home.value.link: Read the Sample Fix
+home.value.visual: [NEEDED: Phase 5 picture of the Sample Fix page on a laptop]
 home.how.h2: How the 14 days run
 home.how.intro: The 14 days start when I get access to your site.
 home.how.step1when: Before you pay
@@ -109,24 +104,8 @@ home.closer.body: Book a 30-minute call, and I'll check your website's speed and
 home.closer.bullet1: No charge for the call and no obligation.
 home.closer.bullet2: Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
 home.closer.proof: Check my work first: the Sample Fix, 33 certificates and this site's public code.
+home.closer.alt: Prefer to write first? Use the form or email on the Contact page.
 home.closer.cta: Book a 30-minute call
 home.closer.visual: The booking card on the denim band, drawn
-home.form.h3: Prefer to write first?
-home.form.intro: Send your website address and what's going wrong. I reply within one working day.
-home.form.namelabel: Name
-home.form.nameplaceholder: Your name
-home.form.emaillabel: Email address
-home.form.emailhint: So I can reply.
-home.form.emailplaceholder: you@email.com
-home.form.messagelabel: Message
-home.form.messagehint: Your website address and a sentence on what's wrong is enough.
-home.form.errname: Please enter your name.
-home.form.erremail: Please enter an email address I can reply to.
-home.form.errmessage: Please write a short message.
-home.form.button: Send message
-home.form.sending: Sending...
-home.form.success: Thanks, your message has been sent. I reply within one working day.
-home.form.error: Sorry, that did not send. Please email me directly at exanesevan@gmail.com.
-home.form.note: Web3Forms delivers the message straight to my inbox. The Privacy page says what it receives.
 home.closer.linkslabel: Also on
 home.closer.links: GitHub; LinkedIn; Email

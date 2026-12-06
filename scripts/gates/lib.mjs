@@ -7,6 +7,8 @@ Date Compiled: 2026-11-22
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-12-06    Keep git stderr quiet             EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { execFileSync } from 'node:child_process';
@@ -83,8 +85,10 @@ export function mainText(html, opts) {
 
 /* Reads the content of a file from git at the given ref. */
 export function gitShow(ref, path) {
+  // stderr is piped, so a page that is new on this branch throws quietly instead of printing git's "fatal" line.
   return execFileSync('git', ['show', `${ref}:${path}`], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'pipe'],
   });
 }

@@ -1,7 +1,7 @@
 ---
 /*
 Program name : work.astro
-Description  : Work showcase grouping Client work, This site, and Practice project builds.
+Description  : Work page rebuilt on Denim tokens from the approved deck and frame.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -9,104 +9,62 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-12-04    Corporate summary now accurate    EPPE
+2026-12-06    Rebuild Work on Denim deck        EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.jsx';
+import WorkHero from '../components/WorkHero.astro';
+import WorkFeatured from '../components/WorkFeatured.astro';
+import WorkClient from '../components/WorkClient.astro';
+import WorkWebsites from '../components/WorkWebsites.astro';
+import WorkSiteSeo from '../components/WorkSiteSeo.astro';
+import WorkSchool from '../components/WorkSchool.astro';
+import WorkClosing from '../components/WorkClosing.astro';
+import Footer from '../components/Footer.jsx';
+import { workCopy } from '../data/workCopy.js';
 
-// Avoids naming any client inside head metadata or JSON-LD while describing grouped work cleanly.
+// Avoids naming any client inside head metadata and keeps JSON-LD empty per deck spec.
 const meta = {
-  title: 'Work and Case Studies | Evan Exanes',
-  description: 'Published client blog work, how this portfolio site was made findable, and WordPress practice builds labelled Practice project.',
-  ogTitle: 'Work and Case Studies | Evan Exanes',
-  ogDescription: 'Published client blog work, how this portfolio site was made findable, and WordPress practice builds labelled Practice project.',
+  title: workCopy.meta.title,
+  description: workCopy.meta.description,
+  ogTitle: workCopy.meta.title,
+  ogDescription: workCopy.meta.description,
   ogType: 'website',
   jsonLd: [],
 };
-
-const practiceBuilds = [
-  {
-    href: '02-case-study-corporate.html',
-    title: 'Company site in Elementor',
-    summary: 'A four-page company website built with Elementor on the OceanWP theme with sample content.',
-  },
-  {
-    href: '03-case-study-blog.html',
-    title: 'Travel blog in WordPress',
-    summary: 'A travel blog in WordPress with 33 posts, six categories and a custom Destinations taxonomy with placeholder content.',
-  },
-  {
-    href: '04-case-study-ecommerce.html',
-    title: 'OneStopShop WooCommerce store',
-    summary: 'A WooCommerce store with 30 products and Elementor theme-builder templates for every page type with placeholder content.',
-  },
-  {
-    href: '05-case-study-personal.html',
-    title: 'One-page personal site',
-    summary: 'A one-page personal site built in Elementor on the OceanWP theme, with a Hire Me popup form.',
-  },
-];
 ---
-{/* Renders the Work showcase with PreFooter outside main so Gate 8 isPage08Card boundaries stay clean. */}
-<BaseLayout slug="work" meta={meta} showPreFooter={true}>
-  <section class="page-intro-band">
-    <div class="container">
-      <h1>Work and case studies</h1>
-      <p class="measure">
-        Here's the work you can check before we talk: <a href="08-case-study-tecadvance-blog.html">published client blog work</a>, <a href="11-case-study-seo.html">how I made this site findable</a>, and WordPress builds I made for practice, each labelled Practice project.
-      </p>
-    </div>
-  </section>
+{/* Renders the Work showcase page with shared Denim header, seven sections and footer. */}
+<BaseLayout
+  slug="work"
+  meta={meta}
+>
+  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  <Navbar slot="header" current="work" client:load />
 
-  {/* Client work section: every item naming the client stays strictly inside a card linking to page 08. */}
-  <section class="work-group" aria-labelledby="work-client-heading">
-    <div class="container">
-      <h2 id="work-client-heading">Client work</h2>
-      <ul class="work-cards">
-        <li>
-          <article class="work-card">
-            <span class="work-tag">Published client work</span>
-            <h3><a href="08-case-study-tecadvance-blog.html">Tecadvance blog articles</a></h3>
-            <p>28 B2B articles for a Swiss company blog, each published in English and German: 56 pages written, linked and scheduled in pairs.</p>
-            <p class="work-card-action"><a href="08-case-study-tecadvance-blog.html">Read client case study</a></p>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
+  {/* Intro band with summary count line and jump chips. */}
+  <WorkHero />
 
-  {/* This site section: page 11 explicitly carries its dated baseline note. */}
-  <section class="work-group" aria-labelledby="work-site-heading">
-    <div class="container">
-      <h2 id="work-site-heading">This site</h2>
-      <ul class="work-cards">
-        <li>
-          <article class="work-card">
-            <span class="work-tag">Portfolio SEO case study</span>
-            <h3><a href="11-case-study-seo.html">SEO on this site</a></h3>
-            <p>Measured on the previous version of this site, 5 October 2026. Covers canonical tags, the sitemap, JSON-LD structured data and what automated checks did and did not catch.</p>
-            <p class="work-card-action"><a href="11-case-study-seo.html">Read SEO case study</a></p>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
+  {/* Featured Sample Fix showcase with desktop slot, phone captures and summary panel. */}
+  <WorkFeatured />
 
-  {/* Practice builds section: four WordPress practice builds explicitly labelled Practice project. */}
-  <section class="work-group" aria-labelledby="work-practice-heading">
-    <div class="container">
-      <h2 id="work-practice-heading">Practice builds</h2>
-      <ul class="work-cards">
-        {practiceBuilds.map((item) => (
-          <li>
-            <article class="work-card">
-              <span class="work-tag">Practice project</span>
-              <h3><a href={item.href}>{item.title}</a></h3>
-              <p>{item.summary}</p>
-              <p class="work-card-action"><a href={item.href}>Read case study</a></p>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  {/* Client work card linking to page 08 with bilingual publishing workflow diagram. */}
+  <WorkClient />
+
+  {/* Two-by-two gallery of four labelled WordPress practice builds. */}
+  <WorkWebsites />
+
+  {/* Horizontal feature strip for this site's technical SEO case study. */}
+  <WorkSiteSeo />
+
+  {/* Compact two-column row for MotoPulse and NCTN Bank school projects. */}
+  <WorkSchool />
+
+  {/* Quiet horizontal deep-denim closing strip with Services link and booking CTA. */}
+  <WorkClosing />
+
+  {/* Shared site footer with Sample Fix link and page links. */}
+  <Footer slot="footer" copy={workCopy.footer} />
 </BaseLayout>

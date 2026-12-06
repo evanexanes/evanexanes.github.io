@@ -1,0 +1,39 @@
+---
+/*
+Program name : AboutClosing.astro
+Description  : Shared deep-denim closing booking card with inverted CTA and Contact link.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import BookButton from './BookButton.jsx';
+import { aboutCopy } from '../data/aboutCopy.js';
+
+// Closing card copy passed from 06-about.astro or defaulted to aboutCopy.
+const { copy = aboutCopy.closing } = Astro.props;
+const linkCls =
+  'inline-flex items-center min-h-[44px] text-on-brand hover:text-on-brand-soft font-semibold underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+---
+{/* Final deep-denim booking card matching Shared Copy closing block. */}
+<section id="closing" class="bg-bone py-[clamp(44px,5.5vw,72px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <div class="min-w-0 bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand rounded-2xl p-[clamp(28px,4vw,44px)]">
+      <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.5rem,2.5vw,2rem)] [text-wrap:balance] text-on-brand">
+        {copy.h2}
+      </h2>
+      <p class="mt-3 text-on-brand-soft max-w-[60ch]">{copy.body}</p>
+      <p class="mt-3 text-[0.9375rem] text-on-brand-soft max-w-[60ch]">{copy.fud}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <BookButton placement="closing" />
+      </div>
+      <p class="mt-4 text-[0.95rem] text-on-brand-soft">
+        {copy.altPrefix}<a href={copy.altLinkHref} class={linkCls}>{copy.altLinkLabel}</a>{copy.altSuffix}
+      </p>
+    </div>
+  </div>
+</section>

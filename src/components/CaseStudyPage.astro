@@ -1,0 +1,80 @@
+---
+/*
+Program name : CaseStudyPage.astro
+Description  : Shared page shell rendering any of the eight case studies from caseStudies.js.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.jsx';
+import CaseStudyHero from './CaseStudyHero.astro';
+import CaseStudyGlance from './CaseStudyGlance.astro';
+import CaseStudyBuilt from './CaseStudyBuilt.astro';
+import CaseStudyResults from './CaseStudyResults.astro';
+import CaseStudyReflection from './CaseStudyReflection.astro';
+import CaseStudyClosing from './CaseStudyClosing.astro';
+import Footer from './Footer.jsx';
+import { SITE } from '../site/address.mjs';
+import { getCaseStudy, caseStudyFooter } from '../data/caseStudies.js';
+
+// Case study slug passed from the dynamic [page] route.
+const { slug } = Astro.props;
+const study = getCaseStudy(slug);
+
+// Emits CreativeWork JSON-LD without Review/AggregateRating or employer names in metadata.
+const meta = {
+  title: study.meta.title,
+  description: study.meta.description,
+  ogTitle: study.meta.title,
+  ogDescription: study.meta.description,
+  ogType: 'article',
+  jsonLd: [
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      headline: study.hero.h1,
+      name: study.meta.title,
+      description: study.meta.description,
+      url: `${SITE}/${study.slug}.html`,
+      author: { '@id': `${SITE}/#person` },
+      inLanguage: 'en-GB',
+    }),
+  ],
+};
+---
+{/* Renders the rebuilt Denim case study page with shared header, six sections and footer. */}
+<BaseLayout
+  slug={study.slug}
+  meta={meta}
+>
+  {/* Hydrated site header marking Work active and excluding Contact. */}
+  <Navbar slot="header" current="work" client:load />
+
+  {/* Hero band with breadcrumb, links, optional stats and variant visual. */}
+  <CaseStudyHero hero={study.hero} breadcrumb={study.meta.breadcrumb} />
+
+  {/* Four-cell at-a-glance facts row. */}
+  <CaseStudyGlance proof={study.proof} />
+
+  {/* Deliverables screenshots and optional structured item cards. */}
+  <CaseStudyBuilt value={study.value} />
+
+  {/* Results metrics split paired with slot or drawn output card. */}
+  <CaseStudyResults compare={study.compare} />
+
+  {/* Short retrospective reflection box. */}
+  <CaseStudyReflection how={study.how} />
+
+  {/* Prev/next case study navigation and quiet deep-denim closing strip. */}
+  <CaseStudyClosing closer={study.closer} />
+
+  {/* Shared Denim footer matching the approved 15-page order. */}
+  <Footer slot="footer" copy={caseStudyFooter} />
+</BaseLayout>

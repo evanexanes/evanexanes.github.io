@@ -1,0 +1,40 @@
+---
+/*
+Program name : WorkHero.astro
+Description  : Work page intro band with project count summary and section jump chips.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { workCopy } from '../data/workCopy.js';
+
+// Intro copy and jump links passed from work.astro or defaulted to workCopy.
+const { copy = workCopy.hero } = Astro.props;
+---
+{/* Compact Work intro band with summary count line and section jump chips. */}
+<section id="intro" class="bg-bone border-b border-rule py-[clamp(32px,4vw,52px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance]">
+      {copy.h1}
+    </h1>
+    <p class="mt-3 text-ink max-w-[60ch]">{copy.sub}</p>
+    <p class="mt-2 mb-0 text-[0.9375rem] text-slate">{copy.proofTop}</p>
+
+    <nav aria-label={copy.jumpAriaLabel} class="mt-5 flex flex-wrap items-center gap-2">
+      <span class="text-[0.9rem] font-semibold text-slate mr-1">{copy.jumpPrefix}</span>
+      {copy.jumps.map((jump) => (
+        <a
+          href={jump.href}
+          class="inline-flex items-center min-h-[44px] px-4 py-2 border border-border-ui rounded-lg bg-card text-ink no-underline text-[0.9rem] font-medium whitespace-nowrap hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+        >
+          {jump.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>

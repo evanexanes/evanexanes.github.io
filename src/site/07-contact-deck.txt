@@ -1,0 +1,52 @@
+contact.page.mode: direct
+contact.page.role: support
+contact.page.traffic: warm
+contact.page.awareness: warm
+contact.page.register: Conservative B2B (DACH)
+contact.page.language: en-GB
+contact.meta.title: Contact Evan Exanes | Book a Call or Send a Message
+contact.meta.description: Book a free 30-minute call or send a message about your website. Email and call hours are on this page. I reply within one working day.
+contact.cta.button: Book a 30-minute call
+contact.cta.fud: Free, no obligation. Times are 07:00 to 09:00 and 16:00 to 19:00 Manila time.
+contact.header.logo: Evan Exanes
+contact.header.nav: Services; Sample Fix; Work; About
+contact.hero.h1: Book a call, or write to me first
+contact.hero.body: Either way your request comes straight to me. I check your website before I reply, and I answer written messages within one working day.
+contact.call.h2: Book a free call
+contact.call.body: Thirty minutes, with no obligation. The button opens a booking calendar in a new tab, and every slot shows in your own time.
+contact.call.hours: Monday to Friday, 07:00 to 09:00 and 16:00 to 19:00 Manila time.
+contact.call.zone: Manila is UTC+8 all year, with no daylight saving.
+contact.call.visual: none: the form is the content
+contact.form.h2: Send a message
+contact.form.intro: Send your website address and what's going wrong. I reply within one working day.
+contact.form.namelabel: Name
+contact.form.nameplaceholder: Your name
+contact.form.emaillabel: Email address
+contact.form.emailhint: So I can reply.
+contact.form.emailplaceholder: you@email.com
+contact.form.messagelabel: Message
+contact.form.messagehint: Your website address and a sentence on what's wrong is enough.
+contact.form.errname: Please enter your name.
+contact.form.erremail: Please enter an email address I can reply to.
+contact.form.errmessage: Please write a short message.
+contact.form.button: Send message
+contact.form.sending: Sending...
+contact.form.success: Thanks, your message has been sent. I reply within one working day.
+contact.form.error: Sorry, that did not send. Please email me directly at exanesevan@gmail.com.
+contact.form.note: Web3Forms delivers the message straight to my inbox. The Privacy page says what it receives.
+contact.direct.h2: Email and location
+contact.direct.emaillabel: Email
+contact.direct.email: exanesevan@gmail.com
+contact.direct.location: Metro Manila, Philippines
+contact.map.h3: Map
+contact.map.note: The map is switched off, so Google receives nothing from your visit until you load it.
+contact.map.button: Load the map
+contact.map.open: Open in Google Maps
+contact.map.hint: (opens in a new tab)
+contact.faq.h2: Three quick questions
+contact.faq.q1: Do I have to book a call first?
+contact.faq.a1: No. Write first if you prefer, and I reply by email within one working day.
+contact.faq.q2: What happens after I send a message?
+contact.faq.a2: I read it myself, look at your website, and reply with what I found and a suggested next step.
+contact.faq.q3: What if the form does not send?
+contact.faq.a3: Email me at exanesevan@gmail.com. The form shows the same address if it fails.

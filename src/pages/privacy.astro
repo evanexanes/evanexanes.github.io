@@ -1,7 +1,7 @@
 ---
 /*
 Program name : privacy.astro
-Description  : Privacy notice page rendering approved shared copy verbatim.
+Description  : Privacy notice page rendering approved shared copy on shared Denim chrome.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -9,54 +9,38 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-12-05    Name Home form in Privacy         EPPE
+2026-12-06    Move Privacy to Denim chrome      EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.jsx';
+import PrivacyNotice from '../components/PrivacyNotice.astro';
+import Footer from '../components/Footer.jsx';
+import { privacyCopy } from '../data/privacyCopy.js';
 
-// Metadata for the standalone Privacy notice page.
+// Metadata for the standalone Privacy notice page with zero JSON-LD blocks.
 const meta = {
-  title: 'Privacy Notice | Evan Exanes',
-  description: 'How this portfolio site handles hosting, contact form submissions, Cal.com booking, click-to-load maps and saved light or dark theme preference.',
-  ogTitle: 'Privacy Notice | Evan Exanes',
-  ogDescription: 'How this portfolio site handles hosting, contact form submissions, Cal.com booking, click-to-load maps and saved light or dark theme preference.',
+  title: privacyCopy.meta.title,
+  description: privacyCopy.meta.description,
+  ogTitle: privacyCopy.meta.title,
+  ogDescription: privacyCopy.meta.description,
   ogType: 'website',
   jsonLd: [],
 };
 ---
-{/* Renders the eight-paragraph approved Privacy notice with shared PreFooter below main. */}
-<BaseLayout slug="privacy" meta={meta} showPreFooter={true}>
-  <section class="page-intro-band">
-    <div class="container">
-      <h1>Privacy notice</h1>
-    </div>
-  </section>
+{/* Renders the eight-paragraph approved Privacy notice with shared Navbar (no CTA) and Footer. */}
+<BaseLayout
+  slug="privacy"
+  meta={meta}
+>
+  {/* Hydrated site header with booking CTA hidden so Privacy keeps 0 Cal.com links. */}
+  <Navbar slot="header" current="privacy" showCta={false} client:load />
 
-  <section class="privacy-body" aria-label="Privacy details">
-    <div class="container">
-      <div class="privacy-prose">
-        <p>This notice covers this site's own pages, not the practice builds, which are separate sites.</p>
-        <p>
-          The site is hosted on GitHub Pages, so GitHub receives the technical details every browser sends when it loads a page, such as your IP address, and handles them under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's own privacy statement</a>.
-        </p>
-        <p>
-          When you send a message through the forms on the Home and <a href="07-contact.html">Contact</a> pages, Web3Forms, the service that delivers the forms, receives what you type (your name, email address, topic and message) and emails it to me so I can reply. Web3Forms handles it under <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">its own privacy policy</a>.
-        </p>
-        <p>
-          The booking button opens Cal.com in a new tab, and no Cal.com code runs on this site. If you book a call, Cal.com receives the details you enter on its own site, under <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">its own privacy policy</a>.
-        </p>
-        <p>
-          The Google map on the <a href="07-contact.html">Contact page</a> stays switched off until you click to load it. Until then, your visit sends nothing to Google.
-        </p>
-        <p>
-          If you switch between the light and dark theme, your choice is saved only in your own browser, so the site remembers it next time. It is never sent anywhere.
-        </p>
-        <p>
-          This site has no analytics, no advertising trackers and no tracking cookies.
-        </p>
-        <p>
-          To ask me to delete a message you sent, or your email address, write to the email address on the <a href="07-contact.html">Contact page</a>.
-        </p>
-      </div>
-    </div>
-  </section>
+  {/* Heading band and eight-paragraph privacy notice. */}
+  <PrivacyNotice />
+
+  {/* Shared site footer with Sample Fix link and page links. */}
+  <Footer slot="footer" copy={privacyCopy.footer} />
 </BaseLayout>

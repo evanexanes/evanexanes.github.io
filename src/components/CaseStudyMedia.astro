@@ -1,0 +1,54 @@
+---
+/*
+Program name : CaseStudyMedia.astro
+Description  : Shared media renderer for real screenshots or labelled NEEDED image slots.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+// Props controlling either a real image asset or a reserved labelled slot.
+const {
+  src = null,
+  alt = '',
+  width = 1280,
+  height = 800,
+  slotLabel = '',
+  aspect = '16 / 10',
+  eager = false,
+  surface = 'bone',
+  extraClass = '',
+} = Astro.props;
+
+const slotBg = surface === 'card' ? 'bg-card' : 'bg-bone';
+const badgeBg = surface === 'card' ? 'bg-bone' : 'bg-card';
+---
+{/* Renders a real WebP capture when provided, or a reserved labelled slot when uncaptured. */}
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    fetchpriority={eager ? 'high' : undefined}
+    loading={eager ? undefined : 'lazy'}
+    decoding="async"
+    class={`w-full block object-cover object-top ${extraClass}`}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={slotLabel}
+    style={`aspect-ratio: ${aspect};`}
+    class={`w-full ${slotBg} text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center ${extraClass}`}
+  >
+    <span class={`text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] ${badgeBg}`}>
+      Image slot
+    </span>
+    <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{slotLabel}</span>
+  </div>
+)}

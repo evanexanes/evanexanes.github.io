@@ -1,0 +1,27 @@
+---
+/*
+Program name : ContactHero.astro
+Description  : Contact page hero band introducing call booking and direct written enquiry.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { contactCopy } from '../data/contactCopy.js';
+
+// Hero copy passed from 07-contact.astro or defaulted to contactCopy.
+const { copy = contactCopy.hero } = Astro.props;
+---
+{/* Compact Contact intro band introducing the call and written message routes. */}
+<section id="hero" class="bg-bone border-b border-rule py-[clamp(32px,4vw,52px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance] max-w-[20ch]">
+      {copy.h1}
+    </h1>
+    <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>
+  </div>
+</section>

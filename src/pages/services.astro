@@ -1,7 +1,7 @@
 ---
 /*
 Program name : services.astro
-Description  : Services page rendering approved variant a with Service and Offer JSON-LD.
+Description  : Services page rebuilt on Denim tokens from the approved deck and frame.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -9,66 +9,39 @@ History
 Date          Description                       Programmer name
 2026-11-28    Initial Implementation            EPPE
 2026-11-28    Align Services CTA hook labels  EPPE
+2026-12-06    Rebuild Services on Denim deck    EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ConversionSections from '../components/ConversionSections.astro';
+import Navbar from '../components/Navbar.jsx';
+import ServicesHero from '../components/ServicesHero.astro';
+import ServicesScope from '../components/ServicesScope.astro';
+import ServicesCompare from '../components/ServicesCompare.astro';
+import ServicesTimeline from '../components/ServicesTimeline.astro';
+import ServicesSafety from '../components/ServicesSafety.astro';
+import ServicesTerms from '../components/ServicesTerms.astro';
+import ServicesFaq from '../components/ServicesFaq.astro';
+import ServicesClosing from '../components/ServicesClosing.astro';
+import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
-
-const HERO_CTA = 'Book a 30-minute site call';
-
-const REPO = 'https://github.com/evanexanes/evanexanes.github.io';
-const PSI_HOME = 'https://pagespeed.web.dev/report?url=https%3A%2F%2Fevanexanes.github.io%2F';
-
-const fudHtml = 'Opens Cal.com in a new tab. No charge, no obligation, and I check your site before the call to see whether a Fix or a Rebuild fits. Prefer to write first? Use the form or email on the <a href="07-contact.html">Contact page</a>.';
-const fudShort = 'Opens Cal.com in a new tab. No charge, no obligation, and I check your site before we talk.';
-
-const faqItems = [
-  {
-    q: 'What counts towards the 10 pages on a Website Fix?',
-    aText: 'The USD 600 fixed price covers a service business website of 10 pages or fewer on WordPress, Wix or a template builder. I confirm the page count during the pre-call check before any money changes hands. Larger sites or shops with a product catalogue are scoped and quoted after the 30-minute call.',
-    aHtml: 'The USD 600 fixed price covers a service business website of 10 pages or fewer on WordPress, Wix or a template builder. I confirm the page count during the pre-call check before any money changes hands. Larger sites or shops with a product catalogue are scoped and quoted after the 30-minute call.',
-  },
-  {
-    q: 'How much of my own time does a Website Fix take?',
-    aText: 'The work is done for you. Your part is granting site access at the start, reviewing the working copy before it goes live, and joining the call and handover walkthrough. Written progress notes keep you informed without eating your evenings.',
-    aHtml: 'The work is done for you. Your part is granting site access at the start, reviewing the working copy before it goes live, and joining the call and handover walkthrough. Written progress notes keep you informed without eating your evenings.',
-  },
-  {
-    q: 'What if my website needs a Rebuild instead of a Fix?',
-    aText: 'A Rebuild is offered only when a Fix will not get your site to a fast, steady state, such as a site that keeps crashing or sits on a locked-down builder. I explain why on the 30-minute call and send a separate quote for price and timeline afterwards, with the same copy-first safety, protected URLs and full owner login retention.',
-    aHtml: 'A Rebuild is offered only when a Fix will not get your site to a fast, steady state, such as a site that keeps crashing or sits on a locked-down builder. I explain why on the 30-minute call and send a separate quote for price and timeline afterwards, with the same copy-first safety, protected URLs and full owner login retention.',
-  },
-  {
-    q: 'Can you promise top Google rankings or a set number of enquiries?',
-    aText: "No. Technical work removes the speed, mobile, search-basics and contact-path faults that hold your website back, and those technical changes are measured on handover day with Google's free tools. Google re-indexing and enquiry volume depend on your market and search algorithms outside any developer's control, and I never use link schemes or risky shortcuts.",
-    aHtml: "No. Technical work removes the speed, mobile, search-basics and contact-path faults that hold your website back, and those technical changes are measured on handover day with Google's free tools. Google re-indexing and enquiry volume depend on your market and search algorithms outside any developer's control, and I never use link schemes or risky shortcuts.",
-  },
-  {
-    q: 'What happens if something breaks after the changes go live?',
-    aText: 'Every job starts with a full pre-work backup and runs on a working copy first. If a page, form or feature that worked on the pre-work backup stops working because of the Fix within 14 days of going live, I restore it from the backup straight away and repair it within 3 working days, at no charge.',
-    aHtml: 'Every job starts with a full pre-work backup and runs on a working copy first. If a page, form or feature that worked on the pre-work backup stops working because of the Fix within 14 days of going live, I restore it from the backup straight away and repair it within 3 working days, at no charge.',
-  },
-  {
-    q: 'What if I would rather write before booking a call?',
-    aText: 'Use the form or email address on the Contact page with your website address and a sentence on what is wrong. When you are ready to talk, the 30-minute Cal.com booking windows sit at 07:00 to 09:00 and 16:00 to 19:00 Manila time.',
-    aHtml: 'Use the form or email address on <a href="07-contact.html">the Contact page</a> with your website address and a sentence on what is wrong. When you are ready to talk, the 30-minute Cal.com booking windows sit at 07:00 to 09:00 and 16:00 to 19:00 Manila time.',
-  },
-];
+import { servicesCopy } from '../data/servicesCopy.js';
 
 // Emits Service + Offer (USD 600) and visible FAQPage structured data without Review/Rating fields.
 const meta = {
-  title: 'Services | The Website Fix and Rebuild by Evan Exanes',
-  description: 'Full scope, exclusions, timeline and USD 600 fixed price for the Website Fix on sites of 10 pages or fewer, plus when a Rebuild applies.',
-  ogTitle: 'Services | The Website Fix and Rebuild by Evan Exanes',
-  ogDescription: 'Full scope, exclusions, timeline and USD 600 fixed price for the Website Fix on sites of 10 pages or fewer, plus when a Rebuild applies.',
+  title: servicesCopy.meta.title,
+  description: servicesCopy.meta.description,
+  ogTitle: servicesCopy.meta.title,
+  ogDescription: servicesCopy.meta.description,
   ogType: 'website',
   jsonLd: [
     JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: 'The Website Fix',
-      description: 'Fixed-scope technical repairs for small service business websites of 10 pages or fewer on WordPress, Wix or a template builder, delivered on a working copy in 14 days.',
+      description:
+        'Fixed-scope technical repairs for small service business websites of 10 pages or fewer on WordPress, Wix or a template builder, delivered on a working copy in 14 days.',
       url: `${SITE}/services.html`,
       provider: { '@id': `${SITE}/#person` },
       offers: {
@@ -81,127 +54,50 @@ const meta = {
     JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faqItems.map((item) => ({
+      mainEntity: servicesCopy.faq.items.map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: item.aText,
+          text: item.a,
         },
       })),
     }),
   ],
 };
 ---
-{/* Renders Services variant a in Proof-before-Pain section order with Closer as final CTA. */}
-<BaseLayout slug="services" meta={meta} showPreFooter={false} headerCtaLabel={HERO_CTA}>
-  <ConversionSections
-    ns="services"
-    proofFirst={true}
-    hero={{
-      prooftop: 'Fixed-scope technical website work for small service businesses: the Website Fix (USD 600) and, when a Fix will not get there, the Rebuild.',
-      h1Key: 'services.hero.a.h1',
-      h1: 'Fix your current website in 14 days for USD 600, with results you can check.',
-      sub: 'The Website Fix repairs speed, mobile pages, search basics and your contact path on a working copy, for sites of 10 pages or fewer, with before-and-after checks you can run yourself.',
-      ctaKey: 'services.hero.a.cta',
-      ctaLabel: 'Book a 30-minute site call',
-      fudHtml,
-      benefits: [
-        'USD 600 fixed price, split as USD 300 on written scope agreement and USD 300 at handover.',
-        'Finished in 14 days from site access, with a full pre-work backup and every login kept by you.',
-        "Technical work only, verified in PageSpeed Insights and Google's Rich Results Test on handover day.",
-        'Need more than a Fix? I tell you straight on the 30-minute call and quote a Rebuild only when a Fix will not get there.',
-      ],
-      stripHtml: `Proof you can check before you book: this site's <a href="${PSI_HOME}" target="_blank" rel="noopener noreferrer">live speed test</a>, its <a href="${REPO}" target="_blank" rel="noopener noreferrer">public code on GitHub</a>, and 33 certificates on <a href="06-about.html">the About page</a>.`,
-    }}
-    proof={{
-      h2: 'Checkable proof of how the work is done',
-      bodyHtml: "You can check how I build and document technical work before you book, without relying on sales claims. There are no Website Fix client testimonials yet; on your job, every technical result is measured on your own site, before and after, with Google's free tools. Here is what you can check yourself today:",
-      links: [
-        `<a href="${PSI_HOME}" target="_blank" rel="noopener noreferrer">Run PageSpeed Insights on this site</a>`,
-        `Look through this site's <a href="${REPO}" target="_blank" rel="noopener noreferrer">public code on GitHub</a>`,
-        'Read <a href="11-case-study-seo.html">how I made this site findable</a> (earlier measurements and what automated checks couldn\'t show)',
-        'Check 33 certificates and my BSIT studies at Asia Pacific College on <a href="06-about.html">the About page</a>',
-        'Download <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a> (PDF)',
-        'Browse WordPress builds labelled Practice project on <a href="work.html">the Work page</a>',
-      ],
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    pain={{
-      h2: 'Why small business websites stall even after someone built them',
-      body: 'An ageing WordPress, Wix or template site often looks acceptable on an office monitor while quietly costing you enquiries on a phone. Heavy pages load slowly, layouts shift or feel fragile, search engines miss key business details, and the contact route makes visitors hunt for a way to reach you. Owners hesitate to touch anything because a careless update can cause crashing, downtime during a busy week or lost search rankings, while hiring a retainer agency means paying monthly fees with no checkable technical finish line. You do not always need a brand-new website to fix those problems; often you need a specialist to repair the site you already own under a clear written scope.',
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    value={{
-      h2: 'The Website Fix: full scope, exclusions and when a Rebuild applies',
-      blocks: [
-        '<strong>Pre-work backup, working copy and baseline readings:</strong> I take a full backup of your live website, set up a separate working copy where every change is made and tested first, and log baseline readings in <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> and <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Google\'s Rich Results Test</a>.',
-        '<strong>Speed repairs on your existing site:</strong> I remove the technical bottlenecks slowing mobile and desktop load times on your current WordPress, Wix or template build without rebuilding your site from scratch.',
-        '<strong>Mobile usability and contact path repairs:</strong> I fix broken mobile layouts, cramped buttons and tap targets, and make your contact route clear, visible and tested on both phone and desktop, so visitors can get in touch easily.',
-        '<strong>Search basics and business details for Google:</strong> I fix page titles, descriptions, your sitemap and the details Google reads to show your business, checked in Google\'s Rich Results Test. Technical work only: no link schemes and no promises about rankings.',
-        '<strong>Written progress notes and handover walkthrough:</strong> you receive plain-English written updates as milestones complete, call availability in Manila 07:00 to 09:00 and 16:00 to 19:00, a review of the working copy before going live, final before-and-after readings you can re-run yourself, a handover walkthrough explaining what changed, and full ownership of every login and file.',
-      ],
-      termsBlocks: [
-        {
-          key: 'services.value.block6',
-          html: '<strong>Site size, timeline and price:</strong> the Website Fix covers sites of 10 pages or fewer on WordPress, Wix or a template builder, finished in 14 days from receiving working site access. The fixed fee is USD 600, paid as USD 300 when we agree the written scope and USD 300 at handover. No monthly retainer.',
-        },
-        {
-          key: 'services.value.block7',
-          html: '<strong>What is not included:</strong> a full redesign or platform migration; ongoing monthly retainers, routine maintenance or ad-hoc edits after handover; link schemes, paid backlinks, content-marketing retainers or promises of specific Google rankings or enquiry volumes; buying or reselling hosting, domains, paid themes or third-party licences; writing new page copy or resolving existing image-copyright claims.',
-        },
-        {
-          key: 'services.value.block8',
-          html: '<strong>The Rebuild (only when a Fix will not get there):</strong> if my pre-call check shows an in-place Fix cannot reliably make your site fast and steady, for example a site that keeps crashing under normal traffic, sits on a locked-down builder, carries fragile legacy code, runs a product catalogue or exceeds 10 pages, I recommend a Rebuild on the 30-minute call and explain why. You never pick a Rebuild blind from a menu; its price and timeline are quoted after the call, with the same separate build environment, protected URLs, owner login retention, written updates and technical-work-only rules.',
-        },
-      ],
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    compare={{
-      h2: 'Website Fix or Rebuild: how we decide on the call',
-      body: "Choosing the wrong job wastes money. If your site has 10 pages or fewer and its platform can still load quickly once it's tidied up, the Website Fix repairs the speed, mobile, search-basics and contact-path problems for USD 600 in 14 days, without paying for a new build. If your site keeps crashing under normal traffic, sits on a locked-down platform that blocks technical fixes, has fragile code that falls over whenever it's edited, or has outgrown 10 pages with a product catalogue, patching it in place is poor value, so I quote a Rebuild after the call. Compared with leaving it or signing a monthly retainer, both give you a written scope, checkable measurements on handover day, and every login and file in your name.",
-    }}
-    how={{
-      h2: 'What happens from the 30-minute call to handover',
-      steps: [
-        '<strong>Pre-call site check and 30-minute call:</strong> before we speak on Cal.com, I check your website\'s speed and search basics and bring what I found to the call. We work out whether the Website Fix fits, whether a Rebuild is needed, or whether no work is needed at all.',
-        '<strong>Written scope, access and backup:</strong> if you decide to proceed with a Fix, we agree the written scope, you share working site access and pay the initial USD 300, and I take a full pre-work backup, create the working copy and log baseline readings.',
-        '<strong>Technical execution with written updates:</strong> I carry out the speed, mobile, search-basics and enquiry-path repairs on the working copy while your live site stays untouched, sending plain-English written progress notes along the way.',
-        '<strong>Working copy review, live switch and handover:</strong> within 14 days of site access, you inspect the working copy and the before-and-after PageSpeed Insights and Rich Results Test readings you can re-run yourself. After your approval, I switch the changes live, walk you through what changed, and the remaining USD 300 is due.',
-      ],
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    team={{
-      h2: 'Delivered directly by Evan Exanes',
-      bodyHtml: `I carry out every Website Fix and Rebuild myself, from Metro Manila, with no agency hand-off and no subcontracting. My education (BSIT studies at Asia Pacific College, after the ICT track at Monlimar Development Academy) and 33 certificates with downloadable PDFs are on <a href="06-about.html">the About page</a>, with <a href="assets/Evan_Exanes_CV.pdf" download="Evan_Exanes_CV.pdf">my CV</a>. I take two Fixes a month, so each site is finished within the 14 days, with written progress notes and call windows at 07:00 to 09:00 and 16:00 to 19:00 Manila time.`,
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    guarantee={{
-      h2: 'Acceptance terms and backup protection',
-      body: "Booking the 30-minute call costs nothing and carries no obligation. For a Website Fix, the USD 600 fee is paid in equal parts: USD 300 when the written scope is agreed, and USD 300 at handover only after you inspect the working copy and see the before-and-after readings in PageSpeed Insights and Google's Rich Results Test. If any item in the written scope is not finished on the working copy by the agreed handover day, you keep everything already done and do not pay the remaining USD 300 (or get it back if it was paid early). If within 14 days of going live a page, form or feature that worked on the pre-work backup breaks because of the Fix, I restore the affected part from the backup right away and repair it within 3 working days at no charge. You keep every login, account and file throughout.",
-      ctaLabel: HERO_CTA,
-      fudShort,
-    }}
-    faq={{
-      h2: 'Practical questions on scope, timing and the Rebuild',
-      items: faqItems,
-    }}
-    closer={{
-      h2: 'Book the 30-minute call to check whether a Website Fix fits your site',
-      bullets: [
-        'Fixed USD 600 fee for sites of 10 pages or fewer, paid as USD 300 on written scope agreement and USD 300 at handover.',
-        'Delivered in 14 days from site access, on a working copy backed by a full pre-work backup.',
-        "Before-and-after measurements in PageSpeed Insights and Google's Rich Results Test you can re-run yourself.",
-        'Clear acceptance terms: owe no remaining USD 300 if an agreed scope item is missed by handover day, and any Fix-caused break within 14 days is restored and repaired within 3 working days.',
-      ],
-      proofLine: "Check this site's speed in PageSpeed Insights, read how this site was made findable, or look through its public code on GitHub.",
-      ctaLabel: HERO_CTA,
-      fudHtml,
-    }}
-  />
+{/* Renders the Services page with shared Denim header, eight sections and footer. */}
+<BaseLayout
+  slug="services"
+  meta={meta}
+>
+  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  <Navbar slot="header" current="services" client:load />
+
+  {/* Hero section with Website Fix offer headline, booking CTA and handover summary card. */}
+  <ServicesHero />
+
+  {/* Two-column scope breakdown: included deliverables with thumbnails and exclusions. */}
+  <ServicesScope />
+
+  {/* Decision comparison table distinguishing the Website Fix from a Rebuild. */}
+  <ServicesCompare />
+
+  {/* Two-lane 14-day timeline separating owner actions from developer work. */}
+  <ServicesTimeline />
+
+  {/* Five-stage copy-first safety workflow and 14-day restore guarantee note. */}
+  <ServicesSafety />
+
+  {/* Fixed USD 600 price card with two-stage split and written acceptance terms. */}
+  <ServicesTerms />
+
+  {/* Native details/summary accordion matching the FAQPage structured data. */}
+  <ServicesFaq />
+
+  {/* Deep-denim closing booking card with inverted CTA and proof links. */}
+  <ServicesClosing />
+
+  {/* Shared site footer with home-resolved Sample Fix anchor and page links. */}
+  <Footer slot="footer" copy={servicesCopy.footer} />
 </BaseLayout>

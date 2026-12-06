@@ -8,6 +8,8 @@ History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-11-28    14-page sitemap                 EPPE
+2026-12-06    15-page sitemap with sample-fix  EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -20,14 +22,15 @@ const SITE_X = 'https://example.test';
 /* The <loc> values of a sitemap, in order. */
 const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-test('the sitemap lists the fourteen pages at the given address, Home first, in order', () => {
+test('the sitemap lists the fifteen pages at the given address, Home first, in order', () => {
   const locs = locsOf(buildSitemap(SITE_X, SITEMAP_PAGES));
-  assert.equal(locs.length, 14);
+  assert.equal(locs.length, 15);
   assert.equal(locs[0], 'https://example.test/');
   assert.equal(locs[1], 'https://example.test/services.html');
   assert.ok(locs.includes('https://example.test/02-case-study-corporate.html'));
   assert.ok(locs.includes('https://example.test/07-contact.html'));
   assert.ok(locs.includes('https://example.test/services.html'));
+  assert.ok(locs.includes('https://example.test/sample-fix.html'));
   assert.ok(locs.includes('https://example.test/work.html'));
   assert.ok(locs.includes('https://example.test/privacy.html'));
 });

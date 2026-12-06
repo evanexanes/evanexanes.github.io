@@ -9,6 +9,9 @@ Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
 2026-12-05    Add table heads and search view   EPPE
 2026-12-05    Add short Close menu label        EPPE
+2026-12-06    Link footer Sample Fix to page  EPPE
+2026-12-06    Swap in Sample Fix strings        EPPE
+2026-12-07    Label Now row as post clean-up    EPPE
 */
 
 /* Structured section copy drawn verbatim from the approved Home copy deck. */
@@ -65,7 +68,7 @@ export const homeCopy = {
   },
   proof: {
     h2: 'Before and after, measured the same day',
-    body: 'Same practice site, same tests, 4 December 2026.',
+    body: 'Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.',
     columns: ['Reading', 'Before', 'After'],
     stats: [
       {
@@ -91,16 +94,16 @@ export const homeCopy = {
     caption: 'Pictures taken before the content clean-up, so the made-up figures and placeholder logo still show.',
   },
   sampleFix: {
-    h2: 'Test the practice site yourself',
-    body: 'Its GitHub page lists the speed readings before and after, and links to a frozen copy of the old site that you can test yourself. Those are Lighthouse readings from a laptop, so they differ from the PageSpeed figures above.',
-    link: 'See the readings on GitHub',
-    href: 'https://github.com/evanexanes/corporate-website#readme',
+    h2: 'Read a whole Fix before you book',
+    body: 'The Sample Fix page sets out the readings, what changed for speed, phones and search, and what I would fix next.',
+    link: 'Read the Sample Fix',
+    href: 'sample-fix.html',
     readings: {
       caption: 'Lighthouse, mobile settings, 4 December 2026',
       columns: ['Performance', 'Largest contentful paint'],
       rows: [
         { slug: 'before', label: 'Before', note: '(frozen copy)', performance: '71', paint: '5.3 s' },
-        { slug: 'now', label: 'Now', performance: '86', paint: '2.7 s' },
+        { slug: 'now', label: 'Now', note: '(after the later clean-up)', performance: '86', paint: '2.7 s' },
       ],
     },
   },
@@ -144,31 +147,18 @@ export const homeCopy = {
       'Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.',
     ],
     proof: "Check my work first: the Sample Fix, 33 certificates and this site's public code.",
+    alt: {
+      before: 'Prefer to write first? Use the form or email on the ',
+      linkLabel: 'Contact page',
+      href: '07-contact.html',
+      after: '.',
+    },
     linksLabel: 'Also on',
     links: [
       { slug: 'github', label: 'GitHub', href: 'https://github.com/evanexanes' },
       { slug: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/evan-prens-exanes-409434378/' },
       { slug: 'email', label: 'Email', href: 'mailto:exanesevan@gmail.com' },
     ],
-  },
-  form: {
-    h3: 'Prefer to write first?',
-    intro: "Send your website address and what's going wrong. I reply within one working day.",
-    nameLabel: 'Name',
-    namePlaceholder: 'Your name',
-    emailLabel: 'Email address',
-    emailHint: 'So I can reply.',
-    emailPlaceholder: 'you@email.com',
-    messageLabel: 'Message',
-    messageHint: "Your website address and a sentence on what's wrong is enough.",
-    errName: 'Please enter your name.',
-    errEmail: 'Please enter an email address I can reply to.',
-    errMessage: 'Please write a short message.',
-    button: 'Send message',
-    sending: 'Sending...',
-    success: 'Thanks, your message has been sent. I reply within one working day.',
-    error: 'Sorry, that did not send. Please email me directly at exanesevan@gmail.com.',
-    note: 'Web3Forms delivers the message straight to my inbox. The Privacy page says what it receives.',
   },
   repos: {
     button: 'Show my latest repositories',
@@ -184,7 +174,7 @@ export const homeCopy = {
     skip: 'Skip to main content',
     links: [
       { slug: 'services', label: 'Services', href: 'services.html' },
-      { slug: 'sample-fix', label: 'Sample Fix', href: '#sample-fix' },
+      { slug: 'sample-fix', label: 'Sample Fix', href: 'sample-fix.html' },
       { slug: 'work', label: 'Work', href: 'work.html' },
       { slug: 'about', label: 'About', href: '06-about.html' },
       { slug: 'contact', label: 'Contact', href: '07-contact.html' },

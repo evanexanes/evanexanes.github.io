@@ -1,0 +1,60 @@
+---
+/*
+Program name : ServicesTimeline.astro
+Description  : Six-step two-lane 14-day timeline separating owner and developer actions.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Use themed panel surface          EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { servicesCopy } from '../data/servicesCopy.js';
+
+// Timeline copy passed from services.astro or defaulted to servicesCopy.
+const { copy = servicesCopy.how } = Astro.props;
+---
+{/* Two-lane 14-day process timeline showing Your part and My part at each stage. */}
+<section id="timeline" class="bg-card border-b border-rule py-[clamp(48px,6vw,80px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.625rem,2.8vw,2.125rem)] [text-wrap:balance]">
+      {copy.h2}
+    </h2>
+    <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>
+
+    <div
+      aria-hidden="true"
+      class="mt-7 grid grid-cols-[180px_1fr_1fr] gap-4 px-4 pb-[10px] font-display text-[0.95rem] text-slate max-[760px]:hidden"
+    >
+      <span>{copy.laneLabels.stage}</span>
+      <span>{copy.laneLabels.you}</span>
+      <span>{copy.laneLabels.me}</span>
+    </div>
+
+    <ol class="list-none p-0 m-0 max-[760px]:mt-7 grid gap-3">
+      {copy.steps.map((step) => (
+        <li class="grid grid-cols-[180px_1fr_1fr] max-[760px]:grid-cols-1 gap-4 max-[760px]:gap-[10px] bg-panel border border-rule rounded-xl p-4">
+          <div class="min-w-0 flex items-center gap-[10px] text-heading font-display">
+            <span aria-hidden="true" class="w-[10px] h-[10px] rounded-full bg-brand-solid shrink-0" />
+            <strong>{step.when}</strong>
+          </div>
+          <div class="min-w-0">
+            <span class="hidden max-[760px]:block text-[0.8125rem] font-semibold text-slate mb-1">
+              {copy.laneLabels.you}
+            </span>
+            <p class="text-[0.95rem] text-ink">{step.you}</p>
+          </div>
+          <div class="min-w-0">
+            <span class="hidden max-[760px]:block text-[0.8125rem] font-semibold text-slate mb-1">
+              {copy.laneLabels.me}
+            </span>
+            <p class="text-[0.95rem] text-ink">{step.me}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

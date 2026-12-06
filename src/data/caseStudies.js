@@ -1,0 +1,1006 @@
+/*
+Program name : caseStudies.js
+Description  : Approved verbatim copy and structure for all eight rebuilt case study pages.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Relabel page 05 next link         EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { homeCopy } from './homeCopy.js';
+
+/* Shared quiet closing strip copy drawn verbatim from the approved case study decks. */
+const SHARED_CLOSER_BASE = {
+  h2: 'Want a technical check on your own site?',
+  bodyPrefix: 'Read the Website Fix scope on ',
+  bodyServicesLabel: 'Services',
+  bodyServicesHref: 'services.html',
+  bodySuffix: ', or book a free 30-minute call.',
+};
+
+/* Shared CTA copy across all case studies. */
+export const caseStudyCta = {
+  button: 'Book a 30-minute call',
+  fud: 'Free 30-minute call with a pre-call check of your site.',
+};
+
+/* Shared footer copy matching the approved Denim footer with Sample Fix link. */
+export const caseStudyFooter = homeCopy.footer;
+
+/* Ordered array of all eight case studies keyed by slug, matching the approved copy decks. */
+export const caseStudies = [
+  {
+    slug: '02-case-study-corporate',
+    ns: 'cs02',
+    variant: 'standard',
+    meta: {
+      title: 'Case Study: Four-Page Company Site in Elementor | Evan Exanes',
+      description:
+        'Four-page WordPress and Elementor practice company site on OceanWP, later used as the site for the measured Sample Website Fix.',
+      breadcrumb: 'Case Study: Four-Page Company Site in Elementor',
+    },
+    hero: {
+      prooftop: 'Practice project: sample company content, not a client',
+      h1: 'A four-page company site, built in Elementor',
+      sub: "Home, About, Services and Contact for a made-up company, built from Elementor's standard widgets on the OceanWP theme. Later used for the measured Sample Website Fix.",
+      links: [
+        {
+          slug: 'live-site',
+          label: 'View live site',
+          href: 'https://evanexanes.github.io/corporate-website/',
+          external: true,
+          primary: true,
+        },
+        {
+          slug: 'github',
+          label: 'View on GitHub',
+          href: 'https://github.com/evanexanes/corporate-website',
+          external: true,
+          primary: false,
+        },
+        {
+          slug: 'sample-fix',
+          label: 'Read the Sample Fix',
+          href: 'sample-fix.html',
+          external: false,
+          primary: false,
+        },
+      ],
+      visual: {
+        kind: 'pair',
+        desktopSlot:
+          '[NEEDED: corporate-home-desktop.webp (1280 x 800), cleaned desktop view of the four-page corporate practice site]',
+        phoneSlot:
+          '[NEEDED: corporate-home-phone.webp (780 x 1688), cleaned phone view of the four-page corporate practice site]',
+        caption: 'Cleaned desktop and phone captures of the four-page corporate practice site',
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        { slug: 'role', label: 'Role', value: 'Solo build' },
+        { slug: 'size', label: 'Build size', value: '4 pages' },
+        { slug: 'stack', label: 'Stack', value: 'WordPress, Elementor, OceanWP, Contact Form 7' },
+        {
+          slug: 'status',
+          label: 'Status',
+          value: 'Practice project (sample content; static copy on GitHub Pages)',
+        },
+      ],
+    },
+    value: {
+      h2: 'What I built',
+      body: 'A small company website covering the four core pages most local service businesses start with. The point was practising clean page structure in Elementor, not representing a real firm.',
+      shots: [
+        {
+          slug: 'about',
+          slotLabel:
+            '[NEEDED: corporate-about-desktop.webp (1280 x 800), cleaned desktop view of the corporate About page]',
+          aspect: '1280 / 800',
+          caption: "About page using two native accordions inside OceanWP's shared header and footer.",
+        },
+        {
+          slug: 'services',
+          slotLabel:
+            '[NEEDED: corporate-services-desktop.webp (1280 x 800), cleaned desktop view of the corporate Services page]',
+          aspect: '1280 / 800',
+          caption: 'Services page arranged as headed service blocks using standard Elementor widgets.',
+        },
+        {
+          slug: 'contact',
+          slotLabel:
+            '[NEEDED: corporate-contact-desktop.webp (1280 x 800), cleaned desktop view of the corporate Contact page]',
+          aspect: '1280 / 800',
+          caption:
+            'Contact page pairing an icon list of business details with a Contact Form 7 form (routed through Web3Forms on the static copy).',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and live-copy limits',
+      body: 'The live version is a static copy because GitHub Pages cannot run PHP, so Contact Form 7 routes through Web3Forms instead. In December 2026 I ran the measured Sample Website Fix on this static copy (before a separate content clean-up removed its made-up counters, team and testimonial).',
+      metrics: [
+        { slug: 'pagespeed', label: 'Mobile PageSpeed (Fix-only)', value: '78 before to 85 after' },
+        { slug: 'lcp', label: 'Lighthouse mobile LCP (Fix-only)', value: '5.3 s before to 3.1 s after' },
+        {
+          slug: 'enquiry',
+          label: 'First phone screen enquiry',
+          value: 'None to visible Free Consultation button',
+        },
+      ],
+      link: {
+        label: 'See full before-and-after evidence on Sample Fix',
+        href: 'sample-fix.html',
+      },
+      visual: {
+        kind: 'slot',
+        slotLabel:
+          '[NEEDED: samplefix-after-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile capture after the Fix-only pass]',
+        aspect: '1280 / 1000',
+        caption:
+          'Google PageSpeed Insights mobile capture after the Fix-only pass (4 December 2026, score 85)',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: "Every page here was built one by one with no saved Elementor templates, so adding a fifth page meant starting from a blank canvas. My later WooCommerce store build uses Elementor's theme builder with one reusable template per page type, and this company site would have been easier to maintain built the same way.",
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: Travel blog in WordPress', href: '03-case-study-blog.html' },
+    },
+  },
+  {
+    slug: '03-case-study-blog',
+    ns: 'cs03',
+    variant: 'standard',
+    meta: {
+      title: 'Case Study: Travel Blog in WordPress | Evan Exanes',
+      description:
+        'WordPress travel blog on Blocksy with 33 posts, six categories and a custom Destinations taxonomy built with Custom Post Type UI.',
+      breadcrumb: 'Case Study: Travel Blog in WordPress',
+    },
+    hero: {
+      prooftop: 'Practice project: placeholder article text, not a client',
+      h1: 'A travel blog you can browse by trip type or by place',
+      sub: 'Thirty-three posts sorted two ways at once on the Blocksy theme: six categories for the kind of post, and a custom Destinations taxonomy for 17 places.',
+      links: [
+        {
+          slug: 'live-site',
+          label: 'View live site',
+          href: 'https://evanexanes.github.io/blog-website/',
+          external: true,
+          primary: true,
+        },
+        {
+          slug: 'github',
+          label: 'View on GitHub',
+          href: 'https://github.com/evanexanes/blog-website',
+          external: true,
+          primary: false,
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+        aspect: '16 / 10',
+        caption: 'Cleaned desktop and phone captures of the travel blog home page',
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        { slug: 'role', label: 'Role', value: 'Solo build' },
+        { slug: 'size', label: 'Build size', value: '33 posts, 6 categories, 17 destinations' },
+        {
+          slug: 'stack',
+          label: 'Stack',
+          value: 'WordPress, Blocksy, Custom Post Type UI, Contact Form 7',
+        },
+        {
+          slug: 'status',
+          label: 'Status',
+          value: 'Practice project (static copy; content clean-up queued in Phase 4)',
+        },
+      ],
+    },
+    value: {
+      h2: 'What I built',
+      body: 'A multi-archive blog built to test separating content type from location in WordPress, alongside About, Advertise and newsletter sign-up pages.',
+      shots: [
+        {
+          slug: 'categories',
+          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+          aspect: '16 / 10',
+          caption:
+            'Six categories for trip type: Itineraries (14), Activities (8), Airbnb (5), Hotels (4), Stays (1) and Food (1).',
+        },
+        {
+          slug: 'destinations',
+          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+          aspect: '16 / 10',
+          caption:
+            'Custom Destinations taxonomy in Custom Post Type UI holding 17 places (such as Penang, Chicago, Bali and Dubai) plus activity tags.',
+        },
+        {
+          slug: 'forms',
+          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+          aspect: '16 / 10',
+          caption:
+            'Newsletter sign-up and Advertise contact form (routed via Web3Forms on the static copy; search and comments note they require PHP).',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and live-copy limits',
+      body: 'Not measured for speed or search performance yet. Posts, category archives and destination archives work on the static GitHub Pages copy, while search, comments and a real mailing list need WordPress running behind them. A Phase 4 content clean-up will clear its remaining placeholder text before fresh captures and README numbers are taken.',
+      metrics: [
+        { slug: 'speed', label: 'Speed and search readings', value: 'Not measured' },
+        {
+          slug: 'archives',
+          label: 'Working archives on static copy',
+          value: '33 posts, 6 categories, 17 destinations',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+        aspect: '16 / 10',
+        caption: '',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'I configured Destinations as a hierarchy and never nested it: all 17 places sit flat at the top level, so Chicago is not under Illinois and cities sit beside countries. Tags drifted too ("Paragliding" and "Paraglding", "Jet-Ski" and "Jetski"), and Stays holds 1 post while Hotels and Airbnb hold 9 between them, showing Stays belonged as their parent category.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: OneStopShop WooCommerce store', href: '04-case-study-ecommerce.html' },
+    },
+  },
+  {
+    slug: '04-case-study-ecommerce',
+    ns: 'cs04',
+    variant: 'standard',
+    meta: {
+      title: 'Case Study: OneStopShop WooCommerce Store | Evan Exanes',
+      description:
+        'Practice WooCommerce store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates.',
+      breadcrumb: 'Case Study: OneStopShop WooCommerce Store',
+    },
+    hero: {
+      prooftop: 'Practice project: sample catalogue data only, nothing is for sale',
+      h1: 'A WooCommerce store with a template for every page type',
+      sub: 'OneStopShop is a practice store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates across shop, product, cart and account pages.',
+      links: [
+        {
+          slug: 'live-site',
+          label: 'View live site',
+          href: 'https://evanexanes.github.io/ecommerce-website/',
+          external: true,
+          primary: true,
+        },
+        {
+          slug: 'github',
+          label: 'View on GitHub',
+          href: 'https://github.com/evanexanes/ecommerce-website',
+          external: true,
+          primary: false,
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+        aspect: '16 / 10',
+        caption: 'Cleaned desktop and phone captures of the practice store front',
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        { slug: 'role', label: 'Role', value: 'Solo build' },
+        {
+          slug: 'size',
+          label: 'Build size',
+          value: '30 products, 44 variations, 14 Elementor templates',
+        },
+        {
+          slug: 'stack',
+          label: 'Stack',
+          value: 'WordPress, WooCommerce, Hello Elementor, Themify Product Filter',
+        },
+        {
+          slug: 'status',
+          label: 'Status',
+          value: 'Practice project (sample data; clean-up queued in Phase 4)',
+        },
+      ],
+    },
+    value: {
+      h2: 'What I built',
+      body: 'A template-driven WooCommerce catalogue designed so WooCommerce holds every product attribute while Elementor theme-builder templates render every page layout consistently.',
+      shots: [
+        {
+          slug: 'catalogue',
+          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+          aspect: '16 / 10',
+          caption:
+            '30 products with size and colour variations (44 total), grouped across 14 categories, 8 sample brands and 3 collections (men, women, office).',
+        },
+        {
+          slug: 'templates',
+          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+          aspect: '16 / 10',
+          caption:
+            '14 Elementor theme-builder templates covering 2 single-product layouts, 4 archive templates, 2 product-card designs and a header with mega menu and mini cart.',
+        },
+        {
+          slug: 'flows',
+          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+          aspect: '16 / 10',
+          caption:
+            'Surrounding purchase templates: empty cart, account dashboard, thank-you page, search popup, customer-support popup form, product filter and PayPal checkout plugin.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and live-copy limits',
+      body: 'Not measured for speed or conversion. The live GitHub Pages export lets you browse every shop, category and product page, and sends the support popup through Web3Forms. Cart, checkout, account pages, live filtering and search require PHP and WordPress, so the static copy states that plainly when clicked.',
+      metrics: [
+        { slug: 'speed', label: 'Speed and search readings', value: 'Not measured' },
+        {
+          slug: 'coverage',
+          label: 'Theme-builder coverage',
+          value: '14 reusable templates across shop flows',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+        aspect: '16 / 10',
+        caption: '',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'All 14 categories sit flat at the top level, mixing three levels of detail in one row: Aquatic, Citrus, Woody and Spicy belong under Fragrance; Desktop, Mobile and Laptops under Electronics; Shirts, Bottoms and Shoes under Clothing. Next time I would design the category hierarchy first and import products afterwards.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: One-page personal site', href: '05-case-study-personal.html' },
+    },
+  },
+  {
+    slug: '05-case-study-personal',
+    ns: 'cs05',
+    variant: 'standard',
+    meta: {
+      title: 'Case Study: One-Page Personal Site in Elementor | Evan Exanes',
+      description:
+        'Earlier one-page personal website from June 2025 built in Elementor on OceanWP with a Popup Maker Hire Me enquiry form.',
+      breadcrumb: 'Case Study: One-Page Personal Site in Elementor',
+    },
+    hero: {
+      prooftop: 'Practice project: earlier personal site from June 2025, cleaned December 2026',
+      h1: 'A one-page personal site with a Hire Me popup',
+      sub: 'One scrolling page built in my first year of BSIT to learn Elementor on OceanWP: introduction, six skills, three services and a Hire Me enquiry popup.',
+      links: [
+        {
+          slug: 'live-site',
+          label: 'View live site',
+          href: 'https://evanexanes.github.io/personal-website/',
+          external: true,
+          primary: true,
+        },
+        {
+          slug: 'github',
+          label: 'View on GitHub',
+          href: 'https://github.com/evanexanes/personal-website',
+          external: true,
+          primary: false,
+        },
+      ],
+      visual: {
+        kind: 'pair',
+        desktopSlot:
+          '[NEEDED: personal-home-desktop.webp (1280 x 800), cleaned desktop view of the one-page personal site]',
+        phoneSlot:
+          '[NEEDED: personal-home-phone.webp (780 x 1688), cleaned phone view of the one-page personal site]',
+        caption: 'Cleaned desktop and phone captures of the one-page personal site',
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        { slug: 'role', label: 'Role', value: 'Solo build (84 saved revisions, 3 to 20 June 2025)' },
+        {
+          slug: 'size',
+          label: 'Build size',
+          value: '1 scrolling page, 4 anchor sections, 1 popup form',
+        },
+        {
+          slug: 'stack',
+          label: 'Stack',
+          value: 'WordPress, Elementor, OceanWP, Popup Maker, Contact Form 7',
+        },
+        {
+          slug: 'status',
+          label: 'Status',
+          value: 'Practice project (sample content cleared December 2026)',
+        },
+      ],
+    },
+    value: {
+      h2: 'What I built',
+      body: 'Built section by section across 84 revisions in June 2025 so visitors could read my background and open a Hire Me form without leaving the page.',
+      shots: [
+        {
+          slug: 'about',
+          slotLabel:
+            '[NEEDED: personal-about-desktop.webp (1280 x 800), cleaned desktop view of the personal site About and skills section]',
+          aspect: '1280 / 800',
+          caption:
+            'Anchor-linked sections listing six skills (WordPress, web design, Canva, video editing, MS Office and troubleshooting) as a plain list after replacing unmeasured percentage bars.',
+        },
+        {
+          slug: 'popup',
+          slotLabel:
+            '[NEEDED: personal-popup-phone.webp (780 x 1688), cleaned phone view of the Hire Me popup form]',
+          aspect: '16 / 10',
+          caption:
+            'Popup Maker modal triggered by every Hire Me button, holding a four-field form (name, email, business and service) wired to Web3Forms on the static export.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and live-copy limits',
+      body: 'Not measured for speed in this rebuild (the measured Sample Fix ran on the corporate practice site instead). On the static GitHub Pages copy, the page, anchor menu and Hire Me popup work cleanly via Web3Forms, while WordPress site search notes that it requires PHP.',
+      metrics: [
+        { slug: 'benchmark', label: 'Speed benchmark', value: 'Not measured in this rebuild' },
+        {
+          slug: 'cleanup',
+          label: 'December 2026 clean-up',
+          value:
+            'Removed footer lorem ipsum, Apple Facebook box, dead social icons and unmeasured skill bars',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel:
+          '[NEEDED: personal-popup-phone.webp (780 x 1688), cleaned Hire Me popup form on a phone viewport]',
+        aspect: '780 / 1688',
+        caption: 'Cleaned Hire Me popup form rendered on a phone viewport',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before calling any site finished.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: Published client blog articles', href: '08-case-study-tecadvance-blog.html' },
+    },
+  },
+  {
+    slug: '08-case-study-tecadvance-blog',
+    ns: 'cs08',
+    variant: 'client-bilingual',
+    meta: {
+      title: 'Case Study: 28 Bilingual B2B Blog Articles | Evan Exanes',
+      // Employer name stays out of head metadata and JSON-LD per privacy and scope rules.
+      description:
+        '28 English B2B articles written and 28 matching German pages built in WordPress and Polylang for a Swiss B2B company between 12 March and 5 May 2026.',
+      breadcrumb: 'Case Study: 28 Bilingual B2B Blog Articles',
+    },
+    hero: {
+      prooftop: "Published client work for Tecadvance GmbH, shared with the company's agreement",
+      h1: '28 B2B articles for a Swiss company blog, in English and German',
+      sub: 'For Tecadvance GmbH in Hallau, Switzerland, I wrote 28 English articles (2,000 to 2,500 words each), built the 28 matching German pages from approved drafts, linked every post across the site and scheduled all 56 pages in pairs.',
+      links: [
+        {
+          slug: 'en-articles',
+          label: 'Read English articles',
+          href: 'https://tecadvance.ch/en/growth-insights/',
+          external: true,
+          primary: true,
+        },
+        {
+          slug: 'de-articles',
+          label: 'Read German articles',
+          href: 'https://tecadvance.ch/wachstums-insights/',
+          external: true,
+          primary: false,
+        },
+      ],
+      visual: {
+        kind: 'drawn-workflow',
+        workflow: {
+          ariaLabel: 'Bilingual WordPress publishing workflow',
+          heading: 'Bilingual publishing workflow (WordPress + Polylang)',
+          steps: [
+            {
+              slug: 'brief',
+              title: '1. One B2B topic brief',
+              detail: 'Title, focus keyword, meta description, slug and cluster keywords',
+            },
+            {
+              slug: 'pair',
+              title: '2. English + German pair',
+              detail:
+                '28 English articles written by Evan; 28 German pages built from approved German drafts',
+            },
+            {
+              slug: 'schedule',
+              title: '3. Joint scheduled publish',
+              detail: 'Connected via Polylang language switcher, 12 March to 5 May 2026',
+            },
+          ],
+          facts: [
+            { slug: 'topics', strong: '28', rest: 'topics' },
+            { slug: 'pages', strong: '56', rest: 'public pages' },
+            { slug: 'links', strong: '10+', rest: 'internal links/post' },
+          ],
+        },
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        {
+          slug: 'role',
+          label: 'Role',
+          value: 'Writer (English) and WordPress publisher (English and German)',
+        },
+        {
+          slug: 'volume',
+          label: 'Languages and volume',
+          value: '28 topics, 56 public pages (28 English, 28 German)',
+        },
+        {
+          slug: 'schedule',
+          label: 'Schedule',
+          value: 'One topic every two days, 12 March to 5 May 2026',
+        },
+        { slug: 'stack', label: 'Stack', value: 'WordPress, Elementor, Polylang' },
+      ],
+    },
+    value: {
+      h2: 'What I produced across both languages',
+      body: 'I took on 28 topics for the Growth Insights blog (14 briefed directly and 14 handed over by my team lead). Articles belong to Tecadvance and are linked publicly rather than copied here.',
+      shots: [
+        {
+          slug: 'client-approval',
+          slotLabel: '[NEEDED: client approval]',
+          aspect: '16 / 10',
+          caption:
+            'Live blog screenshots wait on written client approval; every published page is publicly linked above.',
+        },
+      ],
+      items: [
+        {
+          slug: 'english-writing',
+          title: 'English writing (28 articles)',
+          body: 'researched, outlined and wrote each 2,000 to 2,500 word article to its brief (title, focus keyword, meta title, meta description, slug and cluster keywords).',
+        },
+        {
+          slug: 'german-builds',
+          title: 'German page builds (28 pages)',
+          body: 'built and formatted every German page from approved German drafts (I do not write German) and paired each to its English counterpart in Polylang.',
+        },
+        {
+          slug: 'linking',
+          title: 'Internal and external linking',
+          body: 'verified on the live English pages at 10 or more internal links each (median 12) pointing to service pages and related posts, plus 3 to 22 external citations (median 10).',
+        },
+        {
+          slug: 'publishing',
+          title: 'Paired publishing',
+          body: 'matched English and German publish dates and times on a two-day cadence from 12 March to 5 May 2026.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'What you can verify, and what I cannot show',
+      body: 'All 56 pages are live and publicly checkable on Growth Insights (English) and Wachstums-Insights (German), accounting for 28 of the 60 posts per language on the blog. I do not have traffic or ranking figures for these pages, so I make no claim about traffic or rankings.',
+      metrics: [
+        {
+          slug: 'deliverables',
+          label: 'Public deliverables',
+          value: '28 topics, 56 paired EN and DE pages',
+        },
+        {
+          slug: 'internal-links',
+          label: 'Verified internal links (EN)',
+          value: 'At least 10 per article (median 12)',
+        },
+        {
+          slug: 'traffic',
+          label: 'Traffic and rankings',
+          value: 'Not measured (no figures available)',
+        },
+      ],
+      visual: {
+        kind: 'drawn-results',
+        panel: {
+          ariaLabel: 'Published bilingual output summary',
+          heading: 'Public output on Growth Insights (EN & DE)',
+          rows: [
+            { slug: 'topics', label: 'Topics produced', value: '28 of 60 per language' },
+            { slug: 'pages', label: 'Live public pages', value: '56 linked pages (28 EN + 28 DE)' },
+            {
+              slug: 'internal',
+              label: 'Internal links (EN)',
+              value: 'At least 10 per article (median 12)',
+            },
+            {
+              slug: 'external',
+              label: 'External sources (EN)',
+              value: '3 to 22 per article (median 10)',
+            },
+            {
+              slug: 'traffic',
+              label: 'Traffic / rankings',
+              value: 'Not measured (no figures available)',
+            },
+          ],
+        },
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'I would set up a Search Console URL filter for all 56 addresses before publishing day one so outcomes can be tracked cleanly later. Because external citations ranged from 3 to 22 per article, I would also agree a clear minimum in the brief so lighter articles stay consistent with the rest.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: MotoPulse (Python)', href: '09-case-study-motopulse.html' },
+    },
+  },
+  {
+    slug: '09-case-study-motopulse',
+    ns: 'cs09',
+    variant: 'school-team',
+    meta: {
+      title: 'Case Study: MotoPulse Python Maintenance Tracker | Evan Exanes',
+      description:
+        'Terminal motorcycle maintenance tracker built in Python with heapq priority queues, dictionary lookup, undo stack and JSON storage in a two-person team.',
+      breadcrumb: 'Case Study: MotoPulse Python Maintenance Tracker',
+    },
+    hero: {
+      prooftop: 'School project (two-person team, data structures course, Asia Pacific College)',
+      h1: 'A maintenance reminder that tells you which job to do first',
+      sub: 'MotoPulse is a Python terminal app for motorcycle owners that stores service records and ranks the most overdue job at the top using a priority queue. Runs on a computer, with full source on GitHub.',
+      links: [
+        {
+          slug: 'github',
+          label: 'View code on GitHub',
+          href: 'https://github.com/evanexanes/motopulse',
+          external: true,
+          primary: true,
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+        aspect: '16 / 10',
+        caption:
+          'Terminal window showing MotoPulse priority queue alerts (desktop program only, no phone version)',
+      },
+    },
+    proof: {
+      h2: 'Team and project facts',
+      facts: [
+        {
+          slug: 'team-role',
+          label: 'Team and role',
+          value: 'Co-developer in a two-person team (shared design, data structures and terminal UI)',
+        },
+        {
+          slug: 'timeline',
+          label: 'Course and timeline',
+          value: 'Data structures course, started April 2026',
+        },
+        {
+          slug: 'stack',
+          label: 'Stack',
+          value: 'Python, heapq priority queue, dictionary, undo stack, JSON',
+        },
+        {
+          slug: 'runtime',
+          label: 'Runtime',
+          value: 'Desktop terminal application (no browser deployment)',
+        },
+      ],
+    },
+    value: {
+      h2: 'What we built',
+      body: 'Every data structure in the course had to earn its place in the app. Storing maintenance records is straightforward; deciding which overdue service job matters most first is the core problem.',
+      shots: [
+        {
+          slug: 'alerts',
+          slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+          aspect: '16 / 10',
+          caption:
+            "Ranked alert list scoring open jobs by kilometres overdue plus 10 x days overdue, served directly from Python's heapq priority queue.",
+        },
+        {
+          slug: 'garage',
+          slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+          aspect: '16 / 10',
+          caption:
+            'Multi-motorcycle garage with dictionary plate lookup, 9 standard jobs with remembered custom intervals, cost history, undo stack and single-file JSON save accepting 11 date formats.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and scope drift',
+      body: 'Not measured with live riders because this is a class project. The working terminal app runs end to end, every course data structure plays a clear role (dictionary for lookup, heap for priority, list for history, stack for undo), and the finished code improved on our original paper by weighting overdue days 10x and adding 9 preset jobs.',
+      metrics: [
+        { slug: 'users', label: 'Live user figures', value: 'Not measured (class project)' },
+        {
+          slug: 'structures',
+          label: 'Data structures shipped',
+          value: 'Heap priority queue, dict lookup, list history, undo stack',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+        aspect: '16 / 10',
+        caption: '',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'Passwords are stored as unsalted SHA-256 hashes, which is not safe for real users and needs a slow salted hash instead. The alert view also rebuilds the heap every time it opens, and free-text date entry invites typos where a date picker would prevent them. Those three come first if I rebuild this for the web.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: NCTN Bank (Java)', href: '10-case-study-nctn-bank.html' },
+    },
+  },
+  {
+    slug: '10-case-study-nctn-bank',
+    ns: 'cs10',
+    variant: 'school-team',
+    meta: {
+      title: 'Case Study: NCTN Bank Java Desktop App | Evan Exanes',
+      description:
+        'Java Swing desktop banking application built in a two-person team with three-strikes password lockout, transfers, transaction history and an admin menu.',
+      breadcrumb: 'Case Study: NCTN Bank Java Desktop App',
+    },
+    hero: {
+      prooftop: 'School project (two-person team, intermediate programming course, Asia Pacific College)',
+      h1: 'A small bank that locks an account after three wrong passwords',
+      sub: 'NCTN Bank is a Java Swing desktop app built with dialog menus: open accounts, deposit, withdraw, transfer funds and let an admin unlock locked-out accounts. Runs on desktop, with code on GitHub.',
+      links: [
+        {
+          slug: 'github',
+          label: 'View code on GitHub',
+          href: 'https://github.com/evanexanes/nctn-bank-java',
+          external: true,
+          primary: true,
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+        aspect: '16 / 10',
+        caption: 'Java Swing JOptionPane dialog windows (desktop program only, no phone version)',
+      },
+    },
+    proof: {
+      h2: 'Team and project facts',
+      facts: [
+        {
+          slug: 'team-role',
+          label: 'Team and role',
+          value: 'Co-developer in a two-person team (shared Java class design and dialog flows)',
+        },
+        {
+          slug: 'timeline',
+          label: 'Course and timeline',
+          value: 'Intermediate programming course, started January 2026',
+        },
+        { slug: 'stack', label: 'Stack', value: 'Java, Swing (JOptionPane), ArrayList' },
+        { slug: 'runtime', label: 'Runtime', value: 'Desktop Java application (no browser deployment)' },
+      ],
+    },
+    value: {
+      h2: 'What we built',
+      body: 'Instead of a bare console calculator with no login, we designed two separated Java classes behind Swing JOptionPane dialogs with authentication rules at the centre.',
+      shots: [
+        {
+          slug: 'classes',
+          slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+          aspect: '16 / 10',
+          caption:
+            'BankAccount (private balance, password, history) and Bank (ArrayList starting at account 1001) handling deposits, zero-floor withdrawals and inter-account transfers.',
+        },
+        {
+          slug: 'lockout',
+          slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+          aspect: '16 / 10',
+          caption:
+            'Three-strikes account lockout paired with a password-protected admin menu to unlock accounts, reset passwords or inspect all accounts.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'Results and scope delivered',
+      body: 'Not measured with live users because this is a class project. Every dialog path runs cleanly end to end, and the finished code delivered nine capabilities compared with the five originally proposed in our idea paper (adding transaction history, transfers, three-strikes lockout and the admin menu).',
+      metrics: [
+        { slug: 'users', label: 'Live user figures', value: 'Not measured (class project)' },
+        {
+          slug: 'features',
+          label: 'Features shipped vs proposal',
+          value: '9 delivered (up from 5 planned)',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+        aspect: '16 / 10',
+        caption: '',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'Accounts live strictly in memory, so closing the app wipes all data; real use requires file or database storage. Passwords are stored in plain text (the hardcoded admin password was replaced with an obvious demo value before publishing) and should be hashed. The hand-written digit check rejects decimals like 50.50, and a full Swing window with tables would beat chained dialog boxes.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: SEO on this site', href: '11-case-study-seo.html' },
+    },
+  },
+  {
+    slug: '11-case-study-seo',
+    ns: 'cs11',
+    variant: 'numbers-first',
+    meta: {
+      title: 'Case Study: Technical SEO on This Portfolio Site | Evan Exanes',
+      description:
+        'Technical SEO pass on evanexanes.github.io (canonical tags, sitemap, JSON-LD, noindex practice isolation) measured 5 October 2026, plus what Lighthouse 100 could not show.',
+      breadcrumb: 'Case Study: Technical SEO on This Portfolio Site',
+    },
+    hero: {
+      prooftop:
+        'Measured on the previous version of this site, 5 October 2026 (Phase 7 rebuild readings added after launch)',
+      h1: 'What I did to make this site findable, and what Lighthouse 100 could not show',
+      sub: 'The first build of this portfolio had zero canonical tags, zero Open Graph tags, no sitemap and no robots file, yet still scored 100 in Lighthouse SEO. Below is what I added, what I measured, and why tag counts mattered more than the score.',
+      links: [
+        {
+          slug: 'inspect-home',
+          label: 'Inspect Home live',
+          href: 'index.html',
+          external: false,
+          primary: true,
+        },
+        {
+          slug: 'github',
+          label: 'View code on GitHub',
+          href: 'https://github.com/evanexanes/evanexanes.github.io',
+          external: true,
+          primary: false,
+        },
+      ],
+      benefits: [
+        { slug: 'canonical', label: 'Canonical tags', value: '0 of 7 -> 8 of 8 pages' },
+        { slug: 'og', label: 'Open Graph tags', value: '0 of 7 -> 8 of 8 pages' },
+        {
+          slug: 'jsonld',
+          label: 'JSON-LD blocks',
+          value: '2 -> 4 blocks (Person, WebSite, ProfilePage)',
+        },
+        { slug: 'noindex', label: 'Practice demo isolation', value: '159 demo pages marked noindex' },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+        aspect: '16 / 10',
+        caption:
+          'Live before-and-after PageSpeed capture comparing previous version with the full rebuild (filled in Phase 7)',
+      },
+    },
+    proof: {
+      h2: 'At a glance',
+      facts: [
+        {
+          slug: 'role',
+          label: 'Role',
+          value: 'Solo: planning, implementation, build gates and measurement',
+        },
+        {
+          slug: 'dates',
+          label: 'Baseline dates',
+          value: 'Added 28 September 2026, measured 5 October 2026',
+        },
+        {
+          slug: 'stack',
+          label: 'Stack',
+          value: 'JSON-LD, Open Graph, XML sitemap, robots.txt, Lighthouse 12',
+        },
+        {
+          slug: 'rebuild',
+          label: 'Rebuild update',
+          value: 'Live Phase 7 comparison figures will replace the slot after full launch',
+        },
+      ],
+    },
+    value: {
+      h2: 'What I changed and gated in code',
+      body: 'Instead of trusting a green Lighthouse badge, I added explicit search metadata across every page and wrote automated build checks that stop deployment if any piece breaks.',
+      shots: [
+        {
+          slug: 'tags-sitemap',
+          slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+          aspect: '16 / 10',
+          caption:
+            'Canonical and Open Graph tags on every page, paired with a sitemap and robots.txt validated against existing files before publishing.',
+        },
+        {
+          slug: 'jsonld-noindex',
+          slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+          aspect: '16 / 10',
+          caption:
+            'Expanded JSON-LD from 2 to 4 blocks (Person with @id, WebSite on Home, ProfilePage on About) and placed noindex tags across 159 practice-site pages so demos cannot compete with the portfolio.',
+        },
+      ],
+    },
+    compare: {
+      h2: 'What the measurements showed (and missed)',
+      body: "On 5 October 2026 (Lighthouse 12, median of 3 runs), every live page scored 99 or 100 across all four categories, with Home LCP at 1.8 s and 115 KB transferred. Mobile performance held at 98 vs 99 (not improved, because tags add bytes). Underlining inline links raised one page's accessibility from 96 to 100. Because Lighthouse SEO read 100 both before and after, counting tags and build gates proved the work; there is no real-user field data yet, so no traffic or ranking claim is made.",
+      metrics: [
+        {
+          slug: 'baseline',
+          label: 'Live Lighthouse 12 baseline (5 Oct)',
+          value: '99 to 100 across all 4 categories; Home LCP 1.8 s (115 KB)',
+        },
+        {
+          slug: 'speed-compare',
+          label: 'Speed comparison (old vs tagged)',
+          value: 'Held: 99 before, 98 after (tags add bytes)',
+        },
+        {
+          slug: 'field',
+          label: 'Field traffic and rankings',
+          value: 'Not measured (site too new for field data)',
+        },
+      ],
+      visual: {
+        kind: 'slot',
+        slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+        aspect: '16 / 10',
+        caption: '',
+      },
+    },
+    how: {
+      h2: 'What I would do differently',
+      body: 'Canonical tags, sitemap and structured data belong in the very first build rather than a second pass. I would also run Lighthouse on Chrome and a real phone instead of relying on emulated Edge, and run three-run medians on every page rather than single spot checks.',
+    },
+    closer: {
+      ...SHARED_CLOSER_BASE,
+      prev: { label: 'Back to Work', href: 'work.html' },
+      next: { label: 'Next: Company site in Elementor', href: '02-case-study-corporate.html' },
+    },
+  },
+];
+
+/* Returns the case study entry matching a page slug, or throws if missing. */
+export function getCaseStudy(slug) {
+  const found = caseStudies.find((item) => item.slug === slug);
+  if (!found) {
+    throw new Error(`Unknown case study slug "${slug}"`);
+  }
+  return found;
+}

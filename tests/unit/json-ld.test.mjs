@@ -10,6 +10,8 @@ Date          Description                       Programmer name
 2026-11-26    Test FAQPage without questions    EPPE
 2026-11-28    14 pages in makeDist            EPPE
 2026-11-28    Services Service and Offer      EPPE
+2026-12-06    15 pages in makeDist            EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -41,7 +43,7 @@ const runGate = (...args) => {
   return { code: r.status, out: `${r.stdout}${r.stderr}` };
 };
 
-/* Writes a throwaway dist folder holding the eleven sitemap pages, each valid, then the
+/* Writes a throwaway dist folder holding the fifteen sitemap pages, each valid, then the
    extra files (path: content, where null leaves that page out). Returns its path. */
 const makeDist = (extra = {}) => {
   const dir = mkdtempSync(join(tmpdir(), 'json-ld-'));
@@ -186,12 +188,12 @@ test('strings at any depth are checked; the repo link and other hosts are not si
 test('the command passes a good build and fails a bad page anywhere under dist, or a missing one', () => {
   const good = runGate('--dist', makeDist());
   assert.equal(good.code, 0, good.out);
-  assert.match(good.out, /^json-ld: 14 pages, 0 problems$/m);
+  assert.match(good.out, /^json-ld: 15 pages, 0 problems$/m);
 
   const bad = runGate('--dist', makeDist({ 'notes/extra.html': html([{ '@type': 'Review' }]) }));
   assert.equal(bad.code, 1, bad.out);
   assert.match(bad.out, /^FAIL notes\/extra: .*Review/m);
-  assert.match(bad.out, /^json-ld: 15 pages, 1 problems?$/m);
+  assert.match(bad.out, /^json-ld: 16 pages, 1 problems?$/m);
 
   const missing = runGate('--dist', makeDist({ '07-contact.html': null }));
   assert.equal(missing.code, 1, missing.out);

@@ -1,0 +1,61 @@
+about.page.mode: direct
+about.page.role: about
+about.page.traffic: mixed
+about.page.awareness: warm
+about.page.register: Conservative B2B (DACH)
+about.page.language: en-GB
+about.meta.title: About Evan Exanes | Web Developer and SEO Specialist
+about.meta.description: Meet Evan Exanes, a web developer and SEO specialist in Metro Manila fixing WordPress, Wix and template sites on a working copy first.
+about.cta.button: Book a 30-minute call
+about.cta.fud: No charge for the call and no obligation. Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
+about.header.logo: Evan Exanes
+about.header.nav: Services; Sample Fix; Work; About
+about.header.cta: Book a 30-minute call
+about.header.menu: Menu
+about.header.menuclose: Close menu
+about.header.themedark: Switch to dark theme
+about.header.themelight: Switch to light theme
+about.hero.h1: I'm Evan Exanes, a web developer and SEO specialist
+about.hero.body: I fix slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe, working from Metro Manila. Evenings, I work in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix. You deal with me directly from first call to handover, with written progress notes and every login kept in your name.
+about.hero.strip: Check the Website Fix scope on Services, read the Sample Fix, or browse my work.
+about.hero.visual: Existing portrait (assets/evan-exanes-portrait-720.webp) with 1px hairline border and no mat, standing in until photo-relaxed from Photo Shot List arrives in Phase 5
+about.how.h2: How I work: backup first, measure, write it down
+about.how.lead: Three habits keep your live site safe and let you check the result yourself.
+about.how.step1: Backup and working copy first | Before touching anything live, I take a full backup and build every change on a separate working copy. You approve it before launch, and every login stays yours.
+about.how.step2: Measure before and after | I log PageSpeed Insights and Rich Results readings before starting and again at handover, so you can re-run the checks yourself. Technical work only, with no link schemes.
+about.how.step3: Write it down and stay reachable | You receive plain-English written progress notes as milestones finish, paired with open call windows in your morning or evening.
+about.how.visual: [NEEDED: Phase 5 working photo] | Close-up desk photo of hands on keyboard or writing notes (Shot List #3)
+about.glance.h2: At a glance
+about.glance.row1: Location | Metro Manila, Philippines | Working with small service businesses in the US, UK, Australia and Europe.
+about.glance.row2: Call hours | 07:00 to 09:00 and 16:00 to 19:00 Manila time | Overlaps US evenings, Australian mornings, and UK and European mornings.
+about.glance.row3: Current role | Web developer and SEO specialist | Evenings in junior web and digital support for a Swiss company.
+about.glance.row4: Education and records | BSIT at Asia Pacific College (2029) | 33 certificates and this site's public code on GitHub.
+about.glance.visual: drawn:about-at-a-glance (four fact rows with small inline SVG icons)
+about.tools.h2: Tools I use
+about.tools.group1: Build daily | WordPress; Elementor; ACF; JetEngine; HTML; CSS; Wix
+about.tools.group2: Search | On-page SEO; Technical SEO; JSON-LD schema; Redirects; Google Search Console; Google Analytics 4; PageSpeed Insights
+about.tools.group3: This site | Astro; React; Tailwind CSS; Git
+about.tools.group4: Still learning | Python; Java; SQL
+about.tools.visual: drawn:tool-chips (grouped stack chip lists matching Home)
+about.edu.h2: Education and 33 certificates
+about.edu.lead: Formal computing study alongside 33 certificates you can verify before booking.
+about.edu.school1: Asia Pacific College | Bachelor of Science in Information Technology (BSIT), graduating 2029. | assets/logo-apc.webp
+about.edu.school2: Monlimar Development Academy | Senior High School, Information and Communications Technology (ICT) track. | assets/logo-mda.webp
+about.edu.certssummary: 33 certificates with downloadable PDFs
+about.edu.certsbody: [NEEDED: 33 certificate titles, issuers, dates and PDF paths copied from the live repository at Phase 5 build]
+about.edu.visual: Asia Pacific College (assets/logo-apc.webp) and Monlimar Development Academy (assets/logo-mda.webp) logos plus folded certificate list
+about.code.h2: Where I started
+about.code.body: Before building client sites, I learned data structures through MotoPulse, a two-person first-year project at Asia Pacific College. In MotoPulse_UX.py (lines 164 to 179), get_tasks_by_priority orders overdue motorcycle maintenance with Python's heapq priority queue.
+about.code.link: Read the MotoPulse case study
+about.code.caption: MotoPulse_UX.py, lines 164 to 179 (get_tasks_by_priority)
+about.code.visual: [NEEDED: MotoPulse_UX.py lines 164 to 179 copied from the source file at Phase 5 build]
+about.closer.h2: Want to see what is holding your website back?
+about.closer.body: Book a 30-minute call, and I'll check your website's speed and search basics beforehand, so we look at real findings together. If the fixed-price Website Fix fits, we agree a written scope; if not, I tell you plainly.
+about.closer.fud: No charge for the call and no obligation. Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
+about.closer.cta: Book a 30-minute call
+about.closer.alt: Prefer to write first? Use the form or email on the Contact page.
+about.closer.visual: Shared deep-denim closing card (--grad-brand) from [C] Shared Copy — 2026-12-05.md
+about.footer.brand: Evan Exanes
+about.footer.role: Web developer and SEO specialist, Metro Manila
+about.footer.pages: Services; Sample Fix; Work; About; Contact
+about.footer.links: Email; LinkedIn; GitHub; Privacy

@@ -1,0 +1,43 @@
+cs05.page.mode: direct
+cs05.page.role: service
+cs05.page.traffic: mixed
+cs05.page.awareness: warm
+cs05.page.register: Conservative B2B (DACH)
+cs05.page.language: en-GB
+cs05.meta.title: Case Study: One-Page Personal Site in Elementor | Evan Exanes
+cs05.meta.description: Earlier one-page personal website from June 2025 built in Elementor on OceanWP with a Popup Maker Hire Me enquiry form.
+cs05.cta.button: Book a 30-minute call
+cs05.cta.fud: Free 30-minute call with a pre-call check of your site.
+cs05.header.logo: Evan Exanes
+cs05.header.nav: Services; Sample Fix; Work; About
+cs05.header.cta: Book a 30-minute call
+cs05.hero.prooftop: Practice project: earlier personal site from June 2025, cleaned December 2026
+cs05.hero.h1: A one-page personal site with a Hire Me popup
+cs05.hero.sub: One scrolling page built in my first year of BSIT to learn Elementor on OceanWP: introduction, six skills, three services and a Hire Me enquiry popup.
+cs05.hero.strip: View live site | https://evanexanes.github.io/personal-website/ ; View on GitHub | https://github.com/evanexanes/personal-website
+cs05.hero.visual: assets/shots/personal-home-desktop.webp | assets/shots/personal-home-phone.webp | Cleaned desktop and phone captures of the one-page personal site
+cs05.proof.h2: At a glance
+cs05.proof.fact1: Role | Solo build (84 saved revisions, 3 to 20 June 2025)
+cs05.proof.fact2: Build size | 1 scrolling page, 4 anchor sections, 1 popup form
+cs05.proof.fact3: Stack | WordPress, Elementor, OceanWP, Popup Maker, Contact Form 7
+cs05.proof.fact4: Status | Practice project (sample content cleared December 2026)
+cs05.proof.visual: none: structured four-item facts row (Spec section 8)
+cs05.value.h2: What I built
+cs05.value.body: Built section by section across 84 revisions in June 2025 so visitors could read my background and open a Hire Me form without leaving the page.
+cs05.value.shot1: assets/shots/personal-about-desktop.webp | Anchor-linked sections listing six skills (WordPress, web design, Canva, video editing, MS Office and troubleshooting) as a plain list after replacing unmeasured percentage bars.
+cs05.value.shot2: assets/shots/personal-popup-phone.webp | Popup Maker modal triggered by every Hire Me button, holding a four-field form (name, email, business and service) wired to Web3Forms on the static export.
+cs05.value.visual: Cleaned screenshots (personal-about-desktop.webp and personal-popup-phone.webp) each with a one-line caption
+cs05.compare.h2: Results and live-copy limits
+cs05.compare.body: Not measured for speed in this rebuild (the measured Sample Fix ran on the corporate practice site instead). On the static GitHub Pages copy, the page, anchor menu and Hire Me popup work cleanly via Web3Forms, while WordPress site search notes that it requires PHP.
+cs05.compare.metric1: Speed benchmark | Not measured in this rebuild
+cs05.compare.metric2: December 2026 clean-up | Removed footer lorem ipsum, Apple Facebook box, dead social icons and unmeasured skill bars
+cs05.compare.visual: assets/shots/personal-popup-phone.webp | Cleaned Hire Me popup form rendered on a phone viewport
+cs05.how.h2: What I would do differently
+cs05.how.body: I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before calling any site finished.
+cs05.how.visual: none: short retrospective reflection (Spec section 8)
+cs05.closer.h2: Want a technical check on your own site?
+cs05.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
+cs05.closer.cta: Book a 30-minute call
+cs05.closer.prev: Back to Work | work.html
+cs05.closer.next: Next: Published client blog articles | 08-case-study-tecadvance-blog.html
+cs05.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)

@@ -1,0 +1,32 @@
+---
+/*
+Program name : CaseStudyGlance.astro
+Description  : Four-cell at-a-glance facts row for a case study.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+// Section heading and four project fact pairs passed from CaseStudyPage.
+const { proof } = Astro.props;
+---
+{/* Raised four-column project facts band. */}
+<section id="at-a-glance" class="bg-card border-b border-rule py-[clamp(40px,5vw,68px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
+      {proof.h2}
+    </h2>
+    <dl class="mt-5 mb-0 grid grid-cols-4 max-[860px]:grid-cols-2 max-[480px]:grid-cols-1 gap-4">
+      {proof.facts.map((fact) => (
+        <div class="min-w-0 bg-bone text-ink border border-rule rounded-xl p-4">
+          <dt class="text-[0.8125rem] font-semibold text-denim">{fact.label}</dt>
+          <dd class="mt-1 mx-0 mb-0 text-[0.95rem] text-heading font-medium">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

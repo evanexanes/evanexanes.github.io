@@ -1,0 +1,27 @@
+---
+/*
+Program name : CaseStudyReflection.astro
+Description  : Retrospective reflection section ("What I would do differently").
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+// Reflection heading and paragraph passed from CaseStudyPage.
+const { how } = Astro.props;
+---
+{/* Raised retrospective note card on bone canvas. */}
+<section id="differently" class="bg-bone border-b border-rule py-[clamp(40px,5vw,68px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
+      {how.h2}
+    </h2>
+    <div class="mt-4 max-w-[66ch] bg-card text-ink border border-rule rounded-xl p-6">
+      <p class="m-0 text-ink">{how.body}</p>
+    </div>
+  </div>
+</section>

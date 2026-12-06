@@ -1,22 +1,25 @@
 ---
 /*
 Program name : [page].astro
-Description  : Dynamic route for the ten ported pages.
+Description  : Dynamic route for the eight rebuilt case studies.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
 History
 Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
+2026-12-06    Render rebuilt case studies       EPPE
+2026-12-06    Drop retired ported page route    EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
-import { PORTED_PAGES } from '../site/pages.mjs';
-import PortedPage from '../components/PortedPage.astro';
+import { caseStudies } from '../data/caseStudies.js';
+import CaseStudyPage from '../components/CaseStudyPage.astro';
 
-// Returns static route parameters for every ported page slug.
+// Returns static route parameters for every rebuilt case study slug.
 export function getStaticPaths() {
-  return PORTED_PAGES.map((page) => ({ params: { page } }));
+  return caseStudies.map(({ slug }) => ({ params: { page: slug } }));
 }
 ---
-{/* Renders the ported page matching the route slug. */}
-<PortedPage slug={Astro.params.page} />
+{/* Renders CaseStudyPage for the eight case studies. */}
+<CaseStudyPage slug={Astro.params.page} />

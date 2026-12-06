@@ -9,6 +9,9 @@ Date          Description                       Programmer name
 2026-12-04    Initial Implementation            EPPE
 2026-12-05    Allow the quoted page titles    EPPE
 2026-12-05    Check Home media image data     EPPE
+2026-12-06    Expect Sample Fix in navLinks   EPPE
+2026-12-06    Check Home closing link           EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -28,10 +31,21 @@ const strings = (value) => (typeof value === 'string' ? [value]
 
 test('homeCopy has one object for every section', () => {
   for (const key of ['meta', 'nav', 'hero', 'problems', 'proof', 'sampleFix', 'steps', 'whoFor',
-    'projects', 'about', 'closing', 'form', 'repos', 'footer']) {
+    'projects', 'about', 'closing', 'repos', 'footer']) {
     assert.equal(typeof homeCopy[key], 'object', key);
     assert.ok(strings(homeCopy[key]).length, key);
   }
+});
+
+// Home has no form: its closing line points at the Contact page.
+test('the closing offers the Contact page instead of a form', () => {
+  assert.equal(homeCopy.form, undefined);
+  assert.equal(homeCopy.closing.alt.href, '07-contact.html');
+  assert.equal(
+    `${homeCopy.closing.alt.before}${homeCopy.closing.alt.linkLabel}${homeCopy.closing.alt.after}`,
+    'Prefer to write first? Use the form or email on the Contact page.',
+  );
+  assert.equal(homeCopy.sampleFix.href, 'sample-fix.html');
 });
 
 test('the booking link is the 30-minute Cal.com event', () => {
@@ -46,9 +60,10 @@ test('slugs are present and unique within each array', () => {
   }
 });
 
-test('the header links are the three pages, in order', () => {
+test('the header links are the four pages, in order', () => {
   assert.deepEqual(navLinks.map((l) => [l.slug, l.label, l.href]), [
     ['services', 'Services', 'services.html'],
+    ['sample-fix', 'Sample Fix', 'sample-fix.html'],
     ['work', 'Work', 'work.html'],
     ['about', 'About', '06-about.html'],
   ]);

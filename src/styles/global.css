@@ -1,6 +1,6 @@
 /*
 Program name : global.css
-Description  : Entry stylesheet loading Tailwind CSS, Direction 2 tokens and ported styles.
+Description  : Entry stylesheet loading Tailwind CSS, Denim tokens and the page component styles.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
@@ -11,13 +11,14 @@ Date          Description                       Programmer name
 2026-11-28    Import conversion Ledger CSS    EPPE
 2026-11-28    Unlayer .container over TW4     EPPE
 2026-12-05    Pin Tailwind source globs         EPPE
+2026-12-06    Stop loading ported.css           EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 /* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
 @import "tailwindcss" source(none);
 @source "../**/*.{astro,jsx,js}";
 @import "./tokens.css";
-@import "./ported.css";
 @import "./conversion.css";
 
 @layer base {

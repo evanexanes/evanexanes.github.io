@@ -9,6 +9,10 @@ Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    One-row header, Menu stays put    EPPE
 2026-12-05    Fix skip link and 320 logo hit    EPPE
+2026-12-06    Support active nav item prop      EPPE
+2026-12-06    Support optional header CTA     EPPE
+2026-12-06    Focus first link on menu open   EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -22,9 +26,12 @@ export default function Navbar({
   links = navLinks,
   copy = homeCopy.nav,
   skipLabel = homeCopy.footer.skip,
+  current = null,
+  showCta = true,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
+  const navRef = useRef(null);
   const navId = useId();
 
   /* Closes the mobile menu on Escape and returns focus to the menu button. */
@@ -32,6 +39,9 @@ export default function Navbar({
     if (!menuOpen) {
       return;
     }
+
+    /* The nav sits before the button in the page order, so move focus into it on open. */
+    navRef.current?.querySelector('a')?.focus();
 
     /* Handles keydown events while the mobile menu is expanded. */
     function handleKeyDown(event) {
@@ -90,6 +100,7 @@ export default function Navbar({
         {/* Primary navigation list and theme toggle, always mounted in the DOM. */}
         <nav
           id={navId}
+          ref={navRef}
           aria-label={copy.menu}
           className={
             menuOpen
@@ -98,17 +109,25 @@ export default function Navbar({
           }
         >
           <ul className="flex flex-col md:flex-row items-start md:items-center w-full md:w-auto list-none gap-1">
-            {links.map((link) => (
-              <li key={link.slug} className="w-full md:w-auto">
-                <a
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className="inline-flex items-center w-full md:w-auto min-h-[44px] px-3 py-2 rounded-xl text-ink hover:bg-card hover:text-heading text-[15px] font-medium no-underline hover:no-underline whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {links.map((link) => {
+              const isCurrent = link.slug === current;
+              return (
+                <li key={link.slug} className="w-full md:w-auto">
+                  <a
+                    href={link.href}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={handleLinkClick}
+                    className={`inline-flex items-center w-full md:w-auto min-h-[44px] px-3 py-2 rounded-xl hover:bg-card hover:text-heading text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 ${
+                      isCurrent
+                        ? 'text-denim font-semibold underline underline-offset-[6px]'
+                        : 'text-ink font-medium no-underline hover:no-underline'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <ThemeToggle copy={copy} />
         </nav>
@@ -133,7 +152,7 @@ export default function Navbar({
               copy.menu
             )}
           </button>
-          <BookButton placement="header" />
+          {showCta && <BookButton placement="header" />}
         </div>
       </div>
     </header>

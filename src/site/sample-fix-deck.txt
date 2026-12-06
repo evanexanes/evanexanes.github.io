@@ -1,0 +1,92 @@
+samplefix.page.mode: direct
+samplefix.page.role: service
+samplefix.page.traffic: mixed
+samplefix.page.awareness: warm
+samplefix.page.register: Conservative B2B (DACH)
+samplefix.page.language: en-GB
+samplefix.meta.title: Sample Website Fix: Before and After Readings | Evan Exanes
+samplefix.meta.description: One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.
+samplefix.cta.button: Book a 30-minute call
+samplefix.cta.fud: USD 600 fixed for up to 10 pages, 14 days from access. I check your site before our free call.
+samplefix.header.logo: Evan Exanes
+samplefix.header.nav: Services; Sample Fix; Work; About
+samplefix.header.cta: Book a 30-minute call
+samplefix.hero.prooftop: Measured proof on a practice company site, 4 December 2026
+samplefix.hero.h1: One Website Fix, measured before and after
+samplefix.hero.sub: This is a real Website Fix run on my own practice company site (for a made-up company, not a client). I froze the original pages first, ran the same backup, working-copy, speed, mobile and search-basics scope a buyer gets, and logged what improved alongside what did not.
+samplefix.hero.benefit1: Site tested: four-page practice company site (7 exported pages at the time of the Fix), fixed on the exported static pages
+samplefix.hero.benefit2: How it was measured: Lighthouse 13.6.0 (median of 3 runs), Google PageSpeed Insights (1 run each), and Playwright across 320 to 1440 px
+samplefix.hero.benefit3: Frozen before copy: personal details removed before freezing at /before/, and every page stays noindex because this is a demo
+samplefix.hero.benefit4: Separate clean-up note: the live site has had a content clean-up since; every After reading and screenshot here is from the Fix-only state (commit a5bade3)
+samplefix.hero.strip: Inspect the frozen Before copy, compare the PageSpeed Insights reports, or jump straight to the readings below.
+samplefix.hero.visual: Real desktop screenshot of the practice site before the fix (assets/shots/samplefix-before-desktop.webp) paired with a structured audit fact card
+samplefix.proof.h2: Three headline changes at a glance
+samplefix.proof.body: Every figure below comes from the Fix-only build on 4 December 2026 (commit a5bade3) compared against the frozen Before copy. Nothing from the later content clean-up is counted here.
+samplefix.proof.stat1: Mobile PageSpeed score | 78 before -> 85 after | Single run on Google PageSpeed Insights (Lighthouse median rose from 71 to 81)
+samplefix.proof.stat2: Mobile largest paint | 5.3 s before -> 3.1 s after | Lighthouse 13.6.0 median of 3 runs (PageSpeed single run moved from 5.3 s to 4.0 s)
+samplefix.proof.stat3: First-screen enquiry path | None -> Free Consultation | Broken # link at the bottom of the page replaced with a first-screen button to Contact
+samplefix.proof.visual: Three real, dated before-and-after reading cards beside the mobile PageSpeed baseline thumbnail (assets/shots/samplefix-before-pagespeed-mobile.webp)
+samplefix.value.h2: Speed: what got faster and what stayed slow
+samplefix.value.body: The practice site carried a 247 KB hero photo meant for desktop monitors, an unused 154 KB icon font for four icons, five multi-script font stylesheets and scripts from unused WordPress widgets. Cutting those dropped mobile page weight from 1,067 KB to 691 KB.
+samplefix.value.block1: Hero image sized for phones: replaced the 247 KB, 2,560 px CSS background with a 55 KB, 1,024 px version fetched early on phones.
+samplefix.value.block2: Icon font replaced: swapped a 154 KB icon font and its stylesheet for four small inline SVG icons.
+samplefix.value.block3: Font CSS trimmed: replaced five multi-script font stylesheets with one small Latin-only stylesheet keeping the same font families.
+samplefix.value.block4: Unused files removed: stripped widget styles, lightbox, slider, select and Flickr scripts, old jQuery helper and emoji loader; moved jQuery out of the page head.
+samplefix.value.block5: What did not improve: Lighthouse mobile blocking time rose from 333 ms to 472 ms (PageSpeed read 0 ms both times; the cause was not investigated), Accessibility stayed at 94, and mobile largest paint on PageSpeed is still 4.0 s, which is slow.
+samplefix.value.phone1: Lighthouse performance (median of 3) | 71 | 81
+samplefix.value.phone2: Lighthouse largest paint (LCP) | 5.3 s | 3.1 s
+samplefix.value.phone3: Lighthouse blocking time (TBT) | 333 ms | 472 ms
+samplefix.value.phone4: Lighthouse page weight | 1,067 KB | 691 KB
+samplefix.value.phone5: PageSpeed Insights performance (1 run) | 78 | 85
+samplefix.value.phone6: PageSpeed Insights largest paint (LCP) | 5.3 s | 4.0 s
+samplefix.value.phone7: PageSpeed Insights blocking time (TBT) | 0 ms | 0 ms
+samplefix.value.phone8: Accessibility (Lighthouse and PageSpeed) | 94 | 94
+samplefix.value.desk1: Lighthouse performance (median of 3) | 99 | 99
+samplefix.value.desk2: Lighthouse largest paint (LCP) | 1.0 s | 0.9 s
+samplefix.value.desk3: Lighthouse page weight | 1,067 KB | 884 KB
+samplefix.value.desk4: PageSpeed Insights performance (1 run) | 98 | 99
+samplefix.value.desk5: PageSpeed Insights largest paint (LCP) | 1.1 s | 0.9 s
+samplefix.value.visual: Side-by-side real Google PageSpeed Insights mobile screenshots before and after the Fix (assets/shots/samplefix-before-pagespeed-mobile.webp and assets/shots/samplefix-after-pagespeed-mobile.webp)
+samplefix.compare.h2: Phone layout and contact path
+samplefix.compare.body: Before the Fix, a visitor on a 390 x 844 phone screen saw no way to enquire. The only Free Consultation button sat 5,246 px down a 5,411 px page and linked to #, going nowhere. The header email was plain text, and the menu button measured 12 x 18 px.
+samplefix.compare.row1: Enquiry button on first 390 x 844 screen | None | Free Consultation button visible above the fold
+samplefix.compare.row2: Where Free Consultation links | # (nowhere) | Contact page with four labelled fields sending through Web3Forms
+samplefix.compare.row3: Email in the header | Plain text | Tappable email link
+samplefix.compare.row4: Mobile menu button size | 12 x 18 px | 44 x 44 px tap target
+samplefix.compare.row5: Horizontal scroll (320 to 1440 px) | None | None
+samplefix.compare.row6: Browser console errors across 7 pages | Not recorded | 0 errors
+samplefix.compare.note: Honest check: the rebuilt Contact form routes through Web3Forms with four labelled fields, and a live delivery test message has not been logged yet.
+samplefix.compare.visual: Side-by-side real 390 x 844 phone screenshots before and after the Fix (assets/shots/samplefix-before-phone.webp and assets/shots/samplefix-after-phone.webp)
+samplefix.how.h2: Search basics: titles, descriptions, sitemap and structured data
+samplefix.how.body: Every page originally carried a generic title ending in Corporate Website, zero meta descriptions, no XML sitemap and no Organization structured data. The Fix added unique titles and meta descriptions across all 7 exported pages, an Organization JSON-LD block on the home page and sitemap.xml. Every page keeps noindex because this is a practice demo.
+samplefix.how.fact1: Pages with a meta description | 0 of 7 | 7 of 7
+samplefix.how.fact2: Organization structured data on Home | None | Present (valid JSON-LD)
+samplefix.how.fact3: XML sitemap listing all pages | None | sitemap.xml (7 pages)
+samplefix.how.fact4: Indexing tag | noindex (demo) | noindex (demo)
+samplefix.how.fact5: Google Rich Results Test | Not measured (URL not available to Google) | Not measured (Google tool returned an error on both tries)
+samplefix.how.title1: Home | Corporate Website | Web design and SEO | Website Services
+samplefix.how.title2: About | About - Corporate Website | About us | Website Services
+samplefix.how.title3: Services | Services - Corporate Website | Services | Website Services
+samplefix.how.title4: Contact | Contact - Corporate Website | Contact | Website Services
+samplefix.how.title5: First post | Hello world! - Corporate Website | Hello world | Website Services
+samplefix.how.title6: Category | Uncategorized - Corporate Website | Uncategorised posts | Website Services
+samplefix.how.title7: Author | corporate - Corporate Website | Posts by corporate | Website Services
+samplefix.how.visual: Structured before-and-after table of search-basics checks and all 7 page titles (drawn:titles-table)
+samplefix.guarantee.h2: Outside requests, next priorities and what a Fix does not cover
+samplefix.guarantee.outside: Outside requests on the measured home page were 0 before and 0 after, so this Fix claims no third-party speed gain here (a single Gravatar commenter image on the Hello world post was removed).
+samplefix.guarantee.body: A 14-day Website Fix removes the highest-impact technical faults without rebuilding your site. Below is what I would tackle next on this site, alongside what sits outside the fixed USD 600 scope.
+samplefix.guarantee.next1: 1 | Theme stylesheet and web fonts | Mobile largest paint is still 4.0 s on PageSpeed Insights.
+samplefix.guarantee.next2: 2 | Scripts behind blocking time | Investigate whether the Lighthouse 333 ms to 472 ms rise repeats.
+samplefix.guarantee.next3: 3 | Text contrast and heading order | Two remaining accessibility findings holding the score at 94.
+samplefix.guarantee.next4: 4 | Logo image file size | Stored larger than the space where it is displayed.
+samplefix.guarantee.next5: 5 | Placeholder text and invented figures | Handled separately in the post-Fix content clean-up, not counted in these numbers.
+samplefix.guarantee.excluded: Not covered by this Fix: a new visual design; new pages; written copy or content editing; ongoing monthly care; and browser cache headers set by GitHub Pages.
+samplefix.guarantee.visual: Drawn priority table of the five next technical items beside the explicit Fix exclusions list (drawn:priority-next-list)
+samplefix.closer.h2: Want the same measured Fix on your own site?
+samplefix.closer.body: Book a free 30-minute call, and I'll check your site's speed, mobile layout and search basics beforehand so we look at real findings together. If the USD 600 Website Fix fits, we agree a written scope; if a Rebuild makes more sense, I tell you plainly.
+samplefix.closer.bullet1: Fixed USD 600 fee (USD 300 at scope sign-off, USD 300 at handover) for up to 10 pages, finished in 14 days.
+samplefix.closer.bullet2: Full backup first and every repair tested on a working copy you approve before anything goes live.
+samplefix.closer.bullet3: Honest before-and-after readings you can re-run yourself, with every login kept in your name.
+samplefix.closer.proof: Read the full Website Fix scope on Services, see the original build on Corporate case study, or write first on the Contact page.
+samplefix.closer.cta: Book a 30-minute call
+samplefix.closer.visual: Deep-denim closing card (--grad-brand) with inverted white booking button and quiet links to Services, Case Study 02 and Contact

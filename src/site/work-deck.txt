@@ -1,0 +1,53 @@
+work.page.mode: direct
+work.page.role: service
+work.page.traffic: mixed
+work.page.awareness: warm
+work.page.register: Conservative B2B (DACH)
+work.page.language: en-GB
+work.meta.title: Work and Case Studies | Evan Exanes
+work.meta.description: One measured Sample Website Fix, published bilingual client blog work, four labelled WordPress practice builds, this site's search setup and two school projects.
+work.cta.button: Book a 30-minute call
+work.cta.fud: Free 30-minute call with a pre-call check of your site.
+work.header.logo: Evan Exanes
+work.header.nav: Services; Sample Fix; Work; About
+work.header.cta: Book a 30-minute call
+work.hero.prooftop: One measured Fix, published client work, four practice sites, two school builds.
+work.hero.h1: Work and case studies
+work.hero.sub: Real screenshots, measured readings and honest scope across every project.
+work.hero.strip: Jump to: Sample Fix; Client work; Websites; This site; School.
+work.hero.visual: none: the visual gallery below is the visual (Spec section 8)
+work.proof.h2: Featured: the Sample Website Fix
+work.proof.tag: Measured before and after, 4 December 2026
+work.proof.title: Four-page practice company site fixed in place
+work.proof.body: Mobile PageSpeed rose from 78 to 85, Lighthouse largest paint dropped from 5.3 s to 3.1 s, and Free Consultation now sits on the first phone screen.
+work.proof.link: Read the full Sample Fix report
+work.proof.visual: Real desktop capture after the Fix (assets/shots/samplefix-after-desktop.webp) paired with before-and-after phone thumbnails (assets/shots/samplefix-before-phone.webp and assets/shots/samplefix-after-phone.webp)
+work.value.h2: Client work
+work.value.tag: Published client work
+work.value.title: Tecadvance blog articles
+work.value.body: 28 B2B topics published as 56 linked English and German pages (12 March to 5 May 2026). I wrote the 28 English articles and built the 28 German pages from approved drafts.
+work.value.link: Read client case study
+work.value.note: Screenshots wait on written client approval; the diagram shows the public workflow.
+work.value.visual: Drawn bilingual WordPress publishing workflow diagram from Drawn Diagram Facts section 5 (drawn:page08-workflow)
+work.compare.h2: Websites I built for practice
+work.compare.body: Four WordPress builds created for practice, each clearly marked as a practice project.
+work.compare.site1: Company site in Elementor | Practice project | Four-page company site on OceanWP and Elementor. The Sample Fix was measured here. | Read case study | 02-case-study-corporate.html | assets/shots/corporate-home-desktop.webp
+work.compare.site2: One-page personal site | Practice project | One-page personal build on OceanWP and Elementor with a Hire Me popup form. | Read case study | 05-case-study-personal.html | assets/shots/personal-home-desktop.webp
+work.compare.site3: Travel blog in WordPress | Practice project | 33 posts across six categories and a custom Destinations taxonomy on Blocksy. | Read case study | 03-case-study-blog.html | [NEEDED: Phase 5 cleaned blog capture]
+work.compare.site4: OneStopShop WooCommerce store | Practice project | 30 practice products and Elementor shop templates. Nothing is for sale. | Read case study | 04-case-study-ecommerce.html | [NEEDED: Phase 5 cleaned shop capture]
+work.compare.visual: Cleaned desktop screenshots for corporate and personal practice builds (assets/shots/corporate-home-desktop.webp, assets/shots/personal-home-desktop.webp) plus labelled slots for [NEEDED: Phase 5 cleaned blog capture] and [NEEDED: Phase 5 cleaned shop capture]
+work.how.h2: This site's own search setup
+work.how.tag: Portfolio SEO case study
+work.how.title: Technical SEO on evanexanes.github.io
+work.how.body: Canonical tags, sitemap, JSON-LD and what automated checks missed on the previous site (5 October 2026). Rebuild comparison numbers follow Phase 7 launch.
+work.how.link: Read SEO case study
+work.how.visual: [NEEDED: Phase 7 PageSpeed shot]
+work.team.h2: School projects
+work.team.body: Two earlier software projects built in two-person teams at Asia Pacific College.
+work.team.proj1: MotoPulse | School project (Python, heapq, JSON) | Terminal app that queues overdue motorcycle maintenance by urgency. | Read case study | 09-case-study-motopulse.html | [NEEDED: Phase 5 MotoPulse capture]
+work.team.proj2: NCTN Bank | School project (Java, Swing) | Desktop banking app that locks an account after three wrong passwords. | Read case study | 10-case-study-nctn-bank.html | [NEEDED: Phase 5 NCTN Bank capture]
+work.team.visual: [NEEDED: Phase 5 MotoPulse and NCTN Bank captures]
+work.closer.h2: Want a technical check on your own site?
+work.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
+work.closer.cta: Book a 30-minute call
+work.closer.visual: Compact deep-denim closing strip (--grad-brand) with quiet Services link and inverted white booking button

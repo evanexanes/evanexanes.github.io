@@ -1,0 +1,88 @@
+---
+/*
+Program name : CaseStudyResults.astro
+Description  : Results split pairing measured metrics and limits with a media slot or drawn summary.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import CaseStudyMedia from './CaseStudyMedia.astro';
+
+// Results narrative, metrics list and right-hand visual configuration passed from CaseStudyPage.
+const { compare } = Astro.props;
+---
+{/* Two-column results band with honest limits, metric cards and visual or drawn summary. */}
+<section id="results" class="bg-card border-b border-rule py-[clamp(40px,5vw,68px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
+      {compare.h2}
+    </h2>
+
+    <div class="mt-6 grid grid-cols-2 max-[860px]:grid-cols-1 gap-7 items-start">
+      <div class="min-w-0">
+        <p class="m-0 text-ink max-w-[64ch]">{compare.body}</p>
+
+        <dl class="mt-5 mb-0 bg-bone text-ink border border-rule-strong rounded-xl p-5 grid gap-3">
+          {compare.metrics.map((metric) => (
+            <div class="min-w-0 pb-3 border-b border-rule last:pb-0 last:border-b-0">
+              <dt class="text-[0.8125rem] font-semibold text-slate">{metric.label}</dt>
+              <dd class="mt-1 mx-0 mb-0 font-display tabular-nums text-[1.05rem] text-heading font-semibold">
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {compare.link && (
+          <p class="mt-5 mb-0">
+            <a
+              href={compare.link.href}
+              class="inline-flex items-center min-h-[44px] px-4 py-2 border border-border-ui rounded-lg bg-bone text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+            >
+              {compare.link.label}
+            </a>
+          </p>
+        )}
+      </div>
+
+      <div class="min-w-0">
+        {compare.visual.kind === 'drawn-results' ? (
+          <div
+            aria-label={compare.visual.panel.ariaLabel}
+            class="min-w-0 bg-bone text-ink border border-rule-strong rounded-2xl p-6"
+          >
+            <div class="font-display text-[1rem] font-semibold text-heading mb-4">
+              {compare.visual.panel.heading}
+            </div>
+            <dl class="m-0 grid gap-3">
+              {compare.visual.panel.rows.map((row) => (
+                <div class="flex flex-wrap justify-between gap-2 pb-3 border-b border-rule last:pb-0 last:border-b-0 text-[0.9375rem]">
+                  <dt class="text-slate">{row.label}</dt>
+                  <dd class="m-0 font-semibold text-heading tabular-nums">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : (
+          <figure class="min-w-0 m-0 bg-bone text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
+            <CaseStudyMedia
+              slotLabel={compare.visual.slotLabel}
+              aspect={compare.visual.aspect ?? '16 / 10'}
+              surface="bone"
+            />
+            {compare.visual.caption && (
+              <figcaption class="px-4 py-3 text-[0.875rem] text-slate border-t border-rule">
+                {compare.visual.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

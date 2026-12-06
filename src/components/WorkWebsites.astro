@@ -1,0 +1,71 @@
+---
+/*
+Program name : WorkWebsites.astro
+Description  : Two-by-two gallery of the four WordPress practice builds with labelled media slots.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Hide duplicate image link         EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { workCopy } from '../data/workCopy.js';
+
+// Practice website gallery copy passed from work.astro or defaulted to workCopy.
+const { copy = workCopy.websites } = Astro.props;
+---
+{/* Two-by-two practice websites gallery with explicit Practice project labels and reserved image slots. */}
+<section id="websites" class="bg-card border-b border-rule py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+      {copy.h2}
+    </h2>
+    <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>
+
+    <div class="mt-6 grid grid-cols-2 max-[760px]:grid-cols-1 gap-6">
+      {copy.sites.map((site) => (
+        <article class="min-w-0 bg-bone text-ink border border-rule-strong rounded-xl overflow-hidden flex flex-col">
+          <a
+            href={site.href}
+            aria-hidden="true"
+            tabindex="-1"
+            class="block no-underline border-b border-rule focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+          >
+            <div
+              role="img"
+              aria-label={site.slotLabel}
+              class="w-full aspect-[16/10] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
+            >
+              <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+                Image slot
+              </span>
+              <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{site.slotLabel}</span>
+            </div>
+          </a>
+
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-display font-semibold text-heading leading-[1.3] text-[1.2rem]">
+              <a
+                href={site.href}
+                class="text-heading no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+              >
+                {site.title}
+              </a>
+            </h3>
+            <p class="mt-1 mb-0 text-[0.8125rem] font-semibold text-denim">{site.tag}</p>
+            <p class="mt-2 text-[0.95rem] text-slate">{site.body}</p>
+            <a
+              href={site.href}
+              class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-dark underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+            >
+              {site.linkLabel}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

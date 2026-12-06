@@ -1,0 +1,64 @@
+---
+/*
+Program name : ServicesCompare.astro
+Description  : Decision comparison table distinguishing the Website Fix from a Rebuild.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Use themed panel surface          EPPE
+2026-12-06    Make scroll region focusable      EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { servicesCopy } from '../data/servicesCopy.js';
+
+// Comparison table copy passed from services.astro or defaulted to servicesCopy.
+const { copy = servicesCopy.compare } = Astro.props;
+---
+{/* Fix vs Rebuild comparison table wrapped for narrow-viewport scrolling. */}
+<section id="compare" class="bg-bone border-b border-rule py-[clamp(48px,6vw,80px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.625rem,2.8vw,2.125rem)] [text-wrap:balance]">
+      {copy.h2}
+    </h2>
+    <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>
+
+    <div tabindex="0" role="region" aria-label={copy.h2} class="mt-6 overflow-x-auto border border-rule-strong rounded-xl bg-panel">
+      <table class="w-full border-collapse min-w-[560px] text-left">
+        <thead>
+          <tr>
+            {copy.columns.map((col) => (
+              <th
+                scope="col"
+                class="px-4 py-[14px] border-b border-rule align-top bg-card font-display font-semibold text-heading text-[1rem]"
+              >
+                {col.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {copy.rows.map((row) => (
+            <tr class="[&:last-child>th]:border-b-0 [&:last-child>td]:border-b-0">
+              <th
+                scope="row"
+                class="px-4 py-[14px] border-b border-rule align-top text-[0.95rem] font-semibold text-heading w-[20%]"
+              >
+                {row.criteria}
+              </th>
+              <td class="px-4 py-[14px] border-b border-rule align-top text-[0.95rem] text-ink">
+                {row.fix}
+              </td>
+              <td class="px-4 py-[14px] border-b border-rule align-top text-[0.95rem] text-ink">
+                {row.rebuild}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+cs11.page.mode: direct
+cs11.page.role: service
+cs11.page.traffic: mixed
+cs11.page.awareness: warm
+cs11.page.register: Conservative B2B (DACH)
+cs11.page.language: en-GB
+cs11.meta.title: Case Study: Technical SEO on This Portfolio Site | Evan Exanes
+cs11.meta.description: Technical SEO pass on evanexanes.github.io (canonical tags, sitemap, JSON-LD, noindex practice isolation) measured 5 October 2026, plus what Lighthouse 100 could not show.
+cs11.cta.button: Book a 30-minute call
+cs11.cta.fud: Free 30-minute call with a pre-call check of your site.
+cs11.header.logo: Evan Exanes
+cs11.header.nav: Services; Sample Fix; Work; About
+cs11.header.cta: Book a 30-minute call
+cs11.hero.prooftop: Measured on the previous version of this site, 5 October 2026 (Phase 7 rebuild readings added after launch)
+cs11.hero.h1: What I did to make this site findable, and what Lighthouse 100 could not show
+cs11.hero.sub: The first build of this portfolio had zero canonical tags, zero Open Graph tags, no sitemap and no robots file, yet still scored 100 in Lighthouse SEO. Below is what I added, what I measured, and why tag counts mattered more than the score.
+cs11.hero.strip: Inspect Home live | index.html ; View code on GitHub | https://github.com/evanexanes/evanexanes.github.io
+cs11.hero.benefit1: Canonical tags | 0 of 7 -> 8 of 8 pages
+cs11.hero.benefit2: Open Graph tags | 0 of 7 -> 8 of 8 pages
+cs11.hero.benefit3: JSON-LD blocks | 2 -> 4 blocks (Person, WebSite, ProfilePage)
+cs11.hero.benefit4: Practice demo isolation | 159 demo pages marked noindex
+cs11.hero.visual: [NEEDED: Phase 7 PageSpeed shot] | Live before-and-after PageSpeed capture comparing previous version with the full rebuild (filled in Phase 7)
+cs11.proof.h2: At a glance
+cs11.proof.fact1: Role | Solo: planning, implementation, build gates and measurement
+cs11.proof.fact2: Baseline dates | Added 28 September 2026, measured 5 October 2026
+cs11.proof.fact3: Stack | JSON-LD, Open Graph, XML sitemap, robots.txt, Lighthouse 12
+cs11.proof.fact4: Rebuild update | Live Phase 7 comparison figures will replace the slot after full launch
+cs11.proof.visual: none: structured four-item facts row (Spec section 8)
+cs11.value.h2: What I changed and gated in code
+cs11.value.body: Instead of trusting a green Lighthouse badge, I added explicit search metadata across every page and wrote automated build checks that stop deployment if any piece breaks.
+cs11.value.shot1: [NEEDED: Phase 7 PageSpeed shot] | Canonical and Open Graph tags on every page, paired with a sitemap and robots.txt validated against existing files before publishing.
+cs11.value.shot2: [NEEDED: Phase 7 PageSpeed shot] | Expanded JSON-LD from 2 to 4 blocks (Person with @id, WebSite on Home, ProfilePage on About) and placed noindex tags across 159 practice-site pages so demos cannot compete with the portfolio.
+cs11.value.visual: [NEEDED: Phase 7 PageSpeed shot]
+cs11.compare.h2: What the measurements showed (and missed)
+cs11.compare.body: On 5 October 2026 (Lighthouse 12, median of 3 runs), every live page scored 99 or 100 across all four categories, with Home LCP at 1.8 s and 115 KB transferred. Mobile performance held at 98 vs 99 (not improved, because tags add bytes). Underlining inline links raised one page's accessibility from 96 to 100. Because Lighthouse SEO read 100 both before and after, counting tags and build gates proved the work; there is no real-user field data yet, so no traffic or ranking claim is made.
+cs11.compare.metric1: Live Lighthouse 12 baseline (5 Oct) | 99 to 100 across all 4 categories; Home LCP 1.8 s (115 KB)
+cs11.compare.metric2: Speed comparison (old vs tagged) | Held: 99 before, 98 after (tags add bytes)
+cs11.compare.metric3: Field traffic and rankings | Not measured (site too new for field data)
+cs11.compare.visual: [NEEDED: Phase 7 PageSpeed shot]
+cs11.how.h2: What I would do differently
+cs11.how.body: Canonical tags, sitemap and structured data belong in the very first build rather than a second pass. I would also run Lighthouse on Chrome and a real phone instead of relying on emulated Edge, and run three-run medians on every page rather than single spot checks.
+cs11.how.visual: none: short retrospective reflection (Spec section 8)
+cs11.closer.h2: Want a technical check on your own site?
+cs11.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
+cs11.closer.cta: Book a 30-minute call
+cs11.closer.prev: Back to Work | work.html
+cs11.closer.next: Next: Company site in Elementor | 02-case-study-corporate.html
+cs11.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)

@@ -13,6 +13,9 @@ Date          Description                       Programmer name
 2026-12-05    Assemble new Home page          EPPE
 2026-12-05    Pass Home hero and scene images   EPPE
 2026-12-05    Drop redundant island props       EPPE
+2026-12-06    Drop Home form, link Contact      EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -28,7 +31,6 @@ import ProjectGrid from '../components/ProjectGrid.jsx';
 import RepoList from '../components/RepoList.jsx';
 import AboutSkills from '../components/AboutSkills.jsx';
 import Closing from '../components/Closing.jsx';
-import ContactForm from '../components/ContactForm.jsx';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
 import { homeCopy } from '../data/homeCopy.js';
@@ -98,8 +100,6 @@ const meta = {
 <BaseLayout
   slug="index"
   meta={meta}
-  chrome={false}
-  fonts={['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2']}
 >
   {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
   <Navbar slot="header" client:load />
@@ -113,7 +113,7 @@ const meta = {
   {/* Before-and-after phone screenshots and PageSpeed readings table. */}
   <Proof />
 
-  {/* Sample Fix GitHub README link and Lighthouse readings table. */}
+  {/* Sample Fix page link and Lighthouse readings table. */}
   <SampleFixLink />
 
   {/* Six-step 14-day process timeline and payment acceptance term. */}
@@ -131,10 +131,8 @@ const meta = {
   {/* About summary, grouped tool chips and portrait. */}
   <AboutSkills />
 
-  {/* Closing booking card with hydrated contact form island and profile links. */}
-  <Closing>
-    <ContactForm client:visible />
-  </Closing>
+  {/* Closing booking card, write-first link to Contact and profile links. */}
+  <Closing />
 
   {/* Home site footer with name and navigation links. */}
   <Footer slot="footer" />

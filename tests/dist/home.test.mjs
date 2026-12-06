@@ -10,6 +10,9 @@ Date          Description                       Programmer name
 2026-12-05    Check hero and scene images       EPPE
 2026-12-05    Check form action and skip link   EPPE
 2026-12-05    Guard review fixes in dist HTML   EPPE
+2026-12-06    Check Home has no form            EPPE
+2026-12-06    Count three Home islands          EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -21,6 +24,9 @@ import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
 import { navLinks } from '../../src/data/navLinks.js';
 import { projects } from '../../src/data/projects.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
+
+/* True when the page's HTML source contains the text. */
+const bodyHas = (doc, text) => doc.documentElement.outerHTML.includes(text);
 
 /* Reads a built HTML file from dist. */
 const read = (file) => readFileSync(`dist/${file}`, 'utf8');
@@ -56,13 +62,8 @@ const EXCLUDED_DECK_KEYS = [
   ['home.header.themelight', 'theme toggle label shown only after switching to dark theme'],
   ['home.hero.visual', 'visual slot note, not rendered copy'],
   ['home.pain.visual', 'visual slot note, not rendered copy'],
-  ['home.proof.bodylater', 'future copy reserved for when the Sample Fix page ships'],
   ['home.proof.visual', 'visual slot note, not rendered copy'],
   ['home.value.visual', 'visual slot note, not rendered copy'],
-  ['home.value.h2later', 'future copy reserved for when the Sample Fix page ships'],
-  ['home.value.bodylater', 'future copy reserved for when the Sample Fix page ships'],
-  ['home.value.linklater', 'future copy reserved for when the Sample Fix page ships'],
-  ['home.value.visuallater', 'visual slot note for future Sample Fix page'],
   ['home.how.visual', 'visual slot note, not rendered copy'],
   ['home.compare.visual', 'visual slot note, not rendered copy'],
   ['home.projects.searchplaceholder', 'input placeholder attribute, not element text'],
@@ -74,14 +75,6 @@ const EXCLUDED_DECK_KEYS = [
   ['home.repos.errorlink', 'link text inside repository error shown only after failure'],
   ['home.about.visual', 'visual slot note, not rendered copy'],
   ['home.closer.visual', 'visual slot note, not rendered copy'],
-  ['home.form.nameplaceholder', 'input placeholder attribute, not element text'],
-  ['home.form.emailplaceholder', 'input placeholder attribute, not element text'],
-  ['home.form.errname', 'validation error shown only after invalid form submit'],
-  ['home.form.erremail', 'validation error shown only after invalid form submit'],
-  ['home.form.errmessage', 'validation error shown only after invalid form submit'],
-  ['home.form.sending', 'status and button label shown only while form submission sends'],
-  ['home.form.success', 'confirmation text shown only after successful form submission'],
-  ['home.form.error', 'failure message shown only after failed form submission'],
 ];
 
 const LIST_KEYS = new Set(['home.header.nav', 'home.projects.filters', 'home.closer.links']);
@@ -179,9 +172,9 @@ test('JSON-LD has WebSite and Person without FAQPage, verification tag and #work
   assert.ok(doc.querySelector('#work'), 'element with id="work" missing');
 });
 
-test('Home ships exactly four astro-island elements', () => {
+test('Home ships exactly three astro-island elements: menu bar, project grid, repository list', () => {
   const doc = parse(read('index.html'));
-  assert.equal(doc.querySelectorAll('astro-island').length, 4);
+  assert.equal(doc.querySelectorAll('astro-island').length, 3);
 });
 
 test('Tecadvance appears only as the 08 project card title and never in head, JSON-LD or about', () => {
@@ -224,11 +217,6 @@ test('Tecadvance appears only as the 08 project card title and never in head, JS
     sr.remove();
   }
   assert.doesNotMatch(textOf(clone.body), /tecadvance/i);
-});
-
-test('privacy.html includes the updated Home and Contact forms sentence', () => {
-  const txt = textOf(parse(read('privacy.html')).querySelector('main'));
-  assert.ok(txt.includes('the forms on the Home and Contact pages'));
 });
 
 test('every other page in SITEMAP_PAGES has a link whose href resolves to Home', () => {
@@ -300,19 +288,17 @@ test('Hero and WhoFor ship real WebP images with dimensions, alt text and no das
   assert.equal(doc.querySelectorAll('.border-dashed').length, 0, 'empty dashed picture boxes remain');
 });
 
-test('Contact form posts to Web3Forms with JS off and skip link stays hidden until focused', () => {
+test('Home has no form: the closing links to Contact, and the skip link stays hidden until focused', () => {
   const doc = parse(read('index.html'));
-  const form = doc.querySelector('#contact form');
-  assert.ok(form, 'contact form missing');
-  assert.equal(form.getAttribute('action'), 'https://api.web3forms.com/submit');
-  assert.equal((form.getAttribute('method') || '').toLowerCase(), 'post');
-  assert.equal(form.hasAttribute('novalidate') || form.hasAttribute('noValidate'), false, 'SSR form must omit novalidate for no-JS fallback');
-  assert.ok(form.querySelector('input[type="hidden"][name="access_key"]')?.getAttribute('value'));
-  assert.equal(form.querySelector('input[type="hidden"][name="from_name"]')?.getAttribute('value'), 'Portfolio contact form');
-  for (const name of ['name', 'email', 'message']) {
-    const field = form.querySelector(`[name="${name}"]`);
-    assert.ok(field?.hasAttribute('required'), `${name} should carry required for no-JS fallback`);
-  }
+  assert.equal(doc.querySelectorAll('form').length, 0, 'Home must have no form');
+  const fields = [...doc.querySelectorAll('input, textarea')].filter((el) => !el.closest('#projects'));
+  assert.equal(fields.length, 0, 'only the projects search may be a field');
+  assert.ok(!bodyHas(doc, 'api.web3forms.com'), 'Home must not mention the form service');
+  const link = [...doc.querySelectorAll('#contact a')].find((a) => textOf(a) === 'Contact page');
+  assert.ok(link, 'closing link to the Contact page is missing');
+  assert.equal(link.getAttribute('href'), '07-contact.html');
+  const readLink = [...doc.querySelectorAll('#sample-fix a')].find((a) => textOf(a) === 'Read the Sample Fix');
+  assert.equal(readLink?.getAttribute('href'), 'sample-fix.html');
 
   const skip = doc.querySelector('header a[href="#main"]');
   assert.ok(skip, 'skip link missing');

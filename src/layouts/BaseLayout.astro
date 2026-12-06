@@ -13,23 +13,19 @@ Date          Description                       Programmer name
 2026-11-28    Pass slug to SiteFooter         EPPE
 2026-11-28    Pass headerCtaLabel to header   EPPE
 2026-12-05    Add chrome and fonts props      EPPE
+2026-12-06    Drop the old chrome branch        EPPE
+2026-12-06    Show nav links with JS off        EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import PreFooter from '../components/PreFooter.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import SiteScripts from '../components/SiteScripts.astro';
-import { pathFor, navCurrent } from '../site/pages.mjs';
+import { pathFor } from '../site/pages.mjs';
 
 // Page properties passed to the layout.
 const {
   slug,
   meta,
-  showPreFooter = false,
-  headerCtaLabel,
-  chrome = true,
-  fonts = ['assets/fonts/newsreader-latin.woff2', 'assets/fonts/dm-sans-latin.woff2'],
+  fonts = ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2'],
 } = Astro.props;
 
 // Computes canonical and social preview URLs for the current page.
@@ -37,7 +33,7 @@ const canonical = new URL(pathFor(slug), Astro.site).href;
 const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en-GB" data-page={chrome ? undefined : 'home'}>
+<html lang="en-GB" data-page="home">
 <head>
   {/* Core document, SEO, Open Graph, and Twitter meta tags. */}
   <meta charset="UTF-8">
@@ -77,28 +73,15 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
+  {/* With JavaScript off the menu button does nothing, so show the links on phones too. */}
+  <noscript><style>header nav{display:flex;flex-direction:column;align-items:flex-start;order:3;width:100%}header nav button{display:none}</style></noscript>
   {/* Structured data JSON-LD blocks. */}
   {(meta.jsonLd ?? []).map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
 </head>
 <body>
-  {chrome ? (
-    <>
-      {/* Site header and mobile navigation drawer. */}
-      <SiteHeader current={navCurrent(slug)} ctaLabel={headerCtaLabel} />
-      {/* Main page content slot. */}
-      <main id="main"><slot /></main>
-      {/* Shared pre-footer booking band outside <main> so Gate 1 checks ported main unchanged. */}
-      {showPreFooter && <PreFooter />}
-      {/* Site footer. */}
-      <SiteFooter slug={slug} />
-      <SiteScripts />
-    </>
-  ) : (
-    <>
-      <slot name="header" />
-      <main id="main"><slot /></main>
-      <slot name="footer" />
-    </>
-  )}
+  {/* The page's own header (Navbar island), its main content and its footer. */}
+  <slot name="header" />
+  <main id="main"><slot /></main>
+  <slot name="footer" />
 </body>
 </html>

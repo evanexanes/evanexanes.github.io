@@ -1,0 +1,69 @@
+---
+/*
+Program name : 07-contact.astro
+Description  : Contact page rebuilt on Denim tokens with plain-JS form, click-to-load map and FAQ.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.jsx';
+import ContactHero from '../components/ContactHero.astro';
+import ContactRoutes from '../components/ContactRoutes.astro';
+import ContactDirect from '../components/ContactDirect.astro';
+import ContactFaq from '../components/ContactFaq.astro';
+import Footer from '../components/Footer.jsx';
+import { contactCopy } from '../data/contactCopy.js';
+
+// Emits FAQPage JSON-LD matching the three visible Contact FAQ items and nothing beyond existing schema.
+const meta = {
+  title: contactCopy.meta.title,
+  description: contactCopy.meta.description,
+  ogTitle: contactCopy.meta.title,
+  ogDescription: contactCopy.meta.description,
+  ogType: 'website',
+  jsonLd: [
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: contactCopy.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    }),
+  ],
+};
+---
+{/* Renders the rebuilt Contact page with shared Denim header, four sections and footer. */}
+<BaseLayout
+  slug="07-contact"
+  meta={meta}
+>
+  {/* Hydrated site header excluding Contact from top navigation and keeping 2 Cal.com links total. */}
+  <Navbar slot="header" current="contact" client:load />
+
+  {/* Hero band introducing call booking and direct written message options. */}
+  <ContactHero />
+
+  {/* Two side-by-side route cards: free 30-minute call and plain-JS Web3Forms message form. */}
+  <ContactRoutes />
+
+  {/* Email address, city-level location and click-to-load Google Maps widget. */}
+  <ContactDirect />
+
+  {/* Three-question accordion matching FAQPage JSON-LD. */}
+  <ContactFaq />
+
+  {/* Shared site footer with Sample Fix link and page links. */}
+  <Footer slot="footer" copy={contactCopy.footer} />
+</BaseLayout>

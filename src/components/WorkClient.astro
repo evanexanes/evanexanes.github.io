@@ -1,0 +1,73 @@
+---
+/*
+Program name : WorkClient.astro
+Description  : Client work card with bilingual WordPress workflow diagram scoped to page 08.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { workCopy } from '../data/workCopy.js';
+
+// Client work section copy passed from work.astro or defaulted to workCopy.
+const { copy = workCopy.client } = Astro.props;
+---
+{/* Client work showcase keeping employer naming strictly inside the article linking to page 08. */}
+<section id="client-work" class="bg-bone border-b border-rule py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+      {copy.h2}
+    </h2>
+
+    <article class="mt-6 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] max-[900px]:grid-cols-1 gap-7 max-[900px]:p-5 items-start bg-card text-ink border border-rule-strong rounded-2xl p-7">
+      <div class="min-w-0">
+        <h3 class="font-display font-semibold text-heading leading-[1.3] text-[1.2rem]">
+          <a
+            href={copy.href}
+            class="text-heading no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+          >
+            {copy.title}
+          </a>
+        </h3>
+        <p class="mt-1 mb-0 text-[0.8125rem] font-semibold text-denim">{copy.tag}</p>
+        <p class="mt-3 text-ink">{copy.body}</p>
+        <a
+          href={copy.href}
+          class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-dark underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+        >
+          {copy.linkLabel}
+        </a>
+        <p class="text-[0.875rem] text-slate mt-3">{copy.note}</p>
+      </div>
+
+      <div
+        aria-label={copy.workflow.ariaLabel}
+        class="min-w-0 bg-bone text-ink border border-rule rounded-xl p-5"
+      >
+        <div class="font-display text-[0.95rem] font-semibold text-heading mb-4">
+          {copy.workflow.heading}
+        </div>
+        <div class="grid grid-cols-3 max-[640px]:grid-cols-1 gap-3">
+          {copy.workflow.steps.map((step) => (
+            <div class="min-w-0 bg-card text-ink border border-rule-strong rounded-lg p-3">
+              <span class="block font-display text-[0.8rem] text-denim font-semibold">{step.num}</span>
+              <strong class="block text-[0.9375rem] text-heading mt-1">{step.title}</strong>
+              <span class="block text-[0.8125rem] text-slate mt-1">{step.detail}</span>
+            </div>
+          ))}
+        </div>
+        <div class="mt-4 pt-3 border-t border-rule flex flex-wrap gap-4 text-[0.85rem] text-slate tabular-nums">
+          {copy.workflow.facts.map((fact) => (
+            <span>
+              <strong class="text-heading">{fact.strong}</strong>{fact.rest ? ` ${fact.rest}` : ''}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

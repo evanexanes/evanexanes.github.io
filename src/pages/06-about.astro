@@ -1,0 +1,83 @@
+---
+/*
+Program name : 06-about.astro
+Description  : About page rebuilt on Denim tokens from the approved deck and styled frame.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Drop the chrome and fonts props   EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.jsx';
+import AboutHero from '../components/AboutHero.astro';
+import AboutHow from '../components/AboutHow.astro';
+import AboutGlance from '../components/AboutGlance.astro';
+import AboutTools from '../components/AboutTools.astro';
+import AboutEducation from '../components/AboutEducation.astro';
+import AboutCode from '../components/AboutCode.astro';
+import AboutClosing from '../components/AboutClosing.astro';
+import Footer from '../components/Footer.jsx';
+import { SITE } from '../site/address.mjs';
+import { aboutCopy } from '../data/aboutCopy.js';
+
+// Emits ProfilePage JSON-LD with Person mainEntity and zero employer names in metadata.
+const meta = {
+  title: aboutCopy.meta.title,
+  description: aboutCopy.meta.description,
+  ogTitle: aboutCopy.meta.title,
+  ogDescription: aboutCopy.meta.description,
+  ogType: 'profile',
+  jsonLd: [
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url: `${SITE}/06-about.html`,
+      mainEntity: {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: 'Evan Prens P. Exanes',
+        alternateName: 'Evan Exanes',
+        url: `${SITE}/`,
+        image: `${SITE}/assets/evan-exanes-portrait-1080.webp`,
+      },
+    }),
+  ],
+};
+---
+{/* Renders the rebuilt About page with shared Denim header, seven sections and footer. */}
+<BaseLayout
+  slug="06-about"
+  meta={meta}
+>
+  {/* Hydrated site header marking About active and keeping booking link count at 2. */}
+  <Navbar slot="header" current="about" client:load />
+
+  {/* Hero band with work-first introduction, strip links and portrait. */}
+  <AboutHero />
+
+  {/* How I work section with reserved working photo slot and three numbered habits. */}
+  <AboutHow />
+
+  {/* Four icon-led At a glance fact cards. */}
+  <AboutGlance />
+
+  {/* Four grouped tool chip lists matching Home taxonomy. */}
+  <AboutTools />
+
+  {/* Education cards and folded 33-certificate PDF list wired to certificates.js. */}
+  <AboutEducation />
+
+  {/* Where I started section with verbatim MotoPulse Python snippet. */}
+  <AboutCode />
+
+  {/* Shared deep-denim closing booking card with Contact page link. */}
+  <AboutClosing />
+
+  {/* Shared site footer with Sample Fix link and page links. */}
+  <Footer slot="footer" copy={aboutCopy.footer} />
+</BaseLayout>

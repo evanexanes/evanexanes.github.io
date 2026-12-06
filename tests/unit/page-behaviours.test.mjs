@@ -1,6 +1,6 @@
 /*
 Program name : page-behaviours.test.mjs
-Description  : Unit tests for the map, FAQ, certificates, stats and form.
+Description  : Unit tests for the map, FAQ, certificates and form.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-26
 
@@ -8,6 +8,8 @@ History
 Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
 2026-11-28    Update thanks message assertion   EPPE
+2026-12-06    Drop the unused stats tests       EPPE
+2026-12-07    Squash for launch                 EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +19,6 @@ import { SITE } from '../../src/site/address.mjs';
 import { initMaps } from '../../src/scripts/map.js';
 import { initFaq } from '../../src/scripts/faq.js';
 import { initCertificates } from '../../src/scripts/certificates.js';
-import { initStats } from '../../src/scripts/stats.js';
 import { initContactForm } from '../../src/scripts/contact-form.js';
 
 /* Element identity. assert.equal on two happy-dom nodes walks the whole tree when it fails (47 s measured). */
@@ -70,31 +71,6 @@ test('arriving with #cert-… in the address, or moving to one, opens the list',
   moved.dispatchEvent(new moved.Event('hashchange'));
   assert.equal(moved.document.getElementById('cert-list').open, true);
 });
-test('under reduced motion a stat keeps its real number', () => {
-  const win = dom('<span class="stat-num" data-count-to="33">33</span>');
-  win.matchMedia = (q) => ({ matches: q.includes('reduce') });
-  initStats(win.document, win);
-  assert.equal(win.document.querySelector('.stat-num').textContent, '33');
-});
-test('a stat counts up from 0 the first time it is seen, and prints its real number', () => {
-  const win = dom('<span class="stat-num" data-count-to="33">33</span>');
-  win.matchMedia = () => ({ matches: false });
-  let onSeen = null;
-  win.IntersectionObserver = class { constructor(cb) { onSeen = cb; } observe() {} unobserve() {} };
-  const frames = [];
-  win.requestAnimationFrame = (fn) => frames.push(fn);
-  initStats(win.document, win);
-  const el = win.document.querySelector('.stat-num');
-  assert.equal(el.textContent, '0');
-  onSeen([{ isIntersecting: true, target: el }]);
-  frames.shift()(1000);
-  frames.shift()(2500);
-  assert.equal(el.textContent, '33');
-  el.textContent = '7';
-  win.dispatchEvent(new win.Event('beforeprint'));
-  assert.equal(el.textContent, '33');
-});
-
 /* Today's contact form, wired to a fake fetch. */
 function form(fetchImpl) {
   const win = dom('<form id="contact-form" action="https://api.web3forms.com/submit" method="post"><textarea name="message"></textarea><button type="submit">Send</button></form><p id="form-status" role="status" hidden></p>');

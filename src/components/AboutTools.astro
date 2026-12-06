@@ -1,0 +1,42 @@
+---
+/*
+Program name : AboutTools.astro
+Description  : Tools I use section rendering four grouped chip lists.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-06
+
+History
+Date          Description                       Programmer name
+2026-12-06    Initial Implementation            EPPE
+2026-12-06    Use themed panel surface          EPPE
+2026-12-07    Squash for launch                 EPPE
+*/
+
+import { aboutCopy } from '../data/aboutCopy.js';
+
+// Grouped tool chip lists passed from 06-about.astro.
+const { copy = aboutCopy.tools } = Astro.props;
+---
+{/* Two-by-two grouped stack chip ledger matching Home's tool taxonomy. */}
+<section id="tools" class="bg-card border-b border-rule py-[clamp(44px,5.5vw,72px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+      {copy.h2}
+    </h2>
+
+    <div class="mt-6 grid grid-cols-2 max-[760px]:grid-cols-1 gap-5">
+      {copy.groups.map((group) => (
+        <div class="bg-panel border border-rule rounded-xl p-5">
+          <h3 class="font-display font-semibold text-[1rem] text-slate mb-3">{group.title}</h3>
+          <ul class="list-none m-0 p-0 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="inline-flex items-center px-3 py-[6px] rounded-full bg-bone border border-rule-strong text-ink text-[0.875rem] leading-[1.35]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
