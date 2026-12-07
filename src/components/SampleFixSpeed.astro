@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Make scroll regions focusable     EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Render PageSpeed screenshots    EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -39,16 +40,28 @@ function toneClasses(tone) {
             <span>{shot.title}</span>
             <span class="text-slate font-normal">{shot.meta}</span>
           </figcaption>
-          <div
-            role="img"
-            aria-label={shot.slotLabel}
-            class="w-full aspect-[1280/1000] bg-bone text-slate border-t border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
-          >
-            <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-              Image slot
-            </span>
-            <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{shot.slotLabel}</span>
-          </div>
+          {shot.src ? (
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[1280/1000] object-cover object-top block"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={shot.slotLabel}
+              class="w-full aspect-[1280/1000] bg-bone text-slate border-t border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
+            >
+              <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+                Image slot
+              </span>
+              <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{shot.slotLabel}</span>
+            </div>
+          )}
         </figure>
       ))}
     </div>

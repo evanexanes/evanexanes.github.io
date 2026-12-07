@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Render featured desktop image   EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -29,16 +30,28 @@ const { copy = workCopy.featured } = Astro.props;
           <figcaption class="px-4 py-2 bg-bone border-b border-rule text-[0.8125rem] font-semibold text-heading">
             {copy.desktopCaption}
           </figcaption>
-          <div
-            role="img"
-            aria-label={copy.desktopSlotLabel}
-            class="w-full aspect-[1440/900] bg-bone text-slate border-t border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
-          >
-            <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-              Image slot
-            </span>
-            <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.desktopSlotLabel}</span>
-          </div>
+          {copy.desktopSrc ? (
+            <img
+              src={copy.desktopSrc}
+              alt={copy.desktopAlt}
+              width={copy.desktopWidth}
+              height={copy.desktopHeight}
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[1440/900] object-cover object-top block"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={copy.desktopSlotLabel}
+              class="w-full aspect-[1440/900] bg-bone text-slate border-t border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
+            >
+              <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+                Image slot
+              </span>
+              <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.desktopSlotLabel}</span>
+            </div>
+          )}
         </figure>
 
         <div class="grid grid-cols-2 gap-3">

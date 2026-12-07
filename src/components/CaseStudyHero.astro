@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Pass hero image props to media  EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -96,6 +97,10 @@ const linkCls =
         <div class="grid grid-cols-[minmax(0,1.38fr)_minmax(0,0.42fr)] max-[760px]:grid-cols-1 gap-5 items-start">
           <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
             <CaseStudyMedia
+              src={hero.visual.desktopSrc}
+              alt={hero.visual.desktopAlt}
+              width={hero.visual.desktopWidth ?? 1280}
+              height={hero.visual.desktopHeight ?? 800}
               slotLabel={hero.visual.desktopSlot}
               aspect="1280 / 800"
               eager={true}
@@ -104,6 +109,10 @@ const linkCls =
           </figure>
           <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)] max-[760px]:max-w-[280px]">
             <CaseStudyMedia
+              src={hero.visual.phoneSrc}
+              alt={hero.visual.phoneAlt}
+              width={hero.visual.phoneWidth ?? 780}
+              height={hero.visual.phoneHeight ?? 1688}
               slotLabel={hero.visual.phoneSlot}
               aspect="780 / 1688"
               eager={true}
@@ -119,6 +128,10 @@ const linkCls =
     {hero.visual.kind === 'slot' && (
       <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
         <CaseStudyMedia
+          src={hero.visual.src}
+          alt={hero.visual.alt}
+          width={hero.visual.width}
+          height={hero.visual.height}
           slotLabel={hero.visual.slotLabel}
           aspect={hero.visual.aspect ?? '16 / 10'}
           eager={true}

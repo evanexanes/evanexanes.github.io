@@ -25,7 +25,7 @@ cs05.proof.visual: none: structured four-item facts row (Spec section 8)
 cs05.value.h2: What I built
 cs05.value.body: Built section by section across 84 revisions in June 2025 so visitors could read my background and open a Hire Me form without leaving the page.
 cs05.value.shot1: assets/shots/personal-about-desktop.webp | Anchor-linked sections listing six skills (WordPress, web design, Canva, video editing, MS Office and troubleshooting) as a plain list after replacing unmeasured percentage bars.
-cs05.value.shot2: assets/shots/personal-popup-phone.webp | Popup Maker modal triggered by every Hire Me button, holding a four-field form (name, email, business and service) wired to Web3Forms on the static export.
+cs05.value.shot2: assets/shots/personal-popup-phone.webp | Popup Maker modal triggered by every Hire Me button, holding a six-field form (name, email, business name, service, subject and an optional message) wired to Web3Forms on the static export.
 cs05.value.visual: Cleaned screenshots (personal-about-desktop.webp and personal-popup-phone.webp) each with a one-line caption
 cs05.compare.h2: Results and live-copy limits
 cs05.compare.body: Not measured for speed in this rebuild (the measured Sample Fix ran on the corporate practice site instead). On the static GitHub Pages copy, the page, anchor menu and Hire Me popup work cleanly via Web3Forms, while WordPress site search notes that it requires PHP.

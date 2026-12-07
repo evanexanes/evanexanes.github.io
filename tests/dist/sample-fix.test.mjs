@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Assert hero and speed images    EPPE
 */
 
 import { test } from 'node:test';
@@ -245,7 +246,7 @@ test('Sample Fix meta, fonts, CreativeWork JSON-LD and zero PreFooter match spec
   assert.equal(blocks.some((b) => /Review|AggregateRating/i.test(JSON.stringify(b))), false);
 });
 
-test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables and real phone images', () => {
+test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables and real images', () => {
   const doc = parse(read('sample-fix.html'));
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
@@ -255,6 +256,32 @@ test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables
     assert.ok(cls.includes('overflow-x-auto'), 'every table wrapper must use overflow-x-auto');
   }
 
+  const heroImg = doc.querySelector('#overview img');
+  assert.ok(heroImg, 'expected hero evidence image in #overview');
+  assert.equal(heroImg.getAttribute('src'), 'assets/shots/samplefix-before-desktop.webp');
+  assert.equal(Number(heroImg.getAttribute('width')), 1440);
+  assert.equal(Number(heroImg.getAttribute('height')), 900);
+  assert.notEqual(heroImg.getAttribute('loading'), 'lazy');
+  assert.equal(
+    heroImg.getAttribute('fetchpriority') ?? heroImg.getAttribute('fetchPriority'),
+    'high',
+  );
+  assert.ok((heroImg.getAttribute('alt') || '').trim().length > 5);
+
+  const speedImgs = [...doc.querySelectorAll('#speed img')];
+  assert.deepEqual(
+    speedImgs.map((img) => img.getAttribute('src')),
+    [
+      'assets/shots/samplefix-before-pagespeed-mobile.webp',
+      'assets/shots/samplefix-after-pagespeed-mobile.webp',
+    ],
+  );
+  for (const img of speedImgs) {
+    assert.equal(Number(img.getAttribute('width')), 1280);
+    assert.equal(Number(img.getAttribute('height')), 1000);
+    assert.ok((img.getAttribute('alt') || '').trim().length > 5);
+  }
+
   const imgs = [...doc.querySelectorAll('#contact-path img')];
   assert.equal(imgs.length, 2, 'expected 2 real phone WebP images in #contact-path');
   for (const img of imgs) {
@@ -262,4 +289,6 @@ test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables
     assert.ok(Number(img.getAttribute('height')) > 0);
     assert.ok((img.getAttribute('alt') || '').trim().length > 5);
   }
+
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 0, 'expected 0 NEEDED placeholders on Sample Fix');
 });

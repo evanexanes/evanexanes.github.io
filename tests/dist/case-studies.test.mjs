@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Assert 02 and 05 image elements EPPE
 */
 
 import { test } from 'node:test';
@@ -67,17 +68,17 @@ const excludedKeysFor = (ns) => {
   return rows;
 };
 
-/* Checks that a deck media reference appears either as a real img or as a labelled NEEDED slot. */
+/* Checks that a deck media reference appears either as a real img with alt or as a labelled NEEDED slot. */
 const assertMediaOrSlot = (doc, bodyText, ref, context) => {
   if (ref.startsWith('[NEEDED:')) {
     assert.ok(bodyText.includes(ref), `missing slot label for ${context}: ${ref}`);
     return;
   }
-  const fileName = ref.split('/').pop();
-  assert.ok(
-    doc.querySelector(`main img[src="${ref}"]`) || bodyText.includes(fileName),
-    `missing media or slot for ${context}: ${ref}`,
-  );
+  const img = doc.querySelector(`main img[src="${ref}"]`);
+  assert.ok(img, `missing image for ${context}: ${ref}`);
+  assert.ok(Number(img.getAttribute('width')) > 0, `missing width for ${context}: ${ref}`);
+  assert.ok(Number(img.getAttribute('height')) > 0, `missing height for ${context}: ${ref}`);
+  assert.ok((img.getAttribute('alt') || '').trim().length > 5, `missing alt text for ${context}: ${ref}`);
 };
 
 test('every non-excluded deck value appears verbatim in its dist case study page', () => {
@@ -263,6 +264,11 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
     const slots = [...doc.querySelectorAll('main [role="img"]')];
     for (const slot of slots) {
       assert.match(slot.getAttribute('style') || '', /aspect-ratio:/, `${slug}: slot reserves aspect ratio`);
+    }
+    if (slug === '02-case-study-corporate' || slug === '05-case-study-personal') {
+      assert.equal(slots.length, 0, `${slug}: expected zero remaining NEEDED slots`);
+    } else {
+      assert.ok(slots.length > 0, `${slug}: expected uncaptured placeholders to remain`);
     }
   }
 });

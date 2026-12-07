@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Hide duplicate image link         EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Render practice site images     EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -34,16 +35,28 @@ const { copy = workCopy.websites } = Astro.props;
             tabindex="-1"
             class="block no-underline border-b border-rule focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
           >
-            <div
-              role="img"
-              aria-label={site.slotLabel}
-              class="w-full aspect-[16/10] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
-            >
-              <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-                Image slot
-              </span>
-              <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{site.slotLabel}</span>
-            </div>
+            {site.src ? (
+              <img
+                src={site.src}
+                alt={site.alt}
+                width={site.width}
+                height={site.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover object-top block"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={site.slotLabel}
+                class="w-full aspect-[16/10] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
+              >
+                <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+                  Image slot
+                </span>
+                <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{site.slotLabel}</span>
+              </div>
+            )}
           </a>
 
           <div class="p-5 flex flex-col flex-1">

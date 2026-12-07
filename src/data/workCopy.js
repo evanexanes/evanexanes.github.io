@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Remove em dash in slot labels   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Add featured and site shots     EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -46,6 +47,10 @@ export const workCopy = {
     linkLabel: 'Read the full Sample Fix report',
     href: 'sample-fix.html',
     desktopCaption: 'Corporate practice site after the Website Fix (4 Dec 2026)',
+    desktopSrc: 'assets/shots/samplefix-after-desktop.webp',
+    desktopAlt: 'Corporate practice site on desktop after the Fix, with a Free Consultation button in the hero',
+    desktopWidth: 1440,
+    desktopHeight: 900,
     desktopSlotLabel: '[NEEDED: samplefix-after-desktop.webp (1440 x 900), featured Sample Fix corporate practice site on desktop after optimisation]',
     phones: [
       {
@@ -121,6 +126,10 @@ export const workCopy = {
         body: 'Four-page company site on OceanWP and Elementor. The Sample Fix was measured here.',
         linkLabel: 'Read case study',
         href: '02-case-study-corporate.html',
+        src: 'assets/shots/corporate-home-desktop.webp',
+        alt: 'Home page of the corporate practice website on desktop',
+        width: 1280,
+        height: 800,
         slotLabel: '[NEEDED: corporate-home-desktop.webp (1280 x 800), cleaned desktop view of the corporate practice website]',
       },
       {
@@ -130,6 +139,10 @@ export const workCopy = {
         body: 'One-page personal build on OceanWP and Elementor with a Hire Me popup form.',
         linkLabel: 'Read case study',
         href: '05-case-study-personal.html',
+        src: 'assets/shots/personal-home-desktop.webp',
+        alt: 'Home section of the personal practice website on desktop',
+        width: 1280,
+        height: 800,
         slotLabel: '[NEEDED: personal-home-desktop.webp (1280 x 800), cleaned desktop view of the one-page personal practice website]',
       },
       {

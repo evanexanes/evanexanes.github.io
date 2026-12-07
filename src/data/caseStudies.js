@@ -10,6 +10,8 @@ Date          Description                       Programmer name
 2026-12-06    Relabel page 05 next link         EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add live figures to page 11       EPPE
+2026-12-07    Add page 02 and 05 screenshots  EPPE
+2026-12-07    Correct popup form caption       EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -73,8 +75,16 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'pair',
+        desktopSrc: 'assets/shots/corporate-home-desktop.webp',
+        desktopAlt: 'Home page of the corporate practice website on desktop',
+        desktopWidth: 1280,
+        desktopHeight: 800,
         desktopSlot:
           '[NEEDED: corporate-home-desktop.webp (1280 x 800), cleaned desktop view of the four-page corporate practice site]',
+        phoneSrc: 'assets/shots/corporate-home-phone.webp',
+        phoneAlt: 'Home page of the corporate practice website on a phone',
+        phoneWidth: 780,
+        phoneHeight: 1688,
         phoneSlot:
           '[NEEDED: corporate-home-phone.webp (780 x 1688), cleaned phone view of the four-page corporate practice site]',
         caption: 'Cleaned desktop and phone captures of the four-page corporate practice site',
@@ -99,6 +109,10 @@ export const caseStudies = [
       shots: [
         {
           slug: 'about',
+          src: 'assets/shots/corporate-about-desktop.webp',
+          alt: 'Questions and answers accordions on the corporate About page',
+          width: 1280,
+          height: 800,
           slotLabel:
             '[NEEDED: corporate-about-desktop.webp (1280 x 800), cleaned desktop view of the corporate About page]',
           aspect: '1280 / 800',
@@ -106,6 +120,10 @@ export const caseStudies = [
         },
         {
           slug: 'services',
+          src: 'assets/shots/corporate-services-desktop.webp',
+          alt: 'Service blocks on the corporate Services page',
+          width: 1280,
+          height: 800,
           slotLabel:
             '[NEEDED: corporate-services-desktop.webp (1280 x 800), cleaned desktop view of the corporate Services page]',
           aspect: '1280 / 800',
@@ -113,6 +131,10 @@ export const caseStudies = [
         },
         {
           slug: 'contact',
+          src: 'assets/shots/corporate-contact-desktop.webp',
+          alt: 'Contact form and email address on the corporate Contact page',
+          width: 1280,
+          height: 800,
           slotLabel:
             '[NEEDED: corporate-contact-desktop.webp (1280 x 800), cleaned desktop view of the corporate Contact page]',
           aspect: '1280 / 800',
@@ -139,6 +161,10 @@ export const caseStudies = [
       },
       visual: {
         kind: 'slot',
+        src: 'assets/shots/samplefix-after-pagespeed-mobile.webp',
+        alt: 'Google PageSpeed Insights mobile report after the Fix, Performance 85',
+        width: 1280,
+        height: 1000,
         slotLabel:
           '[NEEDED: samplefix-after-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile capture after the Fix-only pass]',
         aspect: '1280 / 1000',
@@ -410,8 +436,16 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'pair',
+        desktopSrc: 'assets/shots/personal-home-desktop.webp',
+        desktopAlt: 'Home section of the personal practice website on desktop',
+        desktopWidth: 1280,
+        desktopHeight: 800,
         desktopSlot:
           '[NEEDED: personal-home-desktop.webp (1280 x 800), cleaned desktop view of the one-page personal site]',
+        phoneSrc: 'assets/shots/personal-home-phone.webp',
+        phoneAlt: 'Home section of the personal practice website on a phone',
+        phoneWidth: 780,
+        phoneHeight: 1688,
         phoneSlot:
           '[NEEDED: personal-home-phone.webp (780 x 1688), cleaned phone view of the one-page personal site]',
         caption: 'Cleaned desktop and phone captures of the one-page personal site',
@@ -444,6 +478,10 @@ export const caseStudies = [
       shots: [
         {
           slug: 'about',
+          src: 'assets/shots/personal-about-desktop.webp',
+          alt: 'About Me and skills section of the personal practice website',
+          width: 1280,
+          height: 800,
           slotLabel:
             '[NEEDED: personal-about-desktop.webp (1280 x 800), cleaned desktop view of the personal site About and skills section]',
           aspect: '1280 / 800',
@@ -452,11 +490,15 @@ export const caseStudies = [
         },
         {
           slug: 'popup',
+          src: 'assets/shots/personal-popup-phone.webp',
+          alt: 'Hire Me popup form on the personal practice website on a phone',
+          width: 780,
+          height: 1688,
           slotLabel:
             '[NEEDED: personal-popup-phone.webp (780 x 1688), cleaned phone view of the Hire Me popup form]',
-          aspect: '16 / 10',
+          aspect: '780 / 1688',
           caption:
-            'Popup Maker modal triggered by every Hire Me button, holding a four-field form (name, email, business and service) wired to Web3Forms on the static export.',
+            'Popup Maker modal triggered by every Hire Me button, holding a six-field form (name, email, business name, service, subject and an optional message) wired to Web3Forms on the static export.',
         },
       ],
     },
@@ -474,6 +516,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
+        src: 'assets/shots/personal-popup-phone.webp',
+        alt: 'Hire Me popup form on the personal practice website on a phone',
+        width: 780,
+        height: 1688,
         slotLabel:
           '[NEEDED: personal-popup-phone.webp (780 x 1688), cleaned Hire Me popup form on a phone viewport]',
         aspect: '780 / 1688',

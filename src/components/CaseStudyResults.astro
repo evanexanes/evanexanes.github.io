@@ -9,12 +9,14 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Pass results image to media     EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
 
 // Results narrative, metrics list and right-hand visual configuration passed from CaseStudyPage.
 const { compare } = Astro.props;
+const isPortrait = Boolean(compare.visual.width && compare.visual.height && compare.visual.height > compare.visual.width);
 ---
 {/* Two-column results band with honest limits, metric cards and visual or drawn summary. */}
 <section id="results" class="bg-card border-b border-rule py-[clamp(40px,5vw,68px)]">
@@ -71,9 +73,15 @@ const { compare } = Astro.props;
         ) : (
           <figure class="min-w-0 m-0 bg-bone text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
             <CaseStudyMedia
+              src={compare.visual.src}
+              alt={compare.visual.alt}
+              width={compare.visual.width}
+              height={compare.visual.height}
               slotLabel={compare.visual.slotLabel}
               aspect={compare.visual.aspect ?? '16 / 10'}
               surface="bone"
+              contain={isPortrait}
+              extraClass={isPortrait ? 'max-h-[520px]' : ''}
             />
             {compare.visual.caption && (
               <figcaption class="px-4 py-3 text-[0.875rem] text-slate border-t border-rule">

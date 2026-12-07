@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Assert Work images and 5 slots  EPPE
 */
 
 import { test } from 'node:test';
@@ -116,11 +117,9 @@ test('every visible value in work-deck.txt appears verbatim in dist/work.html', 
       if (media.startsWith('[NEEDED:')) {
         assert.ok(bodyText.includes(media), `missing slot label for ${key}: ${media}`);
       } else {
-        const fileName = media.split('/').pop();
-        assert.ok(
-          doc.querySelector(`main img[src="${media}"]`) || bodyText.includes(fileName),
-          `missing media or slot for ${key}: ${media}`,
-        );
+        const img = doc.querySelector(`main img[src="${media}"]`);
+        assert.ok(img, `missing image for ${key}: ${media}`);
+        assert.ok((img.getAttribute('alt') || '').trim().length > 5, `missing alt text for ${key}: ${media}`);
       }
       continue;
     }
@@ -209,17 +208,39 @@ test('Work meta, fonts, empty JSON-LD, employer scoping and zero PreFooter match
   assert.doesNotMatch(textOf(clone.body), /tecadvance/i, 'Tecadvance must appear only inside page 08 card');
 });
 
-test('Work has no em/en dashes, ships one Navbar island, 2 phone images and labelled NEEDED slots', () => {
+test('Work has no em/en dashes, ships one Navbar island, real images and 5 labelled NEEDED slots', () => {
   const doc = parse(read('work.html'));
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
 
   const imgs = [...doc.querySelectorAll('#sample-fix img')];
-  assert.equal(imgs.length, 2, 'expected 2 real before/after phone WebP images in #sample-fix');
+  assert.deepEqual(
+    imgs.map((img) => img.getAttribute('src')),
+    [
+      'assets/shots/samplefix-after-desktop.webp',
+      'assets/shots/samplefix-before-phone.webp',
+      'assets/shots/samplefix-after-phone.webp',
+    ],
+  );
   for (const img of imgs) {
     assert.ok(Number(img.getAttribute('width')) > 0);
     assert.ok(Number(img.getAttribute('height')) > 0);
     assert.ok((img.getAttribute('alt') || '').trim().length > 5);
   }
-  assert.equal(doc.querySelectorAll('main [role="img"]').length, 8, 'expected 8 labelled NEEDED image slots');
+
+  const websiteImgs = [...doc.querySelectorAll('#websites img')];
+  assert.deepEqual(
+    websiteImgs.map((img) => img.getAttribute('src')),
+    [
+      'assets/shots/corporate-home-desktop.webp',
+      'assets/shots/personal-home-desktop.webp',
+    ],
+  );
+  for (const img of websiteImgs) {
+    assert.equal(Number(img.getAttribute('width')), 1280);
+    assert.equal(Number(img.getAttribute('height')), 800);
+    assert.ok((img.getAttribute('alt') || '').trim().length > 5);
+  }
+
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 5, 'expected 5 labelled NEEDED image slots');
 });

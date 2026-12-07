@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Add contain mode for portraits  EPPE
 */
 
 // Props controlling either a real image asset or a reserved labelled slot.
@@ -21,11 +22,15 @@ const {
   aspect = '16 / 10',
   eager = false,
   surface = 'bone',
+  contain = false,
   extraClass = '',
 } = Astro.props;
 
 const slotBg = surface === 'card' ? 'bg-card' : 'bg-bone';
 const badgeBg = surface === 'card' ? 'bg-bone' : 'bg-card';
+const imgCls = contain
+  ? `w-auto max-w-full mx-auto block object-contain ${extraClass}`
+  : `w-full block object-cover object-top ${extraClass}`;
 ---
 {/* Renders a real WebP capture when provided, or a reserved labelled slot when uncaptured. */}
 {src ? (
@@ -37,7 +42,7 @@ const badgeBg = surface === 'card' ? 'bg-bone' : 'bg-card';
     fetchpriority={eager ? 'high' : undefined}
     loading={eager ? undefined : 'lazy'}
     decoding="async"
-    class={`w-full block object-cover object-top ${extraClass}`}
+    class={imgCls}
   />
 ) : (
   <div

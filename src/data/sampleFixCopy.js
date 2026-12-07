@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Remove em dash in slot labels   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Add hero and speed screenshots  EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -64,6 +65,10 @@ export const sampleFixCopy = {
     evidence: {
       sourceLabel: 'corporate-website/before/ (4 Dec 2026)',
       tagLabel: 'Before Fix',
+      src: 'assets/shots/samplefix-before-desktop.webp',
+      alt: 'Corporate practice site on desktop before the Fix, with no enquiry button in the hero',
+      width: 1440,
+      height: 900,
       slotLabel: '[NEEDED: samplefix-before-desktop.webp (1440 x 900), practice company site on desktop before the Fix]',
       caption: 'Frozen Before state (4 December 2026): personal details removed prior to freezing; pages keep noindex.',
     },
@@ -135,12 +140,20 @@ export const sampleFixCopy = {
         slug: 'pagespeed-before-mobile',
         title: 'Before Fix (mobile PageSpeed)',
         meta: '4 Dec 2026, score 78',
+        src: 'assets/shots/samplefix-before-pagespeed-mobile.webp',
+        alt: 'Google PageSpeed Insights mobile report before the Fix, Performance 78',
+        width: 1280,
+        height: 1000,
         slotLabel: '[NEEDED: samplefix-before-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile screenshot before the fix]',
       },
       {
         slug: 'pagespeed-after-mobile',
         title: 'After Fix (mobile PageSpeed)',
         meta: '4 Dec 2026, score 85',
+        src: 'assets/shots/samplefix-after-pagespeed-mobile.webp',
+        alt: 'Google PageSpeed Insights mobile report after the Fix, Performance 85',
+        width: 1280,
+        height: 1000,
         slotLabel: '[NEEDED: samplefix-after-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile screenshot after the fix]',
       },
     ],

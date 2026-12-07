@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Keep phone shots uncropped      EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -32,22 +33,27 @@ const gridColsClass =
     <p class="mt-3 mb-0 text-ink max-w-[64ch]">{value.body}</p>
 
     <div class={`mt-6 grid gap-5 ${gridColsClass}`}>
-      {value.shots.map((shot) => (
-        <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
-          <CaseStudyMedia
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            slotLabel={shot.slotLabel}
-            aspect={shot.aspect ?? '16 / 10'}
-            surface="card"
-          />
-          <figcaption class="px-4 py-3 text-[0.875rem] text-slate border-t border-rule">
-            {shot.caption}
-          </figcaption>
-        </figure>
-      ))}
+      {value.shots.map((shot) => {
+        const isPortrait = Boolean(shot.width && shot.height && shot.height > shot.width);
+        return (
+          <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
+            <CaseStudyMedia
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              slotLabel={shot.slotLabel}
+              aspect={shot.aspect ?? '16 / 10'}
+              surface="card"
+              contain={isPortrait}
+              extraClass={isPortrait ? 'max-h-[520px]' : ''}
+            />
+            <figcaption class="px-4 py-3 text-[0.875rem] text-slate border-t border-rule">
+              {shot.caption}
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
 
     {value.items && value.items.length > 0 && (

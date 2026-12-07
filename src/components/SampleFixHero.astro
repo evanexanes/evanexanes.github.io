@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-07    Render hero evidence image      EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -52,16 +53,29 @@ const linkCls =
           {copy.evidence.tagLabel}
         </span>
       </div>
-      <div
-        role="img"
-        aria-label={copy.evidence.slotLabel}
-        class="w-full aspect-[1440/900] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
-      >
-        <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-          Image slot
-        </span>
-        <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.evidence.slotLabel}</span>
-      </div>
+      {copy.evidence.src ? (
+        <img
+          src={copy.evidence.src}
+          alt={copy.evidence.alt}
+          width={copy.evidence.width}
+          height={copy.evidence.height}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full aspect-[1440/900] object-cover object-top border-b border-rule block"
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label={copy.evidence.slotLabel}
+          class="w-full aspect-[1440/900] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
+        >
+          <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+            Image slot
+          </span>
+          <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.evidence.slotLabel}</span>
+        </div>
+      )}
       <figcaption class="px-4 py-3 text-[0.875rem] text-slate">
         {copy.evidence.caption}
       </figcaption>
