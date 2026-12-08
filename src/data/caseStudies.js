@@ -12,7 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Add live figures to page 11       EPPE
 2026-12-07    Add page 02 and 05 screenshots  EPPE
 2026-12-07    Correct popup form caption       EPPE
-2026-12-08    Add 03 and 04 shots and metrics EPPE
+2026-12-08    Add 03 and 04 shots, metrics    EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
