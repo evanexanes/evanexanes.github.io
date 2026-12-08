@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-08    Update blog count to 32 posts   EPPE
 */
 
 /* Filter bar options in display order, starting with all projects. */
@@ -43,7 +44,7 @@ export const projects = [
     slug: '03-travel-blog',
     tag: 'Practice project',
     title: 'Travel blog in WordPress',
-    summary: 'A travel blog with 33 posts, sorted by six categories and a custom Destinations taxonomy.',
+    summary: 'A travel blog with 32 posts, sorted by six categories and a custom Destinations taxonomy.',
     category: 'sites',
     tags: ['WordPress', 'Blocksy', 'Custom Post Type UI'],
     href: '03-case-study-blog.html',

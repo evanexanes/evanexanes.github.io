@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Assert Work images and 5 slots  EPPE
+2026-12-08    Assert all 4 website shots      EPPE
 */
 
 import { test } from 'node:test';
@@ -208,7 +209,7 @@ test('Work meta, fonts, empty JSON-LD, employer scoping and zero PreFooter match
   assert.doesNotMatch(textOf(clone.body), /tecadvance/i, 'Tecadvance must appear only inside page 08 card');
 });
 
-test('Work has no em/en dashes, ships one Navbar island, real images and 5 labelled NEEDED slots', () => {
+test('Work has no em/en dashes, ships one Navbar island, real images and 3 labelled NEEDED slots', () => {
   const doc = parse(read('work.html'));
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
@@ -234,6 +235,8 @@ test('Work has no em/en dashes, ships one Navbar island, real images and 5 label
     [
       'assets/shots/corporate-home-desktop.webp',
       'assets/shots/personal-home-desktop.webp',
+      'assets/shots/blog-home-desktop.webp',
+      'assets/shots/shop-home-desktop.webp',
     ],
   );
   for (const img of websiteImgs) {
@@ -242,5 +245,5 @@ test('Work has no em/en dashes, ships one Navbar island, real images and 5 label
     assert.ok((img.getAttribute('alt') || '').trim().length > 5);
   }
 
-  assert.equal(doc.querySelectorAll('main [role="img"]').length, 5, 'expected 5 labelled NEEDED image slots');
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 3, 'expected 3 labelled NEEDED image slots');
 });

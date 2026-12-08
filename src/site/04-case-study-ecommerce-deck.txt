@@ -15,24 +15,24 @@ cs04.hero.prooftop: Practice project: sample catalogue data only, nothing is for
 cs04.hero.h1: A WooCommerce store with a template for every page type
 cs04.hero.sub: OneStopShop is a practice store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates across shop, product, cart and account pages.
 cs04.hero.strip: View live site | https://evanexanes.github.io/ecommerce-website/ ; View on GitHub | https://github.com/evanexanes/ecommerce-website
-cs04.hero.visual: [NEEDED: Phase 5 cleaned shop capture] | Cleaned desktop and phone captures of the practice store front
+cs04.hero.visual: assets/shots/shop-home-desktop.webp | assets/shots/shop-home-phone.webp | Cleaned desktop and phone captures of the practice store front
 cs04.proof.h2: At a glance
 cs04.proof.fact1: Role | Solo build
 cs04.proof.fact2: Build size | 30 products, 44 variations, 14 Elementor templates
 cs04.proof.fact3: Stack | WordPress, WooCommerce, Hello Elementor, Themify Product Filter
-cs04.proof.fact4: Status | Practice project (sample data; clean-up queued in Phase 4)
+cs04.proof.fact4: Status | Practice project (sample data; cleaned December 2026)
 cs04.proof.visual: none: structured four-item facts row (Spec section 8)
 cs04.value.h2: What I built
 cs04.value.body: A template-driven WooCommerce catalogue designed so WooCommerce holds every product attribute while Elementor theme-builder templates render every page layout consistently.
-cs04.value.shot1: [NEEDED: Phase 5 cleaned shop capture] | 30 products with size and colour variations (44 total), grouped across 14 categories, 8 sample brands and 3 collections (men, women, office).
-cs04.value.shot2: [NEEDED: Phase 5 cleaned shop capture] | 14 Elementor theme-builder templates covering 2 single-product layouts, 4 archive templates, 2 product-card designs and a header with mega menu and mini cart.
-cs04.value.shot3: [NEEDED: Phase 5 cleaned shop capture] | Surrounding purchase templates: empty cart, account dashboard, thank-you page, search popup, customer-support popup form, product filter and PayPal checkout plugin.
-cs04.value.visual: [NEEDED: Phase 5 cleaned shop capture]
+cs04.value.shot1: assets/shots/shop-cart-desktop.webp | Empty cart template from the 14 Elementor theme-builder templates built around the 30-product, 44-variation catalogue across 14 categories, 8 sample brands and 3 collections (product grids stay off screenshots because sample product photos have unconfirmed licences).
+cs04.value.shot2: assets/shots/shop-account-desktop.webp | My Account login and registration template inside the shared header with mega menu and mini cart, one of 14 Elementor theme-builder templates covering product, archive, cart and account layouts.
+cs04.value.shot3: assets/shots/shop-thankyou-desktop.webp | Shared header and cleaned footer on the custom thank-you route after removing footer payment marks (order details, cart, checkout, product filter and live search require PHP and WordPress).
+cs04.value.visual: Cleaned captures across store front, empty cart, account template and cleaned footer
 cs04.compare.h2: Results and live-copy limits
-cs04.compare.body: Not measured for speed or conversion. The live GitHub Pages export lets you browse every shop, category and product page, and sends the support popup through Web3Forms. Cart, checkout, account pages, live filtering and search require PHP and WordPress, so the static copy states that plainly when clicked.
-cs04.compare.metric1: Speed and search readings | Not measured
+cs04.compare.body: A December 2026 clean-up replaced placeholder Latin text, removed invented counters and footer payment marks, fixed sideways scroll across 67 pages on phones and replaced first-screen images with licensed Pexels photos. On the cleaned static export measured locally with Lighthouse 13.6.0 on 8 December 2026 (three runs, noindex SEO omitted), mobile median scored 59 performance with 11.7 s LCP, 83 accessibility and 96 best practices. Shop, category and product pages browse statically and the support popup sends through Web3Forms, while cart, checkout, accounts, filtering and search require PHP.
+cs04.compare.metric1: Lighthouse mobile (local, 3 runs) | 59 performance, 11.7 s LCP, 83 accessibility
 cs04.compare.metric2: Theme-builder coverage | 14 reusable templates across shop flows
-cs04.compare.visual: [NEEDED: Phase 5 cleaned shop capture]
+cs04.compare.visual: assets/shots/shop-account-desktop.webp | Cleaned account template rendered on the static export after the December 2026 clean-up
 cs04.how.h2: What I would do differently
 cs04.how.body: All 14 categories sit flat at the top level, mixing three levels of detail in one row: Aquatic, Citrus, Woody and Spicy belong under Fragrance; Desktop, Mobile and Laptops under Electronics; Shirts, Bottoms and Shoes under Clothing. Next time I would design the category hierarchy first and import products afterwards.
 cs04.how.visual: none: short retrospective reflection (Spec section 8)

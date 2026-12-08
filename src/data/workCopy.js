@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Remove em dash in slot labels   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add featured and site shots     EPPE
+2026-12-08    Add blog and shop screenshots   EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -149,10 +150,14 @@ export const workCopy = {
         slug: 'blog',
         title: 'Travel blog in WordPress',
         tag: 'Practice project',
-        body: '33 posts across six categories and a custom Destinations taxonomy on Blocksy.',
+        body: '32 posts across six categories and a custom Destinations taxonomy on Blocksy.',
         linkLabel: 'Read case study',
         href: '03-case-study-blog.html',
-        slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
+        src: 'assets/shots/blog-home-desktop.webp',
+        alt: 'Home page of the travel blog practice website on desktop',
+        width: 1280,
+        height: 800,
+        slotLabel: '[NEEDED: blog-home-desktop.webp (1280 x 800), cleaned desktop view of the travel blog practice website]',
       },
       {
         slug: 'ecommerce',
@@ -161,7 +166,11 @@ export const workCopy = {
         body: '30 practice products and Elementor shop templates. Nothing is for sale.',
         linkLabel: 'Read case study',
         href: '04-case-study-ecommerce.html',
-        slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
+        src: 'assets/shots/shop-home-desktop.webp',
+        alt: 'First screen of the OneStopShop practice store on desktop',
+        width: 1280,
+        height: 800,
+        slotLabel: '[NEEDED: shop-home-desktop.webp (1280 x 800), cleaned desktop first screen of the practice WooCommerce store]',
       },
     ],
   },

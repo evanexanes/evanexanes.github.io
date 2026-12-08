@@ -33,9 +33,9 @@ work.compare.h2: Websites I built for practice
 work.compare.body: Four WordPress builds created for practice, each clearly marked as a practice project.
 work.compare.site1: Company site in Elementor | Practice project | Four-page company site on OceanWP and Elementor. The Sample Fix was measured here. | Read case study | 02-case-study-corporate.html | assets/shots/corporate-home-desktop.webp
 work.compare.site2: One-page personal site | Practice project | One-page personal build on OceanWP and Elementor with a Hire Me popup form. | Read case study | 05-case-study-personal.html | assets/shots/personal-home-desktop.webp
-work.compare.site3: Travel blog in WordPress | Practice project | 33 posts across six categories and a custom Destinations taxonomy on Blocksy. | Read case study | 03-case-study-blog.html | [NEEDED: Phase 5 cleaned blog capture]
-work.compare.site4: OneStopShop WooCommerce store | Practice project | 30 practice products and Elementor shop templates. Nothing is for sale. | Read case study | 04-case-study-ecommerce.html | [NEEDED: Phase 5 cleaned shop capture]
-work.compare.visual: Cleaned desktop screenshots for corporate and personal practice builds (assets/shots/corporate-home-desktop.webp, assets/shots/personal-home-desktop.webp) plus labelled slots for [NEEDED: Phase 5 cleaned blog capture] and [NEEDED: Phase 5 cleaned shop capture]
+work.compare.site3: Travel blog in WordPress | Practice project | 32 posts across six categories and a custom Destinations taxonomy on Blocksy. | Read case study | 03-case-study-blog.html | assets/shots/blog-home-desktop.webp
+work.compare.site4: OneStopShop WooCommerce store | Practice project | 30 practice products and Elementor shop templates. Nothing is for sale. | Read case study | 04-case-study-ecommerce.html | assets/shots/shop-home-desktop.webp
+work.compare.visual: Cleaned desktop screenshots for all four practice builds (assets/shots/corporate-home-desktop.webp, assets/shots/personal-home-desktop.webp, assets/shots/blog-home-desktop.webp and assets/shots/shop-home-desktop.webp)
 work.how.h2: This site's own search setup
 work.how.tag: Portfolio SEO case study
 work.how.title: Technical SEO on evanexanes.github.io

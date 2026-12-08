@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Add live figures to page 11       EPPE
 2026-12-07    Add page 02 and 05 screenshots  EPPE
 2026-12-07    Correct popup form caption       EPPE
+2026-12-08    Add 03 and 04 shots and metrics EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -189,13 +190,13 @@ export const caseStudies = [
     meta: {
       title: 'Case Study: Travel Blog in WordPress | Evan Exanes',
       description:
-        'WordPress travel blog on Blocksy with 33 posts, six categories and a custom Destinations taxonomy built with Custom Post Type UI.',
+        'WordPress travel blog on Blocksy with 32 posts, six categories and a custom Destinations taxonomy built with Custom Post Type UI.',
       breadcrumb: 'Case Study: Travel Blog in WordPress',
     },
     hero: {
-      prooftop: 'Practice project: placeholder article text, not a client',
+      prooftop: 'Practice project: sample article text, not a client',
       h1: 'A travel blog you can browse by trip type or by place',
-      sub: 'Thirty-three posts sorted two ways at once on the Blocksy theme: six categories for the kind of post, and a custom Destinations taxonomy for 17 places.',
+      sub: 'Thirty-two posts sorted two ways at once on the Blocksy theme: six categories for the kind of post, and a custom Destinations taxonomy for 17 places.',
       links: [
         {
           slug: 'live-site',
@@ -213,9 +214,19 @@ export const caseStudies = [
         },
       ],
       visual: {
-        kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
-        aspect: '16 / 10',
+        kind: 'pair',
+        desktopSrc: 'assets/shots/blog-home-desktop.webp',
+        desktopAlt: 'Home page of the travel blog practice website on desktop',
+        desktopWidth: 1280,
+        desktopHeight: 800,
+        desktopSlot:
+          '[NEEDED: blog-home-desktop.webp (1280 x 800), cleaned desktop view of the travel blog home page]',
+        phoneSrc: 'assets/shots/blog-home-phone.webp',
+        phoneAlt: 'Home page of the travel blog practice website on a phone',
+        phoneWidth: 780,
+        phoneHeight: 1688,
+        phoneSlot:
+          '[NEEDED: blog-home-phone.webp (780 x 1688), cleaned phone view of the travel blog home page]',
         caption: 'Cleaned desktop and phone captures of the travel blog home page',
       },
     },
@@ -223,7 +234,7 @@ export const caseStudies = [
       h2: 'At a glance',
       facts: [
         { slug: 'role', label: 'Role', value: 'Solo build' },
-        { slug: 'size', label: 'Build size', value: '33 posts, 6 categories, 17 destinations' },
+        { slug: 'size', label: 'Build size', value: '32 posts, 6 categories, 17 destinations' },
         {
           slug: 'stack',
           label: 'Stack',
@@ -232,7 +243,7 @@ export const caseStudies = [
         {
           slug: 'status',
           label: 'Status',
-          value: 'Practice project (static copy; content clean-up queued in Phase 4)',
+          value: 'Practice project (static copy; sample content cleared December 2026)',
         },
       ],
     },
@@ -242,43 +253,67 @@ export const caseStudies = [
       shots: [
         {
           slug: 'categories',
-          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/blog-destinations-desktop.webp',
+          alt: 'Top Destinations tiles for Paris, Dubai and Malaysia on the travel blog home page',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: blog-destinations-desktop.webp (1280 x 800), Top Destinations tiles on the cleaned blog home page]',
+          aspect: '1280 / 800',
           caption:
-            'Six categories for trip type: Itineraries (14), Activities (8), Airbnb (5), Hotels (4), Stays (1) and Food (1).',
+            'Top Destinations tiles on the cleaned home page alongside six trip-type categories across 32 posts: Itineraries (13), Activities (8), Airbnb (5), Hotels (4), Stays (1 direct) and Food (1).',
         },
         {
           slug: 'destinations',
-          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/blog-destination-dubai-desktop.webp',
+          alt: 'Dubai destination archive page with breadcrumb and post cards on the travel blog',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: blog-destination-dubai-desktop.webp (1280 x 800), Dubai archive inside the custom Destinations taxonomy]',
+          aspect: '1280 / 800',
           caption:
-            'Custom Destinations taxonomy in Custom Post Type UI holding 17 places (such as Penang, Chicago, Bali and Dubai) plus activity tags.',
+            'Dubai archive inside the custom Destinations taxonomy built with Custom Post Type UI, holding 17 places (such as Penang, Chicago, Bali and Dubai) plus activity tags.',
         },
         {
           slug: 'forms',
-          slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/blog-newsletter-desktop.webp',
+          alt: 'Newsletter sign-up form and footer on the travel blog practice website',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: blog-newsletter-desktop.webp (1280 x 800), newsletter sign-up page on the cleaned travel blog]',
+          aspect: '1280 / 800',
           caption:
-            'Newsletter sign-up and Advertise contact form (routed via Web3Forms on the static copy; search and comments note they require PHP).',
+            'Newsletter sign-up page and footer form alongside the Advertise contact form (routed via Web3Forms on the static copy; search and comments note they require PHP).',
         },
       ],
     },
     compare: {
       h2: 'Results and live-copy limits',
-      body: 'Not measured for speed or search performance yet. Posts, category archives and destination archives work on the static GitHub Pages copy, while search, comments and a real mailing list need WordPress running behind them. A Phase 4 content clean-up will clear its remaining placeholder text before fresh captures and README numbers are taken.',
+      body: 'A December 2026 clean-up replaced placeholder Latin text, removed default WordPress posts, swapped the placeholder logo and outside avatar and replaced unconfirmed home and group photos. On the cleaned static export measured locally with Lighthouse 13.6.0 on 8 December 2026 (three runs, noindex SEO omitted), mobile median scored 75 performance with 6.6 s LCP, 96 accessibility and 96 best practices. Posts, categories and destination archives run on GitHub Pages, while search, comments and a real mailing list require PHP.',
       metrics: [
-        { slug: 'speed', label: 'Speed and search readings', value: 'Not measured' },
+        {
+          slug: 'speed',
+          label: 'Lighthouse mobile (local, 3 runs)',
+          value: '75 performance, 6.6 s LCP, 96 accessibility',
+        },
         {
           slug: 'archives',
           label: 'Working archives on static copy',
-          value: '33 posts, 6 categories, 17 destinations',
+          value: '32 posts, 6 categories, 17 destinations',
         },
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 cleaned blog capture]',
-        aspect: '16 / 10',
-        caption: '',
+        src: 'assets/shots/blog-destination-dubai-desktop.webp',
+        alt: 'Dubai destination archive page on the cleaned travel blog',
+        width: 1280,
+        height: 800,
+        slotLabel:
+          '[NEEDED: blog-destination-dubai-desktop.webp (1280 x 800), cleaned Dubai destination archive rendered on the static export]',
+        aspect: '1280 / 800',
+        caption: 'Cleaned Dubai destination archive rendered on the static export (December 2026)',
       },
     },
     how: {
@@ -322,9 +357,19 @@ export const caseStudies = [
         },
       ],
       visual: {
-        kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
-        aspect: '16 / 10',
+        kind: 'pair',
+        desktopSrc: 'assets/shots/shop-home-desktop.webp',
+        desktopAlt: 'First screen of the OneStopShop practice store on desktop',
+        desktopWidth: 1280,
+        desktopHeight: 800,
+        desktopSlot:
+          '[NEEDED: shop-home-desktop.webp (1280 x 800), cleaned desktop first screen of the practice store front]',
+        phoneSrc: 'assets/shots/shop-home-phone.webp',
+        phoneAlt: 'First screen of the OneStopShop practice store on a phone',
+        phoneWidth: 780,
+        phoneHeight: 1688,
+        phoneSlot:
+          '[NEEDED: shop-home-phone.webp (780 x 1688), cleaned phone first screen of the practice store front]',
         caption: 'Cleaned desktop and phone captures of the practice store front',
       },
     },
@@ -345,7 +390,7 @@ export const caseStudies = [
         {
           slug: 'status',
           label: 'Status',
-          value: 'Practice project (sample data; clean-up queued in Phase 4)',
+          value: 'Practice project (sample data; cleaned December 2026)',
         },
       ],
     },
@@ -355,32 +400,51 @@ export const caseStudies = [
       shots: [
         {
           slug: 'catalogue',
-          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/shop-cart-desktop.webp',
+          alt: 'Empty cart template on the OneStopShop practice store',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: shop-cart-desktop.webp (1280 x 800), empty cart template on the OneStopShop practice store]',
+          aspect: '1280 / 800',
           caption:
-            '30 products with size and colour variations (44 total), grouped across 14 categories, 8 sample brands and 3 collections (men, women, office).',
+            'Empty cart template from the 14 Elementor theme-builder templates built around the 30-product, 44-variation catalogue across 14 categories, 8 sample brands and 3 collections (product grids stay off screenshots because sample product photos have unconfirmed licences).',
         },
         {
           slug: 'templates',
-          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/shop-account-desktop.webp',
+          alt: 'My Account login and registration template on the OneStopShop practice store',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: shop-account-desktop.webp (1280 x 800), My Account login and registration template on OneStopShop]',
+          aspect: '1280 / 800',
           caption:
-            '14 Elementor theme-builder templates covering 2 single-product layouts, 4 archive templates, 2 product-card designs and a header with mega menu and mini cart.',
+            'My Account login and registration template inside the shared header with mega menu and mini cart, one of 14 Elementor theme-builder templates covering product, archive, cart and account layouts.',
         },
         {
           slug: 'flows',
-          slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
-          aspect: '16 / 10',
+          src: 'assets/shots/shop-thankyou-desktop.webp',
+          alt: 'Shared header and cleaned footer on the custom thank-you route of OneStopShop',
+          width: 1280,
+          height: 800,
+          slotLabel:
+            '[NEEDED: shop-thankyou-desktop.webp (1280 x 800), shared header and cleaned footer on the custom thank-you route]',
+          aspect: '1280 / 800',
           caption:
-            'Surrounding purchase templates: empty cart, account dashboard, thank-you page, search popup, customer-support popup form, product filter and PayPal checkout plugin.',
+            'Shared header and cleaned footer on the custom thank-you route after removing footer payment marks (order details, cart, checkout, product filter and live search require PHP and WordPress).',
         },
       ],
     },
     compare: {
       h2: 'Results and live-copy limits',
-      body: 'Not measured for speed or conversion. The live GitHub Pages export lets you browse every shop, category and product page, and sends the support popup through Web3Forms. Cart, checkout, account pages, live filtering and search require PHP and WordPress, so the static copy states that plainly when clicked.',
+      body: 'A December 2026 clean-up replaced placeholder Latin text, removed invented counters and footer payment marks, fixed sideways scroll across 67 pages on phones and replaced first-screen images with licensed Pexels photos. On the cleaned static export measured locally with Lighthouse 13.6.0 on 8 December 2026 (three runs, noindex SEO omitted), mobile median scored 59 performance with 11.7 s LCP, 83 accessibility and 96 best practices. Shop, category and product pages browse statically and the support popup sends through Web3Forms, while cart, checkout, accounts, filtering and search require PHP.',
       metrics: [
-        { slug: 'speed', label: 'Speed and search readings', value: 'Not measured' },
+        {
+          slug: 'speed',
+          label: 'Lighthouse mobile (local, 3 runs)',
+          value: '59 performance, 11.7 s LCP, 83 accessibility',
+        },
         {
           slug: 'coverage',
           label: 'Theme-builder coverage',
@@ -389,9 +453,14 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 cleaned shop capture]',
-        aspect: '16 / 10',
-        caption: '',
+        src: 'assets/shots/shop-account-desktop.webp',
+        alt: 'My Account page on the cleaned OneStopShop static export',
+        width: 1280,
+        height: 800,
+        slotLabel:
+          '[NEEDED: shop-account-desktop.webp (1280 x 800), cleaned account template rendered on the static export]',
+        aspect: '1280 / 800',
+        caption: 'Cleaned account template rendered on the static export after the December 2026 clean-up',
       },
     },
     how: {
