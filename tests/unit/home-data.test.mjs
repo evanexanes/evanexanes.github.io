@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer checks moved to shared     EPPE
 2026-12-10    Update tests for redesign-2       EPPE
+2026-12-10    Drop removed skills module        EPPE
 */
 
 import { test } from 'node:test';
@@ -21,7 +22,6 @@ import assert from 'node:assert/strict';
 import { homeCopy } from '../../src/data/homeCopy.js';
 import { navLinks } from '../../src/data/navLinks.js';
 import { projects, CATEGORIES } from '../../src/data/projects.js';
-import { skills, SKILL_GROUPS } from '../../src/data/skills.js';
 import { steps } from '../../src/data/steps.js';
 import { repoDenylist } from '../../src/data/repoDenylist.js';
 import * as homeMedia from '../../src/data/homeMedia.js';
@@ -49,7 +49,7 @@ test('homeCopy holds recent slugs, five FAQ items and no form or closing', () =>
 });
 
 test('slugs are present and unique within each array', () => {
-  for (const [name, list] of Object.entries({ navLinks, projects, CATEGORIES, skills, SKILL_GROUPS, steps })) {
+  for (const [name, list] of Object.entries({ navLinks, projects, CATEGORIES, steps })) {
     const slugs = list.map((item) => item.slug);
     assert.ok(slugs.every(Boolean), name);
     assert.equal(new Set(slugs).size, slugs.length, name);
@@ -85,10 +85,7 @@ test('every project has its card text and at least one link', () => {
   }
 });
 
-test('every skill sits in a listed group, and there are six steps', () => {
-  const groups = SKILL_GROUPS.map((g) => g.slug);
-  assert.equal(groups.length, 4);
-  for (const s of skills) assert.ok(groups.includes(s.group), s.slug);
+test('there are six steps with timing and description', () => {
   assert.equal(steps.length, 6);
   for (const s of steps) assert.ok(s.when && s.what, s.slug);
 });
@@ -102,17 +99,17 @@ test('the employer is named only on the client card', () => {
   assert.deepEqual(named.map((p) => p.category), ['client']);
   const copyWithoutSlugs = { ...homeCopy, recent: { ...homeCopy.recent, slugs: [] } };
   assert.deepEqual(homeCopy.recent.slugs.filter((s) => /tecadvance/i.test(s)), ['08-tecadvance-blog']);
-  assert.doesNotMatch(strings([copyWithoutSlugs, navLinks, skills, SKILL_GROUPS, steps]).join('\n'), /tecadvance/i);
+  assert.doesNotMatch(strings([copyWithoutSlugs, navLinks, steps]).join('\n'), /tecadvance/i);
 });
 
 test('no phone number in any text', () => {
-  const text = strings([homeCopy, navLinks, projects, skills, SKILL_GROUPS, steps])
+  const text = strings([homeCopy, navLinks, projects, steps])
     .filter((s) => !/^(https?:|mailto:)/.test(s));
   for (const s of text) assert.doesNotMatch(s, /\+?\d[\d\s-]{7,}/, s);
 });
 
 test('no dash characters in the copy', () => {
-  for (const s of strings([homeCopy, projects, skills, steps])) assert.doesNotMatch(s, /[–—]/, s);
+  for (const s of strings([homeCopy, projects, steps])) assert.doesNotMatch(s, /[–—]/, s);
 });
 
 test('the search preview quotes the two recorded page titles', () => {

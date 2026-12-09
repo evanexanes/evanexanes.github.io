@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer checks moved to shared     EPPE
+2026-12-10    Redesign 2: rebuild About         EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +18,6 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { aboutCopy } from '../../src/data/aboutCopy.js';
 import { certificateGroups, certificates } from '../../src/data/certificates.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
 
 /* Collects every string inside a value, however deeply nested. */
 const strings = (value) =>
@@ -28,18 +28,22 @@ const strings = (value) =>
       : [];
 
 test('aboutCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'how', 'glance', 'tools', 'edu', 'code', 'closing']) {
+  for (const key of ['meta', 'hero', 'story', 'glance', 'certificates', 'working', 'faq']) {
     assert.equal(typeof aboutCopy[key], 'object', key);
     assert.ok(strings(aboutCopy[key]).length > 0, key);
+  }
+  for (const removed of ['cta', 'closing', 'how', 'tools', 'edu', 'code']) {
+    assert.equal(aboutCopy[removed], undefined, `removed key remains: ${removed}`);
   }
 });
 
 test('slugs are present and unique across About arrays and all 33 certificates', () => {
   const arrays = {
-    'how.steps': aboutCopy.how.steps,
+    'story.schools': aboutCopy.story.schools,
     'glance.rows': aboutCopy.glance.rows,
-    'tools.groups': aboutCopy.tools.groups,
-    'edu.schools': aboutCopy.edu.schools,
+    'glance.tools': aboutCopy.glance.tools,
+    'working.steps': aboutCopy.working.steps,
+    'faq.items': aboutCopy.faq.items,
     certificateGroups,
     certificates,
   };
@@ -50,6 +54,7 @@ test('slugs are present and unique across About arrays and all 33 certificates',
     assert.equal(new Set(slugs).size, slugs.length, name);
   }
 
+  assert.equal(aboutCopy.faq.items.length, 4);
   assert.equal(certificates.length, 33);
   assert.equal(certificateGroups.length, 4);
   assert.equal(
@@ -62,16 +67,13 @@ test('slugs are present and unique across About arrays and all 33 certificates',
   }
 });
 
-test('About copy keeps employer name absent, footer unchanged and avoids dashes and phone numbers', () => {
-
-  for (const s of strings(aboutCopy)) {
-    assert.doesNotMatch(s, /tecadvance/i, s);
-  }
-
-  const text = strings(aboutCopy).filter((s) => !/^(https?:|mailto:|assets\/|\.\/)/.test(s));
+test('About copy keeps employer name absent and avoids dashes, phone numbers and booking wording', () => {
+  const text = strings(aboutCopy).filter((s) => !/^(https?:|mailto:|assets\/|\/)/.test(s));
   for (const s of text) {
+    assert.doesNotMatch(s, /tecadvance/i, s);
     assert.doesNotMatch(s, /[–—]/, s);
     assert.doesNotMatch(s, /\+?\d[\d\s-]{7,}/, s);
+    assert.doesNotMatch(s, /\bcall\b|\bcalls\b|\bbook\b|\bbooking\b|cal\.com/i, s);
   }
 
   for (const s of strings(certificates)) {

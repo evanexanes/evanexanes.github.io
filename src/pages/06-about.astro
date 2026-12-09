@@ -1,7 +1,7 @@
 ---
 /*
 Program name : 06-about.astro
-Description  : About page rebuilt on Denim tokens from the approved deck and styled frame.
+Description  : About page rebuilt on redesign-2 sections, ProfilePage + FAQPage JSON-LD and shared chrome.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,22 +11,25 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: rebuild About         EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.jsx';
 import AboutHero from '../components/AboutHero.astro';
-import AboutHow from '../components/AboutHow.astro';
+import FigureStrip from '../components/FigureStrip.astro';
+import AboutStory from '../components/AboutStory.astro';
 import AboutGlance from '../components/AboutGlance.astro';
-import AboutTools from '../components/AboutTools.astro';
 import AboutEducation from '../components/AboutEducation.astro';
-import AboutCode from '../components/AboutCode.astro';
-import AboutClosing from '../components/AboutClosing.astro';
+import AboutHow from '../components/AboutHow.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
+import { faqJsonLd } from '../site/faq.mjs';
 import { aboutCopy } from '../data/aboutCopy.js';
 
-// Emits ProfilePage JSON-LD with Person mainEntity and zero employer names in metadata.
+// Emits ProfilePage JSON-LD with Person mainEntity and visible 4-item FAQPage schema.
 const meta = {
   title: aboutCopy.meta.title,
   description: aboutCopy.meta.description,
@@ -47,38 +50,42 @@ const meta = {
         image: `${SITE}/assets/evan-exanes-portrait-1080.webp`,
       },
     }),
+    faqJsonLd(aboutCopy.faq.items),
   ],
 };
 ---
-{/* Renders the rebuilt About page with shared Denim header, seven sections and footer. */}
+{/* Renders the About page in redesign-2 section order with shared chrome and parts. */}
 <BaseLayout
   slug="06-about"
   meta={meta}
 >
-  {/* Hydrated site header marking About active and keeping booking link count at 2. */}
+  {/* Hydrated site header marking About active and excluding Contact from top nav. */}
   <Navbar slot="header" current="about" client:load />
 
-  {/* Hero band with work-first introduction, strip links and portrait. */}
+  {/* Hero band with belief headline, first-sentence identity, links and portrait. */}
   <AboutHero />
 
-  {/* How I work section with reserved working photo slot and three numbered habits. */}
-  <AboutHow />
+  {/* Shared proof figures linking to certificates and Work categories. */}
+  <FigureStrip />
 
-  {/* Four icon-led At a glance fact cards. */}
+  {/* Three story chapters: Swiss evening work, formal Manila study and MotoPulse code card. */}
+  <AboutStory />
+
+  {/* Four At a glance fact cards paired with plain grouped tools rows. */}
   <AboutGlance />
 
-  {/* Four grouped tool chip lists matching Home taxonomy. */}
-  <AboutTools />
-
-  {/* Education cards and folded 33-certificate PDF list wired to certificates.js. */}
+  {/* Subject jump tiles and folded 33-certificate PDF list wired to certificates.js. */}
   <AboutEducation />
 
-  {/* Where I started section with verbatim MotoPulse Python snippet. */}
-  <AboutCode />
+  {/* Working habits with workspace photo and three numbered steps. */}
+  <AboutHow />
 
-  {/* Shared deep-denim closing booking card with Contact page link. */}
-  <AboutClosing />
+  {/* Four questions about working with me matching the FAQPage structured data. */}
+  <Faq heading={aboutCopy.faq.h2} items={aboutCopy.faq.items} />
 
-  {/* Shared site footer with Sample Fix link and page links. */}
+  {/* Shared short closing call to action with one denim link. */}
+  <FinalCta />
+
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

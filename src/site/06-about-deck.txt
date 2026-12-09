@@ -6,45 +6,49 @@ about.page.register: Conservative B2B (DACH)
 about.page.language: en-GB
 about.meta.title: About Evan Exanes | Web Developer and SEO Specialist
 about.meta.description: Meet Evan Exanes, a web developer and SEO specialist in Metro Manila fixing WordPress, Wix and template sites on a working copy first.
-about.cta.button: Book a 30-minute call
-about.cta.fud: No charge for the call and no obligation. Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-about.hero.h1: I'm Evan Exanes, a web developer and SEO specialist
-about.hero.body: I fix slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe, working from Metro Manila. Evenings, I work in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix. You deal with me directly from first call to handover, with written progress notes and every login kept in your name.
+about.hero.h1: I fix it on a copy first, and nothing goes live until you approve it
+about.hero.body: I'm Evan Exanes, a web developer and SEO specialist in Metro Manila fixing slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe. You deal with me directly from the free site check to handover, with written progress notes and every login kept in your name.
 about.hero.strip: Check the Website Fix scope on Services, read the Sample Fix, or browse my work.
-about.hero.visual: Existing portrait (assets/evan-exanes-portrait-720.webp) with 1px hairline border and no mat, standing in until photo-relaxed from Photo Shot List arrives in Phase 5
-about.how.h2: How I work: backup first, measure, write it down
-about.how.lead: Three habits keep your live site safe and let you check the result yourself.
-about.how.step1: Backup and working copy first | Before touching anything live, I take a full backup and build every change on a separate working copy. You approve it before launch, and every login stays yours.
-about.how.step2: Measure before and after | I log PageSpeed Insights and Rich Results readings before starting and again at handover, so you can re-run the checks yourself. Technical work only, with no link schemes.
-about.how.step3: Write it down and stay reachable | You receive plain-English written progress notes as milestones finish, paired with open call windows in your morning or evening.
-about.how.visual: assets/shots/about-workspace.webp | Tidy wooden desk workspace with an open laptop, denim-blue notebook, pen and ceramic mug in natural window light
+about.hero.visual: Existing portrait (assets/evan-exanes-portrait-720.webp) with 1px hairline border and no mat
+about.story.h2: Where I work from and how I learned
+about.story.lead: Three parts explain who handles your website and how I learned to build and test safely.
+about.story.ch1title: Evening web support for Switzerland
+about.story.ch1body: Evenings, I work in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix. Working across time zones taught me to keep written updates plain and verify changes on copies before anything touches a live page.
+about.story.ch2title: Formal study in Manila
+about.story.ch2body: I study Bachelor of Science in Information Technology (BSIT) at Asia Pacific College in Metro Manila, graduating in 2029, after completing Senior High School on the ICT track at Monlimar Development Academy.
+about.story.school1: Asia Pacific College | Bachelor of Science in Information Technology (BSIT), graduating 2029. | assets/logo-apc.webp
+about.story.school2: Monlimar Development Academy | Senior High School, Information and Communications Technology (ICT) track. | assets/logo-mda.webp
+about.story.ch3title: First code before client sites
+about.story.ch3body: Before building client pages, I learned data structures through MotoPulse, a two-person first-year project at Asia Pacific College. In MotoPulse_UX.py (lines 164 to 179), get_tasks_by_priority orders overdue motorcycle maintenance with Python's heapq priority queue.
+about.story.codelink: Read the MotoPulse case study
+about.story.codehref: /09-case-study-motopulse.html
+about.story.codecaption: MotoPulse_UX.py, lines 164 to 179 (get_tasks_by_priority)
 about.glance.h2: At a glance
 about.glance.row1: Location | Metro Manila, Philippines | Working with small service businesses in the US, UK, Australia and Europe.
-about.glance.row2: Call hours | 07:00 to 09:00 and 16:00 to 19:00 Manila time | Overlaps US evenings, Australian mornings, and UK and European mornings.
+about.glance.row2: Working hours | 07:00 to 09:00 and 16:00 to 19:00 Manila time | Overlaps US evenings, Australian mornings, and UK and European mornings.
 about.glance.row3: Current role | Web developer and SEO specialist | Evenings in junior web and digital support for a Swiss company.
 about.glance.row4: Education and records | BSIT at Asia Pacific College (2029) | 33 certificates and this site's public code on GitHub.
-about.glance.visual: drawn:about-at-a-glance (four fact rows with small inline SVG icons)
-about.tools.h2: Tools I use
-about.tools.group1: Build daily | WordPress; Elementor; ACF; JetEngine; HTML; CSS; Wix
-about.tools.group2: Search | On-page SEO; Technical SEO; JSON-LD schema; Redirects; Google Search Console; Google Analytics 4; PageSpeed Insights
-about.tools.group3: This site | Astro; React; Tailwind CSS; Git
-about.tools.group4: Still learning | Python; Java; SQL
-about.tools.visual: drawn:tool-chips (grouped stack chip lists matching Home)
-about.edu.h2: Education and 33 certificates
-about.edu.lead: Formal computing study alongside 33 certificates you can verify before booking.
-about.edu.school1: Asia Pacific College | Bachelor of Science in Information Technology (BSIT), graduating 2029. | assets/logo-apc.webp
-about.edu.school2: Monlimar Development Academy | Senior High School, Information and Communications Technology (ICT) track. | assets/logo-mda.webp
-about.edu.certssummary: 33 certificates with downloadable PDFs
-about.edu.certsbody: [NEEDED: 33 certificate titles, issuers, dates and PDF paths copied from the live repository at Phase 5 build]
-about.edu.visual: Asia Pacific College (assets/logo-apc.webp) and Monlimar Development Academy (assets/logo-mda.webp) logos plus folded certificate list
-about.code.h2: Where I started
-about.code.body: Before building client sites, I learned data structures through MotoPulse, a two-person first-year project at Asia Pacific College. In MotoPulse_UX.py (lines 164 to 179), get_tasks_by_priority orders overdue motorcycle maintenance with Python's heapq priority queue.
-about.code.link: Read the MotoPulse case study
-about.code.caption: MotoPulse_UX.py, lines 164 to 179 (get_tasks_by_priority)
-about.code.visual: [NEEDED: MotoPulse_UX.py lines 164 to 179 copied from the source file at Phase 5 build]
-about.closer.h2: Want to see what is holding your website back?
-about.closer.body: Book a 30-minute call, and I'll check your website's speed and search basics beforehand, so we look at real findings together. If the fixed-price Website Fix fits, we agree a written scope; if not, I tell you plainly.
-about.closer.fud: No charge for the call and no obligation. Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-about.closer.cta: Book a 30-minute call
-about.closer.alt: Prefer to write first? Use the form or email on the Contact page.
-about.closer.visual: Shared deep-denim closing card (--grad-brand) from [C] Shared Copy — 2026-12-05.md
+about.glance.toolsh3: Tools I use
+about.glance.tool1: Build daily | WordPress, Elementor, ACF, JetEngine, HTML, CSS, Wix
+about.glance.tool2: Search | On-page SEO, Technical SEO, JSON-LD schema, Redirects, Google Search Console, Google Analytics 4, PageSpeed Insights
+about.glance.tool3: This site | Astro, React, Tailwind CSS, Git
+about.glance.tool4: Still learning | Python, Java, SQL
+about.certificates.h2: Education and 33 certificates
+about.certificates.lead: Formal computing study alongside 33 downloadable certificate PDFs you can inspect whenever you want.
+about.certificates.summary: 33 certificates with downloadable PDFs
+about.certificates.visual: Asia Pacific College (assets/logo-apc.webp) and Monlimar Development Academy (assets/logo-mda.webp) logos plus folded certificate list
+about.working.h2: How I work: backup first, measure, write it down
+about.working.lead: Three habits keep your live site safe and let you verify the result yourself.
+about.working.step1: Backup and working copy first | Before touching anything live, I take a full backup and build every change on a separate working copy. You approve it before launch, and every login stays yours.
+about.working.step2: Measure before and after | I log PageSpeed Insights and Rich Results readings before starting and again at handover, so you can re-run the checks yourself. Technical work only, with no link schemes.
+about.working.step3: Write it down in plain English | You receive written progress notes at each milestone and clear handover documentation during working hours (07:00 to 09:00 and 16:00 to 19:00 Manila time).
+about.working.visual: assets/shots/about-workspace.webp | Tidy wooden desk workspace with an open laptop, denim-blue notebook, pen and ceramic mug in natural window light
+about.faq.h2: Questions about working with me
+about.faq.q1: Why do you show your degree year and evening role openly?
+about.faq.a1: Because owners should know exactly who touches their website. Showing my degree timeline, Swiss evening support work and public site repository lets you inspect the facts rather than guess from vague claims.
+about.faq.q2: Do you pass any of the work to another developer or agency?
+about.faq.a2: No. I do the work myself and pass none of it on. You message me directly, read my Day 7 written note and approve the working copy yourself.
+about.faq.q3: How do replies work across time zones from Manila?
+about.faq.a3: Work stays asynchronous in writing so nobody waits on schedules, paired with working hours from 07:00 to 09:00 and 16:00 to 19:00 Manila time. Free site check requests get emailed readings within 2 working days.
+about.faq.q4: Am I tied into you after the Fix finishes?
+about.faq.a4: No. There is no monthly retainer, and every domain login, hosting account, pre-work backup and edited file stays in your name from day 1.

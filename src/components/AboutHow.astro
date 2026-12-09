@@ -12,15 +12,16 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-09    Render workspace photo image      EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Rename section to working       EPPE
 */
 
 import { aboutCopy } from '../data/aboutCopy.js';
 
-// Workflow steps and reserved working photo slot copy passed from 06-about.astro.
-const { copy = aboutCopy.how } = Astro.props;
+// Working habits and desk photo passed from 06-about.astro or defaulted to aboutCopy.working.
+const { copy = aboutCopy.working } = Astro.props;
 ---
-{/* Raised surface section showing the desk photo slot on the left and three habits on the right. */}
-<section id="how-i-work" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)]">
+{/* Raised surface section showing the desk workspace photo beside three working habits. */}
+<section id="working" class="bg-page border-t border-line py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}

@@ -1,6 +1,6 @@
 /*
 Program name : 06-about.test.mjs
-Description  : Checks the built About page in dist against the deck, certificates and rules.
+Description  : Checks the built About page in dist against the deck, certificates and redesign-2 spec.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -12,13 +12,13 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Drop deleted header/footer keys   EPPE
+2026-12-10    Redesign 2: rebuild About         EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
-import { CAL_URL } from '../../src/data/booking.js';
+import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
 import { navLinks } from '../../src/data/navLinks.js';
 import { siteCopy } from '../../src/data/siteCopy.js';
 import { certificates } from '../../src/data/certificates.js';
@@ -44,7 +44,7 @@ const loadDeck = () =>
       return [line.slice(0, idx), line.slice(idx + 2)];
     });
 
-// Keys from 06-about-deck.txt that are not static visible body text in dist/06-about.html.
+// Keys from 06-about-deck.txt that are attributes or editorial metadata rather than visible body text.
 const EXCLUDED_DECK_KEYS = [
   ['about.page.mode', 'page configuration metadata, not body text'],
   ['about.page.role', 'page configuration metadata, not body text'],
@@ -54,31 +54,25 @@ const EXCLUDED_DECK_KEYS = [
   ['about.page.language', 'HTML lang attribute on root element, not body text'],
   ['about.meta.title', 'head title element, not body text'],
   ['about.meta.description', 'head meta description attribute, not body text'],
-  ['about.cta.fud', 'same copy rendered in closing card as about.closer.fud; hero omits CTA per 2-link cap'],
   ['about.hero.visual', 'visual slot note, not rendered copy'],
-  ['about.glance.visual', 'visual slot note, not rendered copy'],
-  ['about.tools.visual', 'visual slot note, not rendered copy'],
-  ['about.edu.certsbody', 'placeholder marker replaced by the real 33 certificates list'],
-  ['about.edu.visual', 'visual slot note, not rendered copy'],
-  ['about.code.visual', 'placeholder marker replaced by the verbatim MotoPulse_UX.py get_tasks_by_priority function'],
-  ['about.closer.visual', 'visual slot note, not rendered copy'],
+  ['about.story.codehref', 'href attribute pointing to /09-case-study-motopulse.html'],
+  ['about.certificates.visual', 'visual slot note, not rendered copy'],
 ];
 
-const SEMICOLON_LIST_KEYS = new Set([]);
-const PIPE_STEP_KEYS = new Set(['about.how.step1', 'about.how.step2', 'about.how.step3']);
+const PIPE_STEP_KEYS = new Set(['about.working.step1', 'about.working.step2', 'about.working.step3']);
 const PIPE_TRIPLE_KEYS = new Set([
   'about.glance.row1',
   'about.glance.row2',
   'about.glance.row3',
   'about.glance.row4',
-  'about.edu.school1',
-  'about.edu.school2',
+  'about.story.school1',
+  'about.story.school2',
 ]);
 const TOOL_GROUP_KEYS = new Set([
-  'about.tools.group1',
-  'about.tools.group2',
-  'about.tools.group3',
-  'about.tools.group4',
+  'about.glance.tool1',
+  'about.glance.tool2',
+  'about.glance.tool3',
+  'about.glance.tool4',
 ]);
 
 test('every non-excluded value in 06-about-deck.txt appears verbatim in dist/06-about.html', () => {
@@ -95,13 +89,6 @@ test('every non-excluded value in 06-about-deck.txt appears verbatim in dist/06-
 
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
-
-    if (SEMICOLON_LIST_KEYS.has(key)) {
-      for (const item of value.split('; ').map((s) => s.trim())) {
-        assert.ok(bodyText.includes(item), `missing list item for ${key}: ${item}`);
-      }
-      continue;
-    }
 
     if (PIPE_STEP_KEYS.has(key)) {
       const [title, body] = value.split(' | ').map((s) => s.trim());
@@ -126,65 +113,51 @@ test('every non-excluded value in 06-about-deck.txt appears verbatim in dist/06-
     if (TOOL_GROUP_KEYS.has(key)) {
       const [groupLabel, rawItems] = value.split(' | ').map((s) => s.trim());
       assert.ok(bodyText.includes(groupLabel), `missing tool group for ${key}: ${groupLabel}`);
-      for (const item of rawItems.split('; ').map((s) => s.trim())) {
-        assert.ok(bodyText.includes(item), `missing tool chip for ${key}: ${item}`);
-      }
+      assert.ok(bodyText.includes(rawItems), `missing tool items list for ${key}: ${rawItems}`);
       continue;
     }
 
-    if (key === 'about.how.visual') {
+    if (key === 'about.working.visual') {
       const [ref, caption] = value.split(' | ').map((s) => s.trim());
-      if (ref.startsWith('assets/')) {
-        const img = doc.querySelector(`main img[src="${ref}"]`);
-        assert.ok(img, `missing image for ${key}: ${ref}`);
-        assert.ok(Number(img.getAttribute('width')) > 0, `missing width for ${key}: ${ref}`);
-        assert.ok(Number(img.getAttribute('height')) > 0, `missing height for ${key}: ${ref}`);
-        assert.ok((img.getAttribute('alt') || '').trim().length > 5, `missing alt text for ${key}: ${ref}`);
-        assert.equal(img.getAttribute('alt'), caption, `alt mismatch for ${key}`);
-      } else {
-        assert.ok(bodyText.includes(ref), `missing slot label for ${key}: ${ref}`);
-        assert.ok(bodyText.includes(caption), `missing slot caption for ${key}: ${caption}`);
-      }
+      const img = doc.querySelector(`main img[src="${ref}"]`);
+      assert.ok(img, `missing image for ${key}: ${ref}`);
+      assert.equal(img.getAttribute('alt'), caption, `alt mismatch for ${key}`);
       continue;
     }
 
     assert.ok(bodyText.includes(value), `missing deck text for ${key}: ${value}`);
   }
+  assert.ok(doc.querySelector('#story a[href="/09-case-study-motopulse.html"]'));
 });
 
-test('the seven About section ids exist in the approved order', () => {
+test('About sections appear in redesign-2 order with belief H1, first-sentence name and plain tools list', () => {
+  const deckMap = new Map(loadDeck());
   const doc = parse(read('06-about.html'));
-  const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
-  assert.deepEqual(sectionIds, [
-    'hero',
-    'how-i-work',
-    'at-a-glance',
-    'tools',
-    'education',
-    'where-i-started',
-    'closing',
-  ]);
-});
+  const sectionIds = [...doc.querySelectorAll('main > section[id]')].map((el) => el.getAttribute('id'));
+  assert.deepEqual(sectionIds, ['hero', 'figures', 'story', 'glance', 'certificates', 'working', 'faq', 'final-cta']);
 
-test('exactly 1 booking link to cal.com, labelled Book a 30-minute call and zero in footer', () => {
-  const doc = parse(read('06-about.html'));
-  const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 1, `expected 1 cal.com links, got ${calLinks.length}`);
-  assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
-  for (const link of calLinks) {
-    assert.equal(link.getAttribute('href'), CAL_URL);
-    assert.equal(link.getAttribute('target'), '_blank');
-    const rel = (link.getAttribute('rel') || '').split(/\s+/);
-    assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), 'booking link must use rel noopener noreferrer');
-    const label = textOf(link);
-    assert.ok(
-      label === BOOKING_LABEL_BUILT || label === `${BOOKING_LABEL_BUILT} ${HINT_BUILT}`,
-      `unexpected cal.com link label: ${label}`,
-    );
+  assert.equal(cleanText(doc.querySelector('#hero h1')), deckMap.get('about.hero.h1'));
+  const firstHeroSentence = cleanText(doc.querySelector('#hero p')).split('.')[0];
+  assert.ok(firstHeroSentence.includes('Evan Exanes'), 'first sentence of #hero p must name Evan Exanes');
+
+  const toolsRegion = doc.querySelector('#glance dl[data-tools]');
+  assert.ok(toolsRegion, 'grouped tools list missing from #glance');
+  for (const el of toolsRegion.querySelectorAll('*')) {
+    const cls = el.getAttribute('class') || '';
+    assert.doesNotMatch(cls, /\b(rounded-full|chip|pill)\b/, `tools list must not use pills/chips: ${cls}`);
   }
 });
 
-test('header nav matches navLinks with About active and no Contact link; footer matches agreed order', () => {
+test('zero Cal.com links remain and FinalCta points to the free site check', () => {
+  const doc = parse(read('06-about.html'));
+  assert.equal(doc.querySelectorAll('a[href*="cal.com"]').length, 0);
+  const finalCta = doc.querySelector('#final-cta a[data-cta="final"]');
+  assert.ok(finalCta);
+  assert.equal(textOf(finalCta), CTA_LABEL);
+  assert.equal(finalCta.getAttribute('href'), CTA_HREF);
+});
+
+test('header nav matches navLinks with About active and no Contact link; footer matches siteCopy', () => {
   const doc = parse(read('06-about.html'));
   const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
     label: textOf(a),
@@ -199,16 +172,13 @@ test('header nav matches navLinks with About active and no Contact link; footer 
       current: slug === 'about' ? 'page' : null,
     })),
   );
-  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, 'header nav must exclude Contact');
+  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null);
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
-  assert.deepEqual(
-    footerLabels,
-    siteCopy.footer.links.map((l) => l.label),
-  );
+  assert.deepEqual(footerLabels, siteCopy.footer.links.map((l) => l.label));
 });
 
-test('About meta, ProfilePage JSON-LD, 33 certificates, MotoPulse code and zero employer name match spec', () => {
+test('About meta, ProfilePage plus 4-item FAQPage JSON-LD, 33 certificates, light wrapping code and zero employer name match spec', () => {
   const deckMap = new Map(loadDeck());
   const html = read('06-about.html');
   const doc = parse(html);
@@ -219,39 +189,41 @@ test('About meta, ProfilePage JSON-LD, 33 certificates, MotoPulse code and zero 
     deckMap.get('about.meta.description'),
   );
   assert.equal(doc.documentElement.hasAttribute('data-page'), false);
-  assert.equal(doc.querySelector('.pre-footer'), null, 'About uses closing card instead of PreFooter');
+  assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
   assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
-  assert.equal(blocks.length, 1);
-  assert.equal(blocks[0]['@type'], 'ProfilePage');
-  assert.equal(blocks[0].mainEntity?.['@type'], 'Person');
+  assert.equal(blocks.length, 2);
+  const profile = blocks.find((b) => b['@type'] === 'ProfilePage');
+  assert.equal(profile?.mainEntity?.['@type'], 'Person');
+  assert.equal(blocks.find((b) => b['@type'] === 'FAQPage')?.mainEntity?.length, 4);
 
-  assert.doesNotMatch(html, /tecadvance/i, 'employer name must not appear anywhere on About');
-  assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
-  assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
+  assert.doesNotMatch(html, /tecadvance/i);
+  assert.doesNotMatch(cleanText(doc.body), /[–—]/);
+  assert.equal(doc.querySelectorAll('astro-island').length, 1);
 
-  const certList = doc.querySelector('details#cert-list');
-  assert.ok(certList, 'folded certificate list missing');
-  assert.equal(certList.hasAttribute('open'), false, 'certificate list should start folded');
-  assert.equal(doc.querySelectorAll('.cert-topic').length, 4, 'expected 4 certificate subject tiles');
+  const certList = doc.querySelector('#certificates details#cert-list');
+  assert.ok(certList, 'folded certificate list missing inside #certificates');
+  assert.equal(certList.hasAttribute('open'), false);
+  assert.equal(doc.querySelectorAll('.cert-topic').length, 4);
   for (const cert of certificates) {
-    assert.ok(
-      certList.querySelector(`a[href="${cert.pdf}"]`),
-      `missing certificate PDF link: ${cert.pdf}`,
-    );
+    assert.ok(certList.querySelector(`a[href="${cert.pdf}"]`), `missing PDF: ${cert.pdf}`);
   }
 
-  const codeText = doc.querySelector('#where-i-started pre code')?.textContent || '';
-  assert.ok(codeText.includes('def get_tasks_by_priority'), 'MotoPulse get_tasks_by_priority snippet missing');
-  assert.ok(codeText.includes('heapq.heappush'), 'MotoPulse heapq usage missing');
+  const pre = doc.querySelector('#story pre');
+  assert.ok(pre, '#story pre missing');
+  const preCls = (pre.getAttribute('class') || '').split(/\s+/);
+  assert.ok(preCls.includes('whitespace-pre-wrap'), 'code block must use whitespace-pre-wrap');
+  assert.ok(preCls.includes('bg-surface') && !preCls.includes('bg-denim'), 'code block must sit on light surface');
+  const codeText = pre.querySelector('code')?.textContent || '';
+  assert.ok(codeText.includes('def get_tasks_by_priority'));
+  assert.ok(codeText.includes('heapq.heappush'));
 
-  const img = doc.querySelector('#how-i-work img[src="assets/shots/about-workspace.webp"]');
-  assert.ok(img, 'working workspace image missing');
+  const img = doc.querySelector('#working img[src="assets/shots/about-workspace.webp"]');
+  assert.ok(img, 'working workspace image missing in #working');
   assert.equal(Number(img.getAttribute('width')), 1200);
   assert.equal(Number(img.getAttribute('height')), 900);
-  assert.ok((img.getAttribute('alt') || '').trim().length > 5);
-  assert.equal(doc.querySelectorAll('#how-i-work [role="img"]').length, 0, 'no open slot should remain on About');
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 0);
 });
