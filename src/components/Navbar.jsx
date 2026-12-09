@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Shared copy, Home link, plain CTA EPPE
+2026-12-10    Collapse nav below 1024px         EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -92,7 +93,7 @@ export default function Navbar({ current = null, showCta = true }) {
         {siteCopy.skip}
       </a>
 
-      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap md:flex-nowrap items-center gap-4 max-[960px]:gap-[10px] max-[480px]:gap-[6px] py-[10px]">
+      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap lg:flex-nowrap items-center gap-4 max-[960px]:gap-[10px] max-[480px]:gap-[6px] py-[10px]">
         {/* Brand link showing text above 360px and logo mark below 360px. */}
         <a
           href="/"
@@ -116,20 +117,20 @@ export default function Navbar({ current = null, showCta = true }) {
           aria-label="Main"
           className={
             menuOpen
-              ? 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line md:order-none md:w-auto md:flex-row md:items-center md:gap-2 md:py-0 md:border-t-0'
-              : 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line max-md:[html.js_&]:hidden md:order-none md:w-auto md:flex-row md:items-center md:gap-2 md:py-0 md:border-t-0'
+              ? 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line lg:order-none lg:w-auto lg:flex-row lg:items-center lg:gap-2 lg:py-0 lg:border-t-0'
+              : 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line max-lg:[html.js_&]:hidden lg:order-none lg:w-auto lg:flex-row lg:items-center lg:gap-2 lg:py-0 lg:border-t-0'
           }
         >
-          <ul className="flex flex-col md:flex-row items-start md:items-center w-full md:w-auto list-none gap-1">
+          <ul className="flex flex-col lg:flex-row items-start lg:items-center w-full lg:w-auto list-none gap-1">
             {links.map((link) => {
               const isCurrent = link.slug === current;
               return (
-                <li key={link.slug} className="w-full md:w-auto">
+                <li key={link.slug} className="w-full lg:w-auto">
                   <a
                     href={link.href}
                     aria-current={isCurrent ? 'page' : undefined}
                     onClick={handleLinkClick}
-                    className={`inline-flex items-center w-full md:w-auto min-h-[44px] px-3 py-2 rounded-control hover:bg-surface hover:text-ink text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
+                    className={`inline-flex items-center w-full lg:w-auto min-h-[44px] px-3 py-2 rounded-control hover:bg-surface hover:text-ink text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
                       isCurrent
                         ? 'text-ink font-semibold underline decoration-rust decoration-2 underline-offset-[8px]'
                         : 'text-ink font-medium no-underline hover:no-underline'
@@ -152,7 +153,7 @@ export default function Navbar({ current = null, showCta = true }) {
             onClick={handleToggle}
             aria-expanded={menuOpen}
             aria-controls={navId}
-            className="hidden max-md:[html.js_&]:inline-flex md:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+            className="hidden max-lg:[html.js_&]:inline-flex lg:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
           >
             {/* Short visible word keeps the width; the rest is for screen readers. */}
             {menuOpen ? (

@@ -9,7 +9,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-12-06    Keep git stderr quiet             EPPE
 2026-12-07    Squash for launch                 EPPE
-2026-12-10    Normalize entity text in textOf EPPE
+2026-12-10    Normalize entity text           EPPE
 */
 
 import { execFileSync } from 'node:child_process';
