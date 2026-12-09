@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Add featured and site shots     EPPE
 2026-12-08    Add blog and shop screenshots   EPPE
 2026-12-09    Wire 11 and MotoPulse shots     EPPE
+2026-12-09    Wire NCTN Bank school capture   EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -212,6 +213,10 @@ export const workCopy = {
         body: 'Desktop banking app that locks an account after three wrong passwords.',
         linkLabel: 'Read case study',
         href: '10-case-study-nctn-bank.html',
+        src: 'assets/shots/nctn-main-menu-desktop.webp',
+        alt: 'NCTN Bank Java Swing JOptionPane main menu and account menu dialogs on desktop',
+        width: 1280,
+        height: 800,
         slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
       },
     ],

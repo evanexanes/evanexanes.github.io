@@ -45,8 +45,8 @@ work.how.visual: assets/shots/portfolio-pagespeed-mobile.webp
 work.team.h2: School projects
 work.team.body: Two earlier software projects built in two-person teams at Asia Pacific College.
 work.team.proj1: MotoPulse | School project (Python, heapq, JSON) | Terminal app that queues overdue motorcycle maintenance by urgency. | Read case study | 09-case-study-motopulse.html | assets/shots/motopulse-alerts-desktop.webp
-work.team.proj2: NCTN Bank | School project (Java, Swing) | Desktop banking app that locks an account after three wrong passwords. | Read case study | 10-case-study-nctn-bank.html | [NEEDED: Phase 5 NCTN Bank capture]
-work.team.visual: MotoPulse terminal capture (assets/shots/motopulse-alerts-desktop.webp); [NEEDED: Phase 5 NCTN Bank capture]
+work.team.proj2: NCTN Bank | School project (Java, Swing) | Desktop banking app that locks an account after three wrong passwords. | Read case study | 10-case-study-nctn-bank.html | assets/shots/nctn-main-menu-desktop.webp
+work.team.visual: MotoPulse terminal capture (assets/shots/motopulse-alerts-desktop.webp); NCTN Bank Swing dialog capture (assets/shots/nctn-main-menu-desktop.webp)
 work.closer.h2: Want a technical check on your own site?
 work.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
 work.closer.cta: Book a 30-minute call

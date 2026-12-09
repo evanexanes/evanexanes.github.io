@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Assert Work images and 5 slots  EPPE
 2026-12-08    Assert all 4 website shots      EPPE
 2026-12-09    Assert Work SEO and MotoPulse   EPPE
+2026-12-09    Assert NCTN Bank and 0 slots    EPPE
 */
 
 import { test } from 'node:test';
@@ -221,7 +222,7 @@ test('Work meta, fonts, empty JSON-LD, employer scoping and zero PreFooter match
   assert.doesNotMatch(textOf(clone.body), /tecadvance/i, 'Tecadvance must appear only inside page 08 card');
 });
 
-test('Work has no em/en dashes, ships one Navbar island, real images and 1 labelled NEEDED slot', () => {
+test('Work has no em/en dashes, ships one Navbar island, real images and zero NEEDED slots', () => {
   const doc = parse(read('work.html'));
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
@@ -267,11 +268,13 @@ test('Work has no em/en dashes, ships one Navbar island, real images and 1 label
   const schoolImgs = [...doc.querySelectorAll('#school img')];
   assert.deepEqual(
     schoolImgs.map((img) => img.getAttribute('src')),
-    ['assets/shots/motopulse-alerts-desktop.webp'],
+    ['assets/shots/motopulse-alerts-desktop.webp', 'assets/shots/nctn-main-menu-desktop.webp'],
   );
-  assert.equal(Number(schoolImgs[0].getAttribute('width')), 1280);
-  assert.equal(Number(schoolImgs[0].getAttribute('height')), 800);
-  assert.ok((schoolImgs[0].getAttribute('alt') || '').trim().length > 5);
+  for (const img of schoolImgs) {
+    assert.equal(Number(img.getAttribute('width')), 1280);
+    assert.equal(Number(img.getAttribute('height')), 800);
+    assert.ok((img.getAttribute('alt') || '').trim().length > 5);
+  }
 
-  assert.equal(doc.querySelectorAll('main [role="img"]').length, 1, 'expected 1 labelled NEEDED slot (NCTN Bank)');
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 0, 'expected zero remaining NEEDED slots on Work');
 });

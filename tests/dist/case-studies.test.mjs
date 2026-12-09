@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Assert 02 and 05 image elements EPPE
 2026-12-08    Assert 03 and 04 image slots    EPPE
 2026-12-09    Assert 08, 09 and 11 visuals    EPPE
+2026-12-09    Assert 0 slots on all 8 studies EPPE
 */
 
 import { test } from 'node:test';
@@ -273,10 +274,6 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
     for (const slot of slots) {
       assert.match(slot.getAttribute('style') || '', /aspect-ratio:/, `${slug}: slot reserves aspect ratio`);
     }
-    if (slug !== '10-case-study-nctn-bank') {
-      assert.equal(slots.length, 0, `${slug}: expected zero remaining NEEDED slots`);
-    } else {
-      assert.ok(slots.length > 0, `${slug}: expected uncaptured placeholders to remain`);
-    }
+    assert.equal(slots.length, 0, `${slug}: expected zero remaining NEEDED slots`);
   }
 });

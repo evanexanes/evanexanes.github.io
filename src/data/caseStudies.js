@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-07    Correct popup form caption       EPPE
 2026-12-08    Add 03 and 04 shots, metrics    EPPE
 2026-12-09    Wire 08, 09 and 11 visuals      EPPE
+2026-12-09    Wire NCTN Bank desktop shots    EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -935,7 +936,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+        src: 'assets/shots/nctn-main-menu-desktop.webp',
+        alt: 'NCTN Bank Java Swing JOptionPane main menu and account menu dialogs on desktop',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption: 'Java Swing JOptionPane dialog windows (desktop program only, no phone version)',
       },
@@ -963,14 +967,20 @@ export const caseStudies = [
       shots: [
         {
           slug: 'classes',
-          slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+          src: 'assets/shots/nctn-account-ops-desktop.webp',
+          alt: 'NCTN Bank Java Swing dialogs showing account creation, inter-account transfer and updated balance',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             'BankAccount (private balance, password, history) and Bank (ArrayList starting at account 1001) handling deposits, zero-floor withdrawals and inter-account transfers.',
         },
         {
           slug: 'lockout',
-          slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+          src: 'assets/shots/nctn-lockout-admin-desktop.webp',
+          alt: 'NCTN Bank three-strikes password lockout alert and admin menu account unlock dialogs',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             'Three-strikes account lockout paired with a password-protected admin menu to unlock accounts, reset passwords or inspect all accounts.',
@@ -990,7 +1000,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+        src: 'assets/shots/nctn-history-accounts-desktop.webp',
+        alt: 'NCTN Bank transaction history dialog paired with the admin list of active accounts',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption: '',
       },
