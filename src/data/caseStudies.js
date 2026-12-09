@@ -15,9 +15,9 @@ Date          Description                       Programmer name
 2026-12-08    Add 03 and 04 shots, metrics    EPPE
 2026-12-09    Wire 08, 09 and 11 visuals      EPPE
 2026-12-09    Wire NCTN Bank desktop shots    EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Shared quiet closing strip copy drawn verbatim from the approved case study decks. */
 const SHARED_CLOSER_BASE = {
@@ -33,9 +33,6 @@ export const caseStudyCta = {
   button: 'Book a 30-minute call',
   fud: 'Free 30-minute call with a pre-call check of your site.',
 };
-
-/* Shared footer copy matching the approved Denim footer with Sample Fix link. */
-export const caseStudyFooter = homeCopy.footer;
 
 /* Ordered array of all eight case studies keyed by slug, matching the approved copy decks. */
 export const caseStudies = [

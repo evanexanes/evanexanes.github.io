@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -24,7 +25,7 @@ const strings = (value) =>
       : [];
 
 test('workCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'featured', 'client', 'websites', 'siteSeo', 'school', 'closing', 'footer']) {
+  for (const key of ['meta', 'cta', 'hero', 'featured', 'client', 'websites', 'siteSeo', 'school', 'closing']) {
     assert.equal(typeof workCopy[key], 'object', key);
     assert.ok(strings(workCopy[key]).length > 0, key);
   }
@@ -39,7 +40,6 @@ test('slugs are present and unique in every repeated array', () => {
     'client.workflow.facts': workCopy.client.workflow.facts,
     'websites.sites': workCopy.websites.sites,
     'school.projects': workCopy.school.projects,
-    'footer.links': workCopy.footer.links,
   };
 
   for (const [name, list] of Object.entries(arrays)) {
@@ -54,10 +54,6 @@ test('Work has 5 jumps, 4 practice sites, 2 school projects and unchanged footer
   assert.equal(workCopy.websites.sites.length, 4);
   assert.equal(workCopy.school.projects.length, 2);
   assert.ok(workCopy.websites.sites.every((s) => s.tag === 'Practice project'));
-  assert.deepEqual(
-    workCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('Work copy keeps employer name strictly in client card and avoids em/en dashes and phone numbers', () => {
@@ -70,7 +66,6 @@ test('Work copy keeps employer name strictly in client card and avoids em/en das
     siteSeo: workCopy.siteSeo,
     school: workCopy.school,
     closing: workCopy.closing,
-    footer: workCopy.footer,
   });
   for (const s of outsideClient) {
     assert.doesNotMatch(s, /tecadvance/i, s);

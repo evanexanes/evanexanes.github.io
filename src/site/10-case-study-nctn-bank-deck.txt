@@ -8,9 +8,6 @@ cs10.meta.title: Case Study: NCTN Bank Java Desktop App | Evan Exanes
 cs10.meta.description: Java Swing desktop banking application built in a two-person team with three-strikes password lockout, transfers, transaction history and an admin menu.
 cs10.cta.button: Book a 30-minute call
 cs10.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs10.header.logo: Evan Exanes
-cs10.header.nav: Services; Sample Fix; Work; About
-cs10.header.cta: Book a 30-minute call
 cs10.hero.prooftop: School project (two-person team, intermediate programming course, Asia Pacific College)
 cs10.hero.h1: A small bank that locks an account after three wrong passwords
 cs10.hero.sub: NCTN Bank is a Java Swing desktop app built with dialog menus: open accounts, deposit, withdraw, transfer funds and let an admin unlock locked-out accounts. Runs on desktop, with code on GitHub.

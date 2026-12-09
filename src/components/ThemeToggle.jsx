@@ -8,14 +8,15 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Read labels from siteCopy         EPPE
 */
 
 import { useEffect, useState } from 'react';
-import { homeCopy } from '../data/homeCopy.js';
+import { siteCopy } from '../data/siteCopy.js';
 import { safeStorage } from '../scripts/theme.js';
 
 /* Toggles the document theme attribute and persists the choice on click. */
-export default function ThemeToggle({ copy = homeCopy.nav }) {
+export default function ThemeToggle({ copy = siteCopy.theme }) {
   const [theme, setTheme] = useState('light');
 
   /* Syncs button state with the theme already applied before hydration. */
@@ -34,7 +35,7 @@ export default function ThemeToggle({ copy = homeCopy.nav }) {
   }
 
   const isDark = theme === 'dark';
-  const label = isDark ? copy.themeLight : copy.themeDark;
+  const label = isDark ? copy.light : copy.dark;
 
   return (
     /* Theme toggle button showing moon in light mode and sun in dark mode. */

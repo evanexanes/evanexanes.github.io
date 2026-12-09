@@ -13,6 +13,8 @@ Date          Description                       Programmer name
 2026-12-09    Assert 08, 09 and 11 visuals    EPPE
 2026-12-09    Assert 0 slots on all 8 studies EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Drop deleted header/footer keys   EPPE
 */
 
 import { test } from 'node:test';
@@ -23,7 +25,7 @@ import { caseStudies } from '../../src/data/caseStudies.js';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
 import { CAL_URL } from '../../src/data/booking.js';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
+import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built HTML file from dist. */
@@ -179,7 +181,7 @@ test('every non-excluded deck value appears verbatim in its dist case study page
   }
 });
 
-test('all 8 case study pages share exact section id order, 2 booking links, Denim nav/footer and zero Contact in header', () => {
+test('all 8 case study pages share exact section id order, 1 booking link, Denim nav/footer and zero Contact in header', () => {
   for (const slug of CASE_STUDY_PAGES) {
     const doc = parse(read(`${slug}.html`));
     const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
@@ -190,7 +192,7 @@ test('all 8 case study pages share exact section id order, 2 booking links, Deni
     );
 
     const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-    assert.equal(calLinks.length, 2, `${slug}: expected 2 cal.com links, got ${calLinks.length}`);
+    assert.equal(calLinks.length, 1, `${slug}: expected 1 cal.com links, got ${calLinks.length}`);
     assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, `${slug}: footer must have no booking link`);
     for (const link of calLinks) {
       assert.equal(link.getAttribute('href'), CAL_URL);
@@ -223,7 +225,7 @@ test('all 8 case study pages share exact section id order, 2 booking links, Deni
     const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
     assert.deepEqual(
       footerLabels,
-      homeCopy.footer.links.map((l) => l.label),
+      siteCopy.footer.links.map((l) => l.label),
       slug,
     );
   }

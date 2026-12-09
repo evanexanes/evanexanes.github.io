@@ -8,11 +8,13 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Add no-JavaScript phone path      EPPE
 */
 
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { serve, listPages } from './matrix.mjs';
+import { navLinks } from '../../src/data/navLinks.js';
 
 /* The browser to drive; CHROME_PATH overrides it. */
 const CHROME = process.env.CHROME_PATH || '/home/evanx/.local/bin/google-chrome';
@@ -56,6 +58,28 @@ async function phonePath(browser, origin, page) {
   await tab.keyboard.press('Escape');
   const back = await tab.evaluate(() => document.activeElement === document.querySelector('header button[aria-expanded]'));
   if (!back) problems.push('phone: Escape did not return focus to the Menu button');
+  await tab.close();
+  return problems;
+}
+
+/* No-JavaScript phone path: at 390 px every header link is visible and has a tappable size. */
+async function nojsPath(browser, origin, page) {
+  const problems = [];
+  const tab = await browser.newPage();
+  await tab.setJavaScriptEnabled(false);
+  await tab.setViewport({ width: 390, height: 844, hasTouch: true, isMobile: true });
+  await tab.goto(`${origin}/${page}?theme=light`, { waitUntil: 'load' });
+  const seen = await tab.evaluate(() =>
+    [...document.querySelectorAll('header nav a')].map((a) => {
+      const box = a.getBoundingClientRect();
+      return { href: a.getAttribute('href'), w: box.width, h: box.height };
+    }),
+  );
+  for (const link of navLinks) {
+    const hit = seen.find((s) => s.href === link.href);
+    if (!hit) problems.push(`nojs: no visible header link to ${link.href}`);
+    else if (hit.w < 44 || hit.h < 44) problems.push(`nojs: ${link.href} is ${hit.w}x${hit.h}, under 44 px`);
+  }
   await tab.close();
   return problems;
 }
@@ -106,7 +130,7 @@ export async function run({ dist }) {
   let total = 0;
   try {
     for (const page of listPages(dist)) {
-      for (const [name, path] of [['phone', phonePath], ['desktop', desktopPath]]) {
+      for (const [name, path] of [['phone', phonePath], ['desktop', desktopPath], ['nojs', nojsPath]]) {
         total += 1;
         try {
           for (const text of await path(browser, origin, page)) problems.push(`${page}|${name}: ${text}`);

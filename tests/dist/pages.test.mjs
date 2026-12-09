@@ -21,6 +21,7 @@ Date          Description                       Programmer name
 2026-12-06    Drop ported meta comparison       EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Preload only the heading font     EPPE
+2026-12-10    Header marks page; no em dash     EPPE
 */
 
 import { test } from 'node:test';
@@ -28,7 +29,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { SITEMAP_PAGES } from '../../src/site/pages.mjs';
 import { SITE } from '../../src/site/address.mjs';
-import { parse } from '../../scripts/gates/lib.mjs';
+import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
+import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built file from dist. */
 const read = (f) => readFileSync(`dist/${f}`, 'utf8');
@@ -100,5 +102,26 @@ test('every page preloads only the heading font', () => {
     assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], f);
     assert.equal(doc.documentElement.hasAttribute('data-page'), false, f);
     assert.equal(doc.querySelector('.pre-footer'), null, f);
+  }
+});
+
+// The header marks where you are: Home on the Home page, the CTA on the Contact page.
+test('the header marks where you are', () => {
+  const home = parse(read('index.html'));
+  assert.equal(home.querySelector('header nav a[href="/"]')?.getAttribute('aria-current'), 'page', 'Home link');
+  const contact = parse(read('07-contact.html'));
+  assert.equal(contact.querySelector('header a[data-cta="header"]')?.getAttribute('aria-current'), 'page', 'Contact CTA');
+  for (const f of pages) {
+    const cta = parse(read(f)).querySelector('header a[data-cta="header"]');
+    if (!cta) continue;
+    assert.equal(textOf(cta), CTA_LABEL, f);
+    assert.equal(cta.getAttribute('href'), CTA_HREF, f);
+  }
+});
+
+// No em or en dash is visible on any page. Home is skipped until Task 6 rebuilds it; Task 6 removes the skip.
+test('no em dash in visible text on any page', () => {
+  for (const f of pages.filter((p) => p !== 'index.html')) {
+    assert.doesNotMatch(textOf(parse(read(f)).querySelector('body')), /[\u2013\u2014]/, f);
   }
 });

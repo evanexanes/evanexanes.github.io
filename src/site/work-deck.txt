@@ -8,9 +8,6 @@ work.meta.title: Work and Case Studies | Evan Exanes
 work.meta.description: One measured Sample Website Fix, published bilingual client blog work, four labelled WordPress practice builds, this site's search setup and two school projects.
 work.cta.button: Book a 30-minute call
 work.cta.fud: Free 30-minute call with a pre-call check of your site.
-work.header.logo: Evan Exanes
-work.header.nav: Services; Sample Fix; Work; About
-work.header.cta: Book a 30-minute call
 work.hero.prooftop: One measured Fix, published client work, four practice sites, two school builds.
 work.hero.h1: Work and case studies
 work.hero.sub: Real screenshots, measured readings and honest scope across every project.

@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -32,10 +33,6 @@ test('privacyCopy defines metadata, hero, 8 unique paragraphs and unchanged foot
   assert.ok(slugs.every(Boolean));
   assert.equal(new Set(slugs).size, 8);
 
-  assert.deepEqual(
-    privacyCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('Privacy copy avoids employer names, em/en dashes and phone numbers', () => {

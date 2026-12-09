@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer takes no props             EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -65,5 +66,5 @@ const meta = {
   <ContactFaq />
 
   {/* Shared site footer with Sample Fix link and page links. */}
-  <Footer slot="footer" copy={contactCopy.footer} />
+  <Footer slot="footer" />
 </BaseLayout>

@@ -10,9 +10,9 @@ Date          Description                       Programmer name
 2026-12-06    Use public repo lines 164-179     EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-09    Wire About workspace visual       EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Verbatim lines 164 to 179 of MotoPulse_UX.py in the public motopulse repository (get_tasks_by_priority). */
 const MOTOPULSE_SNIPPET = `    def get_tasks_by_priority(self) -> List[Tuple[int, MaintenanceTask]]:
@@ -195,5 +195,4 @@ export const aboutCopy = {
     altLinkHref: '07-contact.html',
     altSuffix: '.',
   },
-  footer: homeCopy.footer,
 };

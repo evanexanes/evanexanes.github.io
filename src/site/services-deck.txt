@@ -8,9 +8,6 @@ services.meta.title: Services | The Website Fix and Rebuild by Evan Exanes
 services.meta.description: Full scope, exclusions, 14-day timeline and USD 600 fixed price for the Website Fix on sites up to 10 pages, plus how we decide if you need a Rebuild.
 services.cta.button: Book a 30-minute call
 services.cta.fud: USD 300 at scope sign-off, USD 300 at handover. No monthly retainer, and I check your site before our free call.
-services.header.logo: Evan Exanes
-services.header.nav: Services; Sample Fix; Work; About
-services.header.cta: Book a 30-minute call
 services.hero.prooftop: For small service businesses on WordPress, Wix or a template site
 services.hero.h1: The Website Fix: USD 600, finished in 14 days
 services.hero.sub: I repair slow loading, broken phone layouts, search basics and your enquiry path on a working copy first, then show you the readings before and after.

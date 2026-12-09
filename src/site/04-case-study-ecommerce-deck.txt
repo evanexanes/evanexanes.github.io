@@ -8,9 +8,6 @@ cs04.meta.title: Case Study: OneStopShop WooCommerce Store | Evan Exanes
 cs04.meta.description: Practice WooCommerce store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates.
 cs04.cta.button: Book a 30-minute call
 cs04.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs04.header.logo: Evan Exanes
-cs04.header.nav: Services; Sample Fix; Work; About
-cs04.header.cta: Book a 30-minute call
 cs04.hero.prooftop: Practice project: sample catalogue data only, nothing is for sale
 cs04.hero.h1: A WooCommerce store with a template for every page type
 cs04.hero.sub: OneStopShop is a practice store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates across shop, product, cart and account pages.

@@ -6,8 +6,6 @@ privacy.page.register: Conservative B2B (DACH)
 privacy.page.language: en-GB
 privacy.meta.title: Privacy Notice | Evan Exanes
 privacy.meta.description: How this portfolio site handles hosting, contact form submissions, Cal.com booking, click-to-load maps and saved light or dark theme preference.
-privacy.header.logo: Evan Exanes
-privacy.header.nav: Services; Sample Fix; Work; About
 privacy.hero.h1: Privacy notice
 privacy.notice.p1: This notice covers this site's own pages, not the practice builds, which are separate sites.
 privacy.notice.p2: The site is hosted on GitHub Pages, so GitHub receives the technical details every browser sends when it loads a page, such as your IP address, and handles them under GitHub's own privacy statement.
@@ -17,6 +15,3 @@ privacy.notice.p5: The Google map on the Contact page stays switched off until y
 privacy.notice.p6: If you switch between the light and dark theme, your choice is saved only in your own browser, so the site remembers it next time. It is never sent anywhere.
 privacy.notice.p7: This site has no analytics, no advertising trackers and no tracking cookies.
 privacy.notice.p8: To ask me to delete a message you sent, or your email address, write to the email address on the Contact page.
-privacy.footer.brand: Evan Exanes
-privacy.footer.pages: Services; Sample Fix; Work; About; Contact
-privacy.footer.links: Email; LinkedIn; GitHub; Privacy

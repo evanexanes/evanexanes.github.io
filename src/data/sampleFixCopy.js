@@ -10,9 +10,9 @@ Date          Description                       Programmer name
 2026-12-06    Remove em dash in slot labels   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add hero and speed screenshots  EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Structured section copy drawn verbatim from the approved Sample Fix copy deck. */
 export const sampleFixCopy = {
@@ -375,11 +375,5 @@ export const sampleFixCopy = {
     proofContactLabel: 'Contact page',
     proofContactHref: '07-contact.html',
     proofSuffix: '.',
-  },
-  footer: {
-    ...homeCopy.footer,
-    links: homeCopy.footer.links.map((link) =>
-      link.slug === 'sample-fix' ? { ...link, href: 'sample-fix.html' } : link,
-    ),
   },
 };

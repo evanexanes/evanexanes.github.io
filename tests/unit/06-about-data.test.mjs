@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -27,7 +28,7 @@ const strings = (value) =>
       : [];
 
 test('aboutCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'how', 'glance', 'tools', 'edu', 'code', 'closing', 'footer']) {
+  for (const key of ['meta', 'cta', 'hero', 'how', 'glance', 'tools', 'edu', 'code', 'closing']) {
     assert.equal(typeof aboutCopy[key], 'object', key);
     assert.ok(strings(aboutCopy[key]).length > 0, key);
   }
@@ -39,7 +40,6 @@ test('slugs are present and unique across About arrays and all 33 certificates',
     'glance.rows': aboutCopy.glance.rows,
     'tools.groups': aboutCopy.tools.groups,
     'edu.schools': aboutCopy.edu.schools,
-    'footer.links': aboutCopy.footer.links,
     certificateGroups,
     certificates,
   };
@@ -63,10 +63,6 @@ test('slugs are present and unique across About arrays and all 33 certificates',
 });
 
 test('About copy keeps employer name absent, footer unchanged and avoids dashes and phone numbers', () => {
-  assert.deepEqual(
-    aboutCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 
   for (const s of strings(aboutCopy)) {
     assert.doesNotMatch(s, /tecadvance/i, s);

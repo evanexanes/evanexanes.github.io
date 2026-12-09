@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer takes no props             EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -22,7 +23,7 @@ import CaseStudyReflection from './CaseStudyReflection.astro';
 import CaseStudyClosing from './CaseStudyClosing.astro';
 import Footer from './Footer.jsx';
 import { SITE } from '../site/address.mjs';
-import { getCaseStudy, caseStudyFooter } from '../data/caseStudies.js';
+import { getCaseStudy } from '../data/caseStudies.js';
 
 // Case study slug passed from the dynamic [page] route.
 const { slug } = Astro.props;
@@ -76,5 +77,5 @@ const meta = {
   <CaseStudyClosing closer={study.closer} />
 
   {/* Shared Denim footer matching the approved 15-page order. */}
-  <Footer slot="footer" copy={caseStudyFooter} />
+  <Footer slot="footer" />
 </BaseLayout>

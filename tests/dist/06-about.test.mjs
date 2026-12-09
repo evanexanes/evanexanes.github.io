@@ -10,6 +10,8 @@ Date          Description                       Programmer name
 2026-12-07    Rename deck keys to lower case    EPPE
 2026-12-09    Assert About workspace image      EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Drop deleted header/footer keys   EPPE
 */
 
 import { test } from 'node:test';
@@ -18,7 +20,7 @@ import { readFileSync } from 'node:fs';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
 import { CAL_URL } from '../../src/data/booking.js';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
+import { siteCopy } from '../../src/data/siteCopy.js';
 import { certificates } from '../../src/data/certificates.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
@@ -53,8 +55,6 @@ const EXCLUDED_DECK_KEYS = [
   ['about.meta.title', 'head title element, not body text'],
   ['about.meta.description', 'head meta description attribute, not body text'],
   ['about.cta.fud', 'same copy rendered in closing card as about.closer.fud; hero omits CTA per 2-link cap'],
-  ['about.header.menuclose', 'menu button label shown only after clicking Menu'],
-  ['about.header.themelight', 'theme toggle label shown only after switching to dark theme'],
   ['about.hero.visual', 'visual slot note, not rendered copy'],
   ['about.glance.visual', 'visual slot note, not rendered copy'],
   ['about.tools.visual', 'visual slot note, not rendered copy'],
@@ -62,10 +62,9 @@ const EXCLUDED_DECK_KEYS = [
   ['about.edu.visual', 'visual slot note, not rendered copy'],
   ['about.code.visual', 'placeholder marker replaced by the verbatim MotoPulse_UX.py get_tasks_by_priority function'],
   ['about.closer.visual', 'visual slot note, not rendered copy'],
-  ['about.footer.role', 'shared Denim Footer displays brand name and 9 links without subtitle'],
 ];
 
-const SEMICOLON_LIST_KEYS = new Set(['about.header.nav', 'about.footer.pages', 'about.footer.links']);
+const SEMICOLON_LIST_KEYS = new Set([]);
 const PIPE_STEP_KEYS = new Set(['about.how.step1', 'about.how.step2', 'about.how.step3']);
 const PIPE_TRIPLE_KEYS = new Set([
   'about.glance.row1',
@@ -167,10 +166,10 @@ test('the seven About section ids exist in the approved order', () => {
   ]);
 });
 
-test('exactly 2 booking links to cal.com, labelled Book a 30-minute call and zero in footer', () => {
+test('exactly 1 booking link to cal.com, labelled Book a 30-minute call and zero in footer', () => {
   const doc = parse(read('06-about.html'));
   const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 2, `expected 2 cal.com links, got ${calLinks.length}`);
+  assert.equal(calLinks.length, 1, `expected 1 cal.com links, got ${calLinks.length}`);
   assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
   for (const link of calLinks) {
     assert.equal(link.getAttribute('href'), CAL_URL);
@@ -205,7 +204,7 @@ test('header nav matches navLinks with About active and no Contact link; footer 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
     footerLabels,
-    homeCopy.footer.links.map((l) => l.label),
+    siteCopy.footer.links.map((l) => l.label),
   );
 });
 

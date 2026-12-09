@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -24,7 +25,7 @@ const strings = (value) =>
       : [];
 
 test('servicesCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'scope', 'compare', 'how', 'safety', 'terms', 'faq', 'closing', 'footer']) {
+  for (const key of ['meta', 'cta', 'hero', 'scope', 'compare', 'how', 'safety', 'terms', 'faq', 'closing']) {
     assert.equal(typeof servicesCopy[key], 'object', key);
     assert.ok(strings(servicesCopy[key]).length > 0, key);
   }
@@ -43,7 +44,6 @@ test('slugs are present and unique in every repeated array', () => {
     'terms.splits': servicesCopy.terms.splits,
     'faq.items': servicesCopy.faq.items,
     'closing.bullets': servicesCopy.closing.bullets,
-    'footer.links': servicesCopy.footer.links,
   };
 
   for (const [name, list] of Object.entries(arrays)) {
@@ -57,10 +57,6 @@ test('Services has six FAQ items, five compare rows, six timeline steps and unch
   assert.equal(servicesCopy.faq.items.length, 6);
   assert.equal(servicesCopy.compare.rows.length, 5);
   assert.equal(servicesCopy.how.steps.length, 6);
-  assert.deepEqual(
-    servicesCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('Services copy has no em/en dashes, no phone numbers and no employer name', () => {

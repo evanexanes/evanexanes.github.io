@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-06    Expect Sample Fix in navLinks   EPPE
 2026-12-06    Check Home closing link           EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -60,12 +61,13 @@ test('slugs are present and unique within each array', () => {
   }
 });
 
-test('the header links are the four pages, in order', () => {
+test('the header links are the five pages, in order', () => {
   assert.deepEqual(navLinks.map((l) => [l.slug, l.label, l.href]), [
-    ['services', 'Services', 'services.html'],
-    ['sample-fix', 'Sample Fix', 'sample-fix.html'],
-    ['work', 'Work', 'work.html'],
-    ['about', 'About', '06-about.html'],
+    ['home', 'Home', '/'],
+    ['services', 'Services', '/services.html'],
+    ['work', 'Work', '/work.html'],
+    ['sample-fix', 'Sample Fix', '/sample-fix.html'],
+    ['about', 'About', '/06-about.html'],
   ]);
 });
 

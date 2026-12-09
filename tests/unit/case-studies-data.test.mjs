@@ -8,12 +8,13 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CASE_STUDY_PAGES } from '../../src/site/pages.mjs';
-import { caseStudies, getCaseStudy, caseStudyCta, caseStudyFooter } from '../../src/data/caseStudies.js';
+import { caseStudies, getCaseStudy, caseStudyCta } from '../../src/data/caseStudies.js';
 import { homeCopy } from '../../src/data/homeCopy.js';
 
 /* Collects every string inside a value, however deeply nested. */
@@ -65,12 +66,8 @@ test('every case study defines all required sections and unique array slugs', ()
   }
 });
 
-test('shared CTA and footer match approved Denim copy', () => {
+test('shared CTA matches approved Denim copy', () => {
   assert.equal(caseStudyCta.button, 'Book a 30-minute call');
-  assert.deepEqual(
-    caseStudyFooter.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('employer name stays out of all metadata and non-08 studies except 05 next link', () => {

@@ -9,6 +9,8 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Drop deleted header/footer keys   EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
 import { CAL_URL } from '../../src/data/booking.js';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
+import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built HTML file from dist. */
@@ -50,7 +52,6 @@ const EXCLUDED_DECK_KEYS = [
   ['services.page.language', 'HTML lang attribute on root element, not body text'],
   ['services.meta.title', 'head title element, not body text'],
   ['services.meta.description', 'head meta description attribute, not body text'],
-  ['services.header.nav', 'midterm live header uses navLinks without Sample Fix until Sample Fix page ships'],
   ['services.hero.visual', 'visual slot note, not rendered copy'],
   ['services.value.visual', 'visual slot note, not rendered copy'],
   ['services.compare.visual', 'visual slot note, not rendered copy'],
@@ -168,10 +169,10 @@ test('the eight Services section ids exist in the approved order', () => {
   ]);
 });
 
-test('at most 3 booking links to cal.com, all labelled Book a 30-minute call and opening safely', () => {
+test('at most 2 booking links to cal.com, all labelled Book a 30-minute call and opening safely', () => {
   const doc = parse(read('services.html'));
   const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 3, `expected 3 cal.com links, got ${calLinks.length}`);
+  assert.equal(calLinks.length, 2, `expected 2 cal.com links, got ${calLinks.length}`);
   assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
   for (const link of calLinks) {
     assert.equal(link.getAttribute('href'), CAL_URL);
@@ -206,7 +207,7 @@ test('header nav matches navLinks with Services active and no Contact link; foot
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
     footerLabels,
-    homeCopy.footer.links.map((l) => l.label),
+    siteCopy.footer.links.map((l) => l.label),
   );
 });
 

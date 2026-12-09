@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Rename deck keys to lower case    EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Header, footer from siteCopy      EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
 import { CAL_URL } from '../../src/data/booking.js';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
+import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built HTML file from dist. */
@@ -94,10 +95,10 @@ test('the four Contact section ids exist in the approved order', () => {
   assert.deepEqual(sectionIds, ['hero', 'routes', 'direct', 'faq']);
 });
 
-test('exactly 2 booking links to cal.com (header and call route) and zero in footer', () => {
+test('exactly 1 booking link to cal.com (call route) and zero in footer', () => {
   const doc = parse(read('07-contact.html'));
   const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 2, `expected 2 cal.com links, got ${calLinks.length}`);
+  assert.equal(calLinks.length, 1, `expected 1 cal.com links, got ${calLinks.length}`);
   assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
   for (const link of calLinks) {
     assert.equal(link.getAttribute('href'), CAL_URL);
@@ -132,7 +133,7 @@ test('header nav matches navLinks with no Contact link and footer matches agreed
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
     footerLabels,
-    homeCopy.footer.links.map((l) => l.label),
+    siteCopy.footer.links.map((l) => l.label),
   );
 });
 

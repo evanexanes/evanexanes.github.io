@@ -8,9 +8,6 @@ cs09.meta.title: Case Study: MotoPulse Python Maintenance Tracker | Evan Exanes
 cs09.meta.description: Terminal motorcycle maintenance tracker built in Python with heapq priority queues, dictionary lookup, undo stack and JSON storage in a two-person team.
 cs09.cta.button: Book a 30-minute call
 cs09.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs09.header.logo: Evan Exanes
-cs09.header.nav: Services; Sample Fix; Work; About
-cs09.header.cta: Book a 30-minute call
 cs09.hero.prooftop: School project (two-person team, data structures course, Asia Pacific College)
 cs09.hero.h1: A maintenance reminder that tells you which job to do first
 cs09.hero.sub: MotoPulse is a Python terminal app for motorcycle owners that stores service records and ranks the most overdue job at the top using a priority queue. Runs on a computer, with full source on GitHub.

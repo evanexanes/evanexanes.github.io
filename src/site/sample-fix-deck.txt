@@ -8,9 +8,6 @@ samplefix.meta.title: Sample Website Fix: Before and After Readings | Evan Exane
 samplefix.meta.description: One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.
 samplefix.cta.button: Book a 30-minute call
 samplefix.cta.fud: USD 600 fixed for up to 10 pages, 14 days from access. I check your site before our free call.
-samplefix.header.logo: Evan Exanes
-samplefix.header.nav: Services; Sample Fix; Work; About
-samplefix.header.cta: Book a 30-minute call
 samplefix.hero.prooftop: Measured proof on a practice company site, 4 December 2026
 samplefix.hero.h1: One Website Fix, measured before and after
 samplefix.hero.sub: This is a real Website Fix run on my own practice company site (for a made-up company, not a client). I froze the original pages first, ran the same backup, working-copy, speed, mobile and search-basics scope a buyer gets, and logged what improved alongside what did not.

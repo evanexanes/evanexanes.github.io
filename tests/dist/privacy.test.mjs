@@ -11,13 +11,15 @@ Date          Description                       Programmer name
 2026-12-06    Ignore sr-only text in deck       EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Drop deleted header/footer keys   EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
+import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
 
 /* Reads a built HTML file from dist. */
@@ -54,7 +56,7 @@ const EXCLUDED_DECK_KEYS = [
   ['privacy.meta.description', 'head meta description attribute, not body text'],
 ];
 
-const SEMICOLON_LIST_KEYS = new Set(['privacy.header.nav', 'privacy.footer.pages', 'privacy.footer.links']);
+const SEMICOLON_LIST_KEYS = new Set([]);
 
 test('every non-excluded value in privacy-deck.txt appears verbatim in dist/privacy.html', () => {
   const deck = loadDeck();
@@ -125,7 +127,7 @@ test('header nav matches navLinks with no Contact link and footer matches agreed
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
     footerLabels,
-    homeCopy.footer.links.map((l) => l.label),
+    siteCopy.footer.links.map((l) => l.label),
   );
 });
 

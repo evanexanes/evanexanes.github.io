@@ -8,9 +8,6 @@ cs11.meta.title: Case Study: Technical SEO on This Portfolio Site | Evan Exanes
 cs11.meta.description: Technical SEO pass on evanexanes.github.io (canonical tags, sitemap, JSON-LD, noindex practice isolation) measured 5 October 2026, plus what Lighthouse 100 could not show.
 cs11.cta.button: Book a 30-minute call
 cs11.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs11.header.logo: Evan Exanes
-cs11.header.nav: Services; Sample Fix; Work; About
-cs11.header.cta: Book a 30-minute call
 cs11.hero.prooftop: Measured on the previous version of this site, 5 October 2026 (Phase 7 rebuild readings added after launch)
 cs11.hero.h1: What I did to make this site findable, and what Lighthouse 100 could not show
 cs11.hero.sub: The first build of this portfolio had zero canonical tags, zero Open Graph tags, no sitemap and no robots file, yet still scored 100 in Lighthouse SEO. Below is what I added, what I measured, and why tag counts mattered more than the score.

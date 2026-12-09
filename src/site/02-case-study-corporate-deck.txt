@@ -8,9 +8,6 @@ cs02.meta.title: Case Study: Four-Page Company Site in Elementor | Evan Exanes
 cs02.meta.description: Four-page WordPress and Elementor practice company site on OceanWP, later used as the site for the measured Sample Website Fix.
 cs02.cta.button: Book a 30-minute call
 cs02.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs02.header.logo: Evan Exanes
-cs02.header.nav: Services; Sample Fix; Work; About
-cs02.header.cta: Book a 30-minute call
 cs02.hero.prooftop: Practice project: sample company content, not a client
 cs02.hero.h1: A four-page company site, built in Elementor
 cs02.hero.sub: Home, About, Services and Contact for a made-up company, built from Elementor's standard widgets on the OceanWP theme. Later used for the measured Sample Website Fix.

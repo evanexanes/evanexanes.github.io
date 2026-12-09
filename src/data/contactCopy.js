@@ -9,9 +9,9 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Own the form wording              EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Structured section copy drawn verbatim from the approved Contact copy deck. */
 export const contactCopy = {
@@ -99,5 +99,4 @@ export const contactCopy = {
       },
     ],
   },
-  footer: homeCopy.footer,
 };

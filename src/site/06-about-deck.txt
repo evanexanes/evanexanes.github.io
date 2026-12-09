@@ -8,13 +8,6 @@ about.meta.title: About Evan Exanes | Web Developer and SEO Specialist
 about.meta.description: Meet Evan Exanes, a web developer and SEO specialist in Metro Manila fixing WordPress, Wix and template sites on a working copy first.
 about.cta.button: Book a 30-minute call
 about.cta.fud: No charge for the call and no obligation. Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-about.header.logo: Evan Exanes
-about.header.nav: Services; Sample Fix; Work; About
-about.header.cta: Book a 30-minute call
-about.header.menu: Menu
-about.header.menuclose: Close menu
-about.header.themedark: Switch to dark theme
-about.header.themelight: Switch to light theme
 about.hero.h1: I'm Evan Exanes, a web developer and SEO specialist
 about.hero.body: I fix slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe, working from Metro Manila. Evenings, I work in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix. You deal with me directly from first call to handover, with written progress notes and every login kept in your name.
 about.hero.strip: Check the Website Fix scope on Services, read the Sample Fix, or browse my work.
@@ -55,7 +48,3 @@ about.closer.fud: No charge for the call and no obligation. Call times: 07:00 to
 about.closer.cta: Book a 30-minute call
 about.closer.alt: Prefer to write first? Use the form or email on the Contact page.
 about.closer.visual: Shared deep-denim closing card (--grad-brand) from [C] Shared Copy — 2026-12-05.md
-about.footer.brand: Evan Exanes
-about.footer.role: Web developer and SEO specialist, Metro Manila
-about.footer.pages: Services; Sample Fix; Work; About; Contact
-about.footer.links: Email; LinkedIn; GitHub; Privacy

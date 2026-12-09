@@ -8,9 +8,6 @@ cs08.meta.title: Case Study: 28 Bilingual B2B Blog Articles | Evan Exanes
 cs08.meta.description: 28 English B2B articles written and 28 matching German pages built in WordPress and Polylang for Tecadvance GmbH between 12 March and 5 May 2026.
 cs08.cta.button: Book a 30-minute call
 cs08.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs08.header.logo: Evan Exanes
-cs08.header.nav: Services; Sample Fix; Work; About
-cs08.header.cta: Book a 30-minute call
 cs08.hero.prooftop: Published client work for Tecadvance GmbH, shared with the company's agreement
 cs08.hero.h1: 28 B2B articles for a Swiss company blog, in English and German
 cs08.hero.sub: For Tecadvance GmbH in Hallau, Switzerland, I wrote 28 English articles (2,000 to 2,500 words each), built the 28 matching German pages from approved drafts, linked every post across the site and scheduled all 56 pages in pairs.

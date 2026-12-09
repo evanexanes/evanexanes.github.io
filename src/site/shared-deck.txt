@@ -1,0 +1,31 @@
+shared.skip: Skip to main content
+shared.logo: Evan Exanes
+shared.theme.dark: Switch to dark theme
+shared.theme.light: Switch to light theme
+shared.menu.open: Menu
+shared.menu.close: Close menu
+shared.menu.closeshort: Close
+shared.cta.label: Request a free site check
+shared.cta.href: /07-contact.html
+shared.cta.promise: Send your name, email and website address. Within 2 working days I email you your site's speed and search readings and tell you whether the Fix fits.
+shared.finalcta.role: Free site check
+shared.finalcta.h2: Get your website's speed and search readings in 2 working days
+shared.finalcta.body: Send your name, email and website address. I reply by email with the readings and tell you whether the Fix fits. The check is free and you owe nothing afterwards.
+shared.figure.certificates.value: 33
+shared.figure.certificates.label: certificates
+shared.figure.certificates.meaning: Each one opens as a PDF on my About page, so you can check it yourself.
+shared.figure.certificates.href: /06-about.html#certificates
+shared.figure.sites.value: 5
+shared.figure.sites.label: sites of my own
+shared.figure.sites.meaning: Practice and personal sites I built, each with a case study that shows the work.
+shared.figure.sites.href: /work.html#own-sites
+shared.figure.school.value: 4
+shared.figure.school.label: school projects
+shared.figure.school.meaning: Coursework in Python, Java and web development, each linked to its write-up, live site or code.
+shared.figure.school.href: /work.html#school-projects
+shared.footer.line: I fix websites on a copy first, with a full backup, and nothing goes live until you approve it.
+shared.footer.link1: Email | mailto:exanesevan@gmail.com
+shared.footer.link2: LinkedIn | https://www.linkedin.com/in/evan-prens-exanes-409434378/
+shared.footer.link3: GitHub | https://github.com/evanexanes
+shared.footer.link4: Privacy | /privacy.html
+shared.footer.copyright: © 2026 Evan Exanes

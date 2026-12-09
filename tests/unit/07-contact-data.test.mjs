@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Check form words against deck     EPPE
 2026-12-07    Rename deck keys to lower case    EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -26,7 +27,7 @@ const strings = (value) =>
       : [];
 
 test('contactCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'call', 'form', 'direct', 'faq', 'footer']) {
+  for (const key of ['meta', 'cta', 'hero', 'call', 'form', 'direct', 'faq']) {
     assert.equal(typeof contactCopy[key], 'object', key);
     assert.ok(strings(contactCopy[key]).length > 0, key);
   }
@@ -35,7 +36,6 @@ test('contactCopy defines every section object with non-empty strings', () => {
 test('slugs are present and unique across Contact FAQ and footer arrays', () => {
   const arrays = {
     'faq.items': contactCopy.faq.items,
-    'footer.links': contactCopy.footer.links,
   };
 
   for (const [name, list] of Object.entries(arrays)) {
@@ -54,10 +54,6 @@ test('Contact form strings match the deck, location is city-level and footer lin
   }
   assert.equal(contactCopy.direct.location, 'Metro Manila, Philippines');
   assert.doesNotMatch(JSON.stringify(contactCopy), /taguig/i);
-  assert.deepEqual(
-    contactCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('Contact copy avoids employer names, em/en dashes and phone numbers', () => {

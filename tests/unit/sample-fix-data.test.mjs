@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer checks moved to shared     EPPE
 */
 
 import { test } from 'node:test';
@@ -24,7 +25,7 @@ const strings = (value) =>
       : [];
 
 test('sampleFixCopy defines every section object with non-empty strings', () => {
-  for (const key of ['meta', 'cta', 'hero', 'toc', 'summary', 'speed', 'phone', 'search', 'next', 'closing', 'footer']) {
+  for (const key of ['meta', 'cta', 'hero', 'toc', 'summary', 'speed', 'phone', 'search', 'next', 'closing']) {
     assert.equal(typeof sampleFixCopy[key], 'object', key);
     assert.ok(strings(sampleFixCopy[key]).length > 0, key);
   }
@@ -47,7 +48,6 @@ test('slugs are present and unique in every repeated array', () => {
     'next.priorities': sampleFixCopy.next.priorities,
     'next.excluded': sampleFixCopy.next.excluded,
     'closing.bullets': sampleFixCopy.closing.bullets,
-    'footer.links': sampleFixCopy.footer.links,
   };
 
   for (const [name, list] of Object.entries(arrays)) {
@@ -65,10 +65,6 @@ test('Sample Fix has 3 summary stats, 8 phone rows, 5 desktop rows, 6 contact ro
   assert.equal(sampleFixCopy.search.facts.length, 5);
   assert.equal(sampleFixCopy.search.titles.length, 7);
   assert.equal(sampleFixCopy.next.priorities.length, 5);
-  assert.deepEqual(
-    sampleFixCopy.footer.links.map((l) => l.label),
-    homeCopy.footer.links.map((l) => l.label),
-  );
 });
 
 test('Sample Fix copy has no em/en dashes, no phone numbers and no employer name', () => {

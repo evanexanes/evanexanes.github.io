@@ -13,9 +13,9 @@ Date          Description                       Programmer name
 2026-12-08    Add blog and shop screenshots   EPPE
 2026-12-09    Wire 11 and MotoPulse shots     EPPE
 2026-12-09    Wire NCTN Bank school capture   EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Structured section copy drawn verbatim from the approved Work copy deck. */
 export const workCopy = {
@@ -227,11 +227,5 @@ export const workCopy = {
     bodyServicesLabel: 'Services',
     bodyServicesHref: 'services.html',
     bodySuffix: ', or book a free 30-minute call.',
-  },
-  footer: {
-    ...homeCopy.footer,
-    links: homeCopy.footer.links.map((link) =>
-      link.slug === 'sample-fix' ? { ...link, href: 'sample-fix.html' } : link,
-    ),
   },
 };

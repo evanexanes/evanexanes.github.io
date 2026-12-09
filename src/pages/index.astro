@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-06    Drop Home form, link Contact      EPPE
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer takes no props             EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -102,7 +103,7 @@ const meta = {
   meta={meta}
 >
   {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
-  <Navbar slot="header" client:load />
+  <Navbar slot="header" current="home" client:load />
 
   {/* Hero section with value proposition, booking action and first practice readings. */}
   <Hero image={heroImage} />

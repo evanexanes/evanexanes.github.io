@@ -8,8 +8,6 @@ contact.meta.title: Contact Evan Exanes | Book a Call or Send a Message
 contact.meta.description: Book a free 30-minute call or send a message about your website. Email and call hours are on this page. I reply within one working day.
 contact.cta.button: Book a 30-minute call
 contact.cta.fud: Free, no obligation. Times are 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-contact.header.logo: Evan Exanes
-contact.header.nav: Services; Sample Fix; Work; About
 contact.hero.h1: Book a call, or write to me first
 contact.hero.body: Either way your request comes straight to me. I check your website before I reply, and I answer written messages within one working day.
 contact.call.h2: Book a free call

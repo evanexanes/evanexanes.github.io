@@ -9,9 +9,9 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Link footer Sample Fix to page  EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Structured section copy drawn verbatim from the approved Services copy deck. */
 export const servicesCopy = {
@@ -289,5 +289,4 @@ export const servicesCopy = {
     proofGithubHref: 'https://github.com/evanexanes/evanexanes.github.io',
     proofSuffix: '.',
   },
-  footer: homeCopy.footer,
 };

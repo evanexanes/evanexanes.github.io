@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-06    Show nav links with JS off        EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Add js class; panel shown no-JS   EPPE
 */
 
 import '../styles/global.css';
@@ -72,10 +73,10 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
     t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
 })();
 </script>
-  {/* With JavaScript off the menu button does nothing, so show the links on phones too. */}
-  <noscript><style>header nav{display:flex;flex-direction:column;align-items:flex-start;order:3;width:100%}header nav button{display:none}</style></noscript>
+  {/* With JavaScript off the html element has no js class, so the phone menu panel stays open and the Menu button stays hidden. */}
   {/* Structured data JSON-LD blocks. */}
   {(meta.jsonLd ?? []).map((block) => <script is:inline type="application/ld+json" set:html={block} />)}
 </head>

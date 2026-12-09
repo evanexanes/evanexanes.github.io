@@ -8,9 +8,6 @@ cs03.meta.title: Case Study: Travel Blog in WordPress | Evan Exanes
 cs03.meta.description: WordPress travel blog on Blocksy with 32 posts, six categories and a custom Destinations taxonomy built with Custom Post Type UI.
 cs03.cta.button: Book a 30-minute call
 cs03.cta.fud: Free 30-minute call with a pre-call check of your site.
-cs03.header.logo: Evan Exanes
-cs03.header.nav: Services; Sample Fix; Work; About
-cs03.header.cta: Book a 30-minute call
 cs03.hero.prooftop: Practice project: sample article text, not a client
 cs03.hero.h1: A travel blog you can browse by trip type or by place
 cs03.hero.sub: Thirty-two posts sorted two ways at once on the Blocksy theme: six categories for the kind of post, and a custom Destinations taxonomy for 17 places.

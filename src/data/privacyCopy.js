@@ -10,9 +10,9 @@ Date          Description                       Programmer name
 2026-12-06    Name only the Contact form        EPPE
 2026-12-06    Add new-tab hint copy             EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Footer moved to siteCopy          EPPE
 */
 
-import { homeCopy } from './homeCopy.js';
 
 /* Structured Privacy notice copy drawn verbatim from Shared Copy 2026-12-05. */
 export const privacyCopy = {
@@ -88,5 +88,4 @@ export const privacyCopy = {
       after: '.',
     },
   ],
-  footer: homeCopy.footer,
 };
