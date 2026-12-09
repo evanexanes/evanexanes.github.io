@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Render practice site images     EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Add interim own-sites anchor      EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -22,7 +23,7 @@ const { copy = workCopy.websites } = Astro.props;
 {/* Two-by-two practice websites gallery with explicit Practice project labels and reserved image slots. */}
 <section id="websites" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 id="own-sites" class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
     <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>

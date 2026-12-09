@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Keep only Navbar island on site   EPPE
 */
 
 import { SITEMAP_PAGES } from './pages.mjs';
@@ -20,20 +21,6 @@ export const ISLANDS = [
     pages: SITEMAP_PAGES,
     reason:
       'The menu button, the theme switch and the focus return on Escape need script at first paint. The links stay in the HTML, so the page still navigates with JavaScript off.',
-  },
-  {
-    component: 'ProjectGrid',
-    directive: 'visible',
-    pages: ['index'],
-    reason:
-      'The category filter and the search box change the cards on screen. It loads only when scrolled into view, because it sits below the first screen; the cards are already in the HTML.',
-  },
-  {
-    component: 'RepoList',
-    directive: 'visible',
-    pages: ['index'],
-    reason:
-      'The public repository list is fetched from GitHub only after a click, so no third-party request is made before the visitor asks for it. It loads when scrolled into view.',
   },
 ];
 

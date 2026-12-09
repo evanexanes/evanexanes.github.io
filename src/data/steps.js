@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-10    Replace call wording with check   EPPE
 */
 
 /* Ordered six steps explaining how the 14-day Website Fix and payments run. */
@@ -14,7 +15,7 @@ export const steps = [
   {
     slug: 'before-you-pay',
     when: 'Before you pay',
-    what: 'A free 30-minute call. I show you what I found on your site.',
+    what: 'The free site check. Within 2 working days I email your readings and tell you whether the Fix fits.',
   },
   {
     slug: 'sign-off',
@@ -39,6 +40,6 @@ export const steps = [
   {
     slug: 'handover',
     when: 'Handover',
-    what: 'Final readings on a call. You pay the second USD 300.',
+    what: 'We go through the final readings and every change together. You pay the second USD 300.',
   },
 ];

@@ -1,7 +1,7 @@
 ---
 /*
 Program name : index.astro
-Description  : Home page assembled from the approved midterm deck and React sections.
+Description  : Home page assembled in spec section order with shared parts and FAQ JSON-LD.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-22
 
@@ -17,27 +17,30 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Rebuild Home for redesign 2       EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.jsx';
 import Hero from '../components/Hero.jsx';
+import FigureStrip from '../components/FigureStrip.astro';
 import Problems from '../components/Problems.jsx';
-import Proof from '../components/Proof.jsx';
-import SampleFixLink from '../components/SampleFixLink.jsx';
+import HomeOutcome from '../components/HomeOutcome.astro';
 import Steps from '../components/Steps.jsx';
-import WhoFor from '../components/WhoFor.jsx';
+import CtaBand from '../components/CtaBand.astro';
+import Proof from '../components/Proof.jsx';
 import Projects from '../components/Projects.jsx';
-import ProjectGrid from '../components/ProjectGrid.jsx';
-import RepoList from '../components/RepoList.jsx';
-import AboutSkills from '../components/AboutSkills.jsx';
-import Closing from '../components/Closing.jsx';
+import WhoFor from '../components/WhoFor.jsx';
+import HomeAbout from '../components/HomeAbout.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
+import { faqJsonLd } from '../site/faq.mjs';
 import { homeCopy } from '../data/homeCopy.js';
-import { heroImage, whoForScenes } from '../data/homeMedia.js';
+import { heroShot } from '../data/homeMedia.js';
 
-// Preserves today's Search Console verification tag plus WebSite and Person schema.
+// Search Console verification tag plus WebSite, Person and FAQPage schema.
 const meta = {
   title: homeCopy.meta.title,
   description: homeCopy.meta.description,
@@ -94,47 +97,57 @@ const meta = {
         'https://www.facebook.com/eekswiii',
       ],
     }),
+    faqJsonLd(homeCopy.faq.items),
   ],
 };
 ---
-{/* Renders the midterm Home page with its custom header, nine sections and footer. */}
+{/* Renders the redesign-2 Home page in spec section order with one Navbar island. */}
 <BaseLayout
   slug="index"
   meta={meta}
 >
-  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  {/* Hydrated site header with navigation links, theme toggle and site check link. */}
   <Navbar slot="header" current="home" client:load />
 
-  {/* Hero section with value proposition, booking action and first practice readings. */}
-  <Hero image={heroImage} />
+  {/* Hero section with value proposition, site check link, Sample Fix shot and readings card. */}
+  <Hero image={heroShot} />
+
+  {/* Three proof figures linking to About certificates and Work categories. */}
+  <FigureStrip />
 
   {/* Three website faults measured on the practice company site. */}
   <Problems />
 
-  {/* Before-and-after phone screenshots and PageSpeed readings table. */}
-  <Proof />
+  {/* Five concrete deliverables of the fixed-price Website Fix. */}
+  <HomeOutcome />
 
-  {/* Sample Fix page link and Lighthouse readings table. */}
-  <SampleFixLink />
-
-  {/* Six-step 14-day process timeline and payment acceptance term. */}
+  {/* Six-step 14-day process timeline, payment protection and 14-day restore term. */}
   <Steps />
 
-  {/* Audience fit summary, exclusions and four service business scene slots. */}
-  <WhoFor scenes={whoForScenes} />
+  {/* First mid-page call-to-action band. */}
+  <CtaBand id="cta-band-1" />
 
-  {/* Portfolio projects showcase with interactive filter/search and repository loader islands. */}
-  <Projects>
-    <ProjectGrid client:visible />
-    <RepoList client:visible />
-  </Projects>
+  {/* Before-and-after phone screenshots, PageSpeed readings table and Sample Fix link. */}
+  <Proof />
 
-  {/* About summary, grouped tool chips and portrait. */}
-  <AboutSkills />
+  {/* Second mid-page call-to-action band. */}
+  <CtaBand id="cta-band-2" />
 
-  {/* Closing booking card, write-first link to Contact and profile links. */}
-  <Closing />
+  {/* Three selected case-study cards and link to the full Work page. */}
+  <Projects />
 
-  {/* Home site footer with name and navigation links. */}
+  {/* Text-only audience fit summary and exclusions. */}
+  <WhoFor />
+
+  {/* About teaser with public GitHub code link and portrait. */}
+  <HomeAbout />
+
+  {/* Five buyer questions from the Conversion Brief with native single-open details. */}
+  <Faq heading={homeCopy.faq.h2} items={homeCopy.faq.items} />
+
+  {/* Short closing call to action with one denim link. */}
+  <FinalCta />
+
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

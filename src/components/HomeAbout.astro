@@ -1,0 +1,56 @@
+---
+/*
+Program name : HomeAbout.astro
+Description  : About teaser section on Home with public GitHub code link and portrait.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import { homeCopy } from '../data/homeCopy.js';
+
+// About teaser copy passed from index.astro or defaulted to homeCopy.about.
+const { copy = homeCopy.about } = Astro.props;
+const linkCls =
+  'inline-flex items-center min-h-[44px] font-semibold text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
+---
+{/* About teaser with Evan's bio, public code repository link, About link and portrait. */}
+<section id="about" class="bg-surface border-t border-line py-16 lg:py-24">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1fr)_280px] max-[720px]:grid-cols-1 gap-12 max-[720px]:gap-6 items-start">
+    <div class="min-w-0">
+      <h2 class="font-display font-semibold text-ink leading-[1.15] text-[clamp(1.625rem,2.6vw,2.125rem)] max-w-[28ch] mb-4">
+        {copy.h2}
+      </h2>
+      <p class="text-ink mb-4 max-w-[64ch]">{copy.body1}</p>
+      <p class="text-ink mb-4 max-w-[64ch]">{copy.body2}</p>
+      <p class="text-muted mb-5 max-w-[64ch]">
+        {copy.code}{' '}
+        <a
+          href={copy.codeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkCls}
+        >
+          {copy.codeLink}
+        </a>
+      </p>
+      <a href={copy.href} class={linkCls}>
+        {copy.link}
+      </a>
+    </div>
+
+    <figure class="w-full rounded-card overflow-hidden border border-line bg-page max-[720px]:order-first max-[720px]:max-w-[280px]">
+      <img
+        src="assets/evan-exanes-portrait-720.webp"
+        width="720"
+        height="900"
+        alt="Portrait of Evan Exanes"
+        loading="lazy"
+        class="w-full h-auto object-cover block"
+      />
+    </figure>
+  </div>
+</section>

@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Only Navbar island on site      EPPE
 */
 
 import { test } from 'node:test';
@@ -53,7 +54,7 @@ test('every manifest entry gives a reason and lists only real pages', () => {
   }
 });
 
-test('Home ships three islands and every other page ships one', () => {
-  assert.equal(expectedIslands('index'), 3);
-  for (const slug of SITEMAP_PAGES.filter((s) => s !== 'index')) assert.equal(expectedIslands(slug), 1, slug);
+test('every page ships one island, the Navbar', () => {
+  assert.deepEqual(ISLANDS.map((i) => i.component), ['Navbar']);
+  for (const slug of SITEMAP_PAGES) assert.equal(expectedIslands(slug), 1, slug);
 });

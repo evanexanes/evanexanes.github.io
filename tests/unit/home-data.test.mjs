@@ -13,44 +13,39 @@ Date          Description                       Programmer name
 2026-12-06    Check Home closing link           EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer checks moved to shared     EPPE
+2026-12-10    Update tests for redesign-2       EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { homeCopy } from '../../src/data/homeCopy.js';
-import { CAL_URL } from '../../src/data/booking.js';
 import { navLinks } from '../../src/data/navLinks.js';
 import { projects, CATEGORIES } from '../../src/data/projects.js';
 import { skills, SKILL_GROUPS } from '../../src/data/skills.js';
 import { steps } from '../../src/data/steps.js';
 import { repoDenylist } from '../../src/data/repoDenylist.js';
-import { heroImage, whoForScenes } from '../../src/data/homeMedia.js';
+import * as homeMedia from '../../src/data/homeMedia.js';
 
 /* Every string inside a value, however deeply it is nested. */
 const strings = (value) => (typeof value === 'string' ? [value]
   : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 
 test('homeCopy has one object for every section', () => {
-  for (const key of ['meta', 'nav', 'hero', 'problems', 'proof', 'sampleFix', 'steps', 'whoFor',
-    'projects', 'about', 'closing', 'repos', 'footer']) {
+  for (const key of ['meta', 'hero', 'problem', 'outcome', 'steps', 'proof', 'recent', 'whoFor', 'about', 'faq']) {
     assert.equal(typeof homeCopy[key], 'object', key);
     assert.ok(strings(homeCopy[key]).length, key);
   }
 });
 
-// Home has no form: its closing line points at the Contact page.
-test('the closing offers the Contact page instead of a form', () => {
+test('homeCopy holds recent slugs, five FAQ items and no form or closing', () => {
   assert.equal(homeCopy.form, undefined);
-  assert.equal(homeCopy.closing.alt.href, '07-contact.html');
-  assert.equal(
-    `${homeCopy.closing.alt.before}${homeCopy.closing.alt.linkLabel}${homeCopy.closing.alt.after}`,
-    'Prefer to write first? Use the form or email on the Contact page.',
-  );
-  assert.equal(homeCopy.sampleFix.href, 'sample-fix.html');
-});
-
-test('the booking link is the 30-minute Cal.com event', () => {
-  assert.equal(CAL_URL, 'https://cal.com/evan-exanes/30min');
+  assert.equal(homeCopy.closing, undefined);
+  assert.equal(homeCopy.footer, undefined);
+  assert.deepEqual(homeCopy.recent.slugs, ['08-tecadvance-blog', '11-seo-this-site', '02-corporate-website']);
+  assert.equal(homeCopy.faq.items.length, 5);
+  for (const item of homeCopy.faq.items) {
+    assert.ok(item.q && item.a);
+  }
 });
 
 test('slugs are present and unique within each array', () => {
@@ -105,7 +100,9 @@ test('the two uncleaned practice repositories are never listed', () => {
 test('the employer is named only on the client card', () => {
   const named = projects.filter((p) => /tecadvance/i.test(JSON.stringify(p)));
   assert.deepEqual(named.map((p) => p.category), ['client']);
-  assert.doesNotMatch(strings([homeCopy, navLinks, skills, SKILL_GROUPS, steps]).join('\n'), /tecadvance/i);
+  const copyWithoutSlugs = { ...homeCopy, recent: { ...homeCopy.recent, slugs: [] } };
+  assert.deepEqual(homeCopy.recent.slugs.filter((s) => /tecadvance/i.test(s)), ['08-tecadvance-blog']);
+  assert.doesNotMatch(strings([copyWithoutSlugs, navLinks, skills, SKILL_GROUPS, steps]).join('\n'), /tecadvance/i);
 });
 
 test('no phone number in any text', () => {
@@ -114,26 +111,23 @@ test('no phone number in any text', () => {
   for (const s of text) assert.doesNotMatch(s, /\+?\d[\d\s-]{7,}/, s);
 });
 
-// The search preview quotes real page titles (WordPress puts an en dash in them), so it is not our copy.
 test('no dash characters in the copy', () => {
-  const cards = homeCopy.problems.cards.map(({ preview, ...card }) => card);
-  const copy = { ...homeCopy, problems: { ...homeCopy.problems, cards } };
-  for (const s of strings([copy, projects, skills, steps])) assert.doesNotMatch(s, /[–—]/, s);
+  for (const s of strings([homeCopy, projects, skills, steps])) assert.doesNotMatch(s, /[–—]/, s);
 });
 
-// Pins the exempt strings to the two recorded "before" titles, so nothing else hides there.
 test('the search preview quotes the two recorded page titles', () => {
-  const previews = homeCopy.problems.cards.flatMap((card) => card.preview ?? []);
-  assert.deepEqual(previews.map((r) => r.title), ['About – Corporate Website', 'Services – Corporate Website']);
+  const previews = homeCopy.problem.cards.flatMap((card) => card.preview ?? []);
+  assert.deepEqual(previews.map((r) => r.title), ['About - Corporate Website', 'Services - Corporate Website']);
 });
 
-test('homeMedia supplies the hero image and four audience scenes', () => {
-  assert.ok(heroImage.src && heroImage.width > 0 && heroImage.height > 0 && heroImage.alt);
-  assert.deepEqual(whoForScenes.map((s) => s.slug), ['clinic', 'workshop', 'cafe', 'office']);
-  for (const scene of whoForScenes) {
-    assert.ok(scene.src && scene.width === 640 && scene.height === 480 && scene.alt, scene.slug);
-  }
-  for (const s of strings([heroImage, whoForScenes])) {
+test('homeMedia exports only heroShot for the Sample Fix desktop capture', () => {
+  assert.deepEqual(Object.keys(homeMedia), ['heroShot']);
+  const { heroShot } = homeMedia;
+  assert.equal(heroShot.src, 'assets/shots/samplefix-after-desktop.webp');
+  assert.equal(heroShot.width, 1440);
+  assert.equal(heroShot.height, 900);
+  assert.ok((heroShot.alt || '').trim().length > 10);
+  for (const s of strings(heroShot)) {
     assert.doesNotMatch(s, /tecadvance/i, s);
     assert.doesNotMatch(s, /[–—]/, s);
   }

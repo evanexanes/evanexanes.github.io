@@ -23,6 +23,7 @@ Date          Description                       Programmer name
 2026-12-10    Preload only the heading font     EPPE
 2026-12-10    Header marks page; no em dash     EPPE
 2026-12-10    Final CTA is short, one button    EPPE
+2026-12-10    Check em dash on all 15 pages   EPPE
 */
 
 import { test } from 'node:test';
@@ -120,9 +121,9 @@ test('the header marks where you are', () => {
   }
 });
 
-// No em or en dash is visible on any page. Home is skipped until Task 6 rebuilds it; Task 6 removes the skip.
+// No em or en dash is visible on any page.
 test('no em dash in visible text on any page', () => {
-  for (const f of pages.filter((p) => p !== 'index.html')) {
+  for (const f of pages) {
     assert.doesNotMatch(textOf(parse(read(f)).querySelector('body')), /[\u2013\u2014]/, f);
   }
 });

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Pin footer links without home   EPPE
 */
 
 import { test } from 'node:test';
@@ -14,7 +15,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { siteCopy } from '../../src/data/siteCopy.js';
 import { navLinks } from '../../src/data/navLinks.js';
-import { homeCopy } from '../../src/data/homeCopy.js';
 import { certificates } from '../../src/data/certificates.js';
 import { projects } from '../../src/data/projects.js';
 import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
@@ -106,12 +106,15 @@ test('navLinks run Home, Services, Work, Sample Fix, About', () => {
 });
 
 test('the footer holds email, LinkedIn, GitHub and Privacy only', () => {
-  assert.deepEqual(siteCopy.footer.links.map((l) => l.slug), ['email', 'linkedin', 'github', 'privacy']);
-  const today = new Map(homeCopy.footer.links.map((l) => [l.slug, l.href]));
-  for (const l of siteCopy.footer.links) {
-    const was = today.get(l.slug);
-    assert.equal(l.href, l.slug === 'privacy' ? `/${was}` : was, l.slug);
-  }
+  assert.deepEqual(
+    siteCopy.footer.links.map((l) => [l.slug, l.href]),
+    [
+      ['email', 'mailto:exanesevan@gmail.com'],
+      ['linkedin', 'https://www.linkedin.com/in/evan-prens-exanes-409434378/'],
+      ['github', 'https://github.com/evanexanes'],
+      ['privacy', '/privacy.html'],
+    ],
+  );
   assert.equal(linkOf('shared.footer.link4').href, '/privacy.html');
 });
 

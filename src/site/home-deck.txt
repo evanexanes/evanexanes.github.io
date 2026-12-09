@@ -6,34 +6,48 @@ home.page.register: Conservative B2B (DACH)
 home.page.language: en-GB
 home.meta.title: Evan Exanes | Website Fix for Small Service Businesses
 home.meta.description: Slow or fragile WordPress or Wix website? I fix speed, mobile pages, search basics and your contact path on a copy first for USD 600, measured before and after.
-home.cta.button: Book a 30-minute call
-home.cta.fud: USD 600 for up to 10 pages. The call is free, and I check your site before we talk.
-home.header.logo: Evan Exanes
-home.header.nav: Services; Sample Fix; Work; About
-home.header.cta: Book a 30-minute call
-home.header.menu: Menu
-home.header.menuclose: Close menu
-home.header.themedark: Switch to dark theme
-home.header.themelight: Switch to light theme
-home.hero.prooftop: For small service businesses on WordPress, Wix or a template site
+home.hero.audience: For small service businesses on WordPress, Wix or a template site
 home.hero.byline: Evan Exanes, web developer and SEO specialist
 home.hero.h1: Your website fixed in 14 days, on a copy first
 home.hero.sub: I fix slow loading, broken phone layouts, search basics and your enquiry button, then show you the readings before and after.
+home.hero.secondary: See the Sample Fix
 home.hero.benefit1: Practice site on a phone, 4 December 2026
 home.hero.benefit2: PageSpeed score: 78 to 85
 home.hero.benefit3: Main content shows: 5.3 s to 4.0 s
-home.hero.cta: Book a 30-minute call
-home.hero.strip: You can check me first: 33 certificates with their PDFs, and this site's code on GitHub.
-home.hero.visual: [NEEDED: new photo of Evan at a laptop, looking toward the button], with a small before-and-after card from the Sample Fix
-home.pain.h2: Three faults that can cost you enquiries
-home.pain.body: I found all three on a practice company site I built, and measured them before fixing it.
-home.pain.card1h3: Slow on a phone
-home.pain.card1body: Google's PageSpeed Insights measured 5.3 seconds before the main content appeared.
-home.pain.card2h3: Search had little to show
-home.pain.card2body: No page had a description, and titles said little more than the page name and "Corporate Website".
-home.pain.card3h3: No clear way to get in touch
-home.pain.card3body: The first phone screen offered no way to enquire, and the "Free Consultation" button led nowhere.
-home.pain.visual: Three real "before" pictures from the Sample Fix: the PageSpeed reading, the page titles, the first phone screen
+home.hero.visual: The phone readings card beside the real Sample Fix after-screenshot (samplefix-after-desktop.webp)
+home.problem.h2: Three faults that can cost you enquiries
+home.problem.body: I found all three on a practice company site I built, and measured them before fixing it.
+home.problem.card1h3: Slow on a phone
+home.problem.card1body: Google's PageSpeed Insights measured 5.3 seconds before the main content appeared.
+home.problem.card2h3: Search had little to show
+home.problem.card2body: No page had a description, and titles said little more than the page name and "Corporate Website".
+home.problem.card3h3: No clear way to get in touch
+home.problem.card3body: The first phone screen offered no way to enquire, and the "Free Consultation" button led nowhere.
+home.outcome.h2: What the Website Fix gets you
+home.outcome.body: One fixed job on the site you already have, for USD 600 and up to 10 pages. Every item is agreed in writing before you pay.
+home.outcome.item1: A site that loads faster on a phone, repaired in place without a rebuild.
+home.outcome.item2: Phone layouts and buttons visitors can use, with a clear way to enquire.
+home.outcome.item3: Page titles, descriptions, a sitemap and structured data that search engines can read.
+home.outcome.item4: Before-and-after readings in Google's free tools, which you can run yourself.
+home.outcome.item5: A full backup, a working copy you approve, and every login and file kept in your name.
+home.steps.h2: How the 14 days run
+home.steps.intro: The 14 days start when I get access to your site.
+home.steps.step1when: Before you pay
+home.steps.step1what: The free site check. Within 2 working days I email your readings and tell you whether the Fix fits.
+home.steps.step2when: Sign-off
+home.steps.step2what: We agree the scope in writing. You pay USD 300.
+home.steps.step3when: Day 1
+home.steps.step3what: Full backup, working copy and first readings.
+home.steps.step4when: Day 7
+home.steps.step4what: A written progress note with interim readings.
+home.steps.step5when: By day 14
+home.steps.step5what: You check the copy and approve it. Then it goes live.
+home.steps.step6when: Handover
+home.steps.step6what: We go through the final readings and every change together. You pay the second USD 300.
+home.steps.term: If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.
+home.steps.restore: After it goes live, if something that worked on your backup stops working within 14 days because of the Fix, I restore it and repair it within 3 working days at no charge.
+home.steps.restorelink: Read the Services questions
+home.steps.restorehref: /services.html#faq
 home.proof.h2: Before and after, measured the same day
 home.proof.body: Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.
 home.proof.stat1label: PageSpeed score on a phone
@@ -47,67 +61,39 @@ home.proof.stat3before: None
 home.proof.stat3after: A button
 home.proof.note: A practice company site of mine, not a client. PageSpeed Insights, one run each; single runs vary.
 home.proof.caption: Pictures taken before the content clean-up, so the made-up figures and placeholder logo still show.
+home.proof.link: Read the whole Sample Fix
+home.proof.href: /sample-fix.html
 home.proof.visual: Before and after phone screenshots of the practice site
-home.value.h2: Read a whole Fix before you book
-home.value.body: The Sample Fix page sets out the readings, what changed for speed, phones and search, and what I would fix next.
-home.value.link: Read the Sample Fix
-home.value.visual: [NEEDED: Phase 5 picture of the Sample Fix page on a laptop]
-home.how.h2: How the 14 days run
-home.how.intro: The 14 days start when I get access to your site.
-home.how.step1when: Before you pay
-home.how.step1what: A free 30-minute call. I show you what I found on your site.
-home.how.step2when: Sign-off
-home.how.step2what: We agree the scope in writing. You pay USD 300.
-home.how.step3when: Day 1
-home.how.step3what: Full backup, working copy and first readings.
-home.how.step4when: Day 7
-home.how.step4what: A written progress note with interim readings.
-home.how.step5when: By day 14
-home.how.step5what: You check the copy and approve it. Then it goes live.
-home.how.step6when: Handover
-home.how.step6what: Final readings on a call. You pay the second USD 300.
-home.how.term: If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.
-home.how.restore: After it goes live, if something that worked on your backup stops working within 14 days because of the Fix, I restore it and repair it within 3 working days at no charge.
-home.how.restoreLink: Read the Services questions
-home.how.visual: Drawn timeline of the six steps
-home.compare.h2: Who this is for
-home.compare.body: Owners of small service businesses with a WordPress, Wix or template site of up to 10 pages: trades, clinics, agencies, consultants and local firms.
-home.compare.not: It does not cover shops with a product catalogue, full redesigns or monthly upkeep.
-home.compare.visual: [NEEDED: four scene images: clinic counter, workshop, café, small office]
-home.projects.h2: Projects you can check
-home.projects.intro: One client job, five sites of my own and four school projects. Each card says what it is and links to the write-up or the code.
-home.projects.filterlabel: Show
-home.projects.filters: All; Client; Own and practice sites; School
-home.projects.searchlabel: Search projects
-home.projects.searchplaceholder: Try WordPress, Python or SEO
-home.projects.empty: No project matches that. Clear the search to see all ten.
-home.projects.linkcase: Read the case study
-home.projects.linkcode: View the code on GitHub
-home.projects.linklive: Open the live site
-home.repos.button: Show my latest repositories
-home.repos.note: Loads from GitHub when you press it.
-home.repos.loading: Loading from GitHub...
-home.repos.h3: Latest public repositories
-home.repos.updated: Updated
-home.repos.error: GitHub did not answer just now. Every repository is on my GitHub profile.
-home.repos.errorlink: Open my GitHub profile
+home.recent.h2: Work you can check
+home.recent.intro: One client job and two sites of my own, each with a case study you can read in full.
+home.recent.slugs: 08-tecadvance-blog; 11-seo-this-site; 02-corporate-website
+home.recent.linkcase: Read the case study
+home.recent.all: See all projects
+home.recent.allhref: /work.html
+home.whofor.h2: Who this is for
+home.whofor.body: Owners of small service businesses with a WordPress, Wix or template site of up to 10 pages: trades, clinics, agencies, consultants and local firms.
+home.whofor.not: It does not cover shops with a product catalogue, full redesigns or monthly upkeep. If your site needs more than a Fix, I say so in my reply and quote the rebuild in writing.
 home.about.h2: Who does the work
-home.about.body1: I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. You deal with me directly, with written progress notes and calls in your morning or evening. Every login stays yours.
+home.about.body1: I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. You deal with me directly and get written progress notes. Every login stays yours.
 home.about.body2: I study IT at Asia Pacific College, graduating in 2029, and work evenings in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix.
-home.about.skillsh3: Tools I use
-home.about.group1: Build daily: WordPress; Elementor; ACF; JetEngine; HTML; CSS; Wix
-home.about.group2: Search: On-page SEO; Technical SEO; JSON-LD schema; Redirects; Google Search Console; Google Analytics 4; PageSpeed Insights
-home.about.group3: This site: Astro; React; Tailwind CSS; Git
-home.about.group4: Still learning: Python; Java; SQL
+home.about.code: The code for this site is public on GitHub.
+home.about.codelink: View this site's code
+home.about.codehref: https://github.com/evanexanes/evanexanes.github.io
 home.about.link: More about me
+home.about.href: /06-about.html
 home.about.visual: Existing portrait until the new photos arrive (spec 10.5)
-home.closer.h2: Want to see what is holding your website back?
-home.closer.body: Book a 30-minute call, and I'll check your website's speed and search basics beforehand, so we look at real findings together. If the fixed-price Website Fix fits, we agree a written scope; if not, I tell you plainly.
-home.closer.bullet1: No charge for the call and no obligation.
-home.closer.bullet2: Call times: 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-home.closer.proof: Check my work first: the Sample Fix, 33 certificates and this site's public code.
-home.closer.alt: Prefer to write first? Use the form or email on the Contact page.
-home.closer.cta: Book a 30-minute call
-home.closer.visual: The booking card on the denim band, drawn
-home.closer.linkslabel: Also on
-home.closer.links: GitHub; LinkedIn; Email
+home.faq.h2: Questions before you start
+home.faq.q1: Can you promise more enquiries or a top Google ranking?
+home.faq.a1: No. The Fix removes what stops visitors from enquiring: slow loading, broken phone layouts, weak search basics and a missing way to get in touch. I show you the readings before and after in Google's free tools. Rankings and enquiry numbers depend on your market and on Google, so I promise neither, and I never use link schemes.
+home.faq.q2: Will my site break while you work on it?
+home.faq.a2: Nothing is edited on your live site. I take a full backup on day 1, test every change on a separate working copy, and put it live only after you approve it. If something that worked on your backup stops working within 14 days of going live because of the Fix, I restore it and repair it within 3 working days at no charge.
+home.faq.a2link: How the 14 days run
+home.faq.a2href: /services.html#steps
+home.faq.q3: What does it cost, and what do I pay if the work is not finished?
+home.faq.a3: The Website Fix is USD 600 for up to 10 pages, with no monthly retainer: USD 300 when we agree the written scope and USD 300 at handover. If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half. A rebuild is quoted in writing after I look at your site.
+home.faq.a3link: Read the full terms on Services
+home.faq.a3href: /services.html
+home.faq.q4: You work from Metro Manila. What if you stop replying?
+home.faq.a4: Every login, account and file stays in your name, so your site never depends on me being reachable. Your live site is untouched until you approve the working copy, you pay the second USD 300 only at handover, and you get a written progress note on day 7. I do the work myself and pass none of it on.
+home.faq.q5: I run the business myself. How much of my time does this take?
+home.faq.a5: About 1 to 2 hours across the 14 days, which is an estimate: sharing access to your site, reading the day-7 note, checking the working copy and going through the final readings with me.

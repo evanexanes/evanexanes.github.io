@@ -1,6 +1,6 @@
 /*
 Program name : home.test.mjs
-Description  : Checks the built Home page in dist against the deck and launch spec.
+Description  : Checks the built Home page in dist against the deck and redesign-2 spec.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-05
 
@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-06    Count three Home islands          EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Test redesign-2 Home build        EPPE
 */
 
 import { test } from 'node:test';
@@ -21,7 +22,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SITEMAP_PAGES } from '../../src/site/pages.mjs';
 import { SITE } from '../../src/site/address.mjs';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
+import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
 import { navLinks } from '../../src/data/navLinks.js';
 import { projects } from '../../src/data/projects.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
@@ -59,27 +60,20 @@ const EXCLUDED_DECK_KEYS = [
   ['home.page.language', 'HTML lang attribute on root element, not body text'],
   ['home.meta.title', 'head title element, not body text'],
   ['home.meta.description', 'head meta description attribute, not body text'],
-  ['home.header.menuclose', 'menu button label shown only after clicking Menu'],
-  ['home.header.themelight', 'theme toggle label shown only after switching to dark theme'],
   ['home.hero.visual', 'visual slot note, not rendered copy'],
-  ['home.pain.visual', 'visual slot note, not rendered copy'],
   ['home.proof.visual', 'visual slot note, not rendered copy'],
-  ['home.value.visual', 'visual slot note, not rendered copy'],
-  ['home.how.visual', 'visual slot note, not rendered copy'],
-  ['home.compare.visual', 'visual slot note, not rendered copy'],
-  ['home.projects.searchplaceholder', 'input placeholder attribute, not element text'],
-  ['home.projects.empty', 'empty state message shown only when search yields no matches'],
-  ['home.repos.loading', 'status text shown only after clicking the repositories button'],
-  ['home.repos.h3', 'heading shown only after clicking and loading repositories'],
-  ['home.repos.updated', 'date label inside repository cards shown only after loading'],
-  ['home.repos.error', 'error message shown only after a failed repository request'],
-  ['home.repos.errorlink', 'link text inside repository error shown only after failure'],
   ['home.about.visual', 'visual slot note, not rendered copy'],
-  ['home.closer.visual', 'visual slot note, not rendered copy'],
 ];
 
-const LIST_KEYS = new Set(['home.header.nav', 'home.projects.filters', 'home.closer.links']);
-const GROUP_KEYS = new Set(['home.about.group1', 'home.about.group2', 'home.about.group3', 'home.about.group4']);
+const HREF_KEYS = new Set([
+  'home.steps.restorehref',
+  'home.proof.href',
+  'home.recent.allhref',
+  'home.about.codehref',
+  'home.about.href',
+  'home.faq.a2href',
+  'home.faq.a3href',
+]);
 
 test('Gate 1 parity: every visible value in home-deck.txt appears in dist/index.html', () => {
   const deck = loadDeck();
@@ -96,21 +90,17 @@ test('Gate 1 parity: every visible value in home-deck.txt appears in dist/index.
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
 
-    if (GROUP_KEYS.has(key)) {
-      const colonIdx = value.indexOf(': ');
-      assert.ok(colonIdx > 0, `expected group colon in ${key}`);
-      const groupLabel = value.slice(0, colonIdx);
-      const items = value.slice(colonIdx + 2).split('; ').map((s) => s.trim());
-      assert.ok(bodyText.includes(groupLabel), `missing group label for ${key}: ${groupLabel}`);
-      for (const item of items) {
-        assert.ok(bodyText.includes(item), `missing skill item for ${key}: ${item}`);
-      }
+    if (HREF_KEYS.has(key)) {
+      assert.ok(doc.querySelector(`main a[href="${value}"]`), `missing link href for ${key}: ${value}`);
       continue;
     }
 
-    if (LIST_KEYS.has(key)) {
-      for (const item of value.split('; ').map((s) => s.trim())) {
-        assert.ok(bodyText.includes(item), `missing list item for ${key}: ${item}`);
+    if (key === 'home.recent.slugs') {
+      const recentText = cleanText(doc.querySelector('#recent-work'));
+      for (const slug of value.split('; ').map((s) => s.trim())) {
+        const project = projects.find((p) => p.slug === slug);
+        assert.ok(project, `unknown recent slug: ${slug}`);
+        assert.ok(recentText.includes(project.title), `missing recent project title for ${slug}: ${project.title}`);
       }
       continue;
     }
@@ -119,33 +109,79 @@ test('Gate 1 parity: every visible value in home-deck.txt appears in dist/index.
   }
 });
 
-test('the nine Home section ids exist in the approved order', () => {
+test('Home sections run in the spec order', () => {
   const doc = parse(read('index.html'));
-  const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
+  const sectionIds = [...doc.querySelectorAll('main > section')].map((el) => el.getAttribute('id'));
   assert.deepEqual(sectionIds, [
     'hero',
-    'problems',
-    'work',
-    'sample-fix',
+    'figures',
+    'problem',
+    'outcome',
     'steps',
+    'cta-band-1',
+    'proof',
+    'cta-band-2',
+    'recent-work',
     'who-for',
-    'projects',
     'about',
-    'contact',
+    'faq',
+    'final-cta',
   ]);
 });
 
-test('at most 3 links to cal.com, each labelled Book a 30-minute call', () => {
+test('Home shows no generated image', () => {
+  const html = read('index.html');
+  const doc = parse(html);
+  assert.doesNotMatch(html, /hero-desk|scene-/i);
+  assert.equal(doc.querySelectorAll('#who-for img').length, 0);
+  assert.equal(doc.querySelectorAll('.border-dashed').length, 0, 'empty dashed picture boxes remain');
+});
+
+test('the hero holds the phone readings card and the Sample Fix shot', () => {
   const doc = parse(read('index.html'));
-  const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.ok(calLinks.length >= 1 && calLinks.length <= 3, `expected 1 to 3 cal.com links, got ${calLinks.length}`);
-  for (const link of calLinks) {
-    const label = textOf(link);
-    assert.ok(
-      label === BOOKING_LABEL_BUILT || label === `${BOOKING_LABEL_BUILT} ${HINT_BUILT}`,
-      `unexpected cal.com link label: ${label}`,
-    );
+  const heroImg = doc.querySelector('#hero img');
+  assert.ok(heroImg, 'hero image missing');
+  assert.equal(heroImg.getAttribute('src'), 'assets/shots/samplefix-after-desktop.webp');
+  assert.equal(Number(heroImg.getAttribute('width')), 1440);
+  assert.equal(Number(heroImg.getAttribute('height')), 900);
+  assert.equal(heroImg.getAttribute('loading'), 'eager');
+  assert.equal(
+    heroImg.getAttribute('fetchpriority') ?? heroImg.getAttribute('fetchPriority'),
+    'high',
+  );
+  assert.ok((heroImg.getAttribute('alt') || '').trim().length > 10);
+
+  const heroText = cleanText(doc.querySelector('#hero'));
+  assert.ok(heroText.includes('Practice site on a phone, 4 December 2026'));
+  const dlText = cleanText(doc.querySelector('#hero dl'));
+  for (const text of ['PageSpeed score:', '78 to 85', 'Main content shows:', '5.3 s to 4.0 s']) {
+    assert.ok(dlText.includes(text), `missing readings card text: ${text}`);
   }
+
+  const cta = doc.querySelector('#hero a[data-cta="hero"]');
+  assert.ok(cta, 'hero CTA missing');
+  assert.equal(textOf(cta), CTA_LABEL);
+  assert.equal(cta.getAttribute('href'), CTA_HREF);
+
+  const secondary = doc.querySelector('#hero a[href="/sample-fix.html"]');
+  assert.ok(secondary, 'hero secondary link missing');
+  assert.equal(textOf(secondary), 'See the Sample Fix');
+
+  assert.equal(doc.querySelectorAll('a[href*="cal.com"]').length, 0, 'Cal.com links must be removed from Home');
+});
+
+test('recent work shows three case-study cards', () => {
+  const doc = parse(read('index.html'));
+  const cards = [...doc.querySelectorAll('#recent-work article')];
+  assert.equal(cards.length, 3);
+  const links = [...doc.querySelectorAll('#recent-work article a')];
+  assert.equal(links.length, 3);
+  for (const link of links) {
+    assert.match(link.getAttribute('href') || '', /case-study-[^/]+\.html$/);
+  }
+  const allLink = doc.querySelector('#recent-work a[href="/work.html"]');
+  assert.ok(allLink, 'See all projects link missing');
+  assert.equal(textOf(allLink), 'See all projects');
 });
 
 test('header nav links match navLinks labels and hrefs', () => {
@@ -160,22 +196,24 @@ test('header nav links match navLinks labels and hrefs', () => {
   );
 });
 
-test('JSON-LD has WebSite and Person without FAQPage, verification tag and #work exist', () => {
+test('Home FAQ is in JSON-LD along with WebSite, Person and verification tag', () => {
   const doc = parse(read('index.html'));
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'WebSite'), 'WebSite JSON-LD missing');
   assert.ok(blocks.some((b) => b['@type'] === 'Person'), 'Person JSON-LD missing');
-  assert.equal(blocks.some((b) => b['@type'] === 'FAQPage'), false, 'FAQPage JSON-LD must be absent');
+  const faqBlocks = blocks.filter((b) => b['@type'] === 'FAQPage');
+  assert.equal(faqBlocks.length, 1, 'expected exactly one FAQPage JSON-LD block');
+  assert.ok(faqBlocks[0].mainEntity.length >= 3 && faqBlocks[0].mainEntity.length <= 5);
+  assert.equal(doc.querySelectorAll('#faq details[name="faq"]').length, faqBlocks[0].mainEntity.length);
   assert.equal(
     doc.querySelector('meta[name="google-site-verification"]')?.getAttribute('content'),
     'V8Ij0IRw4OIReeMF7ARoFBfzGRkun07FTJAzCcN3qXA',
   );
-  assert.ok(doc.querySelector('#work'), 'element with id="work" missing');
 });
 
-test('Home ships exactly three astro-island elements: menu bar, project grid, repository list', () => {
+test('Home ships exactly one astro-island element: Navbar', () => {
   const doc = parse(read('index.html'));
-  assert.equal(doc.querySelectorAll('astro-island').length, 3);
+  assert.equal(doc.querySelectorAll('astro-island').length, 1);
 });
 
 test('Tecadvance appears only as the 08 project card title and never in head, JSON-LD or about', () => {
@@ -202,7 +240,7 @@ test('Tecadvance appears only as the 08 project card title and never in head, JS
   assert.ok(project08, 'projects.js entry for 08 missing');
 
   const card08 = [...doc.querySelectorAll('article')].find(
-    (article) => article.querySelector(`a[href="${project08.href}"]`),
+    (article) => article.querySelector(`a[href$="${project08.href}"]`),
   );
   assert.ok(card08, '08 case-study project card missing');
   assert.equal(textOf(card08.querySelector('h3')), project08.title);
@@ -210,7 +248,7 @@ test('Tecadvance appears only as the 08 project card title and never in head, JS
   // Remove the 08 card title text nodes (h3 and link sr-only span) and verify no other visible mention remains.
   const clone = parse(html);
   const cloneCard = [...clone.querySelectorAll('article')].find(
-    (article) => article.querySelector(`a[href="${project08.href}"]`),
+    (article) => article.querySelector(`a[href$="${project08.href}"]`),
   );
   cloneCard.querySelector('h3').remove();
   for (const sr of cloneCard.querySelectorAll('a .sr-only')) {
@@ -261,71 +299,28 @@ test('dist/index.html contains no unfilled placeholders', () => {
   assert.equal(read('index.html').includes('{{'), false, 'Home must contain no {{ placeholders');
 });
 
-test('Hero and WhoFor ship real WebP images with dimensions, alt text and no dashed boxes', () => {
-  const doc = parse(read('index.html'));
-  const heroImg = doc.querySelector('#hero img');
-  assert.ok(heroImg, 'hero image missing');
-  assert.equal(heroImg.getAttribute('src'), 'assets/shots/hero-desk.webp');
-  assert.equal(heroImg.getAttribute('loading'), 'eager');
-  assert.equal(
-    heroImg.getAttribute('fetchpriority') ?? heroImg.getAttribute('fetchPriority'),
-    'high',
-  );
-  assert.ok(Number(heroImg.getAttribute('width')) > 0);
-  assert.ok(Number(heroImg.getAttribute('height')) > 0);
-  assert.ok((heroImg.getAttribute('alt') || '').trim().length > 10);
-
-  const sceneImgs = [...doc.querySelectorAll('#who-for img')];
-  assert.equal(sceneImgs.length, 4, 'expected 4 scene images in #who-for');
-  for (const img of sceneImgs) {
-    assert.match(img.getAttribute('src') || '', /^assets\/shots\/scene-[a-z]+\.webp$/);
-    assert.equal(img.getAttribute('loading'), 'lazy');
-    assert.equal(Number(img.getAttribute('width')), 640);
-    assert.equal(Number(img.getAttribute('height')), 480);
-    assert.ok((img.getAttribute('alt') || '').trim().length > 10);
-  }
-
-  assert.equal(doc.querySelectorAll('.border-dashed').length, 0, 'empty dashed picture boxes remain');
-});
-
-test('Home has no form: the closing links to Contact, and the skip link stays hidden until focused', () => {
+test('Home has no form, links to Contact and Sample Fix, keeps skip link focus-only and proof table scrollable', () => {
   const doc = parse(read('index.html'));
   assert.equal(doc.querySelectorAll('form').length, 0, 'Home must have no form');
-  const fields = [...doc.querySelectorAll('input, textarea')].filter((el) => !el.closest('#projects'));
-  assert.equal(fields.length, 0, 'only the projects search may be a field');
+  assert.equal(doc.querySelectorAll('input, textarea').length, 0, 'Home must have no fields');
   assert.ok(!bodyHas(doc, 'api.web3forms.com'), 'Home must not mention the form service');
-  const link = [...doc.querySelectorAll('#contact a')].find((a) => textOf(a) === 'Contact page');
-  assert.ok(link, 'closing link to the Contact page is missing');
-  assert.equal(link.getAttribute('href'), '07-contact.html');
-  const readLink = [...doc.querySelectorAll('#sample-fix a')].find((a) => textOf(a) === 'Read the Sample Fix');
-  assert.equal(readLink?.getAttribute('href'), 'sample-fix.html');
+
+  const finalLinks = [...doc.querySelectorAll('#final-cta a')];
+  assert.equal(finalLinks.length, 1);
+  assert.equal(finalLinks[0].getAttribute('href'), CTA_HREF);
+
+  const readLink = [...doc.querySelectorAll('#proof a')].find((a) => textOf(a) === 'Read the whole Sample Fix');
+  assert.equal(readLink?.getAttribute('href'), '/sample-fix.html');
 
   const skip = doc.querySelector('header a[href="#main"]');
   assert.ok(skip, 'skip link missing');
   const classes = (skip.getAttribute('class') || '').split(/\s+/);
   assert.equal(classes.includes('px-4'), false, 'skip link padding must be focus-only');
   assert.equal(classes.includes('py-[10px]'), false, 'skip link padding must be focus-only');
-});
 
-test('Review fixes: RepoList live region, clean island props and scrollable readings tables', () => {
-  const doc = parse(read('index.html'));
-  assert.equal(
-    doc.querySelectorAll('#projects [role="status"]').length,
-    2,
-    'ProjectGrid and RepoList must both mount persistent role="status" regions in SSR HTML',
-  );
-  for (const island of doc.querySelectorAll('astro-island')) {
-    assert.doesNotMatch(
-      island.getAttribute('props') || '',
-      /tecadvance/i,
-      'astro-island props must not serialize redundant project data',
-    );
-  }
-  for (const id of ['work', 'sample-fix']) {
-    const wrap = doc.querySelector(`#${id} table`)?.parentElement;
-    assert.ok(wrap, `#${id} table wrapper missing`);
-    const cls = (wrap.getAttribute('class') || '').split(/\s+/);
-    assert.ok(cls.includes('overflow-x-auto'), `#${id} table wrapper must use overflow-x-auto`);
-    assert.equal(cls.includes('overflow-hidden'), false, `#${id} table wrapper must not clip with overflow-hidden`);
-  }
+  const wrap = doc.querySelector('#proof table')?.parentElement;
+  assert.ok(wrap, '#proof table wrapper missing');
+  const cls = (wrap.getAttribute('class') || '').split(/\s+/);
+  assert.ok(cls.includes('overflow-x-auto'), '#proof table wrapper must use overflow-x-auto');
+  assert.equal(cls.includes('overflow-hidden'), false, '#proof table wrapper must not clip with overflow-hidden');
 });

@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-22    Initial Implementation            EPPE
 2026-12-06    Keep git stderr quiet             EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Normalize entity text in textOf EPPE
 */
 
 import { execFileSync } from 'node:child_process';
@@ -38,6 +39,8 @@ export function textOf(root, opts = {}) {
     if (opts?.stripAgreed && root.hasAttribute && root.hasAttribute('data-agreed')) {
       return '';
     }
+    // Merge adjacent entity text nodes (e.g. &#x27;) before joining elements with spaces.
+    if (root.normalize) root.normalize();
   }
 
   const pieces = [];

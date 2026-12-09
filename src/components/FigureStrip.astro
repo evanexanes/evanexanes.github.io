@@ -8,6 +8,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Use bg-page token on strip        EPPE
 */
 
 import { siteCopy } from '../data/siteCopy.js';
@@ -16,12 +17,12 @@ import { siteCopy } from '../data/siteCopy.js';
 const { figures = siteCopy.figures } = Astro.props;
 ---
 {/* Each figure links to the page that shows the evidence. */}
-<section id="figures" class="bg-bg py-[clamp(32px,4vw,48px)]">
+<section id="figures" class="bg-page border-t border-line py-[clamp(32px,4vw,48px)]">
   <ul class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid gap-6 md:grid-cols-3 list-none">
     {figures.map((figure) => (
       <li class="border-t border-line pt-4">
-        <p class="font-display font-semibold text-ink text-[2.25rem] leading-none">{figure.value} <span class="text-[1.0625rem] text-muted font-semibold">{figure.label}</span></p>
-        <p class="mt-2 text-muted text-[15px]">{figure.meaning} <a href={figure.href} class="text-denim underline underline-offset-[3px]">See them</a></p>
+        <p class="font-display font-semibold text-ink text-[2.25rem] leading-none tabular-nums">{figure.value} <span class="text-[1.0625rem] text-muted font-semibold">{figure.label}</span></p>
+        <p class="mt-2 text-muted text-[15px]">{figure.meaning} <a href={figure.href} class="text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">See them</a></p>
       </li>
     ))}
   </ul>

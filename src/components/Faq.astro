@@ -8,13 +8,14 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Set FAQ band to page background   EPPE
 */
 
 // Heading and 3 to 5 items { q, a, link? } for this page.
 const { heading, items } = Astro.props;
 ---
 {/* Items share name="faq" so the browser closes the others; the open question's summary carries the rust mark. */}
-<section id="faq" class="bg-surface py-[clamp(44px,5.5vw,72px)]">
+<section id="faq" class="bg-page border-t border-line py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">{heading}</h2>
     <div class="mt-6 grid gap-[10px] max-w-[78ch]">
