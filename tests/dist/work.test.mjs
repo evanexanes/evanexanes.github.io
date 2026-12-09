@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Assert Work images and 5 slots  EPPE
 2026-12-08    Assert all 4 website shots      EPPE
+2026-12-09    Assert Work SEO and MotoPulse   EPPE
 */
 
 import { test } from 'node:test';
@@ -125,6 +126,17 @@ test('every visible value in work-deck.txt appears verbatim in dist/work.html', 
       continue;
     }
 
+    if (key === 'work.how.visual') {
+      if (value.startsWith('assets/')) {
+        const img = doc.querySelector(`main img[src="${value}"]`);
+        assert.ok(img, `missing image for ${key}: ${value}`);
+        assert.ok((img.getAttribute('alt') || '').trim().length > 5, `missing alt text for ${key}: ${value}`);
+      } else {
+        assert.ok(bodyText.includes(value), `missing slot label for ${key}: ${value}`);
+      }
+      continue;
+    }
+
     assert.ok(bodyText.includes(value), `missing deck text for ${key}: ${value}`);
   }
 });
@@ -209,7 +221,7 @@ test('Work meta, fonts, empty JSON-LD, employer scoping and zero PreFooter match
   assert.doesNotMatch(textOf(clone.body), /tecadvance/i, 'Tecadvance must appear only inside page 08 card');
 });
 
-test('Work has no em/en dashes, ships one Navbar island, real images and 3 labelled NEEDED slots', () => {
+test('Work has no em/en dashes, ships one Navbar island, real images and 1 labelled NEEDED slot', () => {
   const doc = parse(read('work.html'));
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
@@ -245,5 +257,21 @@ test('Work has no em/en dashes, ships one Navbar island, real images and 3 label
     assert.ok((img.getAttribute('alt') || '').trim().length > 5);
   }
 
-  assert.equal(doc.querySelectorAll('main [role="img"]').length, 3, 'expected 3 labelled NEEDED image slots');
+  const seoImg = doc.querySelector('#this-site img');
+  assert.ok(seoImg, 'Work SEO section must render live PageSpeed image');
+  assert.equal(seoImg.getAttribute('src'), 'assets/shots/portfolio-pagespeed-mobile.webp');
+  assert.equal(Number(seoImg.getAttribute('width')), 1280);
+  assert.equal(Number(seoImg.getAttribute('height')), 800);
+  assert.ok((seoImg.getAttribute('alt') || '').trim().length > 5);
+
+  const schoolImgs = [...doc.querySelectorAll('#school img')];
+  assert.deepEqual(
+    schoolImgs.map((img) => img.getAttribute('src')),
+    ['assets/shots/motopulse-alerts-desktop.webp'],
+  );
+  assert.equal(Number(schoolImgs[0].getAttribute('width')), 1280);
+  assert.equal(Number(schoolImgs[0].getAttribute('height')), 800);
+  assert.ok((schoolImgs[0].getAttribute('alt') || '').trim().length > 5);
+
+  assert.equal(doc.querySelectorAll('main [role="img"]').length, 1, 'expected 1 labelled NEEDED slot (NCTN Bank)');
 });

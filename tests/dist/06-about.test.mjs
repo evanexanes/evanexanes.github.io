@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Rename deck keys to lower case    EPPE
+2026-12-09    Assert About workspace image      EPPE
 */
 
 import { test } from 'node:test';
@@ -132,9 +133,18 @@ test('every non-excluded value in 06-about-deck.txt appears verbatim in dist/06-
     }
 
     if (key === 'about.how.visual') {
-      const [slot, caption] = value.split(' | ').map((s) => s.trim());
-      assert.ok(bodyText.includes(slot), `missing slot label for ${key}: ${slot}`);
-      assert.ok(bodyText.includes(caption), `missing slot caption for ${key}: ${caption}`);
+      const [ref, caption] = value.split(' | ').map((s) => s.trim());
+      if (ref.startsWith('assets/')) {
+        const img = doc.querySelector(`main img[src="${ref}"]`);
+        assert.ok(img, `missing image for ${key}: ${ref}`);
+        assert.ok(Number(img.getAttribute('width')) > 0, `missing width for ${key}: ${ref}`);
+        assert.ok(Number(img.getAttribute('height')) > 0, `missing height for ${key}: ${ref}`);
+        assert.ok((img.getAttribute('alt') || '').trim().length > 5, `missing alt text for ${key}: ${ref}`);
+        assert.equal(img.getAttribute('alt'), caption, `alt mismatch for ${key}`);
+      } else {
+        assert.ok(bodyText.includes(ref), `missing slot label for ${key}: ${ref}`);
+        assert.ok(bodyText.includes(caption), `missing slot caption for ${key}: ${caption}`);
+      }
       continue;
     }
 
@@ -238,7 +248,10 @@ test('About meta, ProfilePage JSON-LD, 33 certificates, MotoPulse code and zero 
   assert.ok(codeText.includes('def get_tasks_by_priority'), 'MotoPulse get_tasks_by_priority snippet missing');
   assert.ok(codeText.includes('heapq.heappush'), 'MotoPulse heapq usage missing');
 
-  const slot = doc.querySelector('#how-i-work [role="img"]');
-  assert.ok(slot, 'working photo slot missing');
-  assert.match(slot.getAttribute('style') || '', /aspect-ratio:\s*4\s*\/\s*3/);
+  const img = doc.querySelector('#how-i-work img[src="assets/shots/about-workspace.webp"]');
+  assert.ok(img, 'working workspace image missing');
+  assert.equal(Number(img.getAttribute('width')), 1200);
+  assert.equal(Number(img.getAttribute('height')), 900);
+  assert.ok((img.getAttribute('alt') || '').trim().length > 5);
+  assert.equal(doc.querySelectorAll('#how-i-work [role="img"]').length, 0, 'no open slot should remain on About');
 });

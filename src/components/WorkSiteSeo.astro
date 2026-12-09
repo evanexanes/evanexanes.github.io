@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-09    Render live SEO speed capture     EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -25,16 +26,28 @@ const { copy = workCopy.siteSeo } = Astro.props;
 
     <article class="mt-6 grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-[820px]:grid-cols-1 items-stretch bg-card text-ink border border-rule-strong rounded-2xl overflow-hidden">
       <div class="min-w-0">
-        <div
-          role="img"
-          aria-label={copy.slotLabel}
-          class="w-full h-full aspect-[16/10] bg-bone text-slate border-r max-[820px]:border-r-0 max-[820px]:border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
-        >
-          <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-            Image slot
-          </span>
-          <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{copy.slotLabel}</span>
-        </div>
+        {copy.src ? (
+          <img
+            src={copy.src}
+            alt={copy.alt}
+            width={copy.width}
+            height={copy.height}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full aspect-[16/10] object-cover object-top block border-r max-[820px]:border-r-0 max-[820px]:border-b border-rule"
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={copy.slotLabel}
+            class="w-full h-full aspect-[16/10] bg-bone text-slate border-r max-[820px]:border-r-0 max-[820px]:border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
+          >
+            <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+              Image slot
+            </span>
+            <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{copy.slotLabel}</span>
+          </div>
+        )}
       </div>
 
       <div class="min-w-0 p-7 flex flex-col justify-center">

@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-09    Render real school captures       EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -28,16 +29,28 @@ const { copy = workCopy.school } = Astro.props;
       {copy.projects.map((proj) => (
         <article class="min-w-0 bg-bone text-ink border border-rule rounded-xl overflow-hidden grid grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] max-[540px]:grid-cols-1">
           <div class="min-w-0">
-            <div
-              role="img"
-              aria-label={proj.slotLabel}
-              class="w-full h-full aspect-[4/3] bg-bone text-slate border-r max-[540px]:border-r-0 max-[540px]:border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-4 text-center"
-            >
-              <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
-                Image slot
-              </span>
-              <span class="text-[0.875rem] font-medium text-ink max-w-[24ch]">{proj.slotLabel}</span>
-            </div>
+            {proj.src ? (
+              <img
+                src={proj.src}
+                alt={proj.alt}
+                width={proj.width}
+                height={proj.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full aspect-[4/3] object-cover object-top block border-r max-[540px]:border-r-0 max-[540px]:border-b border-rule"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={proj.slotLabel}
+                class="w-full h-full aspect-[4/3] bg-bone text-slate border-r max-[540px]:border-r-0 max-[540px]:border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-4 text-center"
+              >
+                <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+                  Image slot
+                </span>
+                <span class="text-[0.875rem] font-medium text-ink max-w-[24ch]">{proj.slotLabel}</span>
+              </div>
+            )}
           </div>
 
           <div class="min-w-0 px-5 py-4">

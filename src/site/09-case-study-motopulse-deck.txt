@@ -15,7 +15,7 @@ cs09.hero.prooftop: School project (two-person team, data structures course, Asi
 cs09.hero.h1: A maintenance reminder that tells you which job to do first
 cs09.hero.sub: MotoPulse is a Python terminal app for motorcycle owners that stores service records and ranks the most overdue job at the top using a priority queue. Runs on a computer, with full source on GitHub.
 cs09.hero.strip: View code on GitHub | https://github.com/evanexanes/motopulse
-cs09.hero.visual: [NEEDED: Phase 5 MotoPulse capture] | Terminal window showing MotoPulse priority queue alerts (desktop program only, no phone version)
+cs09.hero.visual: assets/shots/motopulse-alerts-desktop.webp | Terminal window showing MotoPulse priority queue alerts (desktop program only, no phone version)
 cs09.proof.h2: Team and project facts
 cs09.proof.fact1: Team and role | Co-developer in a two-person team (shared design, data structures and terminal UI)
 cs09.proof.fact2: Course and timeline | Data structures course, started April 2026
@@ -24,14 +24,14 @@ cs09.proof.fact4: Runtime | Desktop terminal application (no browser deployment)
 cs09.proof.visual: none: structured team and facts row (Spec section 8)
 cs09.value.h2: What we built
 cs09.value.body: Every data structure in the course had to earn its place in the app. Storing maintenance records is straightforward; deciding which overdue service job matters most first is the core problem.
-cs09.value.shot1: [NEEDED: Phase 5 MotoPulse capture] | Ranked alert list scoring open jobs by kilometres overdue plus 10 x days overdue, served directly from Python's heapq priority queue.
-cs09.value.shot2: [NEEDED: Phase 5 MotoPulse capture] | Multi-motorcycle garage with dictionary plate lookup, 9 standard jobs with remembered custom intervals, cost history, undo stack and single-file JSON save accepting 11 date formats.
-cs09.value.visual: [NEEDED: Phase 5 MotoPulse capture]
+cs09.value.shot1: assets/shots/motopulse-priority-desktop.webp | Ranked alert list scoring open jobs by kilometres overdue plus 10 x days overdue, served directly from Python's heapq priority queue.
+cs09.value.shot2: assets/shots/motopulse-garage-desktop.webp | Multi-motorcycle garage with dictionary plate lookup, 9 standard jobs with remembered custom intervals, cost history, undo stack and single-file JSON save accepting 11 date formats.
+cs09.value.visual: assets/shots/motopulse-priority-desktop.webp; assets/shots/motopulse-garage-desktop.webp
 cs09.compare.h2: Results and scope drift
 cs09.compare.body: Not measured with live riders because this is a class project. The working terminal app runs end to end, every course data structure plays a clear role (dictionary for lookup, heap for priority, list for history, stack for undo), and the finished code improved on our original paper by weighting overdue days 10x and adding 9 preset jobs.
 cs09.compare.metric1: Live user figures | Not measured (class project)
 cs09.compare.metric2: Data structures shipped | Heap priority queue, dict lookup, list history, undo stack
-cs09.compare.visual: [NEEDED: Phase 5 MotoPulse capture]
+cs09.compare.visual: assets/shots/motopulse-history-desktop.webp
 cs09.how.h2: What I would do differently
 cs09.how.body: Passwords are stored as unsalted SHA-256 hashes, which is not safe for real users and needs a slow salted hash instead. The alert view also rebuilds the heap every time it opens, and free-text date entry invites typos where a date picker would prevent them. Those three come first if I rebuild this for the web.
 cs09.how.visual: none: short retrospective reflection (Spec section 8)

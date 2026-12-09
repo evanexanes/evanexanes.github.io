@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Use public repo lines 164-179     EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-09    Wire About workspace visual       EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -64,6 +65,11 @@ export const aboutCopy = {
   how: {
     h2: 'How I work: backup first, measure, write it down',
     lead: 'Three habits keep your live site safe and let you check the result yourself.',
+    imageSrc: 'assets/shots/about-workspace.webp',
+    imageAlt:
+      'Tidy wooden desk workspace with an open laptop, denim-blue notebook, pen and ceramic mug in natural window light',
+    imageWidth: 1200,
+    imageHeight: 900,
     slotLabel: '[NEEDED: Phase 5 working photo]',
     slotCaption: 'Close-up desk photo of hands on keyboard or writing notes (Shot List #3)',
     steps: [

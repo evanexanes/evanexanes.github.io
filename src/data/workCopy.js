@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add featured and site shots     EPPE
 2026-12-08    Add blog and shop screenshots   EPPE
+2026-12-09    Wire 11 and MotoPulse shots     EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -178,9 +179,13 @@ export const workCopy = {
     h2: "This site's own search setup",
     tag: 'Portfolio SEO case study',
     title: 'Technical SEO on evanexanes.github.io',
-    body: 'Canonical tags, sitemap, JSON-LD and what automated checks missed on the previous site (5 October 2026). Rebuild comparison numbers follow Phase 7 launch.',
+    body: 'Canonical tags, sitemap, JSON-LD and what automated checks missed on the previous site (5 October 2026). Live rebuild readings sit beside the 5 October baseline.',
     linkLabel: 'Read SEO case study',
     href: '11-case-study-seo.html',
+    src: 'assets/shots/portfolio-pagespeed-mobile.webp',
+    alt: 'Live Google PageSpeed Insights mobile report showing 100 across Performance, Accessibility, Best Practices and SEO',
+    width: 1280,
+    height: 800,
     slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
   },
   school: {
@@ -194,6 +199,10 @@ export const workCopy = {
         body: 'Terminal app that queues overdue motorcycle maintenance by urgency.',
         linkLabel: 'Read case study',
         href: '09-case-study-motopulse.html',
+        src: 'assets/shots/motopulse-alerts-desktop.webp',
+        alt: 'MotoPulse Python terminal urgent maintenance banner and prioritized alerts list',
+        width: 1280,
+        height: 800,
         slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
       },
       {

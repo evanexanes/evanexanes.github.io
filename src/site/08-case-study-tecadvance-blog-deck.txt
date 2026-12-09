@@ -24,12 +24,12 @@ cs08.proof.fact4: Stack | WordPress, Elementor, Polylang
 cs08.proof.visual: none: structured four-item facts row (Spec section 8)
 cs08.value.h2: What I produced across both languages
 cs08.value.body: I took on 28 topics for the Growth Insights blog (14 briefed directly and 14 handed over by my team lead). Articles belong to Tecadvance and are linked publicly rather than copied here.
-cs08.value.shot1: [NEEDED: client approval] | Live blog screenshots wait on written client approval; every published page is publicly linked above.
+cs08.value.shot1: drawn:page08-deliverables | Drawn production summary of the 56 public bilingual pages; every published English and German article is publicly linked above.
 cs08.value.item1: English writing (28 articles): researched, outlined and wrote each 2,000 to 2,500 word article to its brief (title, focus keyword, meta title, meta description, slug and cluster keywords).
 cs08.value.item2: German page builds (28 pages): built and formatted every German page from approved German drafts (I do not write German) and paired each to its English counterpart in Polylang.
 cs08.value.item3: Internal and external linking: verified on the live English pages at 10 or more internal links each (median 12) pointing to service pages and related posts, plus 3 to 22 external citations (median 10).
 cs08.value.item4: Paired publishing: matched English and German publish dates and times on a two-day cadence from 12 March to 5 May 2026.
-cs08.value.visual: [NEEDED: client approval]
+cs08.value.visual: drawn:page08-deliverables
 cs08.compare.h2: What you can verify, and what I cannot show
 cs08.compare.body: All 56 pages are live and publicly checkable on Growth Insights (English) and Wachstums-Insights (German), accounting for 28 of the 60 posts per language on the blog. I do not have traffic or ranking figures for these pages, so I make no claim about traffic or rankings.
 cs08.compare.metric1: Public deliverables | 28 topics, 56 paired EN and DE pages

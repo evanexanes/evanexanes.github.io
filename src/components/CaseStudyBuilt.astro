@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-09    Render drawn breakdown visuals    EPPE
 2026-12-07    Keep phone shots uncropped      EPPE
 */
 
@@ -37,17 +38,38 @@ const gridColsClass =
         const isPortrait = Boolean(shot.width && shot.height && shot.height > shot.width);
         return (
           <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-xl overflow-hidden shadow-[var(--shadow-sm)]">
-            <CaseStudyMedia
-              src={shot.src}
-              alt={shot.alt}
-              width={shot.width}
-              height={shot.height}
-              slotLabel={shot.slotLabel}
-              aspect={shot.aspect ?? '16 / 10'}
-              surface="card"
-              contain={isPortrait}
-              extraClass={isPortrait ? 'max-h-[520px]' : ''}
-            />
+            {shot.drawn ? (
+              <div
+                role="region"
+                aria-label={shot.drawn.ariaLabel}
+                data-drawn={shot.drawn.id}
+                class="bg-bone text-ink p-5 border-b border-rule"
+              >
+                <div class="font-display text-[1rem] font-semibold text-heading mb-4">
+                  {shot.drawn.heading}
+                </div>
+                <dl class="m-0 grid gap-3">
+                  {shot.drawn.rows.map((row) => (
+                    <div class="flex flex-wrap justify-between gap-2 pb-3 border-b border-rule last:pb-0 last:border-b-0 text-[0.9375rem]">
+                      <dt class="text-slate">{row.label}</dt>
+                      <dd class="m-0 font-semibold text-heading tabular-nums">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : (
+              <CaseStudyMedia
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                slotLabel={shot.slotLabel}
+                aspect={shot.aspect ?? '16 / 10'}
+                surface="card"
+                contain={isPortrait}
+                extraClass={isPortrait ? 'max-h-[520px]' : ''}
+              />
+            )}
             <figcaption class="px-4 py-3 text-[0.875rem] text-slate border-t border-rule">
               {shot.caption}
             </figcaption>

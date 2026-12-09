@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Assert 02 and 05 image elements EPPE
 2026-12-08    Assert 03 and 04 image slots    EPPE
+2026-12-09    Assert 08, 09 and 11 visuals    EPPE
 */
 
 import { test } from 'node:test';
@@ -69,10 +70,16 @@ const excludedKeysFor = (ns) => {
   return rows;
 };
 
-/* Checks that a deck media reference appears either as a real img with alt or as a labelled NEEDED slot. */
+/* Checks that a deck media reference appears as a real img, drawn panel, or labelled NEEDED slot. */
 const assertMediaOrSlot = (doc, bodyText, ref, context) => {
   if (ref.startsWith('[NEEDED:')) {
     assert.ok(bodyText.includes(ref), `missing slot label for ${context}: ${ref}`);
+    return;
+  }
+  if (ref.startsWith('drawn:')) {
+    const drawn = doc.querySelector(`main [data-drawn="${ref}"]`);
+    assert.ok(drawn, `missing drawn visual for ${context}: ${ref}`);
+    assert.ok(cleanText(drawn).length > 10, `empty drawn visual for ${context}: ${ref}`);
     return;
   }
   const img = doc.querySelector(`main img[src="${ref}"]`);
@@ -266,12 +273,7 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
     for (const slot of slots) {
       assert.match(slot.getAttribute('style') || '', /aspect-ratio:/, `${slug}: slot reserves aspect ratio`);
     }
-    if (
-      slug === '02-case-study-corporate' ||
-      slug === '03-case-study-blog' ||
-      slug === '04-case-study-ecommerce' ||
-      slug === '05-case-study-personal'
-    ) {
+    if (slug !== '10-case-study-nctn-bank') {
       assert.equal(slots.length, 0, `${slug}: expected zero remaining NEEDED slots`);
     } else {
       assert.ok(slots.length > 0, `${slug}: expected uncaptured placeholders to remain`);

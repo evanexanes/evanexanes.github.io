@@ -19,25 +19,25 @@ cs11.hero.benefit1: Canonical tags | 0 of 7 -> 8 of 8 pages
 cs11.hero.benefit2: Open Graph tags | 0 of 7 -> 8 of 8 pages
 cs11.hero.benefit3: JSON-LD blocks | 2 -> 4 blocks (Person, WebSite, ProfilePage)
 cs11.hero.benefit4: Practice demo isolation | 159 demo pages marked noindex
-cs11.hero.visual: [NEEDED: Phase 7 PageSpeed shot] | Live before-and-after PageSpeed capture comparing previous version with the full rebuild (filled in Phase 7)
+cs11.hero.visual: assets/shots/portfolio-pagespeed-mobile.webp | Live Google PageSpeed Insights mobile capture of the rebuilt portfolio (9 December 2026): 100 across Performance, Accessibility, Best Practices and SEO.
 cs11.proof.h2: At a glance
 cs11.proof.fact1: Role | Solo: planning, implementation, build gates and measurement
 cs11.proof.fact2: Baseline dates | Added 28 September 2026, measured 5 October 2026
 cs11.proof.fact3: Stack | JSON-LD, Open Graph, XML sitemap, robots.txt, Lighthouse 12
-cs11.proof.fact4: Rebuild update | Live Phase 7 comparison figures will replace the slot after full launch
+cs11.proof.fact4: Rebuild update | Live rebuild measured: 100 across all 4 categories on all 15 pages
 cs11.proof.visual: none: structured four-item facts row (Spec section 8)
 cs11.value.h2: What I changed and gated in code
 cs11.value.body: Instead of trusting a green Lighthouse badge, I added explicit search metadata across every page and wrote automated build checks that stop deployment if any piece breaks.
-cs11.value.shot1: [NEEDED: Phase 7 PageSpeed shot] | Canonical and Open Graph tags on every page, paired with a sitemap and robots.txt validated against existing files before publishing.
-cs11.value.shot2: [NEEDED: Phase 7 PageSpeed shot] | Expanded JSON-LD from 2 to 4 blocks (Person with @id, WebSite on Home, ProfilePage on About) and placed noindex tags across 159 practice-site pages so demos cannot compete with the portfolio.
-cs11.value.visual: [NEEDED: Phase 7 PageSpeed shot]
+cs11.value.shot1: assets/shots/portfolio-seo-urls-gate.webp | Canonical and Open Graph tags on every page, paired with a sitemap and robots.txt validated against existing files before publishing.
+cs11.value.shot2: assets/shots/portfolio-seo-jsonld-gate.webp | Expanded JSON-LD from 2 to 4 blocks (Person with @id, WebSite on Home, ProfilePage on About) and placed noindex tags across 159 practice-site pages so demos cannot compete with the portfolio.
+cs11.value.visual: assets/shots/portfolio-seo-urls-gate.webp; assets/shots/portfolio-seo-jsonld-gate.webp
 cs11.compare.h2: What the measurements showed (and missed)
 cs11.compare.body: On 5 October 2026 (Lighthouse 12, median of 3 runs), every live page scored 99 or 100 across all four categories, with Home LCP at 1.8 s and 115 KB transferred. Mobile performance held at 98 vs 99 (not improved, because tags add bytes). Underlining inline links raised one page's accessibility from 96 to 100. Because Lighthouse SEO read 100 both before and after, counting tags and build gates proved the work; there is no real-user field data yet, so no traffic or ranking claim is made.
 cs11.compare.metric1: Live Lighthouse 12 baseline (5 Oct) | 99 to 100 across all 4 categories; Home LCP 1.8 s (115 KB)
 cs11.compare.metric2: Speed comparison (old vs tagged) | Held: 99 before, 98 after (tags add bytes)
 cs11.compare.metric3: Rebuilt site, Lighthouse 13.6 mobile (7 Dec) | 100 in all 4 categories on all 15 pages; Home LCP 1.80 s (362 KB), other pages 0.9 s (171 to 317 KB)
 cs11.compare.metric4: Field traffic and rankings | Not measured (site too new for field data)
-cs11.compare.visual: [NEEDED: Phase 7 PageSpeed shot]
+cs11.compare.visual: assets/shots/portfolio-pagespeed-desktop.webp
 cs11.how.h2: What I would do differently
 cs11.how.body: Canonical tags, sitemap and structured data belong in the very first build rather than a second pass. I would also run Lighthouse on Chrome and a real phone instead of relying on emulated Edge, and run three-run medians on every page rather than single spot checks.
 cs11.how.visual: none: short retrospective reflection (Spec section 8)

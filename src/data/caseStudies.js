@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-07    Add page 02 and 05 screenshots  EPPE
 2026-12-07    Correct popup form caption       EPPE
 2026-12-08    Add 03 and 04 shots, metrics    EPPE
+2026-12-09    Wire 08, 09 and 11 visuals      EPPE
 */
 
 import { homeCopy } from './homeCopy.js';
@@ -693,11 +694,24 @@ export const caseStudies = [
       body: 'I took on 28 topics for the Growth Insights blog (14 briefed directly and 14 handed over by my team lead). Articles belong to Tecadvance and are linked publicly rather than copied here.',
       shots: [
         {
-          slug: 'client-approval',
-          slotLabel: '[NEEDED: client approval]',
-          aspect: '16 / 10',
+          slug: 'bilingual-breakdown',
+          drawn: {
+            id: 'drawn:page08-deliverables',
+            ariaLabel: 'Per-topic bilingual production breakdown',
+            heading: 'Per-topic production breakdown (28 EN + 28 DE)',
+            rows: [
+              { slug: 'briefs', label: 'Source briefs', value: '14 briefed directly + 14 handed over (28 topics)' },
+              { slug: 'english', label: 'English originals', value: '28 articles written to brief (2,000 to 2,500 words each)' },
+              { slug: 'german', label: 'German page builds', value: '28 pages built from approved German drafts (Polylang paired)' },
+              {
+                slug: 'linking',
+                label: 'Linking and cadence',
+                value: '10+ internal links (median 12), 3 to 22 citations (median 10), every 2 days',
+              },
+            ],
+          },
           caption:
-            'Live blog screenshots wait on written client approval; every published page is publicly linked above.',
+            'Drawn production summary of the 56 public bilingual pages; every published English and German article is publicly linked above.',
         },
       ],
       items: [
@@ -805,7 +819,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+        src: 'assets/shots/motopulse-alerts-desktop.webp',
+        alt: 'MotoPulse Python terminal urgent maintenance banner and prioritized alerts list',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption:
           'Terminal window showing MotoPulse priority queue alerts (desktop program only, no phone version)',
@@ -842,14 +859,20 @@ export const caseStudies = [
       shots: [
         {
           slug: 'alerts',
-          slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+          src: 'assets/shots/motopulse-priority-desktop.webp',
+          alt: 'MotoPulse Python terminal ranked alert list ordered by urgency score using heapq',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             "Ranked alert list scoring open jobs by kilometres overdue plus 10 x days overdue, served directly from Python's heapq priority queue.",
         },
         {
           slug: 'garage',
-          slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+          src: 'assets/shots/motopulse-garage-desktop.webp',
+          alt: 'MotoPulse multi-motorcycle garage listing and standard maintenance schedule with saved intervals',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             'Multi-motorcycle garage with dictionary plate lookup, 9 standard jobs with remembered custom intervals, cost history, undo stack and single-file JSON save accepting 11 date formats.',
@@ -869,7 +892,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+        src: 'assets/shots/motopulse-history-desktop.webp',
+        alt: 'MotoPulse logged maintenance history, total peso expenses and undo stack action',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption: '',
       },
@@ -1022,10 +1048,13 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+        src: 'assets/shots/portfolio-pagespeed-mobile.webp',
+        alt: 'Live Google PageSpeed Insights mobile report for evanexanes.github.io showing 100 across all four categories',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption:
-          'Live before-and-after PageSpeed capture comparing previous version with the full rebuild (filled in Phase 7)',
+          'Live Google PageSpeed Insights mobile capture of the rebuilt portfolio (9 December 2026): 100 across Performance, Accessibility, Best Practices and SEO.',
       },
     },
     proof: {
@@ -1049,7 +1078,7 @@ export const caseStudies = [
         {
           slug: 'rebuild',
           label: 'Rebuild update',
-          value: 'Live Phase 7 comparison figures will replace the slot after full launch',
+          value: 'Live rebuild measured: 100 across all 4 categories on all 15 pages',
         },
       ],
     },
@@ -1059,14 +1088,20 @@ export const caseStudies = [
       shots: [
         {
           slug: 'tags-sitemap',
-          slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+          src: 'assets/shots/portfolio-seo-urls-gate.webp',
+          alt: 'Terminal check showing 50 of 50 URLs present, 15 of 15 canonical and Open Graph tags, sitemap.xml and robots.txt',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             'Canonical and Open Graph tags on every page, paired with a sitemap and robots.txt validated against existing files before publishing.',
         },
         {
           slug: 'jsonld-noindex',
-          slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+          src: 'assets/shots/portfolio-seo-jsonld-gate.webp',
+          alt: 'JSON-LD schema gate passing all 15 built pages with WebSite, Person, Service, ProfilePage and CreativeWork blocks',
+          width: 1280,
+          height: 800,
           aspect: '16 / 10',
           caption:
             'Expanded JSON-LD from 2 to 4 blocks (Person with @id, WebSite on Home, ProfilePage on About) and placed noindex tags across 159 practice-site pages so demos cannot compete with the portfolio.',
@@ -1100,7 +1135,10 @@ export const caseStudies = [
       ],
       visual: {
         kind: 'slot',
-        slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
+        src: 'assets/shots/portfolio-pagespeed-desktop.webp',
+        alt: 'Live Google PageSpeed Insights desktop report showing 100 Performance and 0.3 s LCP',
+        width: 1280,
+        height: 800,
         aspect: '16 / 10',
         caption: '',
       },

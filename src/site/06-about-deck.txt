@@ -24,7 +24,7 @@ about.how.lead: Three habits keep your live site safe and let you check the resu
 about.how.step1: Backup and working copy first | Before touching anything live, I take a full backup and build every change on a separate working copy. You approve it before launch, and every login stays yours.
 about.how.step2: Measure before and after | I log PageSpeed Insights and Rich Results readings before starting and again at handover, so you can re-run the checks yourself. Technical work only, with no link schemes.
 about.how.step3: Write it down and stay reachable | You receive plain-English written progress notes as milestones finish, paired with open call windows in your morning or evening.
-about.how.visual: [NEEDED: Phase 5 working photo] | Close-up desk photo of hands on keyboard or writing notes (Shot List #3)
+about.how.visual: assets/shots/about-workspace.webp | Tidy wooden desk workspace with an open laptop, denim-blue notebook, pen and ceramic mug in natural window light
 about.glance.h2: At a glance
 about.glance.row1: Location | Metro Manila, Philippines | Working with small service businesses in the US, UK, Australia and Europe.
 about.glance.row2: Call hours | 07:00 to 09:00 and 16:00 to 19:00 Manila time | Overlaps US evenings, Australian mornings, and UK and European mornings.
