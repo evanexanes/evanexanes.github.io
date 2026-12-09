@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Redesign 2: rebuild Contact       EPPE
+2026-12-10    Sync stepper, nav ul & font     EPPE
 */
 
 import { test } from 'node:test';
@@ -42,7 +43,7 @@ const loadDeck = () =>
       return [line.slice(0, idx), line.slice(idx + 2)];
     });
 
-// Keys from 07-contact-deck.txt that are input placeholders, runtime messages, metadata or hrefs.
+// Keys from 07-contact-deck.txt that are runtime messages, metadata or hrefs.
 const EXCLUDED_DECK_KEYS = [
   ['contact.page.mode', 'page configuration metadata, not body text'],
   ['contact.page.role', 'page configuration metadata, not body text'],
@@ -52,18 +53,16 @@ const EXCLUDED_DECK_KEYS = [
   ['contact.page.language', 'HTML lang attribute on root element, not body text'],
   ['contact.meta.title', 'head title element, not body text'],
   ['contact.meta.description', 'head meta description attribute, not body text'],
-  ['contact.form.nameplaceholder', 'input placeholder attribute, not element text'],
-  ['contact.form.emailplaceholder', 'input placeholder attribute, not element text'],
-  ['contact.form.websiteplaceholder', 'input placeholder attribute, not element text'],
-  ['contact.form.messageplaceholder', 'textarea placeholder attribute, not element text'],
   ['contact.form.errname', 'validation string reserved for form error handling'],
   ['contact.form.erremail', 'validation string reserved for form error handling'],
   ['contact.form.errwebsite', 'validation string displayed on invalid website submission'],
   ['contact.form.sending', 'button text shown during active async submission'],
   ['contact.form.success', 'status message displayed by contact-form.js after successful send'],
   ['contact.form.error', 'status message displayed by contact-form.js after failed send'],
-  ['contact.form.notehref', 'href attribute pointing to /privacy.html'],
+  ['contact.form.notelinkhref', 'href attribute pointing to /privacy.html'],
 ];
+
+const NEXT_STEP_KEYS = new Set(['contact.next.step1', 'contact.next.step2', 'contact.next.step3']);
 
 test('every non-excluded value in 07-contact-deck.txt appears verbatim in dist/07-contact.html', () => {
   const deck = loadDeck();
@@ -79,7 +78,13 @@ test('every non-excluded value in 07-contact-deck.txt appears verbatim in dist/0
 
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
-    assert.ok(bodyText.includes(value), `missing deck text for ${key}: ${value}`);
+    if (NEXT_STEP_KEYS.has(key)) {
+      const parts = value.split(' | ').map((s) => s.trim());
+      assert.equal(parts.length, 3, `expected 3 pipe parts in ${key}`);
+      for (const part of parts) assert.ok(bodyText.includes(part), `missing step part for ${key}: ${part}`);
+      continue;
+    }
+    assert.ok(bodyText.includes(value.trim()), `missing deck text for ${key}: ${value}`);
   }
   assert.ok(doc.querySelector('main a[href="/privacy.html"]'), 'Privacy notice href missing');
 });
@@ -102,7 +107,7 @@ test('Contact has two sections in order (contact, faq) and no #final-cta, map, i
 
 test('header nav matches navLinks with header CTA marked current, no Contact link and footer matches siteCopy', () => {
   const doc = parse(read('07-contact.html'));
-  const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+  const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
     label: textOf(a),
     href: a.getAttribute('href'),
     current: a.getAttribute('aria-current'),
@@ -115,7 +120,7 @@ test('header nav matches navLinks with header CTA marked current, no Contact lin
       current: null,
     })),
   );
-  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, 'header nav must exclude Contact');
+  assert.equal(doc.querySelector('header nav ul a[href*="07-contact"]'), null, 'header nav must exclude Contact');
   assert.equal(doc.querySelector('header a[data-cta="header"]')?.getAttribute('aria-current'), 'page');
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
@@ -139,7 +144,7 @@ test('Contact meta, 4-item FAQPage JSON-LD and Web3Forms 4-field form match spec
   assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.equal(blocks.length, 1);

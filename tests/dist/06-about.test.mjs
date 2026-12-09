@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Drop deleted header/footer keys   EPPE
 2026-12-10    Redesign 2: rebuild About         EPPE
+2026-12-10    Sync Moto img, eyebrow & font   EPPE
 */
 
 import { test } from 'node:test';
@@ -117,7 +118,7 @@ test('every non-excluded value in 06-about-deck.txt appears verbatim in dist/06-
       continue;
     }
 
-    if (key === 'about.working.visual') {
+    if (key === 'about.working.visual' || key === 'about.story.motoimage') {
       const [ref, caption] = value.split(' | ').map((s) => s.trim());
       const img = doc.querySelector(`main img[src="${ref}"]`);
       assert.ok(img, `missing image for ${key}: ${ref}`);
@@ -136,9 +137,14 @@ test('About sections appear in redesign-2 order with belief H1, first-sentence n
   const sectionIds = [...doc.querySelectorAll('main > section[id]')].map((el) => el.getAttribute('id'));
   assert.deepEqual(sectionIds, ['hero', 'figures', 'story', 'glance', 'certificates', 'working', 'faq', 'final-cta']);
 
+  assert.equal(cleanText(doc.querySelector('#hero p')), deckMap.get('about.hero.eyebrow'));
   assert.equal(cleanText(doc.querySelector('#hero h1')), deckMap.get('about.hero.h1'));
-  const firstHeroSentence = cleanText(doc.querySelector('#hero p')).split('.')[0];
-  assert.ok(firstHeroSentence.includes('Evan Exanes'), 'first sentence of #hero p must name Evan Exanes');
+  const firstHeroSentence = cleanText(doc.querySelector('#hero h1 + p')).split('.')[0];
+  assert.ok(firstHeroSentence.includes('Evan Exanes'), 'first sentence of #hero body p must name Evan Exanes');
+  const heroCta = doc.querySelector('#hero a[data-cta="hero"]');
+  assert.ok(heroCta, 'About hero primary CTA missing');
+  assert.equal(textOf(heroCta), CTA_LABEL);
+  assert.equal(heroCta.getAttribute('href'), CTA_HREF);
 
   const toolsRegion = doc.querySelector('#glance dl[data-tools]');
   assert.ok(toolsRegion, 'grouped tools list missing from #glance');
@@ -159,7 +165,7 @@ test('zero Cal.com links remain and FinalCta points to the free site check', () 
 
 test('header nav matches navLinks with About active and no Contact link; footer matches siteCopy', () => {
   const doc = parse(read('06-about.html'));
-  const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+  const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
     label: textOf(a),
     href: a.getAttribute('href'),
     current: a.getAttribute('aria-current'),
@@ -172,7 +178,7 @@ test('header nav matches navLinks with About active and no Contact link; footer 
       current: slug === 'about' ? 'page' : null,
     })),
   );
-  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null);
+  assert.equal(doc.querySelector('header nav ul a[href*="07-contact"]'), null);
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(footerLabels, siteCopy.footer.links.map((l) => l.label));
@@ -192,7 +198,7 @@ test('About meta, ProfilePage plus 4-item FAQPage JSON-LD, 33 certificates, ligh
   assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.equal(blocks.length, 2);
@@ -212,14 +218,11 @@ test('About meta, ProfilePage plus 4-item FAQPage JSON-LD, 33 certificates, ligh
     assert.ok(certList.querySelector(`a[href="${cert.pdf}"]`), `missing PDF: ${cert.pdf}`);
   }
 
-  const pre = doc.querySelector('#story pre');
-  assert.ok(pre, '#story pre missing');
-  const preCls = (pre.getAttribute('class') || '').split(/\s+/);
-  assert.ok(preCls.includes('whitespace-pre-wrap'), 'code block must use whitespace-pre-wrap');
-  assert.ok(preCls.includes('bg-surface') && !preCls.includes('bg-denim'), 'code block must sit on light surface');
-  const codeText = pre.querySelector('code')?.textContent || '';
-  assert.ok(codeText.includes('def get_tasks_by_priority'));
-  assert.ok(codeText.includes('heapq.heappush'));
+  assert.equal(doc.querySelector('#story pre'), null, 'code pre block must be replaced by MotoPulse screenshot');
+  const motoImg = doc.querySelector('#story figure img[src="assets/shots/motopulse-priority-desktop.webp"]');
+  assert.ok(motoImg, 'MotoPulse screenshot missing in #story');
+  assert.equal(Number(motoImg.getAttribute('width')), 1280);
+  assert.equal(Number(motoImg.getAttribute('height')), 800);
 
   const img = doc.querySelector('#working img[src="assets/shots/about-workspace.webp"]');
   assert.ok(img, 'working workspace image missing in #working');

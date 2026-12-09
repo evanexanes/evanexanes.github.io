@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Drop deleted header/footer keys   EPPE
 2026-12-10    Redesign 2: rebuild Services      EPPE
+2026-12-10    Sync ladder, 6 imgs, nav, font  EPPE
 */
 
 import { test } from 'node:test';
@@ -42,7 +43,7 @@ const loadDeck = () =>
       return [line.slice(0, idx), line.slice(idx + 2)];
     });
 
-// Keys from services-deck.txt that are not static visible body text in dist/services.html.
+// Keys from services-deck.txt that are attributes or metadata rather than visible body text.
 const EXCLUDED_DECK_KEYS = [
   ['services.page.mode', 'page configuration metadata, not body text'],
   ['services.page.role', 'page configuration metadata, not body text'],
@@ -52,13 +53,10 @@ const EXCLUDED_DECK_KEYS = [
   ['services.page.language', 'HTML lang attribute on root element, not body text'],
   ['services.meta.title', 'head title element, not body text'],
   ['services.meta.description', 'head meta description attribute, not body text'],
-  ['services.hero.secondaryhref', 'href attribute on secondary hero link'],
-  ['services.hero.visual', 'visual slot note, not rendered copy'],
-  ['services.fix.visual', 'visual slot note, not rendered copy'],
-  ['services.rebuild.visual', 'visual slot note, not rendered copy'],
-  ['services.fit.visual', 'visual slot note, not rendered copy'],
 ];
 
+const HERO_STAT_KEYS = new Set(['services.hero.stat1', 'services.hero.stat2']);
+const LADDER_STEP_KEYS = new Set(['services.ladder.step1', 'services.ladder.step2', 'services.ladder.step3']);
 const OUTCOME_KEYS = new Set([
   'services.fix.outcome1',
   'services.fix.outcome2',
@@ -73,6 +71,13 @@ const TIMELINE_STEP_KEYS = new Set([
   'services.fix.step4',
   'services.fix.step5',
   'services.fix.step6',
+]);
+const SAFETY_NODE_KEYS = new Set([
+  'services.fix.node1',
+  'services.fix.node2',
+  'services.fix.node3',
+  'services.fix.node4',
+  'services.fix.node5',
 ]);
 const REBUILD_ROW_KEYS = new Set([
   'services.rebuild.row1',
@@ -97,11 +102,32 @@ test('every visible value in services-deck.txt appears in dist/services.html', (
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
 
+    if (HERO_STAT_KEYS.has(key)) {
+      const parts = value.split(' | ').map((s) => s.trim());
+      assert.equal(parts.length, 2, `expected 2 pipe parts in ${key}`);
+      for (const part of parts) assert.ok(bodyText.includes(part), `missing stat part for ${key}: ${part}`);
+      continue;
+    }
+
+    if (LADDER_STEP_KEYS.has(key)) {
+      const parts = value.split(' | ').map((s) => s.trim());
+      assert.equal(parts.length, 4, `expected 4 pipe parts in ${key}`);
+      for (const part of parts) assert.ok(bodyText.includes(part), `missing ladder part for ${key}: ${part}`);
+      continue;
+    }
+
     if (OUTCOME_KEYS.has(key)) {
-      const colonIdx = value.indexOf(': ');
-      assert.ok(colonIdx > 0, `expected colon in ${key}`);
-      assert.ok(bodyText.includes(value.slice(0, colonIdx)), `missing outcome title for ${key}`);
-      assert.ok(bodyText.includes(value.slice(colonIdx + 2)), `missing outcome body for ${key}`);
+      const parts = value.split(' | ').map((s) => s.trim());
+      assert.equal(parts.length, 2, `expected 2 pipe parts in ${key}`);
+      assert.ok(bodyText.includes(parts[0]), `missing outcome title for ${key}`);
+      assert.ok(bodyText.includes(parts[1]), `missing outcome body for ${key}`);
+      continue;
+    }
+
+    if (SAFETY_NODE_KEYS.has(key)) {
+      const parts = value.split(' | ').map((s) => s.trim());
+      assert.equal(parts.length, 3, `expected 3 pipe parts in ${key}`);
+      for (const part of parts) assert.ok(bodyText.includes(part), `missing safety node part for ${key}: ${part}`);
       continue;
     }
 
@@ -169,7 +195,7 @@ test('zero Cal.com links remain and hero plus final CTAs point to the free site 
 
 test('header nav matches navLinks with Services active and no Contact link; footer links match siteCopy', () => {
   const doc = parse(read('services.html'));
-  const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+  const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
     label: textOf(a),
     href: a.getAttribute('href'),
     current: a.getAttribute('aria-current'),
@@ -182,7 +208,7 @@ test('header nav matches navLinks with Services active and no Contact link; foot
       current: slug === 'services' ? 'page' : null,
     })),
   );
-  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, 'header nav must exclude Contact');
+  assert.equal(doc.querySelector('header nav ul a[href*="07-contact"]'), null, 'header nav must exclude Contact');
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
@@ -203,7 +229,7 @@ test('Services meta, fonts, JSON-LD Service+Offer and 5-item FAQPage match spec'
   assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'Service' && b.offers?.price === '600' && b.offers?.priceCurrency === 'USD'));
@@ -220,7 +246,7 @@ test('Services body has no em/en dashes, ships one Navbar island, scrollable reb
   assert.ok((tableWrap.getAttribute('class') || '').split(/\s+/).includes('overflow-x-auto'));
 
   const imgs = [...doc.querySelectorAll('#fix img')];
-  assert.equal(imgs.length, 3, 'expected 3 real Sample Fix thumbnails in #fix');
+  assert.equal(imgs.length, 6, 'expected 6 real Sample Fix visuals and thumbnails in #fix');
   for (const img of imgs) {
     assert.ok(Number(img.getAttribute('width')) > 0);
     assert.ok(Number(img.getAttribute('height')) > 0);

@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Warm 2-col closing split above ft EPPE
+2026-12-10    Restore data-cta=final attr     EPPE
 */
 
 import { siteCopy } from '../data/siteCopy.js';
@@ -32,6 +33,7 @@ const { copy = siteCopy.finalCta } = Astro.props;
     <div class="shrink-0">
       <a
         href={siteCopy.cta.href}
+        data-cta="final"
         class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-control bg-denim text-on-denim hover:bg-denim-hover hover:text-on-denim font-sans text-[16px] font-semibold no-underline hover:no-underline whitespace-nowrap transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
       >
         {siteCopy.cta.label}

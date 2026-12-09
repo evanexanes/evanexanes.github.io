@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Update page count to 19         EPPE
 */
 
 import { test } from 'node:test';
@@ -31,8 +32,8 @@ function shipped(slug) {
     .sort();
 }
 
-test('each of the 15 pages ships exactly the islands the manifest lists for it', () => {
-  assert.equal(SITEMAP_PAGES.length, 15);
+test('each of the 19 pages ships exactly the islands the manifest lists for it', () => {
+  assert.equal(SITEMAP_PAGES.length, 19);
   for (const slug of SITEMAP_PAGES) {
     const wanted = ISLANDS.filter((island) => island.pages.includes(slug))
       .map((island) => `${island.component}|${island.directive}`)

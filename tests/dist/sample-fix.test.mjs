@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Redesign 2: rebuild Sample Fix    EPPE
+2026-12-10    Sync nav ul & Newsreader font   EPPE
 */
 
 import { test } from 'node:test';
@@ -199,7 +200,7 @@ test('zero Cal.com links remain and one final CTA points to the free site check'
 
 test('header nav matches navLinks with Sample Fix active and no Contact link; footer matches siteCopy', () => {
   const doc = parse(read('sample-fix.html'));
-  const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+  const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
     label: textOf(a),
     href: a.getAttribute('href'),
     current: a.getAttribute('aria-current'),
@@ -212,7 +213,7 @@ test('header nav matches navLinks with Sample Fix active and no Contact link; fo
       current: slug === 'sample-fix' ? 'page' : null,
     })),
   );
-  assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, 'header nav must exclude Contact');
+  assert.equal(doc.querySelector('header nav ul a[href*="07-contact"]'), null, 'header nav must exclude Contact');
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
@@ -233,7 +234,7 @@ test('Sample Fix meta, fonts, CreativeWork plus FAQPage JSON-LD match spec', () 
   assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'CreativeWork'));

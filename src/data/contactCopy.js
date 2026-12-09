@@ -11,7 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
 2026-12-10    Redesign 2: rebuild Contact       EPPE
-2026-12-10    Ian 2-col layout + 1-2-3 stepper  EPPE
+2026-12-10    Editorial 2-col + 1-2-3 stepper EPPE
 */
 
 /* Structured section copy drawn verbatim from src/site/07-contact-deck.txt. */

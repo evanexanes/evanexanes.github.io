@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Drop deleted header/footer keys   EPPE
 2026-12-10    Redesign 2: Contents, FAQ & CTA   EPPE
+2026-12-10    Sync nav ul & Newsreader font   EPPE
 */
 
 import { test } from 'node:test';
@@ -199,7 +200,7 @@ test('all 8 case study pages share section order, Contents, 3 FAQs, 1 FinalCta a
     assert.equal(textOf(cta), CTA_LABEL, slug);
     assert.equal(cta.getAttribute('href'), CTA_HREF, slug);
 
-    const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+    const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
       label: textOf(a),
       href: a.getAttribute('href'),
       current: a.getAttribute('aria-current'),
@@ -213,7 +214,7 @@ test('all 8 case study pages share section order, Contents, 3 FAQs, 1 FinalCta a
       })),
       slug,
     );
-    assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, `${slug}: header excludes Contact`);
+    assert.equal(doc.querySelector('header nav ul a[href*="07-contact"]'), null, `${slug}: header excludes Contact`);
 
     const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
     assert.deepEqual(
@@ -240,7 +241,7 @@ test('all 8 case studies emit CreativeWork plus FAQPage JSON-LD, keep employer o
     assert.equal(doc.querySelector('.pre-footer'), null, `${slug}: no PreFooter`);
 
     const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-    assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], slug);
+    assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2'], slug);
 
     const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
     assert.equal(blocks.length, 2, slug);

@@ -9,7 +9,7 @@ Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Use problem id and 3-state grid   EPPE
-2026-12-10    Ian-style narrative + card split  EPPE
+2026-12-10    Editorial narrative+card split  EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';

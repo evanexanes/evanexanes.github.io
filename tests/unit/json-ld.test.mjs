@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-06    15 pages in makeDist            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Require FAQPage except privacy  EPPE
+2026-12-10    Require BlogPosting on blog/*   EPPE
 */
 
 import { test } from 'node:test';
@@ -57,7 +58,11 @@ const makeDist = (extra = {}) => {
     '07-contact.html': html([faq('Do you work remotely?', 'Yes.')], '<h3>Do you work remotely?</h3><p>Yes.</p>'),
     'privacy.html': html([], '<p>Privacy notice.</p>'),
   };
-  for (const slug of SITEMAP_PAGES) files[`${slug}.html`] ??= html([q], `<p>Page content.</p>${qMain}`);
+  for (const slug of SITEMAP_PAGES) {
+    files[`${slug}.html`] ??= slug.startsWith('blog/')
+      ? html([{ '@type': 'BlogPosting' }, q], `<p>Article content.</p>${qMain}`)
+      : html([q], `<p>Page content.</p>${qMain}`);
+  }
   Object.assign(files, extra);
   for (const [path, content] of Object.entries(files)) {
     if (content === null) continue;
@@ -206,15 +211,24 @@ test('strings at any depth are checked; the repo link and other hosts are not si
 
 // The command.
 
+test('blog article pages require BlogPosting schema', () => {
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<details name="faq"><summary>Is this covered?</summary><p>Yes.</p></details>';
+  const missing = html([q], qMain);
+  assert.match(checkJsonLd('blog/sample-post', missing).join(), /missing required type "BlogPosting"/);
+  const valid = html([{ '@type': 'BlogPosting' }, q], qMain);
+  assert.deepEqual(checkJsonLd('blog/sample-post', valid), []);
+});
+
 test('the command passes a good build and fails a bad page anywhere under dist, or a missing one', () => {
   const good = runGate('--dist', makeDist());
   assert.equal(good.code, 0, good.out);
-  assert.match(good.out, /^json-ld: 15 pages, 0 problems$/m);
+  assert.match(good.out, /^json-ld: 19 pages, 0 problems$/m);
 
   const bad = runGate('--dist', makeDist({ 'notes/extra.html': html([{ '@type': 'Review' }, faq('Is this covered?', 'Yes.')], '<p>Is this covered? Yes.</p>') }));
   assert.equal(bad.code, 1, bad.out);
   assert.match(bad.out, /^FAIL notes\/extra: .*Review/m);
-  assert.match(bad.out, /^json-ld: 16 pages, 1 problems?$/m);
+  assert.match(bad.out, /^json-ld: 20 pages, 1 problems?$/m);
 
   const missing = runGate('--dist', makeDist({ '07-contact.html': null }));
   assert.equal(missing.code, 1, missing.out);

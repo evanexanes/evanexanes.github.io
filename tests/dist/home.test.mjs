@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Test redesign-2 Home build        EPPE
+2026-12-10    Sync articles, nav ul & font    EPPE
 */
 
 import { test } from 'node:test';
@@ -123,10 +124,12 @@ test('Home sections run in the spec order', () => {
     'cta-band-2',
     'recent-work',
     'who-for',
+    'articles',
     'about',
     'faq',
     'final-cta',
   ]);
+  assert.equal(doc.querySelectorAll('#articles article').length, 3, 'expected 3 Home article teaser cards');
 });
 
 test('Home shows no generated image', () => {
@@ -186,7 +189,7 @@ test('recent work shows three case-study cards', () => {
 
 test('header nav links match navLinks labels and hrefs', () => {
   const doc = parse(read('index.html'));
-  const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
+  const headerLinks = [...doc.querySelectorAll('header nav ul a')].map((a) => ({
     label: textOf(a),
     href: a.getAttribute('href'),
   }));
@@ -278,10 +281,10 @@ test('Home head preloads only the heading font, never a retired one', () => {
   const doc = parse(read('index.html'));
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
   assert.deepEqual(preloads, [
-    '/assets/fonts/schibsted-grotesk-latin.woff2',
+    '/assets/fonts/newsreader-latin.woff2',
   ]);
   for (const href of preloads) {
-    assert.doesNotMatch(href, /newsreader|dm-sans|outfit|inter-latin/i);
+    assert.doesNotMatch(href, /schibsted-grotesk|dm-sans|outfit|inter-latin/i);
   }
 });
 

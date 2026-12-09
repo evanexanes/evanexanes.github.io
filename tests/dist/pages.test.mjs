@@ -25,6 +25,7 @@ Date          Description                       Programmer name
 2026-12-10    Final CTA is short, one button    EPPE
 2026-12-10    Check em dash on all 15 pages   EPPE
 2026-12-10    Every page but Privacy has FAQ  EPPE
+2026-12-10    Update to 19 pages & Newsreader EPPE
 */
 
 import { test } from 'node:test';
@@ -40,9 +41,9 @@ const read = (f) => readFileSync(`dist/${f}`, 'utf8');
 // Every built HTML file, at any depth.
 const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
 
-test('every one of the 15 sitemap pages is built, and no others', () => {
+test('every one of the 19 sitemap pages is built, and no others', () => {
   for (const s of SITEMAP_PAGES) assert.ok(existsSync(`dist/${s}.html`), s);
-  assert.equal(pages.length, 15);
+  assert.equal(pages.length, 19);
 });
 
 test('every page uses en-GB, and includes OG/Twitter social preview', () => {
@@ -64,6 +65,7 @@ test('canonical uses the site address across old and new pages', () => {
   assert.equal(canon('services.html'), `${SITE}/services.html`);
   assert.equal(canon('sample-fix.html'), `${SITE}/sample-fix.html`);
   assert.equal(canon('work.html'), `${SITE}/work.html`);
+  assert.equal(canon('blog.html'), `${SITE}/blog.html`);
   assert.equal(canon('privacy.html'), `${SITE}/privacy.html`);
   assert.equal(canon('06-about.html'), `${SITE}/06-about.html`);
   assert.equal(canon('07-contact.html'), `${SITE}/07-contact.html`);
@@ -88,10 +90,10 @@ test('robots.txt allows everything and points at the sitemap at the site address
   assert.match(read('robots.txt'), new RegExp(`^Sitemap: ${SITE.replaceAll('.', '\\.')}/sitemap\\.xml$`, 'm'));
 });
 
-test('the built sitemap lists the fifteen pages at the site address, Home first', () => {
+test('the built sitemap lists the nineteen pages at the site address, Home first', () => {
   /* Every <loc> in the built sitemap, in order. */
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 15);
+  assert.equal(locs.length, 19);
   assert.equal(locs[0], `${SITE}/`);
   assert.ok(locs.every((l) => l.startsWith(`${SITE}/`)));
   assert.deepEqual(locs, SITEMAP_PAGES.map((s) => (s === 'index' ? `${SITE}/` : `${SITE}/${s}.html`)));
@@ -102,7 +104,7 @@ test('every page preloads only the heading font', () => {
   for (const f of pages) {
     const doc = parse(read(f));
     const preloads = [...doc.querySelectorAll('link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-    assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], f);
+    assert.deepEqual(preloads, ['/assets/fonts/newsreader-latin.woff2'], f);
     assert.equal(doc.documentElement.hasAttribute('data-page'), false, f);
     assert.equal(doc.querySelector('.pre-footer'), null, f);
   }
@@ -111,7 +113,11 @@ test('every page preloads only the heading font', () => {
 // The header marks where you are: Home on the Home page, the CTA on the Contact page.
 test('the header marks where you are', () => {
   const home = parse(read('index.html'));
-  assert.equal(home.querySelector('header nav a[href="/"]')?.getAttribute('aria-current'), 'page', 'Home link');
+  assert.equal(home.querySelector('header nav ul a[href="/"]')?.getAttribute('aria-current'), 'page', 'Home link');
+  const blog = parse(read('blog.html'));
+  assert.equal(blog.querySelector('header nav ul a[href="/blog.html"]')?.getAttribute('aria-current'), 'page', 'Blog index link');
+  const post = parse(read('blog/why-slow-wordpress-pages-lose-mobile-enquiries.html'));
+  assert.equal(post.querySelector('header nav ul a[href="/blog.html"]')?.getAttribute('aria-current'), 'page', 'Blog post link');
   const contact = parse(read('07-contact.html'));
   assert.equal(contact.querySelector('header a[data-cta="header"]')?.getAttribute('aria-current'), 'page', 'Contact CTA');
   for (const f of pages) {

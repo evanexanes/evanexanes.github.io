@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Show three case-study cards only  EPPE
 2026-12-10    Add card visuals, pills, top link EPPE
+2026-12-10    Render recent intro, SVG arrow  EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -90,9 +91,15 @@ export default function Projects({
             <h2 className="font-display font-medium text-ink leading-[1.15] text-[clamp(1.75rem,2.8vw,2.35rem)] max-w-[26ch] m-0">
               {copy.h2}
             </h2>
+            <p className="mt-2 text-muted text-[15px] leading-[1.55] max-w-[58ch] m-0">
+              {copy.intro}
+            </p>
           </div>
           <a href={copy.allHref} className={linkCls}>
-            {copy.all} &rsaquo;
+            <span>{copy.all}</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-1 shrink-0">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
           </a>
         </div>
 
@@ -126,7 +133,10 @@ export default function Projects({
                 <div className="mt-auto pt-2 flex items-center justify-between gap-2 text-[14px]">
                   <span className="text-muted">2026</span>
                   <a href={`/${project.href}`} className={linkCls}>
-                    {copy.linkCase} &rarr;
+                    <span>{copy.linkCase}</span>
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-1 shrink-0">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
                     <span className="sr-only">: {project.title}</span>
                   </a>
                 </div>
