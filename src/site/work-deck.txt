@@ -5,46 +5,94 @@ work.page.awareness: warm
 work.page.register: Conservative B2B (DACH)
 work.page.language: en-GB
 work.meta.title: Work and Case Studies | Evan Exanes
-work.meta.description: One measured Sample Website Fix, published bilingual client blog work, four labelled WordPress practice builds, this site's search setup and two school projects.
-work.cta.button: Book a 30-minute call
-work.cta.fud: Free 30-minute call with a pre-call check of your site.
-work.hero.prooftop: One measured Fix, published client work, four practice sites, two school builds.
+work.meta.description: One measured Sample Website Fix, published bilingual client blog work, five own website builds and four school projects across Python, Java and web coursework.
+work.hero.audience: One measured Fix, published client work, five own websites and four school builds
 work.hero.h1: Work and case studies
 work.hero.sub: Real screenshots, measured readings and honest scope across every project.
-work.hero.strip: Jump to: Sample Fix; Client work; Websites; This site; School.
+work.hero.jump1label: Client work
+work.hero.jump1href: #client-work
+work.hero.jump2label: Websites I built
+work.hero.jump2href: #own-sites
+work.hero.jump3label: School projects
+work.hero.jump3href: #school
 work.hero.visual: none: the visual gallery below is the visual (Spec section 8)
-work.proof.h2: Featured: the Sample Website Fix
-work.proof.tag: Measured before and after, 4 December 2026
-work.proof.title: Four-page practice company site fixed in place
-work.proof.body: Mobile PageSpeed rose from 78 to 85, Lighthouse largest paint dropped from 5.3 s to 3.1 s, and Free Consultation now sits on the first phone screen.
-work.proof.link: Read the full Sample Fix report
-work.proof.visual: Real desktop capture after the Fix (assets/shots/samplefix-after-desktop.webp) paired with before-and-after phone thumbnails (assets/shots/samplefix-before-phone.webp and assets/shots/samplefix-after-phone.webp)
-work.value.h2: Client work
-work.value.tag: Published client work
-work.value.title: Tecadvance blog articles
-work.value.body: 28 B2B topics published as 56 linked English and German pages (12 March to 5 May 2026). I wrote the 28 English articles and built the 28 German pages from approved drafts.
-work.value.link: Read client case study
-work.value.note: Screenshots wait on written client approval; the diagram shows the public workflow.
-work.value.visual: Drawn bilingual WordPress publishing workflow diagram from Drawn Diagram Facts section 5 (drawn:page08-workflow)
-work.compare.h2: Websites I built for practice
-work.compare.body: Four WordPress builds created for practice, each clearly marked as a practice project.
-work.compare.site1: Company site in Elementor | Practice project | Four-page company site on OceanWP and Elementor. The Sample Fix was measured here. | Read case study | 02-case-study-corporate.html | assets/shots/corporate-home-desktop.webp
-work.compare.site2: One-page personal site | Practice project | One-page personal build on OceanWP and Elementor with a Hire Me popup form. | Read case study | 05-case-study-personal.html | assets/shots/personal-home-desktop.webp
-work.compare.site3: Travel blog in WordPress | Practice project | 32 posts across six categories and a custom Destinations taxonomy on Blocksy. | Read case study | 03-case-study-blog.html | assets/shots/blog-home-desktop.webp
-work.compare.site4: OneStopShop WooCommerce store | Practice project | 30 practice products and Elementor shop templates. Nothing is for sale. | Read case study | 04-case-study-ecommerce.html | assets/shots/shop-home-desktop.webp
-work.compare.visual: Cleaned desktop screenshots for all four practice builds (assets/shots/corporate-home-desktop.webp, assets/shots/personal-home-desktop.webp, assets/shots/blog-home-desktop.webp and assets/shots/shop-home-desktop.webp)
-work.how.h2: This site's own search setup
-work.how.tag: Portfolio SEO case study
-work.how.title: Technical SEO on evanexanes.github.io
-work.how.body: Canonical tags, sitemap, JSON-LD and what automated checks missed on the previous site (5 October 2026). Live rebuild readings sit beside the 5 October baseline.
-work.how.link: Read SEO case study
-work.how.visual: assets/shots/portfolio-pagespeed-mobile.webp
-work.team.h2: School projects
-work.team.body: Two earlier software projects built in two-person teams at Asia Pacific College.
-work.team.proj1: MotoPulse | School project (Python, heapq, JSON) | Terminal app that queues overdue motorcycle maintenance by urgency. | Read case study | 09-case-study-motopulse.html | assets/shots/motopulse-alerts-desktop.webp
-work.team.proj2: NCTN Bank | School project (Java, Swing) | Desktop banking app that locks an account after three wrong passwords. | Read case study | 10-case-study-nctn-bank.html | assets/shots/nctn-main-menu-desktop.webp
-work.team.visual: MotoPulse terminal capture (assets/shots/motopulse-alerts-desktop.webp); NCTN Bank Swing dialog capture (assets/shots/nctn-main-menu-desktop.webp)
-work.closer.h2: Want a technical check on your own site?
-work.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-work.closer.cta: Book a 30-minute call
-work.closer.visual: Compact deep-denim closing strip (--grad-brand) with quiet Services link and inverted white booking button
+work.featured.h2: Featured: the Sample Website Fix
+work.featured.tag: Measured before and after, 4 December 2026
+work.featured.title: Four-page practice company site fixed in place
+work.featured.body: Mobile PageSpeed rose from 78 to 85, Lighthouse largest paint dropped from 5.3 s to 3.1 s, and Free Consultation now sits on the first phone screen.
+work.featured.link: Read the full Sample Fix report
+work.featured.href: /sample-fix.html
+work.featured.visual: Real desktop capture after the Fix (assets/shots/samplefix-after-desktop.webp) paired with before-and-after phone thumbnails (assets/shots/samplefix-before-phone.webp and assets/shots/samplefix-after-phone.webp)
+work.client.h2: Client work
+work.client.tag: Published client work
+work.client.title: Tecadvance blog articles
+work.client.problem: The site needed 28 B2B articles written in English and 28 linked German partner pages built in WordPress between 12 March and 5 May 2026.
+work.client.link: Read client case study
+work.client.href: /08-case-study-tecadvance-blog.html
+work.client.note: Screenshots wait on written client approval; the diagram shows the public workflow.
+work.client.visual: Drawn bilingual WordPress publishing workflow diagram from Drawn Diagram Facts section 5 (drawn:page08-workflow)
+work.own.h2: Own websites and practice builds
+work.own.body: Four WordPress builds created for practice (each marked clearly as a practice project) alongside this portfolio's own search setup.
+work.own.site1title: Company site in Elementor
+work.own.site1tag: Practice project
+work.own.site1problem: Built a four-page practice company site on OceanWP and Elementor, later frozen and repaired to measure the Sample Website Fix.
+work.own.site1link: Read case study
+work.own.site1href: /02-case-study-corporate.html
+work.own.site1img: assets/shots/corporate-home-desktop.webp
+work.own.site2title: One-page personal site
+work.own.site2tag: Practice project
+work.own.site2problem: Built a one-page practice profile on OceanWP and Elementor around a Hire Me popup enquiry form.
+work.own.site2link: Read case study
+work.own.site2href: /05-case-study-personal.html
+work.own.site2img: assets/shots/personal-home-desktop.webp
+work.own.site3title: Travel blog in WordPress
+work.own.site3tag: Practice project
+work.own.site3problem: Organised 32 travel posts across six categories and a custom Destinations taxonomy on Blocksy.
+work.own.site3link: Read case study
+work.own.site3href: /03-case-study-blog.html
+work.own.site3img: assets/shots/blog-home-desktop.webp
+work.own.site4title: OneStopShop WooCommerce store
+work.own.site4tag: Practice project
+work.own.site4problem: Set up 30 practice products and Elementor shop templates in WooCommerce to test catalogue and filter pages; nothing is for sale.
+work.own.site4link: Read case study
+work.own.site4href: /04-case-study-ecommerce.html
+work.own.site4img: assets/shots/shop-home-desktop.webp
+work.own.site5title: Technical SEO on evanexanes.github.io
+work.own.site5tag: Portfolio SEO case study
+work.own.site5problem: Added canonical tags, an XML sitemap and JSON-LD after logging what automated checks missed on the 5 October 2026 site.
+work.own.site5link: Read case study
+work.own.site5href: /11-case-study-seo.html
+work.own.site5img: assets/shots/portfolio-pagespeed-mobile.webp
+work.school.h2: School projects
+work.school.body: Four coursework builds from Asia Pacific College: two team software applications with case studies, and two earlier web programming repos.
+work.school.proj1title: MotoPulse
+work.school.proj1tag: School project (Python, heapq, JSON)
+work.school.proj1problem: Terminal app built in a two-person team that queues overdue motorcycle maintenance tasks by urgency.
+work.school.proj1link: Read case study
+work.school.proj1href: /09-case-study-motopulse.html
+work.school.proj1img: assets/shots/motopulse-alerts-desktop.webp
+work.school.proj2title: NCTN Bank
+work.school.proj2tag: School project (Java, Swing)
+work.school.proj2problem: Desktop banking app built in a two-person team that locks an account after three wrong passwords.
+work.school.proj2link: Read case study
+work.school.proj2href: /10-case-study-nctn-bank.html
+work.school.proj2img: assets/shots/nctn-main-menu-desktop.webp
+work.school.proj3title: Portfolio prototype in Bootstrap
+work.school.proj3tag: School project (HTML, CSS, Bootstrap)
+work.school.proj3problem: Early responsive portfolio layout exercise built in Bootstrap grid classes for web programming coursework.
+work.school.proj3link: View code on GitHub
+work.school.proj3href: https://github.com/evanexanes/webprog-activity4-bootstrap
+work.school.proj4title: Term-by-term blog
+work.school.proj4tag: School project (HTML, CSS)
+work.school.proj4problem: Multi-page coursework reflection site written in plain HTML and CSS and hosted on GitHub Pages.
+work.school.proj4link: Open live site
+work.school.proj4href: https://evanexanes.github.io/webprog-activity3-term-by-term/
+work.faq.h2: Questions about this work
+work.faq.q1: Why are four websites marked as practice projects?
+work.faq.a1: They were built to practise WordPress, Elementor, Blocksy and WooCommerce outside paid client engagements. Labelling them plainly keeps real client work separate from practice builds, and the company practice site is where the Sample Fix readings were measured.
+work.faq.q2: Why are there no live screenshots on the client blog case study?
+work.faq.a2: Live client page screenshots wait on written client permission. Instead, the case study documents the public bilingual publishing workflow and exact 56-page output from 12 March to 5 May 2026.
+work.faq.q3: What do the school projects show about website work?
+work.faq.a3: MotoPulse and NCTN Bank show how I test edge cases, backups and failure states in code before anything ships, and the two coursework repos show earlier HTML and CSS builds kept public on GitHub.
+work.faq.q4: Can you look at my website before I decide?
+work.faq.a4: Yes. Request a free site check on the Contact page with your website address, and I will email real readings and say whether the USD 600 Website Fix fits within 2 working days.

@@ -1,7 +1,7 @@
 ---
 /*
 Program name : work.astro
-Description  : Work page rebuilt on Denim tokens from the approved deck and frame.
+Description  : Work showcase rebuilt on redesign-2 categories, FAQ and FinalCta.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: rebuild Work          EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -21,51 +22,52 @@ import WorkHero from '../components/WorkHero.astro';
 import WorkFeatured from '../components/WorkFeatured.astro';
 import WorkClient from '../components/WorkClient.astro';
 import WorkWebsites from '../components/WorkWebsites.astro';
-import WorkSiteSeo from '../components/WorkSiteSeo.astro';
 import WorkSchool from '../components/WorkSchool.astro';
-import WorkClosing from '../components/WorkClosing.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.jsx';
+import { faqJsonLd } from '../site/faq.mjs';
 import { workCopy } from '../data/workCopy.js';
 
-// Avoids naming any client inside head metadata and keeps JSON-LD empty per deck spec.
+// Emits FAQPage schema while keeping employer naming out of head metadata.
 const meta = {
   title: workCopy.meta.title,
   description: workCopy.meta.description,
   ogTitle: workCopy.meta.title,
   ogDescription: workCopy.meta.description,
   ogType: 'website',
-  jsonLd: [],
+  jsonLd: [faqJsonLd(workCopy.faq.items)],
 };
 ---
-{/* Renders the Work showcase page with shared Denim header, seven sections and footer. */}
+{/* Renders the Work page with three category bands, FAQ and FinalCta. */}
 <BaseLayout
   slug="work"
   meta={meta}
 >
-  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  {/* Hydrated site header with navigation links, theme toggle and site check link. */}
   <Navbar slot="header" current="work" client:load />
 
-  {/* Intro band with summary count line and jump chips. */}
+  {/* Hero summary and three category jump chips. */}
   <WorkHero />
 
-  {/* Featured Sample Fix showcase with desktop slot, phone captures and summary panel. */}
+  {/* Featured Sample Fix showcase with desktop capture, phone shots and summary card. */}
   <WorkFeatured />
 
-  {/* Client work card linking to page 08 with bilingual publishing workflow diagram. */}
+  {/* Published client work card linking to page 08 with bilingual publishing diagram. */}
   <WorkClient />
 
-  {/* Two-by-two gallery of four labelled WordPress practice builds. */}
+  {/* Five own and practice website cards in a two-column gallery. */}
   <WorkWebsites />
 
-  {/* Horizontal feature strip for this site's technical SEO case study. */}
-  <WorkSiteSeo />
-
-  {/* Compact two-column row for MotoPulse and NCTN Bank school projects. */}
+  {/* Four Asia Pacific College school projects (two case studies, two public repos). */}
   <WorkSchool />
 
-  {/* Quiet horizontal deep-denim closing strip with Services link and booking CTA. */}
-  <WorkClosing />
+  {/* Four reader questions matching the FAQPage structured data. */}
+  <Faq heading={workCopy.faq.h2} items={workCopy.faq.items} />
 
-  {/* Shared site footer with Sample Fix link and page links. */}
+  {/* Shared short closing call to action with one denim link. */}
+  <FinalCta />
+
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

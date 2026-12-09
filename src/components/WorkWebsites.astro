@@ -1,7 +1,7 @@
 ---
 /*
 Program name : WorkWebsites.astro
-Description  : Two-by-two gallery of the four WordPress practice builds with labelled media slots.
+Description  : Own websites and practice builds gallery in five problem-first cards.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -13,17 +13,18 @@ Date          Description                       Programmer name
 2026-12-07    Render practice site images     EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Add interim own-sites anchor      EPPE
+2026-12-10    Fold SEO site into 5 own cards    EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
 
-// Practice website gallery copy passed from work.astro or defaulted to workCopy.
-const { copy = workCopy.websites } = Astro.props;
+// Own and practice websites copy passed from work.astro or defaulted to workCopy.own.
+const { copy = workCopy.own } = Astro.props;
 ---
-{/* Two-by-two practice websites gallery with explicit Practice project labels and reserved image slots. */}
-<section id="websites" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
+{/* Five own and practice website cards with problem-first lead and one case study link each. */}
+<section id="own-sites" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 id="own-sites" class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
     <p class="mt-3 text-ink max-w-[60ch]">{copy.body}</p>
@@ -31,50 +32,25 @@ const { copy = workCopy.websites } = Astro.props;
     <div class="mt-6 grid grid-cols-2 max-[760px]:grid-cols-1 gap-6">
       {copy.sites.map((site) => (
         <article class="min-w-0 bg-page text-ink border border-line rounded-card overflow-hidden flex flex-col">
-          <a
-            href={site.href}
-            aria-hidden="true"
-            tabindex="-1"
-            class="block no-underline border-b border-line focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
-          >
-            {site.src ? (
-              <img
-                src={site.src}
-                alt={site.alt}
-                width={site.width}
-                height={site.height}
-                loading="lazy"
-                decoding="async"
-                class="w-full aspect-[16/10] object-cover object-top block"
-              />
-            ) : (
-              <div
-                role="img"
-                aria-label={site.slotLabel}
-                class="w-full aspect-[16/10] bg-page text-muted border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-5 text-center"
-              >
-                <span class="text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] bg-surface">
-                  Image slot
-                </span>
-                <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{site.slotLabel}</span>
-              </div>
-            )}
-          </a>
+          <img
+            src={site.src}
+            alt={site.alt}
+            width={site.width}
+            height={site.height}
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/10] object-cover object-top block border-b border-line"
+          />
 
           <div class="p-5 flex flex-col flex-1">
-            <h3 class="font-display font-semibold text-ink leading-[1.3] text-[1.2rem]">
-              <a
-                href={site.href}
-                class="text-ink no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
-              >
-                {site.title}
-              </a>
+            <span class="block text-[0.8125rem] font-semibold text-denim">{site.tag}</span>
+            <h3 class="mt-1 font-display font-semibold text-ink leading-[1.3] text-[1.2rem]">
+              {site.title}
             </h3>
-            <p class="mt-1 mb-0 text-[0.8125rem] font-semibold text-denim">{site.tag}</p>
-            <p class="mt-2 text-[0.95rem] text-muted">{site.body}</p>
+            <p class="mt-2 text-[0.95rem] text-muted">{site.problem}</p>
             <a
               href={site.href}
-              class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+              class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-auto pt-2 text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
             >
               {site.linkLabel}
             </a>

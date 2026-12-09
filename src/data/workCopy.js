@@ -14,32 +14,30 @@ Date          Description                       Programmer name
 2026-12-09    Wire 11 and MotoPulse shots     EPPE
 2026-12-09    Wire NCTN Bank school capture   EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
+2026-12-10    Redesign 2: rebuild Work          EPPE
 */
 
+import { projects } from './projects.js';
 
-/* Structured section copy drawn verbatim from the approved Work copy deck. */
+const a4 = projects.find((p) => p.slug === 'a4-portfolio-bootstrap');
+const a3 = projects.find((p) => p.slug === 'a3-term-by-term-blog');
+
+/* Structured section copy drawn verbatim from src/site/work-deck.txt. */
 export const workCopy = {
   meta: {
     title: 'Work and Case Studies | Evan Exanes',
     description:
-      "One measured Sample Website Fix, published bilingual client blog work, four labelled WordPress practice builds, this site's search setup and two school projects.",
-  },
-  cta: {
-    button: 'Book a 30-minute call',
-    fud: 'Free 30-minute call with a pre-call check of your site.',
+      'One measured Sample Website Fix, published bilingual client blog work, five own website builds and four school projects across Python, Java and web coursework.',
   },
   hero: {
-    proofTop: 'One measured Fix, published client work, four practice sites, two school builds.',
+    audience: 'One measured Fix, published client work, five own websites and four school builds',
     h1: 'Work and case studies',
     sub: 'Real screenshots, measured readings and honest scope across every project.',
     jumpAriaLabel: 'Jump to work sections',
-    jumpPrefix: 'Jump to:',
     jumps: [
-      { slug: 'sample-fix', label: 'Sample Fix', href: '#sample-fix' },
       { slug: 'client-work', label: 'Client work', href: '#client-work' },
-      { slug: 'websites', label: 'Websites', href: '#websites' },
-      { slug: 'this-site', label: 'This site', href: '#this-site' },
-      { slug: 'school', label: 'School', href: '#school' },
+      { slug: 'own-sites', label: 'Websites I built', href: '#own-sites' },
+      { slug: 'school', label: 'School projects', href: '#school' },
     ],
   },
   featured: {
@@ -48,13 +46,12 @@ export const workCopy = {
     title: 'Four-page practice company site fixed in place',
     body: 'Mobile PageSpeed rose from 78 to 85, Lighthouse largest paint dropped from 5.3 s to 3.1 s, and Free Consultation now sits on the first phone screen.',
     linkLabel: 'Read the full Sample Fix report',
-    href: 'sample-fix.html',
+    href: '/sample-fix.html',
     desktopCaption: 'Corporate practice site after the Website Fix (4 Dec 2026)',
     desktopSrc: 'assets/shots/samplefix-after-desktop.webp',
     desktopAlt: 'Corporate practice site on desktop after the Fix, with a Free Consultation button in the hero',
     desktopWidth: 1440,
     desktopHeight: 900,
-    desktopSlotLabel: '[NEEDED: samplefix-after-desktop.webp (1440 x 900), featured Sample Fix corporate practice site on desktop after optimisation]',
     phones: [
       {
         slug: 'phone-before',
@@ -84,9 +81,10 @@ export const workCopy = {
     h2: 'Client work',
     tag: 'Published client work',
     title: 'Tecadvance blog articles',
-    body: '28 B2B topics published as 56 linked English and German pages (12 March to 5 May 2026). I wrote the 28 English articles and built the 28 German pages from approved drafts.',
+    problem:
+      'The site needed 28 B2B articles written in English and 28 linked German partner pages built in WordPress between 12 March and 5 May 2026.',
     linkLabel: 'Read client case study',
-    href: '08-case-study-tecadvance-blog.html',
+    href: '/08-case-study-tecadvance-blog.html',
     note: 'Screenshots wait on written client approval; the diagram shows the public workflow.',
     workflow: {
       ariaLabel: 'Bilingual WordPress publishing workflow',
@@ -118,114 +116,154 @@ export const workCopy = {
       ],
     },
   },
-  websites: {
-    h2: 'Websites I built for practice',
-    body: 'Four WordPress builds created for practice, each clearly marked as a practice project.',
+  own: {
+    h2: 'Own websites and practice builds',
+    body: "Four WordPress builds created for practice (each marked clearly as a practice project) alongside this portfolio's own search setup.",
     sites: [
       {
         slug: 'corporate',
         title: 'Company site in Elementor',
         tag: 'Practice project',
-        body: 'Four-page company site on OceanWP and Elementor. The Sample Fix was measured here.',
+        problem:
+          'Built a four-page practice company site on OceanWP and Elementor, later frozen and repaired to measure the Sample Website Fix.',
         linkLabel: 'Read case study',
-        href: '02-case-study-corporate.html',
+        href: '/02-case-study-corporate.html',
         src: 'assets/shots/corporate-home-desktop.webp',
         alt: 'Home page of the corporate practice website on desktop',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: corporate-home-desktop.webp (1280 x 800), cleaned desktop view of the corporate practice website]',
       },
       {
         slug: 'personal',
         title: 'One-page personal site',
         tag: 'Practice project',
-        body: 'One-page personal build on OceanWP and Elementor with a Hire Me popup form.',
+        problem:
+          'Built a one-page practice profile on OceanWP and Elementor around a Hire Me popup enquiry form.',
         linkLabel: 'Read case study',
-        href: '05-case-study-personal.html',
+        href: '/05-case-study-personal.html',
         src: 'assets/shots/personal-home-desktop.webp',
-        alt: 'Home section of the personal practice website on desktop',
+        alt: 'Home section of the one-page personal practice website on desktop',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: personal-home-desktop.webp (1280 x 800), cleaned desktop view of the one-page personal practice website]',
       },
       {
         slug: 'blog',
         title: 'Travel blog in WordPress',
         tag: 'Practice project',
-        body: '32 posts across six categories and a custom Destinations taxonomy on Blocksy.',
+        problem:
+          'Organised 32 travel posts across six categories and a custom Destinations taxonomy on Blocksy.',
         linkLabel: 'Read case study',
-        href: '03-case-study-blog.html',
+        href: '/03-case-study-blog.html',
         src: 'assets/shots/blog-home-desktop.webp',
         alt: 'Home page of the travel blog practice website on desktop',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: blog-home-desktop.webp (1280 x 800), cleaned desktop view of the travel blog practice website]',
       },
       {
         slug: 'ecommerce',
         title: 'OneStopShop WooCommerce store',
         tag: 'Practice project',
-        body: '30 practice products and Elementor shop templates. Nothing is for sale.',
+        problem:
+          'Set up 30 practice products and Elementor shop templates in WooCommerce to test catalogue and filter pages; nothing is for sale.',
         linkLabel: 'Read case study',
-        href: '04-case-study-ecommerce.html',
+        href: '/04-case-study-ecommerce.html',
         src: 'assets/shots/shop-home-desktop.webp',
         alt: 'First screen of the OneStopShop practice store on desktop',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: shop-home-desktop.webp (1280 x 800), cleaned desktop first screen of the practice WooCommerce store]',
+      },
+      {
+        slug: 'seo',
+        title: 'Technical SEO on evanexanes.github.io',
+        tag: 'Portfolio SEO case study',
+        problem:
+          'Added canonical tags, an XML sitemap and JSON-LD after logging what automated checks missed on the 5 October 2026 site.',
+        linkLabel: 'Read case study',
+        href: '/11-case-study-seo.html',
+        src: 'assets/shots/portfolio-pagespeed-mobile.webp',
+        alt: 'Live Google PageSpeed Insights mobile report showing 100 across Performance, Accessibility, Best Practices and SEO',
+        width: 1280,
+        height: 800,
       },
     ],
   },
-  siteSeo: {
-    h2: "This site's own search setup",
-    tag: 'Portfolio SEO case study',
-    title: 'Technical SEO on evanexanes.github.io',
-    body: 'Canonical tags, sitemap, JSON-LD and what automated checks missed on the previous site (5 October 2026). Live rebuild readings sit beside the 5 October baseline.',
-    linkLabel: 'Read SEO case study',
-    href: '11-case-study-seo.html',
-    src: 'assets/shots/portfolio-pagespeed-mobile.webp',
-    alt: 'Live Google PageSpeed Insights mobile report showing 100 across Performance, Accessibility, Best Practices and SEO',
-    width: 1280,
-    height: 800,
-    slotLabel: '[NEEDED: Phase 7 PageSpeed shot]',
-  },
   school: {
     h2: 'School projects',
-    body: 'Two earlier software projects built in two-person teams at Asia Pacific College.',
+    body: 'Four coursework builds from Asia Pacific College: two team software applications with case studies, and two earlier web programming repos.',
     projects: [
       {
         slug: 'motopulse',
         title: 'MotoPulse',
         tag: 'School project (Python, heapq, JSON)',
-        body: 'Terminal app that queues overdue motorcycle maintenance by urgency.',
+        problem:
+          'Terminal app built in a two-person team that queues overdue motorcycle maintenance tasks by urgency.',
         linkLabel: 'Read case study',
-        href: '09-case-study-motopulse.html',
+        href: '/09-case-study-motopulse.html',
         src: 'assets/shots/motopulse-alerts-desktop.webp',
         alt: 'MotoPulse Python terminal urgent maintenance banner and prioritized alerts list',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: Phase 5 MotoPulse capture]',
+        external: false,
       },
       {
         slug: 'nctn-bank',
         title: 'NCTN Bank',
         tag: 'School project (Java, Swing)',
-        body: 'Desktop banking app that locks an account after three wrong passwords.',
+        problem:
+          'Desktop banking app built in a two-person team that locks an account after three wrong passwords.',
         linkLabel: 'Read case study',
-        href: '10-case-study-nctn-bank.html',
+        href: '/10-case-study-nctn-bank.html',
         src: 'assets/shots/nctn-main-menu-desktop.webp',
         alt: 'NCTN Bank Java Swing JOptionPane main menu and account menu dialogs on desktop',
         width: 1280,
         height: 800,
-        slotLabel: '[NEEDED: Phase 5 NCTN Bank capture]',
+        external: false,
+      },
+      {
+        slug: 'a4-portfolio-bootstrap',
+        title: 'Portfolio prototype in Bootstrap',
+        tag: 'School project (HTML, CSS, Bootstrap)',
+        problem:
+          'Early responsive portfolio layout exercise built in Bootstrap grid classes for web programming coursework.',
+        linkLabel: 'View code on GitHub',
+        href: a4.repo,
+        external: true,
+      },
+      {
+        slug: 'a3-term-by-term-blog',
+        title: 'Term-by-term blog',
+        tag: 'School project (HTML, CSS)',
+        problem:
+          'Multi-page coursework reflection site written in plain HTML and CSS and hosted on GitHub Pages.',
+        linkLabel: 'Open live site',
+        href: a3.href,
+        external: true,
       },
     ],
   },
-  closing: {
-    h2: 'Want a technical check on your own site?',
-    bodyPrefix: 'Read the Website Fix scope on ',
-    bodyServicesLabel: 'Services',
-    bodyServicesHref: 'services.html',
-    bodySuffix: ', or book a free 30-minute call.',
+  faq: {
+    h2: 'Questions about this work',
+    items: [
+      {
+        slug: 'practice-labels',
+        q: 'Why are four websites marked as practice projects?',
+        a: 'They were built to practise WordPress, Elementor, Blocksy and WooCommerce outside paid client engagements. Labelling them plainly keeps real client work separate from practice builds, and the company practice site is where the Sample Fix readings were measured.',
+      },
+      {
+        slug: 'client-screenshots',
+        q: 'Why are there no live screenshots on the client blog case study?',
+        a: 'Live client page screenshots wait on written client permission. Instead, the case study documents the public bilingual publishing workflow and exact 56-page output from 12 March to 5 May 2026.',
+      },
+      {
+        slug: 'school-relevance',
+        q: 'What do the school projects show about website work?',
+        a: 'MotoPulse and NCTN Bank show how I test edge cases, backups and failure states in code before anything ships, and the two coursework repos show earlier HTML and CSS builds kept public on GitHub.',
+      },
+      {
+        slug: 'free-site-check',
+        q: 'Can you look at my website before I decide?',
+        a: 'Yes. Request a free site check on the Contact page with your website address, and I will email real readings and say whether the USD 600 Website Fix fits within 2 working days.',
+      },
+    ],
   },
 };

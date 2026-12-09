@@ -1,7 +1,7 @@
 ---
 /*
 Program name : WorkSchool.astro
-Description  : Compact two-column row for the MotoPulse and NCTN Bank school projects.
+Description  : Four school coursework project cards with problem-first lead and single link each.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -12,15 +12,16 @@ Date          Description                       Programmer name
 2026-12-09    Render real school captures       EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Add interim school anchor         EPPE
+2026-12-10    Add two coursework repo entries   EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
 
-// School projects copy passed from work.astro or defaulted to workCopy.
+// School projects copy passed from work.astro or defaulted to workCopy.school.
 const { copy = workCopy.school } = Astro.props;
 ---
-{/* Two-column school software projects row with reserved 4:3 screenshot slots. */}
-<section id="school" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
+{/* Two-column grid of four school projects with #school-projects heading anchor. */}
+<section id="school" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <h2 id="school-projects" class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
@@ -29,9 +30,13 @@ const { copy = workCopy.school } = Astro.props;
 
     <div class="mt-6 grid grid-cols-2 max-[860px]:grid-cols-1 gap-5">
       {copy.projects.map((proj) => (
-        <article class="min-w-0 bg-page text-ink border border-line rounded-card overflow-hidden grid grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] max-[540px]:grid-cols-1">
-          <div class="min-w-0">
-            {proj.src ? (
+        <article
+          class={proj.src
+            ? 'min-w-0 bg-surface text-ink border border-line rounded-card overflow-hidden grid grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] max-[540px]:grid-cols-1'
+            : 'min-w-0 bg-surface text-ink border border-line rounded-card overflow-hidden flex flex-col'}
+        >
+          {proj.src && (
+            <div class="min-w-0">
               <img
                 src={proj.src}
                 alt={proj.alt}
@@ -41,34 +46,20 @@ const { copy = workCopy.school } = Astro.props;
                 decoding="async"
                 class="w-full h-full aspect-[4/3] object-cover object-top block border-r max-[540px]:border-r-0 max-[540px]:border-b border-line"
               />
-            ) : (
-              <div
-                role="img"
-                aria-label={proj.slotLabel}
-                class="w-full h-full aspect-[4/3] bg-page text-muted border-r max-[540px]:border-r-0 max-[540px]:border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-4 text-center"
-              >
-                <span class="text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] bg-surface">
-                  Image slot
-                </span>
-                <span class="text-[0.875rem] font-medium text-ink max-w-[24ch]">{proj.slotLabel}</span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          <div class="min-w-0 px-5 py-4">
-            <h3 class="font-display font-semibold text-ink leading-[1.3] text-[1.2rem]">
-              <a
-                href={proj.href}
-                class="text-ink no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
-              >
-                {proj.title}
-              </a>
+          <div class="min-w-0 px-5 py-4 flex flex-col flex-1">
+            <span class="block text-[0.8125rem] font-semibold text-denim">{proj.tag}</span>
+            <h3 class="mt-1 font-display font-semibold text-ink leading-[1.3] text-[1.2rem]">
+              {proj.title}
             </h3>
-            <p class="mt-1 mb-0 text-[0.8125rem] font-semibold text-denim">{proj.tag}</p>
-            <p class="mt-2 text-[0.9375rem] text-muted">{proj.body}</p>
+            <p class="mt-2 text-[0.9375rem] text-muted">{proj.problem}</p>
             <a
               href={proj.href}
-              class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+              target={proj.external ? '_blank' : undefined}
+              rel={proj.external ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-auto pt-2 text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
             >
               {proj.linkLabel}
             </a>
