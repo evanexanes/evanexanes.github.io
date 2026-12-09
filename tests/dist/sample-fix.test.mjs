@@ -1,6 +1,6 @@
 /*
 Program name : sample-fix.test.mjs
-Description  : Checks the built Sample Fix page in dist against the deck and styled spec.
+Description  : Checks the built Sample Fix page in dist against the deck and redesign-2 spec.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,13 +11,13 @@ Date          Description                       Programmer name
 2026-12-07    Assert hero and speed images    EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Redesign 2: rebuild Sample Fix    EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
-import { CAL_URL } from '../../src/data/booking.js';
+import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
 import { navLinks } from '../../src/data/navLinks.js';
 import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
@@ -52,14 +52,12 @@ const EXCLUDED_DECK_KEYS = [
   ['samplefix.page.language', 'HTML lang attribute on root element, not body text'],
   ['samplefix.meta.title', 'head title element, not body text'],
   ['samplefix.meta.description', 'head meta description attribute, not body text'],
-  ['samplefix.cta.fud', 'hero-CTA FUD note omitted because Sample Fix caps booking links at header and closing'],
   ['samplefix.hero.visual', 'visual slot note, not rendered copy'],
   ['samplefix.proof.visual', 'visual slot note, not rendered copy'],
   ['samplefix.value.visual', 'visual slot note, not rendered copy'],
   ['samplefix.compare.visual', 'visual slot note, not rendered copy'],
   ['samplefix.how.visual', 'visual slot note, not rendered copy'],
   ['samplefix.guarantee.visual', 'visual slot note, not rendered copy'],
-  ['samplefix.closer.visual', 'visual slot note, not rendered copy'],
 ];
 
 const COLON_PAIR_KEYS = new Set([
@@ -131,20 +129,11 @@ test('every visible value in sample-fix-deck.txt appears verbatim in dist/sample
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
 
-    if (key === 'samplefix.header.nav') {
-      for (const item of value.split('; ').map((s) => s.trim())) {
-        assert.ok(bodyText.includes(item), `missing nav item for ${key}: ${item}`);
-      }
-      continue;
-    }
-
     if (COLON_PAIR_KEYS.has(key)) {
       const colonIdx = value.indexOf(': ');
       assert.ok(colonIdx > 0, `expected colon in ${key}`);
-      const title = value.slice(0, colonIdx);
-      const body = value.slice(colonIdx + 2);
-      assert.ok(bodyText.includes(title), `missing title for ${key}: ${title}`);
-      assert.ok(bodyText.includes(body), `missing body for ${key}: ${body}`);
+      assert.ok(bodyText.includes(value.slice(0, colonIdx)), `missing title for ${key}`);
+      assert.ok(bodyText.includes(value.slice(colonIdx + 2)), `missing body for ${key}`);
       continue;
     }
 
@@ -172,40 +161,43 @@ test('every visible value in sample-fix-deck.txt appears verbatim in dist/sample
   }
 });
 
-test('the Sample Fix sections appear in the approved order', () => {
+test('the Sample Fix sections appear in redesign-2 order and Contents links point at existing section ids', () => {
   const doc = parse(read('sample-fix.html'));
   const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
   assert.deepEqual(sectionIds, [
-    'overview',
+    'hero',
     'summary',
     'speed',
     'contact-path',
     'search-basics',
     'next',
-    'closing',
+    'faq',
+    'final-cta',
   ]);
-  assert.ok(doc.querySelector('main nav#contents'), 'contents bar missing');
-});
 
-test('exactly 1 booking link to cal.com, labelled Book a 30-minute call and opening safely', () => {
-  const doc = parse(read('sample-fix.html'));
-  const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 1, `expected 1 cal.com links, got ${calLinks.length}`);
-  assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
-  for (const link of calLinks) {
-    assert.equal(link.getAttribute('href'), CAL_URL);
-    assert.equal(link.getAttribute('target'), '_blank');
-    const rel = (link.getAttribute('rel') || '').split(/\s+/);
-    assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), 'booking link must use rel noopener noreferrer');
-    const label = textOf(link);
-    assert.ok(
-      label === BOOKING_LABEL_BUILT || label === `${BOOKING_LABEL_BUILT} ${HINT_BUILT}`,
-      `unexpected cal.com link label: ${label}`,
-    );
+  const toc = doc.querySelector('main nav[data-contents]');
+  assert.ok(toc, 'Contents navigation missing');
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  assert.ok(links.length >= 5, `expected at least 5 Contents links, got ${links.length}`);
+  const idSet = new Set(sectionIds);
+  for (const link of links) {
+    const targetId = link.getAttribute('href').slice(1);
+    assert.ok(idSet.has(targetId), `Contents link #${targetId} does not target an existing section id`);
   }
 });
 
-test('header nav matches navLinks with Sample Fix active and no Contact link; footer matches agreed order', () => {
+test('zero Cal.com links remain and one final CTA points to the free site check', () => {
+  const doc = parse(read('sample-fix.html'));
+  assert.equal(doc.querySelectorAll('a[href*="cal.com"]').length, 0, 'Cal.com links must be removed');
+  const finalCtas = [...doc.querySelectorAll('main #final-cta')];
+  assert.equal(finalCtas.length, 1, 'expected exactly one #final-cta');
+  const ctaLink = finalCtas[0].querySelector('a[data-cta="final"]');
+  assert.ok(ctaLink, '#final-cta link missing');
+  assert.equal(textOf(ctaLink), CTA_LABEL);
+  assert.equal(ctaLink.getAttribute('href'), CTA_HREF);
+});
+
+test('header nav matches navLinks with Sample Fix active and no Contact link; footer matches siteCopy', () => {
   const doc = parse(read('sample-fix.html'));
   const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
     label: textOf(a),
@@ -229,7 +221,7 @@ test('header nav matches navLinks with Sample Fix active and no Contact link; fo
   );
 });
 
-test('Sample Fix meta, fonts, CreativeWork JSON-LD and zero PreFooter match spec', () => {
+test('Sample Fix meta, fonts, CreativeWork plus FAQPage JSON-LD match spec', () => {
   const deckMap = new Map(loadDeck());
   const doc = parse(read('sample-fix.html'));
   assert.equal(cleanText(doc.querySelector('head title')), deckMap.get('samplefix.meta.title'));
@@ -238,7 +230,7 @@ test('Sample Fix meta, fonts, CreativeWork JSON-LD and zero PreFooter match spec
     deckMap.get('samplefix.meta.description'),
   );
   assert.equal(doc.documentElement.hasAttribute('data-page'), false);
-  assert.equal(doc.querySelector('.pre-footer'), null, 'Sample Fix uses closing band instead of PreFooter');
+  assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
   assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
@@ -246,6 +238,7 @@ test('Sample Fix meta, fonts, CreativeWork JSON-LD and zero PreFooter match spec
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'CreativeWork'));
   assert.equal(blocks.some((b) => /Review|AggregateRating/i.test(JSON.stringify(b))), false);
+  assert.equal(blocks.find((b) => b['@type'] === 'FAQPage')?.mainEntity?.length, 4);
 });
 
 test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables and real images', () => {
@@ -258,8 +251,8 @@ test('Sample Fix has no em/en dashes, ships one Navbar island, scrollable tables
     assert.ok(cls.includes('overflow-x-auto'), 'every table wrapper must use overflow-x-auto');
   }
 
-  const heroImg = doc.querySelector('#overview img');
-  assert.ok(heroImg, 'expected hero evidence image in #overview');
+  const heroImg = doc.querySelector('#hero img');
+  assert.ok(heroImg, 'expected hero evidence image in #hero');
   assert.equal(heroImg.getAttribute('src'), 'assets/shots/samplefix-before-desktop.webp');
   assert.equal(Number(heroImg.getAttribute('width')), 1440);
   assert.equal(Number(heroImg.getAttribute('height')), 900);

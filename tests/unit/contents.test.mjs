@@ -1,12 +1,13 @@
 /*
 Program name : contents.test.mjs
-Description  : Checks the contents list marks the section in view.
+Description  : Checks the contents list marks the section in view and syncs desktop open state.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Sync desktop details open state   EPPE
 */
 
 import { test } from 'node:test';
@@ -14,10 +15,10 @@ import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
 import { initContents } from '../../src/scripts/contents.js';
 
-/* A happy-dom document holding a contents list and its three sections. */
+/* A happy-dom document holding a contents details panel and its three sections. */
 function setup() {
   const win = new Window({ url: 'https://example.test/' });
-  win.document.body.innerHTML = '<nav data-contents><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a></nav><section id="a"></section><section id="b"></section><section id="c"></section>';
+  win.document.body.innerHTML = '<nav data-contents><details><summary>Contents</summary><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a></details></nav><section id="a"></section><section id="b"></section><section id="c"></section>';
   return win.document;
 }
 
@@ -50,6 +51,22 @@ test('only one link is current at a time', () => {
   assert.deepEqual(current(doc), ['#b'], 'the topmost section in view wins');
   report(doc, 'b', false);
   assert.deepEqual(current(doc), ['#c']);
+});
+
+test('syncs the contents panel open at desktop width and closed on narrow width', () => {
+  const doc = setup();
+  let listener;
+  const media = {
+    matches: true,
+    addEventListener: (_type, fn) => { listener = fn; },
+  };
+  doc.defaultView.matchMedia = () => media;
+  initContents(doc, FakeObserver);
+  const details = doc.querySelector('[data-contents] details');
+  assert.equal(details.open, true);
+  media.matches = false;
+  listener({ matches: false });
+  assert.equal(details.open, false);
 });
 
 test('no Observer, no error', () => {

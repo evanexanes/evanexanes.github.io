@@ -1,7 +1,7 @@
 ---
 /*
 Program name : SampleFixHero.astro
-Description  : Sample Fix hero section with audit dossier facts and before-fix desktop slot.
+Description  : Sample Fix hero section with audit dossier facts and before-fix desktop capture.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Render hero evidence image      EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Rename section id to hero         EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -20,8 +21,8 @@ const { copy = sampleFixCopy.hero } = Astro.props;
 const linkCls =
   'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
-{/* Audit overview hero with measured proof claim, dossier facts and before-fix desktop slot. */}
-<section id="overview" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
+{/* Audit overview hero with measured proof claim, dossier facts and before-fix desktop shot. */}
+<section id="hero" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-20">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[920px]:grid-cols-1 gap-[clamp(24px,4vw,48px)] items-start">
     <div class="min-w-0">
       <p class="text-[0.9375rem] text-muted mb-3 max-w-[64ch]">{copy.proofTop}</p>
@@ -54,29 +55,16 @@ const linkCls =
           {copy.evidence.tagLabel}
         </span>
       </div>
-      {copy.evidence.src ? (
-        <img
-          src={copy.evidence.src}
-          alt={copy.evidence.alt}
-          width={copy.evidence.width}
-          height={copy.evidence.height}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="w-full aspect-[1440/900] object-cover object-top border-b border-line block"
-        />
-      ) : (
-        <div
-          role="img"
-          aria-label={copy.evidence.slotLabel}
-          class="w-full aspect-[1440/900] bg-page text-muted border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-6 text-center"
-        >
-          <span class="text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] bg-surface">
-            Image slot
-          </span>
-          <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.evidence.slotLabel}</span>
-        </div>
-      )}
+      <img
+        src={copy.evidence.src}
+        alt={copy.evidence.alt}
+        width={copy.evidence.width}
+        height={copy.evidence.height}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="w-full aspect-[1440/900] object-cover object-top border-b border-line block"
+      />
       <figcaption class="px-4 py-3 text-[0.875rem] text-muted">
         {copy.evidence.caption}
       </figcaption>

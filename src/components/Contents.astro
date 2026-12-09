@@ -1,23 +1,24 @@
 ---
 /*
 Program name : Contents.astro
-Description  : Contents list: sticky side list at wide widths, collapsed Contents under the hero at narrow widths.
+Description  : Contents list: sticky open side list from 1024 px, collapsed panel under hero below that.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Ensure open panel at 1024 px up   EPPE
 */
 
 // Items { id, label } for the page sections, in page order.
 const { items } = Astro.props;
 ---
-{/* One list in the markup: a details panel that is forced open and sticky from lg up. */}
+{/* One list in the markup: a details panel forced open and sticky from 1024 px up. */}
 <nav aria-label="Contents" data-contents class="contents-nav">
   <details class="contents-panel bg-surface border border-line rounded-card px-4">
-    <summary class="min-h-[44px] flex items-center font-display font-semibold text-ink">Contents</summary>
-    <ul class="list-none pb-3 grid gap-1">
+    <summary class="contents-summary cursor-pointer list-none min-h-[44px] flex items-center justify-between font-display font-semibold text-ink focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">Contents</summary>
+    <ul class="list-none p-0 pb-3 m-0 grid gap-1">
       {items.map((item) => (
         <li><a href={`#${item.id}`} class="inline-flex items-center min-h-[44px] text-ink text-[15px] no-underline hover:underline aria-[current=location]:font-semibold aria-[current=location]:underline aria-[current=location]:decoration-rust aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-[6px]">{item.label}</a></li>
       ))}
@@ -26,17 +27,24 @@ const { items } = Astro.props;
 </nav>
 
 <style>
-  /* From 1024 px the list sits beside the page and stays in view while scrolling. */
+  /* Hide the browser triangle and show a denim +/- cue on narrow screens only. */
+  .contents-summary::-webkit-details-marker { display: none; }
+  .contents-summary::after { content: "+" / ""; font-size: 1.2rem; color: var(--denim); padding-left: 12px; flex-shrink: 0; }
+  .contents-panel[open] > .contents-summary::after { content: "-" / ""; }
+
+  /* From 1024 px the list sits beside the page, opens without script help and stays sticky. */
   @media (min-width: 1024px) {
     .contents-nav { position: sticky; top: 88px; align-self: start; }
-    .contents-panel > summary { pointer-events: none; }
+    .contents-panel > summary { pointer-events: none; cursor: default; }
+    .contents-summary::after { display: none; }
+    .contents-panel::details-content { content-visibility: visible; display: block; }
   }
 </style>
 
 <script>
   import { initContents } from '../scripts/contents.js';
 
-  // Starts the in-view marker once the page is ready.
+  // Starts the in-view marker and desktop open sync once the page is ready.
   const start = () => initContents(document);
   if (document.readyState !== 'loading') start();
   else document.addEventListener('DOMContentLoaded', start);

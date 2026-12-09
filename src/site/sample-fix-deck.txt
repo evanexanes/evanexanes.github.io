@@ -6,8 +6,6 @@ samplefix.page.register: Conservative B2B (DACH)
 samplefix.page.language: en-GB
 samplefix.meta.title: Sample Website Fix: Before and After Readings | Evan Exanes
 samplefix.meta.description: One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.
-samplefix.cta.button: Book a 30-minute call
-samplefix.cta.fud: USD 600 fixed for up to 10 pages, 14 days from access. I check your site before our free call.
 samplefix.hero.prooftop: Measured proof on a practice company site, 4 December 2026
 samplefix.hero.h1: One Website Fix, measured before and after
 samplefix.hero.sub: This is a real Website Fix run on my own practice company site (for a made-up company, not a client). I froze the original pages first, ran the same backup, working-copy, speed, mobile and search-basics scope a buyer gets, and logged what improved alongside what did not.
@@ -71,19 +69,20 @@ samplefix.how.title7: Author | corporate - Corporate Website | Posts by corporat
 samplefix.how.visual: Structured before-and-after table of search-basics checks and all 7 page titles (drawn:titles-table)
 samplefix.guarantee.h2: Outside requests, next priorities and what a Fix does not cover
 samplefix.guarantee.outside: Outside requests on the measured home page were 0 before and 0 after, so this Fix claims no third-party speed gain here (a single Gravatar commenter image on the Hello world post was removed).
-samplefix.guarantee.body: A 14-day Website Fix removes the highest-impact technical faults without rebuilding your site. Below is what I would tackle next on this site, alongside what sits outside the fixed USD 600 scope.
+samplefix.guarantee.body: A 14-day Website Fix removes the biggest technical bottlenecks without rebuilding your site. Below is what I would tackle next on this site, alongside what sits outside the fixed USD 600 scope.
 samplefix.guarantee.next1: 1 | Theme stylesheet and web fonts | Mobile largest paint is still 4.0 s on PageSpeed Insights.
-samplefix.guarantee.next2: 2 | Scripts behind blocking time | Investigate whether the Lighthouse 333 ms to 472 ms rise repeats.
+samplefix.guarantee.next2: 2 | Scripts behind blocking time | Check whether the Lighthouse 333 ms to 472 ms rise repeats.
 samplefix.guarantee.next3: 3 | Text contrast and heading order | Two remaining accessibility findings holding the score at 94.
 samplefix.guarantee.next4: 4 | Logo image file size | Stored larger than the space where it is displayed.
 samplefix.guarantee.next5: 5 | Placeholder text and invented figures | Handled separately in the post-Fix content clean-up, not counted in these numbers.
 samplefix.guarantee.excluded: Not covered by this Fix: a new visual design; new pages; written copy or content editing; ongoing monthly care; and browser cache headers set by GitHub Pages.
 samplefix.guarantee.visual: Drawn priority table of the five next technical items beside the explicit Fix exclusions list (drawn:priority-next-list)
-samplefix.closer.h2: Want the same measured Fix on your own site?
-samplefix.closer.body: Book a free 30-minute call, and I'll check your site's speed, mobile layout and search basics beforehand so we look at real findings together. If the USD 600 Website Fix fits, we agree a written scope; if a Rebuild makes more sense, I tell you plainly.
-samplefix.closer.bullet1: Fixed USD 600 fee (USD 300 at scope sign-off, USD 300 at handover) for up to 10 pages, finished in 14 days.
-samplefix.closer.bullet2: Full backup first and every repair tested on a working copy you approve before anything goes live.
-samplefix.closer.bullet3: Honest before-and-after readings you can re-run yourself, with every login kept in your name.
-samplefix.closer.proof: Read the full Website Fix scope on Services, see the original build on Corporate case study, or write first on the Contact page.
-samplefix.closer.cta: Book a 30-minute call
-samplefix.closer.visual: Deep-denim closing card (--grad-brand) with inverted white booking button and quiet links to Services, Case Study 02 and Contact
+samplefix.faq.h2: Questions about this Sample Fix
+samplefix.faq.q1: Why did you test on a practice site instead of a client website?
+samplefix.faq.a1: My published client work was bilingual content, not technical speed repairs. Testing on my own practice company site meant I could freeze the original pages at /before/, publish honest before-and-after metrics and show exact commits without claiming results I did not measure.
+samplefix.faq.q2: Why did Lighthouse blocking time rise from 333 ms to 472 ms?
+samplefix.faq.a2: I did not investigate the single-metric jump at commit a5bade3, so this report logs it plainly instead of hiding it. Google PageSpeed Insights recorded 0 ms blocking time before and after, and checking that script behaviour sits second on the next-priorities list.
+samplefix.faq.q3: What happened after commit a5bade3?
+samplefix.faq.a3: A separate content clean-up later replaced the placeholder branding and made-up numbers on the practice site. None of those content changes are included in the Fix-only measurements or screenshots on this page.
+samplefix.faq.q4: Is the work on a live WordPress or Wix site different from this exported demo?
+samplefix.faq.a4: Static pages have no live plugins or database, so this test shows file weight, fonts, layout, search tags and contact links. On your live WordPress, Wix or template site I also back up the full site, test plugins on a separate working copy and run Google's free tools before and after.

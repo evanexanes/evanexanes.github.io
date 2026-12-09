@@ -1,7 +1,7 @@
 ---
 /*
 Program name : sample-fix.astro
-Description  : Sample Fix page built on Denim tokens from the approved deck and frame.
+Description  : Sample Fix report rebuilt with sticky Contents sidebar, shared FAQ and FinalCta.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,23 +11,26 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: rebuild Sample Fix    EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.jsx';
 import SampleFixHero from '../components/SampleFixHero.astro';
-import SampleFixToc from '../components/SampleFixToc.astro';
+import Contents from '../components/Contents.astro';
 import SampleFixSummary from '../components/SampleFixSummary.astro';
 import SampleFixSpeed from '../components/SampleFixSpeed.astro';
 import SampleFixPhone from '../components/SampleFixPhone.astro';
 import SampleFixSearch from '../components/SampleFixSearch.astro';
 import SampleFixNext from '../components/SampleFixNext.astro';
-import SampleFixClosing from '../components/SampleFixClosing.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
+import { faqJsonLd } from '../site/faq.mjs';
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
 
-// Emits CreativeWork structured data without Review or AggregateRating fields.
+// Emits CreativeWork structured data and visible 4-item FAQPage schema.
 const meta = {
   title: sampleFixCopy.meta.title,
   description: sampleFixCopy.meta.description,
@@ -45,41 +48,41 @@ const meta = {
       datePublished: '2026-12-04',
       inLanguage: 'en-GB',
     }),
+    faqJsonLd(sampleFixCopy.faq.items),
   ],
 };
 ---
-{/* Renders the Sample Fix proof report with shared Denim header, contents bar, sections and footer. */}
+{/* Renders the Sample Fix report with sticky Contents sidebar, report sections, FAQ and FinalCta. */}
 <BaseLayout
   slug="sample-fix"
   meta={meta}
 >
-  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  {/* Hydrated site header with navigation links, theme toggle and site check link. */}
   <Navbar slot="header" current="sample-fix" client:load />
 
-  {/* Hero audit overview with dossier fact list and before-fix desktop visual slot. */}
+  {/* Hero audit overview with dossier fact list and before-fix desktop shot. */}
   <SampleFixHero />
 
-  {/* Sticky contents bar on desktop and folded jump menu on mobile. */}
-  <SampleFixToc />
+  {/* Two-column report shell pairing sticky desktop Contents beside the audit sections. */}
+  <div class="bg-page">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 py-[clamp(32px,4.5vw,56px)] grid lg:grid-cols-[220px_minmax(0,1fr)] gap-8 items-start">
+      <Contents items={sampleFixCopy.toc.items} />
+      <div class="min-w-0 grid gap-2">
+        <SampleFixSummary />
+        <SampleFixSpeed />
+        <SampleFixPhone />
+        <SampleFixSearch />
+        <SampleFixNext />
+      </div>
+    </div>
+  </div>
 
-  {/* Three headline before-and-after stat cards and PageSpeed report links. */}
-  <SampleFixSummary />
+  {/* Four reader questions matching the FAQPage structured data. */}
+  <Faq heading={sampleFixCopy.faq.h2} items={sampleFixCopy.faq.items} />
 
-  {/* Speed audit screenshots, mobile and desktop tables, changelog and honesty callout. */}
-  <SampleFixSpeed />
+  {/* Shared short closing call to action with one denim link. */}
+  <FinalCta />
 
-  {/* Side-by-side 390x844 phone screenshots and mobile contact path checks. */}
-  <SampleFixPhone />
-
-  {/* Search basics checks and all 7 page titles before and after the Fix. */}
-  <SampleFixSearch />
-
-  {/* Outside requests note, next five priorities and explicit Fix exclusions. */}
-  <SampleFixNext />
-
-  {/* Deep-denim closing booking card with inverted CTA and proof links. */}
-  <SampleFixClosing />
-
-  {/* Shared site footer with Sample Fix link and page links. */}
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

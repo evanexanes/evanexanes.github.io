@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-06    Make scroll regions focusable     EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Fit section in contents grid    EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -19,8 +20,8 @@ import { sampleFixCopy } from '../data/sampleFixCopy.js';
 const { copy = sampleFixCopy.search } = Astro.props;
 ---
 {/* Search basics audit tables covering descriptions, schema, sitemap and 7 page titles. */}
-<section id="search-basics" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+<section id="search-basics" class="py-8 border-t border-line">
+  <div class="min-w-0">
     <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>

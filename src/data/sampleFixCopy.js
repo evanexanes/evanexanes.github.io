@@ -11,19 +11,15 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add hero and speed screenshots  EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
+2026-12-10    Redesign 2: rebuild Sample Fix    EPPE
 */
 
-
-/* Structured section copy drawn verbatim from the approved Sample Fix copy deck. */
+/* Structured section copy drawn verbatim from src/site/sample-fix-deck.txt. */
 export const sampleFixCopy = {
   meta: {
     title: 'Sample Website Fix: Before and After Readings | Evan Exanes',
     description:
       'One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.',
-  },
-  cta: {
-    button: 'Book a 30-minute call',
-    fud: 'USD 600 fixed for up to 10 pages, 14 days from access. I check your site before our free call.',
   },
   hero: {
     proofTop: 'Measured proof on a practice company site, 4 December 2026',
@@ -69,20 +65,18 @@ export const sampleFixCopy = {
       alt: 'Corporate practice site on desktop before the Fix, with no enquiry button in the hero',
       width: 1440,
       height: 900,
-      slotLabel: '[NEEDED: samplefix-before-desktop.webp (1440 x 900), practice company site on desktop before the Fix]',
       caption: 'Frozen Before state (4 December 2026): personal details removed prior to freezing; pages keep noindex.',
     },
   },
   toc: {
-    ariaLabel: 'On this page',
-    desktopLabel: 'On this page:',
-    mobileSummary: 'Jump to a section (5)',
+    ariaLabel: 'Contents',
     items: [
-      { slug: 'summary', label: 'Summary', href: '#summary' },
-      { slug: 'speed', label: 'Speed', href: '#speed' },
-      { slug: 'contact-path', label: 'Phone & contact', href: '#contact-path' },
-      { slug: 'search-basics', label: 'Search basics', href: '#search-basics' },
-      { slug: 'next', label: 'Outside & next steps', href: '#next' },
+      { slug: 'summary', id: 'summary', label: 'Summary' },
+      { slug: 'speed', id: 'speed', label: 'Speed' },
+      { slug: 'contact-path', id: 'contact-path', label: 'Phone & contact' },
+      { slug: 'search-basics', id: 'search-basics', label: 'Search basics' },
+      { slug: 'next', id: 'next', label: 'Outside & next steps' },
+      { slug: 'faq', id: 'faq', label: 'Questions' },
     ],
   },
   summary: {
@@ -144,7 +138,6 @@ export const sampleFixCopy = {
         alt: 'Google PageSpeed Insights mobile report before the Fix, Performance 78',
         width: 1280,
         height: 1000,
-        slotLabel: '[NEEDED: samplefix-before-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile screenshot before the fix]',
       },
       {
         slug: 'pagespeed-after-mobile',
@@ -154,7 +147,6 @@ export const sampleFixCopy = {
         alt: 'Google PageSpeed Insights mobile report after the Fix, Performance 85',
         width: 1280,
         height: 1000,
-        slotLabel: '[NEEDED: samplefix-after-pagespeed-mobile.webp (1280 x 1000), Google PageSpeed Insights mobile screenshot after the fix]',
       },
     ],
     phoneHeading: 'Phone readings (Fix-only state)',
@@ -303,7 +295,7 @@ export const sampleFixCopy = {
     outsideLabel: 'Outside requests:',
     outside:
       'Outside requests on the measured home page were 0 before and 0 after, so this Fix claims no third-party speed gain here (a single Gravatar commenter image on the Hello world post was removed).',
-    body: 'A 14-day Website Fix removes the highest-impact technical faults without rebuilding your site. Below is what I would tackle next on this site, alongside what sits outside the fixed USD 600 scope.',
+    body: 'A 14-day Website Fix removes the biggest technical bottlenecks without rebuilding your site. Below is what I would tackle next on this site, alongside what sits outside the fixed USD 600 scope.',
     prioritiesHeading: 'What I would fix next on this site',
     prioritiesColumns: ['#', 'Item', 'Why'],
     priorities: [
@@ -317,7 +309,7 @@ export const sampleFixCopy = {
         slug: 'blocking-scripts',
         rank: '2',
         item: 'Scripts behind blocking time',
-        why: 'Investigate whether the Lighthouse 333 ms to 472 ms rise repeats.',
+        why: 'Check whether the Lighthouse 333 ms to 472 ms rise repeats.',
       },
       {
         slug: 'contrast-headings',
@@ -348,32 +340,29 @@ export const sampleFixCopy = {
       { slug: 'cache-headers', text: 'and browser cache headers set by GitHub Pages.' },
     ],
   },
-  closing: {
-    h2: 'Want the same measured Fix on your own site?',
-    body: "Book a free 30-minute call, and I'll check your site's speed, mobile layout and search basics beforehand so we look at real findings together. If the USD 600 Website Fix fits, we agree a written scope; if a Rebuild makes more sense, I tell you plainly.",
-    bullets: [
+  faq: {
+    h2: 'Questions about this Sample Fix',
+    items: [
       {
-        slug: 'fixed-fee',
-        text: 'Fixed USD 600 fee (USD 300 at scope sign-off, USD 300 at handover) for up to 10 pages, finished in 14 days.',
+        slug: 'practice-site',
+        q: 'Why did you test on a practice site instead of a client website?',
+        a: 'My published client work was bilingual content, not technical speed repairs. Testing on my own practice company site meant I could freeze the original pages at /before/, publish honest before-and-after metrics and show exact commits without claiming results I did not measure.',
       },
       {
-        slug: 'working-copy',
-        text: 'Full backup first and every repair tested on a working copy you approve before anything goes live.',
+        slug: 'tbt-rise',
+        q: 'Why did Lighthouse blocking time rise from 333 ms to 472 ms?',
+        a: 'I did not investigate the single-metric jump at commit a5bade3, so this report logs it plainly instead of hiding it. Google PageSpeed Insights recorded 0 ms blocking time before and after, and checking that script behaviour sits second on the next-priorities list.',
       },
       {
-        slug: 'honest-readings',
-        text: 'Honest before-and-after readings you can re-run yourself, with every login kept in your name.',
+        slug: 'post-cleanup',
+        q: 'What happened after commit a5bade3?',
+        a: 'A separate content clean-up later replaced the placeholder branding and made-up numbers on the practice site. None of those content changes are included in the Fix-only measurements or screenshots on this page.',
+      },
+      {
+        slug: 'live-wp-wix',
+        q: 'Is the work on a live WordPress or Wix site different from this exported demo?',
+        a: "Static pages have no live plugins or database, so this test shows file weight, fonts, layout, search tags and contact links. On your live WordPress, Wix or template site I also back up the full site, test plugins on a separate working copy and run Google's free tools before and after.",
       },
     ],
-    proofPrefix: 'Read the full Website Fix scope on ',
-    proofServicesLabel: 'Services',
-    proofServicesHref: 'services.html',
-    proofMid1: ', see the original build on ',
-    proofCorpLabel: 'Corporate case study',
-    proofCorpHref: '02-case-study-corporate.html',
-    proofMid2: ', or write first on the ',
-    proofContactLabel: 'Contact page',
-    proofContactHref: '07-contact.html',
-    proofSuffix: '.',
   },
 };

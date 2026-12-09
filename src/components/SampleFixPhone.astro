@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-06    Make scroll region focusable      EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Fit section in contents grid    EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -19,8 +20,8 @@ import { sampleFixCopy } from '../data/sampleFixCopy.js';
 const { copy = sampleFixCopy.phone } = Astro.props;
 ---
 {/* Phone layout and contact path comparison with real 390x844 WebP captures. */}
-<section id="contact-path" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+<section id="contact-path" class="py-8 border-t border-line">
+  <div class="min-w-0">
     <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
@@ -29,8 +30,8 @@ const { copy = sampleFixCopy.phone } = Astro.props;
     <div class="mt-6 grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-[940px]:grid-cols-1 gap-7 items-start">
       <div class="min-w-0 grid grid-cols-2 max-[440px]:grid-cols-1 max-[440px]:max-w-[280px] gap-4">
         {copy.shots.map((shot) => (
-          <figure class="min-w-0 m-0 bg-page text-ink border border-line rounded-card overflow-hidden">
-            <figcaption class="px-3 py-2 bg-page border-b border-line text-[0.8125rem] font-semibold text-ink">
+          <figure class="min-w-0 m-0 bg-surface text-ink border border-line rounded-card overflow-hidden">
+            <figcaption class="px-3 py-2 bg-surface border-b border-line text-[0.8125rem] font-semibold text-ink">
               {shot.caption}
             </figcaption>
             <img
@@ -47,14 +48,14 @@ const { copy = sampleFixCopy.phone } = Astro.props;
       </div>
 
       <div class="min-w-0">
-        <div tabindex="0" role="region" aria-label={copy.h} class="overflow-x-auto border border-line rounded-card bg-page text-ink">
+        <div tabindex="0" role="region" aria-label={copy.h2} class="overflow-x-auto border border-line rounded-card bg-surface text-ink">
           <table class="w-full border-collapse min-w-[460px] text-left">
             <thead>
               <tr>
                 {copy.columns.map((col) => (
                   <th
                     scope="col"
-                    class="px-4 py-3 border-b border-line align-top bg-surface font-display font-semibold text-ink text-[0.95rem]"
+                    class="px-4 py-3 border-b border-line align-top bg-page font-display font-semibold text-ink text-[0.95rem]"
                   >
                     {col}
                   </th>
