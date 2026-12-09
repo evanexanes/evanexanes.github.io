@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Fit section in contents grid    EPPE
+2026-12-10    Uncrop phone captures at 390px  EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -41,7 +42,7 @@ const { copy = sampleFixCopy.phone } = Astro.props;
               height={shot.height}
               loading="lazy"
               decoding="async"
-              class="w-full aspect-[780/1688] object-cover object-top max-h-[460px] block"
+              class="w-full aspect-[780/1688] block"
             />
           </figure>
         ))}

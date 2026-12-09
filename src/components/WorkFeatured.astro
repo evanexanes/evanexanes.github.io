@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Render featured desktop image   EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Set featured id and single link   EPPE
+2026-12-10    Uncrop phone shots and delta    EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -56,7 +57,7 @@ const { copy = workCopy.featured } = Astro.props;
                 height={phone.height}
                 loading="lazy"
                 decoding="async"
-                class="w-full aspect-[9/13] object-cover object-top block"
+                class="w-full aspect-[780/1688] block"
               />
             </figure>
           ))}
@@ -77,7 +78,7 @@ const { copy = workCopy.featured } = Astro.props;
           {copy.deltas.map((delta) => (
             <li class="min-w-0 bg-surface text-ink border border-line rounded-control p-3 tabular-nums">
               <span class="block text-[0.8rem] text-muted">{delta.label}</span>
-              <strong class="font-display tabular-nums text-[1.05rem] text-success">{delta.value}</strong>
+              <strong class="font-display tabular-nums text-[1.05rem] text-success whitespace-nowrap">{delta.value}</strong>
             </li>
           ))}
         </ul>

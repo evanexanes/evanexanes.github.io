@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-07    Pass hero image props to media  EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Root-absolute breadcrumb link   EPPE
+2026-12-10    Lazy-load secondary hero shot     EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -117,7 +118,7 @@ const linkCls =
               height={hero.visual.phoneHeight ?? 1688}
               slotLabel={hero.visual.phoneSlot}
               aspect="780 / 1688"
-              eager={true}
+              eager={false}
               surface="card"
               extraClass="max-h-[520px]"
             />
