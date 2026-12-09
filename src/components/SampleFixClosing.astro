@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import BookButton from './BookButton.jsx';
@@ -17,23 +18,23 @@ import { sampleFixCopy } from '../data/sampleFixCopy.js';
 // Closing band copy passed from sample-fix.astro or defaulted to sampleFixCopy.
 const { copy = sampleFixCopy.closing } = Astro.props;
 const linkCls =
-  'text-on-brand hover:text-on-brand-soft underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-on-denim hover:text-on-denim underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Final deep-denim booking card with inverted CTA and links to Services, Case Study 02 and Contact. */}
-<section id="closing" class="bg-bone py-[clamp(44px,5.5vw,72px)]">
+<section id="closing" class="bg-page py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <div class="min-w-0 bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand rounded-2xl p-[clamp(28px,4vw,48px)]">
-      <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance] text-on-brand max-w-[24ch]">
+    <div class="min-w-0 bg-denim text-on-denim rounded-card p-[clamp(28px,4vw,48px)]">
+      <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance] text-on-denim max-w-[24ch]">
         {copy.h2}
       </h2>
-      <p class="mt-3 text-on-brand max-w-[60ch]">{copy.body}</p>
-      <ul class="mt-5 mb-6 pl-5 list-disc grid gap-2 max-w-[62ch] text-[0.95rem] text-on-brand">
+      <p class="mt-3 text-on-denim max-w-[60ch]">{copy.body}</p>
+      <ul class="mt-5 mb-6 pl-5 list-disc grid gap-2 max-w-[62ch] text-[0.95rem] text-on-denim">
         {copy.bullets.map((bullet) => (
           <li>{bullet.text}</li>
         ))}
       </ul>
       <BookButton placement="closing" />
-      <p class="mt-5 text-[0.9rem] text-on-brand">
+      <p class="mt-5 text-[0.9rem] text-on-denim">
         {copy.proofPrefix}<a href={copy.proofServicesHref} class={linkCls}>{copy.proofServicesLabel}</a>{copy.proofMid1}<a href={copy.proofCorpHref} class={linkCls}>{copy.proofCorpLabel}</a>{copy.proofMid2}<a href={copy.proofContactHref} class={linkCls}>{copy.proofContactLabel}</a>{copy.proofSuffix}
       </p>
     </div>

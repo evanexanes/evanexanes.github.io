@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-06    Drop the old chrome branch        EPPE
 2026-12-06    Show nav links with JS off        EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import '../styles/global.css';
@@ -25,7 +26,7 @@ import { pathFor } from '../site/pages.mjs';
 const {
   slug,
   meta,
-  fonts = ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2'],
+  fonts = ['/assets/fonts/schibsted-grotesk-latin.woff2'],
 } = Astro.props;
 
 // Computes canonical and social preview URLs for the current page.
@@ -33,7 +34,7 @@ const canonical = new URL(pathFor(slug), Astro.site).href;
 const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en-GB" data-page="home">
+<html lang="en-GB">
 <head>
   {/* Core document, SEO, Open Graph, and Twitter meta tags. */}
   <meta charset="UTF-8">

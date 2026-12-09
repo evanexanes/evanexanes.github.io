@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-06    Check Home has no form            EPPE
 2026-12-06    Count three Home islands          EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { test } from 'node:test';
@@ -235,15 +236,14 @@ test('every other page in SITEMAP_PAGES has a link whose href resolves to Home',
   }
 });
 
-test('Home head preloads Outfit and Inter fonts and neither Newsreader nor DM Sans', () => {
+test('Home head preloads only the heading font, never a retired one', () => {
   const doc = parse(read('index.html'));
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
   assert.deepEqual(preloads, [
-    'assets/fonts/outfit-latin.woff2',
-    'assets/fonts/inter-latin.woff2',
+    '/assets/fonts/schibsted-grotesk-latin.woff2',
   ]);
   for (const href of preloads) {
-    assert.doesNotMatch(href, /newsreader|dm-sans/i);
+    assert.doesNotMatch(href, /newsreader|dm-sans|outfit|inter-latin/i);
   }
 });
 

@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Use themed panel surface          EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { servicesCopy } from '../data/servicesCopy.js';
@@ -17,12 +18,12 @@ import { servicesCopy } from '../data/servicesCopy.js';
 // FAQ heading and items passed from services.astro or defaulted to servicesCopy.
 const { copy = servicesCopy.faq } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Native zero-JS FAQ accordion matching visible FAQPage JSON-LD questions and answers. */}
-<section id="faq" class="bg-bone border-b border-rule py-[clamp(48px,6vw,80px)]">
+<section id="faq" class="bg-page border-b border-line py-[clamp(48px,6vw,80px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.625rem,2.8vw,2.125rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.625rem,2.8vw,2.125rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
 
@@ -30,9 +31,9 @@ const linkCls =
       {copy.items.map((item) => (
         <details
           open={item.defaultOpen ? true : undefined}
-          class="services-faq-item bg-panel border border-rule rounded-xl px-5"
+          class="services-faq-item bg-surface border border-line rounded-card px-5"
         >
-          <summary class="services-faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-heading py-3 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg">
+          <summary class="services-faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-ink py-3 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">
             {item.q}
           </summary>
           <p class="pb-[18px] text-ink text-[0.975rem]">

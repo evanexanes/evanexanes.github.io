@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -17,21 +18,21 @@ import { sampleFixCopy } from '../data/sampleFixCopy.js';
 const { copy = sampleFixCopy.summary } = Astro.props;
 ---
 {/* Three headline before-and-after change panels with external PageSpeed report links. */}
-<section id="summary" class="bg-card border-b border-rule py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
+<section id="summary" class="bg-surface border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
     <p class="mt-3 text-ink max-w-[64ch]">{copy.body}</p>
 
     <div class="mt-6 grid grid-cols-3 max-[860px]:grid-cols-1 gap-5">
       {copy.stats.map((stat) => (
-        <article class="min-w-0 bg-bone text-ink border border-rule-strong rounded-xl p-6 flex flex-col gap-3">
+        <article class="min-w-0 bg-page text-ink border border-line rounded-card p-6 flex flex-col gap-3">
           <div class="flex items-start justify-between gap-3">
-            <h3 class="font-display font-semibold text-heading leading-[1.3] text-[1rem]">
+            <h3 class="font-display font-semibold text-ink leading-[1.3] text-[1rem]">
               {stat.label}
             </h3>
-            <span class="shrink-0 text-[0.8125rem] font-semibold px-2 py-1 rounded-full border border-emerald text-emerald bg-card">
+            <span class="shrink-0 text-[0.8125rem] font-semibold px-2 py-1 rounded-full border border-success text-success bg-surface">
               {stat.delta}
             </span>
           </div>
@@ -39,13 +40,13 @@ const { copy = sampleFixCopy.summary } = Astro.props;
             aria-label={`${stat.before} to ${stat.after}`}
             class="flex flex-wrap items-baseline gap-2 tabular-nums"
           >
-            <span class="text-[1.05rem] text-slate">{stat.before}</span>
-            <span aria-hidden="true" class="text-slate text-[0.95rem]">-&gt;</span>
-            <strong class="font-display tabular-nums text-[clamp(1.4rem,2.2vw,1.75rem)] text-heading leading-[1.15]">
+            <span class="text-[1.05rem] text-muted">{stat.before}</span>
+            <span aria-hidden="true" class="text-muted text-[0.95rem]">-&gt;</span>
+            <strong class="font-display tabular-nums text-[clamp(1.4rem,2.2vw,1.75rem)] text-ink leading-[1.15]">
               {stat.after}
             </strong>
           </div>
-          <p class="text-[0.9rem] text-slate m-0">{stat.note}</p>
+          <p class="text-[0.9rem] text-muted m-0">{stat.note}</p>
         </article>
       ))}
     </div>
@@ -56,7 +57,7 @@ const { copy = sampleFixCopy.summary } = Astro.props;
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center min-h-[44px] px-4 py-2 border border-border-ui rounded-lg bg-bone text-ink no-underline text-[0.925rem] font-medium hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+          class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-page text-ink no-underline text-[0.925rem] font-medium hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
         >
           {link.label}
         </a>

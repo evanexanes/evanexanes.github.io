@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-06    Use themed panel surface          EPPE
 2026-12-06    Hide FAQ marks from readers       EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { contactCopy } from '../data/contactCopy.js';
@@ -18,12 +19,12 @@ import { contactCopy } from '../data/contactCopy.js';
 // FAQ heading and three question items passed from 07-contact.astro.
 const { copy = contactCopy.faq } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 font-semibold transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 font-semibold transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Three-question accordion whose text matches the visible FAQPage JSON-LD block verbatim. */}
-<section id="faq" class="bg-card py-[clamp(44px,5.5vw,72px)]">
+<section id="faq" class="bg-surface py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
 
@@ -32,9 +33,9 @@ const linkCls =
         <details
           name="faq"
           open={item.defaultOpen ? true : undefined}
-          class="contact-faq-item bg-panel border border-rule rounded-xl px-5"
+          class="contact-faq-item bg-surface border border-line rounded-card px-5"
         >
-          <summary class="contact-faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-heading py-3 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg">
+          <summary class="contact-faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-ink py-3 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">
             {item.q}
           </summary>
           <p class="pb-[18px] text-ink text-[0.975rem] m-0">

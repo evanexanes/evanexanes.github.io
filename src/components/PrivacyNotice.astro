@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Add new-tab hint to links         EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { privacyCopy } from '../data/privacyCopy.js';
@@ -17,19 +18,19 @@ import { privacyCopy } from '../data/privacyCopy.js';
 // Privacy notice copy passed from privacy.astro or defaulted to privacyCopy.
 const { copy = privacyCopy } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 font-semibold transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 font-semibold transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Page intro band with single H1 heading. */}
-<section id="intro" class="bg-bone border-b border-rule py-[clamp(32px,4vw,52px)]">
+<section id="intro" class="bg-page border-b border-line py-[clamp(32px,4vw,52px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance]">
+    <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance]">
       {copy.hero.h1}
     </h1>
   </div>
 </section>
 
 {/* Eight-paragraph plain-English privacy notice sourced verbatim from Shared Copy. */}
-<section id="details" aria-label={copy.detailsAriaLabel} class="bg-card py-[clamp(44px,5.5vw,72px)]">
+<section id="details" aria-label={copy.detailsAriaLabel} class="bg-surface py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <div class="max-w-[68ch] grid gap-4 text-ink">
       {copy.paragraphs.map((item) => (

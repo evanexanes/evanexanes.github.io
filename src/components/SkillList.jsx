@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { skills as defaultSkills, SKILL_GROUPS } from '../data/skills.js';
@@ -25,14 +26,14 @@ export default function SkillList({
 
         return (
           <div key={group.slug}>
-            <p className="text-slate text-[14px] font-semibold mb-[6px] max-w-[64ch]">
+            <p className="text-muted text-[14px] font-semibold mb-[6px] max-w-[64ch]">
               {group.label}
             </p>
             <ul className="flex flex-wrap gap-2 list-none">
               {groupSkills.map((skill) => (
                 <li
                   key={skill.slug}
-                  className="inline-flex items-center px-[11px] py-[5px] rounded-full bg-bone border border-rule-strong text-ink text-[14px] leading-[1.35] max-w-[64ch]"
+                  className="inline-flex items-center px-[11px] py-[5px] rounded-full bg-page border border-line text-ink text-[14px] leading-[1.35] max-w-[64ch]"
                 >
                   {skill.label}
                 </li>

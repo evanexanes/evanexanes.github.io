@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { aboutCopy } from '../data/aboutCopy.js';
@@ -16,17 +17,17 @@ import { aboutCopy } from '../data/aboutCopy.js';
 // Hero copy and portrait metadata passed from 06-about.astro.
 const { copy = aboutCopy.hero } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Two-column About hero pairing work-first bio and links with single portrait. */}
-<section id="hero" class="bg-bone border-b border-rule py-[clamp(36px,5vw,68px)]">
+<section id="hero" class="bg-page border-b border-line py-[clamp(36px,5vw,68px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,320px)] max-[820px]:grid-cols-1 gap-[clamp(24px,4vw,56px)] items-center">
     <div class="min-w-0">
-      <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,2.875rem)] [text-wrap:balance]">
+      <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,2.875rem)] [text-wrap:balance]">
         {copy.h1}
       </h1>
       <p class="mt-4 max-w-[60ch] text-ink">{copy.body}</p>
-      <p class="mt-4 text-[0.975rem] text-slate max-w-[60ch]">
+      <p class="mt-4 text-[0.975rem] text-muted max-w-[60ch]">
         {copy.stripPrefix}<a href={copy.stripServicesHref} class={linkCls}>{copy.stripServicesLabel}</a>{copy.stripMid1}<a href={copy.stripSampleHref} class={linkCls}>{copy.stripSampleLabel}</a>{copy.stripMid2}<a href={copy.stripWorkHref} class={linkCls}>{copy.stripWorkLabel}</a>{copy.stripSuffix}
       </p>
     </div>
@@ -39,7 +40,7 @@ const linkCls =
         height={copy.portrait.height}
         fetchpriority="high"
         decoding="async"
-        class="w-full h-auto aspect-[4/5] object-cover rounded-xl border border-rule-strong block"
+        class="w-full h-auto aspect-[4/5] object-cover rounded-card border border-line block"
       />
     </figure>
   </div>

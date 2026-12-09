@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-06    Support optional header CTA     EPPE
 2026-12-06    Focus first link on menu open   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -72,10 +73,10 @@ export default function Navbar({
 
   return (
     /* Sticky top navigation bar with focus-only skip link. */
-    <header className="sticky top-0 z-[100] bg-header-bg border-b border-rule">
+    <header className="sticky top-0 z-[100] bg-page border-b border-line">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-4 focus:py-[10px] bg-card text-heading border border-border-ui rounded-xl font-semibold no-underline focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-4 focus:py-[10px] bg-surface text-ink border border-field-border rounded-control font-semibold no-underline focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
       >
         {skipLabel}
       </a>
@@ -84,7 +85,7 @@ export default function Navbar({
         {/* Brand link showing text above 360px and logo mark below 360px. */}
         <a
           href="./"
-          className="inline-flex items-center max-[359px]:justify-center max-[359px]:min-w-[44px] min-h-[44px] mr-auto text-heading hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+          className="inline-flex items-center max-[359px]:justify-center max-[359px]:min-w-[44px] min-h-[44px] mr-auto text-ink hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
         >
           <span className="max-[359px]:sr-only">{copy.logo}</span>
           <img
@@ -104,7 +105,7 @@ export default function Navbar({
           aria-label={copy.menu}
           className={
             menuOpen
-              ? 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-rule md:order-none md:w-auto md:flex-row md:items-center md:gap-2 md:py-0 md:border-t-0'
+              ? 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line md:order-none md:w-auto md:flex-row md:items-center md:gap-2 md:py-0 md:border-t-0'
               : 'hidden md:flex md:items-center md:gap-2'
           }
         >
@@ -117,7 +118,7 @@ export default function Navbar({
                     href={link.href}
                     aria-current={isCurrent ? 'page' : undefined}
                     onClick={handleLinkClick}
-                    className={`inline-flex items-center w-full md:w-auto min-h-[44px] px-3 py-2 rounded-xl hover:bg-card hover:text-heading text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 ${
+                    className={`inline-flex items-center w-full md:w-auto min-h-[44px] px-3 py-2 rounded-control hover:bg-surface hover:text-ink text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
                       isCurrent
                         ? 'text-denim font-semibold underline underline-offset-[6px]'
                         : 'text-ink font-medium no-underline hover:no-underline'
@@ -140,7 +141,7 @@ export default function Navbar({
             onClick={handleToggle}
             aria-expanded={menuOpen}
             aria-controls={navId}
-            className="inline-flex md:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-xl bg-transparent hover:bg-card text-ink border border-border-ui hover:border-heading font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+            className="inline-flex md:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
           >
             {/* Short visible word keeps the width; the rest is for screen readers. */}
             {menuOpen ? (

@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    Keep persistent status region     EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { useEffect, useState } from 'react';
@@ -79,23 +80,23 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
 
   return (
     /* On-demand GitHub repositories disclosure block. */
-    <div className="mt-8 pt-6 border-t border-rule">
+    <div className="mt-8 pt-6 border-t border-line">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-[10px]">
         <button
           type="button"
           onClick={() => setRequested((count) => count + 1)}
           disabled={status === 'loading'}
-          className="inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-xl bg-transparent hover:bg-card text-ink border border-border-ui hover:border-heading font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal max-w-full text-center transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal max-w-full text-center transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {copy.button}
         </button>
-        <p className="text-slate text-[15px] max-w-[64ch]">{copy.note}</p>
+        <p className="text-muted text-[15px] max-w-[64ch]">{copy.note}</p>
       </div>
 
       {/* Persistent live region announcing loading, loaded count and error states. */}
       <div role="status" aria-live="polite">
         {status === 'loading' && (
-          <p className="mt-3 text-slate text-[15px] max-w-[64ch]">
+          <p className="mt-3 text-muted text-[15px] max-w-[64ch]">
             {copy.loading}
           </p>
         )}
@@ -107,12 +108,12 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
           </p>
         )}
         {status === 'error' && (
-          <div className="mt-[14px] px-[18px] py-[14px] bg-card border border-rule-strong rounded-xl text-ink">
+          <div className="mt-[14px] px-[18px] py-[14px] bg-surface border border-line rounded-card text-ink">
             <p className="max-w-[64ch]">
               {copy.error}{' '}
               <a
                 href={GITHUB_PROFILE_URL}
-                className="font-semibold text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+                className="font-semibold text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
               >
                 {copy.errorLink}
               </a>
@@ -124,7 +125,7 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
       {/* Repository cards rendered under an h3 heading once loaded. */}
       {status === 'loaded' && repos.length > 0 && (
         <div className="mt-5">
-          <h3 className="font-display font-semibold text-heading text-[1.25rem] leading-[1.15] mb-4">
+          <h3 className="font-display font-semibold text-ink text-[1.25rem] leading-[1.15] mb-4">
             {copy.h3}
           </h3>
           <ul className="grid grid-cols-3 max-[960px]:grid-cols-2 max-[560px]:grid-cols-1 gap-4 list-none">
@@ -133,11 +134,11 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
               return (
                 <li
                   key={repo.name}
-                  className="flex flex-col gap-2 min-w-0 p-4 bg-card border border-rule rounded-2xl"
+                  className="flex flex-col gap-2 min-w-0 p-4 bg-surface border border-line rounded-card"
                 >
                   <a
                     href={repo.url}
-                    className="inline-flex items-center min-h-[44px] font-display font-semibold text-[1.0625rem] text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 break-words transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+                    className="inline-flex items-center min-h-[44px] font-display font-semibold text-[1.0625rem] text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 break-words transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
                   >
                     {repo.name}
                   </a>
@@ -146,7 +147,7 @@ export default function RepoList({ copy = homeCopy.repos, fetchImpl }) {
                       {repo.description}
                     </p>
                   )}
-                  <div className="mt-auto pt-2 border-t border-rule flex flex-wrap items-center gap-x-3 gap-y-1 text-slate text-[14px]">
+                  <div className="mt-auto pt-2 border-t border-line flex flex-wrap items-center gap-x-3 gap-y-1 text-muted text-[14px]">
                     {repo.language && <span>{repo.language}</span>}
                     {updatedDate && (
                       <span>

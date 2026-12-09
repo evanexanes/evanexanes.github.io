@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    Preserve focus and search sync    EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -84,8 +85,8 @@ export default function ProjectGrid({
                 onClick={() => setActiveCategory(cat.slug)}
                 className={
                   pressed
-                    ? 'inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-xl bg-footer-solid text-on-brand border border-footer-solid font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal text-center transition-[background-color,border-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2'
-                    : 'inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-xl bg-transparent hover:bg-card text-ink border border-border-ui hover:border-heading font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal text-center transition-[background-color,border-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2'
+                    ? 'inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-control bg-denim text-on-denim border border-denim font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal text-center transition-[background-color,border-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2'
+                    : 'inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-normal text-center transition-[background-color,border-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2'
                 }
               >
                 {cat.label}
@@ -99,7 +100,7 @@ export default function ProjectGrid({
           <button
             type="button"
             onClick={handleFocusSearch}
-            className="self-start inline-flex items-center min-h-[44px] p-0 bg-transparent border-0 text-left text-ink hover:text-denim text-[15px] font-semibold cursor-pointer transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+            className="self-start inline-flex items-center min-h-[44px] p-0 bg-transparent border-0 text-left text-ink hover:text-denim text-[15px] font-semibold cursor-pointer transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
           >
             {copy.searchLabel}
           </button>
@@ -110,13 +111,13 @@ export default function ProjectGrid({
             onChange={(event) => setQuery(event.target.value)}
             aria-label={copy.searchLabel}
             placeholder={copy.searchPlaceholder}
-            className="w-full max-w-full min-w-0 min-h-[44px] px-[14px] py-[10px] border border-border-ui rounded-xl bg-card text-ink placeholder:text-slate placeholder:opacity-100 font-sans text-[16px] leading-[1.4] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+            className="w-full max-w-full min-w-0 min-h-[44px] px-[14px] py-[10px] border border-field-border rounded-control bg-surface text-ink placeholder:text-muted placeholder:opacity-100 font-sans text-[16px] leading-[1.4] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
           />
         </div>
       </div>
 
       {/* Live count announcement for screen readers and sighted visitors. */}
-      <p role="status" className="text-slate text-[15px] mb-5 max-w-[64ch]">
+      <p role="status" className="text-muted text-[15px] mb-5 max-w-[64ch]">
         {statusText}
       </p>
 
@@ -128,12 +129,12 @@ export default function ProjectGrid({
           ))}
         </div>
       ) : (
-        <div className="mt-4 px-5 py-[18px] bg-card border border-rule rounded-xl text-ink flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-4 px-5 py-[18px] bg-surface border border-line rounded-card text-ink flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-[64ch]">{copy.empty}</p>
           <button
             type="button"
             onClick={handleShowAll}
-            className="inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-xl bg-transparent hover:bg-bone text-ink border border-border-ui hover:border-heading font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+            className="inline-flex items-center justify-center min-h-[44px] px-[14px] py-[9px] rounded-control bg-transparent hover:bg-page text-ink border border-field-border hover:border-ink font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
           >
             {copy.showAll}
           </button>

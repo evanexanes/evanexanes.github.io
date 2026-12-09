@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-08    Assert 03 and 04 image slots    EPPE
 2026-12-09    Assert 08, 09 and 11 visuals    EPPE
 2026-12-09    Assert 0 slots on all 8 studies EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { test } from 'node:test';
@@ -240,11 +241,11 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
       study.meta.description,
       slug,
     );
-    assert.equal(doc.documentElement.getAttribute('data-page'), 'home', slug);
+    assert.equal(doc.documentElement.hasAttribute('data-page'), false, slug);
     assert.equal(doc.querySelector('.pre-footer'), null, `${slug}: no PreFooter`);
 
     const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-    assert.deepEqual(preloads, ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2'], slug);
+    assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], slug);
 
     const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
     assert.equal(blocks.length, 1, slug);

@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Add contain mode for portraits  EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 // Props controlling either a real image asset or a reserved labelled slot.
@@ -26,8 +27,8 @@ const {
   extraClass = '',
 } = Astro.props;
 
-const slotBg = surface === 'card' ? 'bg-card' : 'bg-bone';
-const badgeBg = surface === 'card' ? 'bg-bone' : 'bg-card';
+const slotBg = surface === 'card' ? 'bg-surface' : 'bg-page';
+const badgeBg = surface === 'card' ? 'bg-page' : 'bg-surface';
 const imgCls = contain
   ? `w-auto max-w-full mx-auto block object-contain ${extraClass}`
   : `w-full block object-cover object-top ${extraClass}`;
@@ -49,9 +50,9 @@ const imgCls = contain
     role="img"
     aria-label={slotLabel}
     style={`aspect-ratio: ${aspect};`}
-    class={`w-full ${slotBg} text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center ${extraClass}`}
+    class={`w-full ${slotBg} text-muted border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-5 text-center ${extraClass}`}
   >
-    <span class={`text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] ${badgeBg}`}>
+    <span class={`text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] ${badgeBg}`}>
       Image slot
     </span>
     <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{slotLabel}</span>

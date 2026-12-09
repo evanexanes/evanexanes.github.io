@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Render hero evidence image      EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { sampleFixCopy } from '../data/sampleFixCopy.js';
@@ -17,39 +18,39 @@ import { sampleFixCopy } from '../data/sampleFixCopy.js';
 // Hero copy and audit dossier facts passed from sample-fix.astro or defaulted.
 const { copy = sampleFixCopy.hero } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Audit overview hero with measured proof claim, dossier facts and before-fix desktop slot. */}
-<section id="overview" class="bg-bone border-b border-rule py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
+<section id="overview" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[132px] max-[820px]:scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[920px]:grid-cols-1 gap-[clamp(24px,4vw,48px)] items-start">
     <div class="min-w-0">
-      <p class="text-[0.9375rem] text-slate mb-3 max-w-[64ch]">{copy.proofTop}</p>
-      <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] max-w-[19ch] [text-wrap:balance]">
+      <p class="text-[0.9375rem] text-muted mb-3 max-w-[64ch]">{copy.proofTop}</p>
+      <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] max-w-[19ch] [text-wrap:balance]">
         {copy.h1}
       </h1>
       <p class="mt-4 max-w-[58ch] text-ink">{copy.sub}</p>
 
       <dl
         aria-label={copy.dossierAriaLabel}
-        class="mt-6 mb-0 grid gap-3 bg-card text-ink border border-rule rounded-xl p-5"
+        class="mt-6 mb-0 grid gap-3 bg-surface text-ink border border-line rounded-card p-5"
       >
         {copy.facts.map((fact) => (
-          <div class="grid grid-cols-[156px_minmax(0,1fr)] max-[560px]:grid-cols-1 gap-3 max-[560px]:gap-1 pb-3 border-b border-rule last:border-b-0 last:pb-0 text-[0.9375rem]">
-            <dt class="font-semibold text-heading">{fact.label}</dt>
+          <div class="grid grid-cols-[156px_minmax(0,1fr)] max-[560px]:grid-cols-1 gap-3 max-[560px]:gap-1 pb-3 border-b border-line last:border-b-0 last:pb-0 text-[0.9375rem]">
+            <dt class="font-semibold text-ink">{fact.label}</dt>
             <dd class="m-0 text-ink">{fact.value}</dd>
           </div>
         ))}
       </dl>
 
-      <p class="mt-5 pt-4 border-t border-rule text-[0.95rem] text-slate">
+      <p class="mt-5 pt-4 border-t border-line text-[0.95rem] text-muted">
         {copy.stripPrefix}<a href={copy.stripBeforeHref} target="_blank" rel="noopener noreferrer" class={linkCls}>{copy.stripBeforeLabel}</a>{copy.stripMid1}<a href={copy.stripReportsHref} class={linkCls}>{copy.stripReportsLabel}</a>{copy.stripMid2}<a href={copy.stripSummaryHref} class={linkCls}>{copy.stripSummaryLabel}</a>{copy.stripSuffix}
       </p>
     </div>
 
-    <figure class="min-w-0 m-0 bg-card text-ink border border-rule-strong rounded-2xl overflow-hidden shadow-[var(--shadow-float)]">
-      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-bone border-b border-rule text-[0.8125rem] text-slate">
-        <span class="truncate text-slate">{copy.evidence.sourceLabel}</span>
-        <span class="shrink-0 px-2 py-1 rounded-[6px] border border-rule-strong bg-card text-ink font-semibold">
+    <figure class="min-w-0 m-0 bg-surface text-ink border border-line rounded-card overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-page border-b border-line text-[0.8125rem] text-muted">
+        <span class="truncate text-muted">{copy.evidence.sourceLabel}</span>
+        <span class="shrink-0 px-2 py-1 rounded-[6px] border border-line bg-surface text-ink font-semibold">
           {copy.evidence.tagLabel}
         </span>
       </div>
@@ -62,21 +63,21 @@ const linkCls =
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="w-full aspect-[1440/900] object-cover object-top border-b border-rule block"
+          class="w-full aspect-[1440/900] object-cover object-top border-b border-line block"
         />
       ) : (
         <div
           role="img"
           aria-label={copy.evidence.slotLabel}
-          class="w-full aspect-[1440/900] bg-bone text-slate border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-6 text-center"
+          class="w-full aspect-[1440/900] bg-page text-muted border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-6 text-center"
         >
-          <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+          <span class="text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] bg-surface">
             Image slot
           </span>
           <span class="text-[0.9rem] font-medium text-ink max-w-[34ch]">{copy.evidence.slotLabel}</span>
         </div>
       )}
-      <figcaption class="px-4 py-3 text-[0.875rem] text-slate">
+      <figcaption class="px-4 py-3 text-[0.875rem] text-muted">
         {copy.evidence.caption}
       </figcaption>
     </figure>

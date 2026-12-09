@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Assert hero and speed images    EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { test } from 'node:test';
@@ -235,11 +236,11 @@ test('Sample Fix meta, fonts, CreativeWork JSON-LD and zero PreFooter match spec
     doc.querySelector('head meta[name="description"]')?.getAttribute('content'),
     deckMap.get('samplefix.meta.description'),
   );
-  assert.equal(doc.documentElement.getAttribute('data-page'), 'home');
+  assert.equal(doc.documentElement.hasAttribute('data-page'), false);
   assert.equal(doc.querySelector('.pre-footer'), null, 'Sample Fix uses closing band instead of PreFooter');
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
 
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.ok(blocks.some((b) => b['@type'] === 'CreativeWork'));

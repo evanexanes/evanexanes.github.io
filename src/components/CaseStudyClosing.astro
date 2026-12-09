@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import BookButton from './BookButton.jsx';
@@ -16,32 +17,32 @@ import BookButton from './BookButton.jsx';
 // Prev/next links and quiet closing strip copy passed from CaseStudyPage.
 const { closer } = Astro.props;
 const linkCls =
-  'text-on-brand hover:text-on-brand-soft underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-on-denim hover:text-on-denim underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Case study navigation row and quiet deep-denim closing strip. */}
-<section id="next-project" class="bg-card py-[clamp(40px,5vw,68px)]">
+<section id="next-project" class="bg-surface py-[clamp(40px,5vw,68px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <nav aria-label="Case study navigation" class="flex flex-wrap justify-between gap-3 mb-7">
       <a
         href={closer.prev.href}
-        class="inline-flex items-center min-h-[44px] px-4 py-2 border border-border-ui rounded-lg bg-bone text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+        class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-page text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
       >
         {closer.prev.label}
       </a>
       <a
         href={closer.next.href}
-        class="inline-flex items-center min-h-[44px] px-4 py-2 border border-denim rounded-lg bg-bone text-denim no-underline font-semibold text-[0.9375rem] hover:bg-brand-solid hover:text-on-brand hover:border-brand-solid transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2"
+        class="inline-flex items-center min-h-[44px] px-4 py-2 border border-denim rounded-control bg-page text-denim no-underline font-semibold text-[0.9375rem] hover:bg-denim-hover hover:text-on-denim hover:border-denim-hover transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
       >
         {closer.next.label}
       </a>
     </nav>
 
-    <div class="min-w-0 bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand rounded-2xl p-[clamp(24px,3.5vw,36px)] flex flex-wrap items-center justify-between gap-5">
+    <div class="min-w-0 bg-denim text-on-denim rounded-card p-[clamp(24px,3.5vw,36px)] flex flex-wrap items-center justify-between gap-5">
       <div class="min-w-0">
-        <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.375rem,2.2vw,1.75rem)] [text-wrap:balance] text-on-brand">
+        <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.375rem,2.2vw,1.75rem)] [text-wrap:balance] text-on-denim">
           {closer.h2}
         </h2>
-        <p class="mt-2 mb-0 text-on-brand-soft max-w-[54ch]">
+        <p class="mt-2 mb-0 text-on-denim max-w-[54ch]">
           {closer.bodyPrefix}<a href={closer.bodyServicesHref} class={linkCls}>{closer.bodyServicesLabel}</a>{closer.bodySuffix}
         </p>
       </div>

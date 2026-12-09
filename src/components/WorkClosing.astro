@@ -9,6 +9,7 @@ History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import BookButton from './BookButton.jsx';
@@ -17,17 +18,17 @@ import { workCopy } from '../data/workCopy.js';
 // Closing strip copy passed from work.astro or defaulted to workCopy.
 const { copy = workCopy.closing } = Astro.props;
 const linkCls =
-  'text-on-brand hover:text-on-brand-soft underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-on-denim hover:text-on-denim underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-on-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Compact deep-denim closing strip with Services link and inverted booking button. */}
-<section id="closing" class="bg-bone py-[clamp(44px,5.5vw,72px)]">
+<section id="closing" class="bg-page py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <div class="min-w-0 bg-brand-solid bg-[image:var(--grad-brand)] text-on-brand rounded-2xl p-[clamp(24px,3.5vw,36px)] flex flex-wrap items-center justify-between gap-5">
+    <div class="min-w-0 bg-denim text-on-denim rounded-card p-[clamp(24px,3.5vw,36px)] flex flex-wrap items-center justify-between gap-5">
       <div class="min-w-0">
-        <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.375rem,2.2vw,1.75rem)] [text-wrap:balance] text-on-brand">
+        <h2 class="font-display font-semibold leading-[1.2] text-[clamp(1.375rem,2.2vw,1.75rem)] [text-wrap:balance] text-on-denim">
           {copy.h2}
         </h2>
-        <p class="mt-2 text-on-brand max-w-[54ch]">
+        <p class="mt-2 text-on-denim max-w-[54ch]">
           {copy.bodyPrefix}<a href={copy.bodyServicesHref} class={linkCls}>{copy.bodyServicesLabel}</a>{copy.bodySuffix}
         </p>
       </div>

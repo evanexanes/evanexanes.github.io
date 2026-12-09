@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Use themed panel surface          EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { aboutCopy } from '../data/aboutCopy.js';
@@ -18,16 +19,16 @@ import { aboutCopy } from '../data/aboutCopy.js';
 const { copy = aboutCopy.glance } = Astro.props;
 ---
 {/* Two-by-two icon-led fact grid covering location, call hours, role and education records. */}
-<section id="at-a-glance" class="bg-bone border-b border-rule py-[clamp(44px,5.5vw,72px)]">
+<section id="at-a-glance" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
 
     <div class="mt-6 grid grid-cols-2 max-[720px]:grid-cols-1 gap-4">
       {copy.rows.map((row) => (
-        <div class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 items-start bg-panel border border-rule-strong rounded-xl p-5">
-          <div class="w-10 h-10 rounded-lg bg-bone border border-rule text-denim grid place-items-center shrink-0">
+        <div class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 items-start bg-surface border border-line rounded-card p-5">
+          <div class="w-10 h-10 rounded-control bg-page border border-line text-denim grid place-items-center shrink-0">
             {row.slug === 'location' && (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
@@ -55,10 +56,10 @@ const { copy = aboutCopy.glance } = Astro.props;
           </div>
           <div class="min-w-0">
             <span class="block text-[0.8125rem] font-semibold text-denim">{row.label}</span>
-            <strong class="block font-display text-[1.0625rem] font-semibold text-heading mt-[2px]">
+            <strong class="block font-display text-[1.0625rem] font-semibold text-ink mt-[2px]">
               {row.value}
             </strong>
-            <p class="mt-[6px] text-[0.9375rem] text-slate">{row.detail}</p>
+            <p class="mt-[6px] text-[0.9375rem] text-muted">{row.detail}</p>
           </div>
         </div>
       ))}

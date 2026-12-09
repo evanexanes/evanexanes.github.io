@@ -10,19 +10,20 @@ Date          Description                       Programmer name
 2026-11-28    Set 44px height on proof links  EPPE
 2026-12-06    Absorb the two live old rules     EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 @layer components {
   /* Double ledger hairline section separator shared by Home and Services bands. */
   .s-band {
     padding: 5.25rem 0;
-    border-top: 2px solid var(--border);
-    box-shadow: inset 0 4px 0 0 var(--bg), inset 0 5px 0 0 var(--border);
+    border-top: 2px solid var(--line);
+    box-shadow: inset 0 4px 0 0 var(--bg), inset 0 5px 0 0 var(--line);
   }
   .s-band h1,
   .s-band h2 {
     font-family: var(--font-display);
-    color: var(--heading);
+    color: var(--ink);
     line-height: 1.12;
     margin: 0 0 0.55em;
     text-wrap: balance;
@@ -56,10 +57,10 @@ Date          Description                       Programmer name
     border-top: 0;
     box-shadow: none;
   }
-  .prooftop { font-weight: 500; color: var(--heading); max-width: 39rem; margin-bottom: 0.75rem; }
-  .sub { font-size: 1.125rem; color: var(--text); max-width: 38rem; }
+  .prooftop { font-weight: 500; color: var(--ink); max-width: 39rem; margin-bottom: 0.75rem; }
+  .sub { font-size: 1.125rem; color: var(--ink); max-width: 38rem; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 0.75rem; }
-  .cue { display: inline-flex; align-items: center; flex: none; color: var(--border-ui); }
+  .cue { display: inline-flex; align-items: center; flex: none; color: var(--muted); }
   .fud { font-size: 1rem; color: var(--muted); max-width: 36rem; }
   .fud-short { margin-top: 0.4rem; }
   .benefits { margin: 1.4rem 0; padding-left: 1.25rem; max-width: 39rem; }
@@ -69,7 +70,7 @@ Date          Description                       Programmer name
     color: var(--muted);
     max-width: 39rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
   }
   .s-hero .media,
   .s-closer .media {
@@ -78,7 +79,7 @@ Date          Description                       Programmer name
     width: 100%;
     padding: 0.5rem;
     background: var(--surface);
-    border: 1px solid var(--border-ui);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
   }
   .s-hero .media img,
@@ -87,7 +88,7 @@ Date          Description                       Programmer name
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center top;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-control);
   }
 
   /* Alternation surfaces across sections (RHYTHM 3) */
@@ -107,9 +108,9 @@ Date          Description                       Programmer name
     margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
   }
-  .proof-links li { border-bottom: 1px solid var(--border); padding: 0.35rem 0; }
+  .proof-links li { border-bottom: 1px solid var(--line); padding: 0.35rem 0; }
   .proof-links a {
     display: inline-flex;
     align-items: center;
@@ -124,24 +125,24 @@ Date          Description                       Programmer name
     gap: 1.5rem;
     margin: 0 0 1.25rem;
     padding: 1.25rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
-    background: var(--surface-alt);
+    background: var(--surface);
   }
   .logos img { width: 4.5rem; height: 4.5rem; }
 
   /* Value rows & double-ruled terms frame */
-  .rows { max-width: 48rem; margin: 1.5rem 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
-  .rows li { padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+  .rows { max-width: 48rem; margin: 1.5rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   .terms {
     max-width: 48rem;
     margin: 1.5rem 0;
     padding: 1.4rem 1.5rem;
     background: var(--surface);
-    border-top: 2px solid var(--border-ui);
-    border-bottom: 2px solid var(--border-ui);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
+    border-top: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
     border-radius: var(--radius-card);
   }
   .terms p + p { margin-top: 0.9rem; }
@@ -152,18 +153,18 @@ Date          Description                       Programmer name
   /* Compare editorial rule */
   .s-compare .measure {
     padding-left: 1.25rem;
-    border-left: 3px solid var(--border-ui);
+    border-left: 3px solid var(--line);
   }
 
   /* How numbered steps */
   .steps { max-width: 48rem; margin: 1.5rem 0; padding-left: 2rem; }
-  .steps li { padding: 0 0 1.35rem 0.65rem; border-bottom: 1px solid var(--border); margin-bottom: 1.1rem; }
+  .steps li { padding: 0 0 1.35rem 0.65rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
   .steps li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
   .steps li::marker {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.35rem;
-    color: var(--heading);
+    color: var(--ink);
   }
 
   /* Team portrait & inline logos */
@@ -175,7 +176,7 @@ Date          Description                       Programmer name
     object-position: center top;
     padding: 0.45rem;
     background: var(--bg);
-    border: 1px solid var(--border-ui);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
   }
   .logos-inline { margin: 1rem 0 0; padding: 0.9rem 1.1rem; gap: 1.25rem; }
@@ -185,7 +186,7 @@ Date          Description                       Programmer name
   .faq-chevron { margin-left: auto; flex: none; margin-top: 0.25rem; transition: transform var(--t-fast); }
   .faq-item[open] .faq-chevron { transform: rotate(180deg); }
 
-  .s-closer { background: var(--surface-alt); }
+  .s-closer { background: var(--surface); }
   .bullets { padding-left: 1.25rem; max-width: 40rem; }
   .bullets li { margin-bottom: 0.5rem; }
   .proof-line { font-size: 1rem; color: var(--muted); max-width: 40rem; }
@@ -194,22 +195,22 @@ Date          Description                       Programmer name
   /* Work & Privacy bespoke page styles */
   .page-intro-band {
     padding: 3.5rem 0 2.75rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
   }
   .page-intro-band h1 {
     font-family: var(--font-display);
     font-size: clamp(1.9rem, 1.1rem + 3vw, 3rem);
     font-weight: 600;
-    color: var(--heading);
+    color: var(--ink);
     margin: 0 0 0.5em;
     line-height: 1.12;
   }
-  .work-group { padding: 3rem 0; border-top: 2px solid var(--border); box-shadow: inset 0 4px 0 0 var(--bg), inset 0 5px 0 0 var(--border); }
+  .work-group { padding: 3rem 0; border-top: 2px solid var(--line); box-shadow: inset 0 4px 0 0 var(--bg), inset 0 5px 0 0 var(--line); }
   .work-group h2 {
     font-family: var(--font-display);
     font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
     font-weight: 500;
-    color: var(--heading);
+    color: var(--ink);
     margin: 0 0 1.25rem;
   }
   .work-cards {
@@ -226,8 +227,8 @@ Date          Description                       Programmer name
     gap: 0.6rem;
     padding: 1.35rem 1.5rem;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 2px solid var(--border-ui);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--line);
     border-radius: var(--radius-card);
   }
   .work-tag {
@@ -236,13 +237,13 @@ Date          Description                       Programmer name
     padding: 0.2rem 0.55rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--heading);
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
   }
-  .work-card h3 { font-size: 1.25rem; margin: 0; font-family: var(--font-display); color: var(--heading); }
-  .work-card p { margin: 0; color: var(--text); }
+  .work-card h3 { font-size: 1.25rem; margin: 0; font-family: var(--font-display); color: var(--ink); }
+  .work-card p { margin: 0; color: var(--ink); }
   .work-card-action { margin-top: auto; padding-top: 0.5rem; }
   .work-card-action a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
@@ -296,12 +297,12 @@ Date          Description                       Programmer name
     gap: 0.5rem;
     padding: 1.15rem;
     background: var(--surface);
-    border: 1px solid var(--border-ui);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
-    color: var(--text);
+    color: var(--ink);
     text-decoration: none;
   }
-  .cert-topic:hover { background: var(--surface-alt); }
+  .cert-topic:hover { background: var(--bg); }
 
   /* Map gate on Contact: the box shown until the visitor clicks to load the map. */
   .map-gate {
@@ -314,10 +315,10 @@ Date          Description                       Programmer name
     aspect-ratio: 4 / 3;
     min-height: 200px;
     padding: 1.5rem;
-    border: 1px solid var(--border-ui);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
     background: var(--surface);
   }
   .map-gate[hidden] { display: none; }
-  .map-gate p:not(.map-gate-title) { max-width: 46ch; color: var(--text); font-size: 0.9375rem; margin: 0; }
+  .map-gate p:not(.map-gate-title) { max-width: 46ch; color: var(--ink); font-size: 0.9375rem; margin: 0; }
 }

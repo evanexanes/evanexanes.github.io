@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Use themed panel surface          EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import BookButton from './BookButton.jsx';
@@ -18,39 +19,39 @@ import { servicesCopy } from '../data/servicesCopy.js';
 // Hero and CTA copy passed from services.astro or defaulted to servicesCopy.
 const { copy = servicesCopy.hero, cta = servicesCopy.cta } = Astro.props;
 const linkCls =
-  'text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Hero value proposition, booking action and handover package summary card. */}
-<section id="hero" class="bg-bone border-b border-rule py-[clamp(48px,6vw,80px)]">
+<section id="hero" class="bg-page border-b border-line py-[clamp(48px,6vw,80px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] max-[900px]:grid-cols-1 gap-[clamp(28px,4vw,56px)] items-start">
     <div class="min-w-0">
-      <p class="text-[0.9375rem] text-slate mb-3 max-w-[64ch]">{copy.proofTop}</p>
-      <h1 class="font-display font-semibold text-heading leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] max-w-[18ch] [text-wrap:balance]">
+      <p class="text-[0.9375rem] text-muted mb-3 max-w-[64ch]">{copy.proofTop}</p>
+      <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] max-w-[18ch] [text-wrap:balance]">
         {copy.h1}
       </h1>
       <p class="mt-4 max-w-[54ch] text-ink">{copy.sub}</p>
 
       <div class="mt-6 flex flex-col items-start">
         <BookButton placement="hero" />
-        <p class="mt-[10px] text-[0.9375rem] text-slate max-w-[52ch]">{cta.fud}</p>
+        <p class="mt-[10px] text-[0.9375rem] text-muted max-w-[52ch]">{cta.fud}</p>
       </div>
 
-      <p class="mt-5 pt-4 border-t border-rule text-[0.9375rem] text-slate max-w-[58ch]">
+      <p class="mt-5 pt-4 border-t border-line text-[0.9375rem] text-muted max-w-[58ch]">
         {copy.stripPrefix}<a href={copy.stripSampleHref} class={linkCls}>{copy.stripSampleLabel}</a>{copy.stripMiddle}<a href={copy.stripAboutHref} class={linkCls}>{copy.stripAboutLabel}</a>{copy.stripSuffix}
       </p>
     </div>
 
     <aside
       aria-label={copy.packAriaLabel}
-      class="min-w-0 bg-panel border border-rule-strong rounded-2xl p-6 shadow-[var(--shadow-float)]"
+      class="min-w-0 bg-surface border border-line rounded-card p-6"
     >
       <p class="text-[0.875rem] font-semibold text-denim mb-[14px]">{copy.packLabel}</p>
       <ul class="list-none p-0 m-0 grid gap-3">
         {copy.benefits.map((item) => (
-          <li class="flex gap-[10px] items-start text-[0.95rem] pb-3 border-b border-rule last:border-b-0 last:pb-0">
+          <li class="flex gap-[10px] items-start text-[0.95rem] pb-3 border-b border-line last:border-b-0 last:pb-0">
             <span
               aria-hidden="true"
-              class="shrink-0 w-[22px] h-[22px] rounded-full bg-bone border border-denim text-denim grid place-items-center text-[0.75rem] font-semibold mt-[2px]"
+              class="shrink-0 w-[22px] h-[22px] rounded-full bg-page border border-denim text-denim grid place-items-center text-[0.75rem] font-semibold mt-[2px]"
             >
               {item.number}
             </span>
@@ -58,11 +59,11 @@ const linkCls =
           </li>
         ))}
       </ul>
-      <div class="mt-4 pt-[14px] border-t border-rule grid grid-cols-2 gap-3 tabular-nums">
+      <div class="mt-4 pt-[14px] border-t border-line grid grid-cols-2 gap-3 tabular-nums">
         {copy.stats.map((stat) => (
           <div>
-            <span class="block text-[0.8125rem] text-slate">{stat.label}</span>
-            <strong class="font-display text-[1.25rem] font-semibold text-heading">{stat.value}</strong>
+            <span class="block text-[0.8125rem] text-muted">{stat.label}</span>
+            <strong class="font-display text-[1.25rem] font-semibold text-ink">{stat.value}</strong>
           </div>
         ))}
       </div>

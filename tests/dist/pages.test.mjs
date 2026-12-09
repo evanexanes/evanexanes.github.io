@@ -20,6 +20,7 @@ Date          Description                       Programmer name
 2026-12-06    Move remaining pages to tests   EPPE
 2026-12-06    Drop ported meta comparison       EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Preload only the heading font     EPPE
 */
 
 import { test } from 'node:test';
@@ -91,13 +92,13 @@ test('the built sitemap lists the fifteen pages at the site address, Home first'
   assert.deepEqual(locs, SITEMAP_PAGES.map((s) => (s === 'index' ? `${SITE}/` : `${SITE}/${s}.html`)));
 });
 
-// All 15 pages now run on Denim tokens, Outfit/Inter preloads and shared Navbar/Footer chrome.
-test('all 15 pages carry data-page="home", Denim font preloads and zero PreFooter', () => {
+// Every page preloads only the redesign-2 heading font, root-absolute, with no page-scoped token layer.
+test('every page preloads only the heading font', () => {
   for (const f of pages) {
     const doc = parse(read(f));
     const preloads = [...doc.querySelectorAll('link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-    assert.deepEqual(preloads, ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2'], f);
-    assert.equal(doc.documentElement.getAttribute('data-page'), 'home', f);
+    assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], f);
+    assert.equal(doc.documentElement.hasAttribute('data-page'), false, f);
     assert.equal(doc.querySelector('.pre-footer'), null, f);
   }
 });

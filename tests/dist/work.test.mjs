@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-08    Assert all 4 website shots      EPPE
 2026-12-09    Assert Work SEO and MotoPulse   EPPE
 2026-12-09    Assert NCTN Bank and 0 slots    EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { test } from 'node:test';
@@ -207,12 +208,12 @@ test('Work meta, fonts, empty JSON-LD, employer scoping and zero PreFooter match
     doc.querySelector('head meta[name="description"]')?.getAttribute('content'),
     deckMap.get('work.meta.description'),
   );
-  assert.equal(doc.documentElement.getAttribute('data-page'), 'home');
+  assert.equal(doc.documentElement.hasAttribute('data-page'), false);
   assert.equal(doc.querySelector('.pre-footer'), null, 'Work uses closing strip instead of PreFooter');
   assert.equal(doc.querySelectorAll('script[type="application/ld+json"]').length, 0, 'Work JSON-LD stays empty');
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
-  assert.deepEqual(preloads, ['assets/fonts/outfit-latin.woff2', 'assets/fonts/inter-latin.woff2']);
+  assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
 
   assert.doesNotMatch(doc.querySelector('head').innerHTML, /tecadvance/i);
   const clone = parse(html);

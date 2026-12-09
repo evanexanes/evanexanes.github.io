@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-05    Pin Tailwind source globs         EPPE
 2026-12-06    Stop loading ported.css           EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 /* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
@@ -28,21 +29,21 @@ Date          Description                       Programmer name
     font-family: var(--font-body);
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--text);
+    color: var(--ink);
     background: var(--bg);
     overflow-wrap: break-word;
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    color: var(--heading);
+    color: var(--ink);
     line-height: 1.15;
     text-wrap: balance;
   }
-  strong { color: var(--heading); }
-  a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  strong { color: var(--ink); }
+  a { color: var(--denim); text-decoration: underline; text-underline-offset: 0.2em; }
   a:hover { text-decoration-thickness: 0.14em; }
   a[href], button, summary { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--denim); outline-offset: 3px; }
   img { display: block; max-width: 100%; height: auto; }
 }
 

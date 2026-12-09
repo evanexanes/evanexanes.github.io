@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-09    Render live SEO speed capture     EPPE
+2026-12-10    Redesign 2: one token block       EPPE
 */
 
 import { workCopy } from '../data/workCopy.js';
@@ -18,13 +19,13 @@ import { workCopy } from '../data/workCopy.js';
 const { copy = workCopy.siteSeo } = Astro.props;
 ---
 {/* Horizontal feature strip for this site's SEO case study with Phase 7 screenshot slot. */}
-<section id="this-site" class="bg-bone border-b border-rule py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
+<section id="this-site" class="bg-page border-b border-line py-[clamp(44px,5.5vw,72px)] scroll-mt-[84px]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-heading leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">
       {copy.h2}
     </h2>
 
-    <article class="mt-6 grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-[820px]:grid-cols-1 items-stretch bg-card text-ink border border-rule-strong rounded-2xl overflow-hidden">
+    <article class="mt-6 grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-[820px]:grid-cols-1 items-stretch bg-surface text-ink border border-line rounded-card overflow-hidden">
       <div class="min-w-0">
         {copy.src ? (
           <img
@@ -34,15 +35,15 @@ const { copy = workCopy.siteSeo } = Astro.props;
             height={copy.height}
             loading="lazy"
             decoding="async"
-            class="w-full h-full aspect-[16/10] object-cover object-top block border-r max-[820px]:border-r-0 max-[820px]:border-b border-rule"
+            class="w-full h-full aspect-[16/10] object-cover object-top block border-r max-[820px]:border-r-0 max-[820px]:border-b border-line"
           />
         ) : (
           <div
             role="img"
             aria-label={copy.slotLabel}
-            class="w-full h-full aspect-[16/10] bg-bone text-slate border-r max-[820px]:border-r-0 max-[820px]:border-b border-dashed border-rule-strong flex flex-col items-center justify-center gap-2 p-5 text-center"
+            class="w-full h-full aspect-[16/10] bg-page text-muted border-r max-[820px]:border-r-0 max-[820px]:border-b border-dashed border-line flex flex-col items-center justify-center gap-2 p-5 text-center"
           >
-            <span class="text-[0.78rem] font-semibold text-clay px-2 py-1 border border-clay rounded-[6px] bg-card">
+            <span class="text-[0.78rem] font-semibold text-denim px-2 py-1 border border-denim rounded-[6px] bg-surface">
               Image slot
             </span>
             <span class="text-[0.9rem] font-medium text-ink max-w-[30ch]">{copy.slotLabel}</span>
@@ -51,10 +52,10 @@ const { copy = workCopy.siteSeo } = Astro.props;
       </div>
 
       <div class="min-w-0 p-7 flex flex-col justify-center">
-        <h3 class="font-display font-semibold text-heading leading-[1.3] text-[1.2rem]">
+        <h3 class="font-display font-semibold text-ink leading-[1.3] text-[1.2rem]">
           <a
             href={copy.href}
-            class="text-heading no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+            class="text-ink no-underline hover:text-denim hover:underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
           >
             {copy.title}
           </a>
@@ -63,7 +64,7 @@ const { copy = workCopy.siteSeo } = Astro.props;
         <p class="mt-3 text-ink">{copy.body}</p>
         <a
           href={copy.href}
-          class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-dark underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+          class="inline-flex items-center min-h-[44px] font-semibold text-[0.95rem] mt-2 text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
         >
           {copy.linkLabel}
         </a>
