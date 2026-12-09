@@ -1,0 +1,26 @@
+---
+/*
+Program name : FinalCta.astro
+Description  : Closing band: role line, heading, one sentence and one denim link.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import { siteCopy } from '../data/siteCopy.js';
+
+// Copy for the closing band; defaults to the shared final call to action.
+const { copy = siteCopy.finalCta } = Astro.props;
+---
+{/* Plain surface band with one link to the contact page. */}
+<section id="final-cta" class="bg-surface border-t border-line py-[clamp(44px,5.5vw,72px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <p class="text-muted text-[15px] font-semibold">{copy.role}</p>
+    <h2 class="mt-2 font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] max-w-[24ch] [text-wrap:balance]">{copy.h2}</h2>
+    <p class="mt-4 text-ink max-w-[62ch]">{copy.body}</p>
+    <a href={siteCopy.cta.href} data-cta="final" class="mt-6 inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-control bg-denim text-on-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent transition-[filter] duration-[130ms] hover:brightness-[1.06] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2">{siteCopy.cta.label}</a>
+  </div>
+</section>

@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Add no-JavaScript phone path      EPPE
+2026-12-10    Add FAQ and jump-link paths       EPPE
 */
 
 import { fileURLToPath } from 'node:url';
@@ -116,13 +117,53 @@ async function desktopPath(browser, origin, page) {
   return problems;
 }
 
+/* FAQ path: where a page has #faq, opening a second answer closes the first (real Chrome, native name grouping). */
+async function faqPath(browser, origin, page) {
+  const problems = [];
+  const tab = await browser.newPage();
+  await tab.setViewport({ width: 1280, height: 800 });
+  await tab.goto(`${origin}/${page}?theme=light`, { waitUntil: 'load' });
+  const count = await tab.evaluate(() => document.querySelectorAll('#faq details[name="faq"]').length);
+  if (count >= 2) {
+    const open = await tab.evaluate(() => {
+      const items = [...document.querySelectorAll('#faq details[name="faq"]')];
+      items.forEach((d) => { d.open = false; });
+      items[0].open = true;
+      items[1].open = true;
+      return items.map((d) => d.open);
+    });
+    if (open[0] || !open[1]) problems.push(`faq: opening the second answer left open = ${open.join(',')}`);
+  }
+  await tab.close();
+  return problems;
+}
+
+/* Jump path: a contents or in-page link leaves its target heading at least 64 px below the top, clear of the header. */
+async function jumpPath(browser, origin, page) {
+  const problems = [];
+  const tab = await browser.newPage();
+  await tab.setViewport({ width: 1280, height: 800 });
+  await tab.goto(`${origin}/${page}?theme=light`, { waitUntil: 'load' });
+  const targets = await tab.evaluate(() => [...document.querySelectorAll('main a[href^="#"]')]
+    .map((a) => a.getAttribute('href').slice(1)).filter((id) => id && document.getElementById(id)));
+  for (const id of [...new Set(targets)].slice(0, 3)) {
+    await tab.evaluate((target) => document.querySelector(`main a[href="#${target}"]`).click(), id);
+    await new Promise((r) => setTimeout(r, 150));
+    const top = await tab.evaluate((target) => document.getElementById(target).getBoundingClientRect().top, id);
+    const room = await tab.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+    if (top < 64 && room > 1) problems.push(`jump: #${id} sits ${Math.round(top)} px from the top, under the header`);
+  }
+  await tab.close();
+  return problems;
+}
+
 /* Returns the centre point of the first element matching a selector. */
 async function centre(tab, selector) {
   const box = await (await tab.$(selector)).boundingBox();
   return [box.x + box.width / 2, box.y + box.height / 2];
 }
 
-/* Runs both paths on every page and returns { total, problems }. */
+/* Runs every path on every page and returns { total, problems }. */
 export async function run({ dist }) {
   const { server, origin } = await serve(dist);
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
@@ -130,7 +171,7 @@ export async function run({ dist }) {
   let total = 0;
   try {
     for (const page of listPages(dist)) {
-      for (const [name, path] of [['phone', phonePath], ['desktop', desktopPath], ['nojs', nojsPath]]) {
+      for (const [name, path] of [['phone', phonePath], ['desktop', desktopPath], ['nojs', nojsPath], ['faq', faqPath], ['jump', jumpPath]]) {
         total += 1;
         try {
           for (const text of await path(browser, origin, page)) problems.push(`${page}|${name}: ${text}`);

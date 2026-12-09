@@ -1,6 +1,6 @@
 /*
 Program name : page-behaviours.test.mjs
-Description  : Unit tests for the map, FAQ, certificates and form.
+Description  : Unit tests for the map, certificates and form.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-26
 
@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-11-28    Update thanks message assertion   EPPE
 2026-12-06    Drop the unused stats tests       EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    FAQ closes natively, test gone    EPPE
 */
 
 import { test } from 'node:test';
@@ -17,7 +18,6 @@ import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
 import { SITE } from '../../src/site/address.mjs';
 import { initMaps } from '../../src/scripts/map.js';
-import { initFaq } from '../../src/scripts/faq.js';
 import { initCertificates } from '../../src/scripts/certificates.js';
 import { initContactForm } from '../../src/scripts/contact-form.js';
 
@@ -44,14 +44,6 @@ test('the map loads only on click, first in its figure as today, and takes focus
   assert.equal(frame.getAttribute('referrerpolicy'), 'no-referrer-when-downgrade');
   assert.equal(doc.querySelector('.map-gate').hidden, true);
   same(doc.activeElement, frame, 'focus');
-});
-test('opening one FAQ answer closes the other', () => {
-  const win = dom('<details name="faq" open><summary>A</summary></details><details name="faq"><summary>B</summary></details>');
-  const [a, b] = win.document.querySelectorAll('details');
-  initFaq(win.document);
-  b.open = true;
-  b.dispatchEvent(new win.Event('toggle'));
-  assert.equal(a.open, false);
 });
 test('a subject tile opens the full certificate list', () => {
   const win = dom('<a class="cert-topic" href="#cert-programming">Programming</a><details id="cert-list"><summary>Show all 33 certificates</summary><div id="cert-programming"></div></details>');

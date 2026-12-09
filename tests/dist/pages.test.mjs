@@ -22,6 +22,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Preload only the heading font     EPPE
 2026-12-10    Header marks page; no em dash     EPPE
+2026-12-10    Final CTA is short, one button    EPPE
 */
 
 import { test } from 'node:test';
@@ -123,5 +124,18 @@ test('the header marks where you are', () => {
 test('no em dash in visible text on any page', () => {
   for (const f of pages.filter((p) => p !== 'index.html')) {
     assert.doesNotMatch(textOf(parse(read(f)).querySelector('body')), /[\u2013\u2014]/, f);
+  }
+});
+
+test('every final CTA is short and has one button', () => {
+  for (const f of pages) {
+    const doc = parse(read(f));
+    const cta = doc.querySelector('#final-cta');
+    if (!cta) continue;
+    assert.ok(textOf(cta).split(/\s+/).filter(Boolean).length <= 60, `${f}: over 60 words`);
+    assert.equal(cta.querySelectorAll('ul').length, 0, `${f}: has a list`);
+    const links = [...cta.querySelectorAll('a')];
+    assert.equal(links.length, 1, `${f}: links`);
+    assert.equal(links[0].getAttribute('href'), CTA_HREF, `${f}: href`);
   }
 });

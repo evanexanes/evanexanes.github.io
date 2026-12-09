@@ -1,0 +1,40 @@
+---
+/*
+Program name : Faq.astro
+Description  : Native details/summary FAQ; opening one answer closes the others through the shared name.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+// Heading and 3 to 5 items { q, a, link? } for this page.
+const { heading, items } = Astro.props;
+---
+{/* Items share name="faq" so the browser closes the others; the open question's summary carries the rust mark. */}
+<section id="faq" class="bg-surface py-[clamp(44px,5.5vw,72px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">{heading}</h2>
+    <div class="mt-6 grid gap-[10px] max-w-[78ch]">
+      {items.map((item) => (
+        <details name="faq" class="faq-item bg-surface border border-line rounded-card px-5">
+          <summary class="faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-ink py-3 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">{item.q}</summary>
+          <p class="pb-[18px] text-ink text-[0.975rem] m-0">
+            {item.a}
+            {item.link && <> <a href={item.link.href} class="text-denim hover:text-denim-hover underline underline-offset-[3px] font-semibold">{item.link.text}</a></>}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hides the browser marker and draws a plus or minus that screen readers skip. */
+  .faq-summary::-webkit-details-marker { display: none; }
+  .faq-summary::after { content: "+" / ""; font-size: 1.25rem; color: var(--denim); padding-left: 12px; flex-shrink: 0; }
+  details[open] > .faq-summary { color: var(--ink); box-shadow: inset 3px 0 0 var(--rust); padding-left: 12px; }
+  details[open] > .faq-summary::after { content: "-" / ""; }
+</style>

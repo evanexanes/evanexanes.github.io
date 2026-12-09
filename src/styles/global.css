@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-06    Stop loading ported.css           EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Scroll margin under header        EPPE
 */
 
 /* Restrict Tailwind v4 scanning to src/ so non-source files never generate utility rules. */
@@ -44,6 +45,7 @@ Date          Description                       Programmer name
   a:hover { text-decoration-thickness: 0.14em; }
   a[href], button, summary { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--denim); outline-offset: 3px; }
+  [id] { scroll-margin-top: 80px; }
   img { display: block; max-width: 100%; height: auto; }
 }
 

@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-06    Stop reading ported.css           EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Test redesign-2 tokens and fonts  EPPE
+2026-12-10    Rust marks only where you are     EPPE
 */
 
 import { test } from 'node:test';
@@ -154,4 +155,18 @@ test('smooth scrolling only without reduced motion', () => {
     assert.doesNotMatch(outside, /scroll-behavior\s*:\s*smooth/, path);
     assert.doesNotMatch(outside, /(^|[\s"'])scroll-smooth\b/, path);
   }
+});
+
+test('rust marks only where you are', () => {
+  /* A rust use is allowed when it sits in a current-page or open-answer rule or element. */
+  const allowed = /aria-current|aria-\[current|isCurrent|details\[open\]|\[open\]|\[aria-current/;
+  const bad = SOURCES.filter(({ path }) => !path.endsWith('tokens.css')).flatMap(({ path, text }) => {
+    const lines = text.split('\n');
+    return lines.flatMap((line, i) => {
+      if (!/var\(--rust\)|[a-z]-rust\b/.test(line)) return [];
+      const near = lines.slice(Math.max(0, i - 4), i + 1).join('\n');
+      return allowed.test(near) ? [] : [`${path}:${i + 1}: ${line.trim()}`];
+    });
+  });
+  assert.deepEqual(bad, []);
 });

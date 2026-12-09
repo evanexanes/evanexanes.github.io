@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-06    Hide FAQ marks from readers       EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Drop faq.js, native name          EPPE
 */
 
 import { contactCopy } from '../data/contactCopy.js';
@@ -69,15 +70,3 @@ const linkCls =
     content: "-" / "";
   }
 </style>
-
-<script>
-  import { initFaq } from '../scripts/faq.js';
-
-  // Keeps only one Contact FAQ disclosure open at a time across browsers.
-  const startFaq = () => initFaq(document);
-  if (document.readyState !== 'loading') {
-    startFaq();
-  } else {
-    document.addEventListener('DOMContentLoaded', startFaq);
-  }
-</script>

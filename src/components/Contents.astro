@@ -1,0 +1,43 @@
+---
+/*
+Program name : Contents.astro
+Description  : Contents list: sticky side list at wide widths, collapsed Contents under the hero at narrow widths.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+// Items { id, label } for the page sections, in page order.
+const { items } = Astro.props;
+---
+{/* One list in the markup: a details panel that is forced open and sticky from lg up. */}
+<nav aria-label="Contents" data-contents class="contents-nav">
+  <details class="contents-panel bg-surface border border-line rounded-card px-4">
+    <summary class="min-h-[44px] flex items-center font-display font-semibold text-ink">Contents</summary>
+    <ul class="list-none pb-3 grid gap-1">
+      {items.map((item) => (
+        <li><a href={`#${item.id}`} class="inline-flex items-center min-h-[44px] text-ink text-[15px] no-underline hover:underline aria-[current=location]:font-semibold aria-[current=location]:underline aria-[current=location]:decoration-rust aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-[6px]">{item.label}</a></li>
+      ))}
+    </ul>
+  </details>
+</nav>
+
+<style>
+  /* From 1024 px the list sits beside the page and stays in view while scrolling. */
+  @media (min-width: 1024px) {
+    .contents-nav { position: sticky; top: 88px; align-self: start; }
+    .contents-panel > summary { pointer-events: none; }
+  }
+</style>
+
+<script>
+  import { initContents } from '../scripts/contents.js';
+
+  // Starts the in-view marker once the page is ready.
+  const start = () => initContents(document);
+  if (document.readyState !== 'loading') start();
+  else document.addEventListener('DOMContentLoaded', start);
+</script>
