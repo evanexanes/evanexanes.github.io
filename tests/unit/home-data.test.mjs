@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Footer checks moved to shared     EPPE
 2026-12-10    Update tests for redesign-2       EPPE
 2026-12-10    Drop removed skills module        EPPE
+2026-12-10    Drop removed repoDenylist check   EPPE
 */
 
 import { test } from 'node:test';
@@ -23,7 +24,6 @@ import { homeCopy } from '../../src/data/homeCopy.js';
 import { navLinks } from '../../src/data/navLinks.js';
 import { projects, CATEGORIES } from '../../src/data/projects.js';
 import { steps } from '../../src/data/steps.js';
-import { repoDenylist } from '../../src/data/repoDenylist.js';
 import * as homeMedia from '../../src/data/homeMedia.js';
 
 /* Every string inside a value, however deeply it is nested. */
@@ -88,10 +88,6 @@ test('every project has its card text and at least one link', () => {
 test('there are six steps with timing and description', () => {
   assert.equal(steps.length, 6);
   for (const s of steps) assert.ok(s.when && s.what, s.slug);
-});
-
-test('the two uncleaned practice repositories are never listed', () => {
-  for (const name of ['blog-website', 'ecommerce-website']) assert.ok(repoDenylist.includes(name), name);
 });
 
 test('the employer is named only on the client card', () => {

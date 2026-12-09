@@ -1,6 +1,6 @@
 /*
 Program name : privacyCopy.js
-Description  : Approved verbatim 6-paragraph Privacy notice naming Web3Forms and excluding Cal.com/map.
+Description  : Approved verbatim 6-paragraph Privacy notice naming Web3Forms and excluding calendar/map.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,7 +11,7 @@ Date          Description                       Programmer name
 2026-12-06    Add new-tab hint copy             EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
-2026-12-10    Redesign 2: drop Cal.com and map  EPPE
+2026-12-10    Redesign 2: no calendar or map  EPPE
 */
 
 /* Structured Privacy notice copy drawn verbatim from src/site/privacy-deck.txt. */

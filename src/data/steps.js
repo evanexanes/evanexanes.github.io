@@ -7,7 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
-2026-12-10    Replace call wording with check   EPPE
+2026-12-10    Switch wording to site check      EPPE
 */
 
 /* Ordered six steps explaining how the 14-day Website Fix and payments run. */

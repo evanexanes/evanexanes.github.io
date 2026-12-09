@@ -11,7 +11,7 @@
     "preview": "astro preview --host",
     "test": "node --test \"tests/unit/**/*.test.mjs\"",
     "test:dist": "node --test \"tests/dist/**/*.test.mjs\"",
-    "gates": "node scripts/gates/urls.mjs --dist dist && node scripts/gates/json-ld.mjs --dist dist && node scripts/gates/privacy-names.mjs --dist dist && node scripts/gates/headers.mjs",
+    "gates": "node scripts/gates/urls.mjs --dist dist && node scripts/gates/anchors.mjs --dist dist && node scripts/gates/json-ld.mjs --dist dist && node scripts/gates/privacy-names.mjs --dist dist && node scripts/gates/headers.mjs",
     "check": "astro build && npm run test:dist && npm run gates"
   },
   "dependencies": {

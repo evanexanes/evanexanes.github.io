@@ -1,6 +1,6 @@
 /*
 Program name : siteCopy.js
-Description  : Approved copy shared by every page: header words, call to action, figures and footer.
+Description  : Approved copy shared by every page: header words, primary CTA, figures and footer.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
