@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Footer moved to siteCopy          EPPE
 2026-12-10    Redesign 2: rebuild Services      EPPE
 2026-12-10    Add dotted progression, clean row EPPE
+2026-12-10    Distinct Step 3 Rebuild image   EPPE
 */
 
 /* Structured section copy drawn verbatim from src/site/services-deck.txt. */
@@ -83,8 +84,8 @@ export const servicesCopy = {
         timing: 'Scoped after inspection',
         body: 'Recommended only when fragile templates or broken themes cannot hold repairs reliably.',
         image: {
-          src: '/assets/shots/corporate-home-desktop.webp',
-          alt: 'Structured multi-page business website rebuild example',
+          src: '/assets/shots/blog-home-desktop.webp',
+          alt: 'Structured multi-page website rebuild rendered on desktop',
           width: 1280,
           height: 800,
         },

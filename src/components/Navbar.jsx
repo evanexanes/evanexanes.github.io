@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-10    Shared copy, Home link, plain CTA EPPE
 2026-12-10    Collapse nav below 1024px         EPPE
 2026-12-10    Hamburger icon, 3-zone, menu CTA  EPPE
+2026-12-10    Rust indicator on Contact CTA   EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -171,7 +172,9 @@ export default function Navbar({ current = null, showCta = true }) {
                 data-cta="header"
                 onClick={handleLinkClick}
                 aria-current={current === 'contact' ? 'page' : undefined}
-                className="inline-flex flex-1 lg:flex-none items-center justify-center min-h-[44px] px-4 py-2 rounded-control bg-denim text-on-denim hover:bg-denim-hover hover:text-on-denim font-sans text-[15px] font-semibold leading-[1.3] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+                className={`inline-flex flex-1 lg:flex-none items-center justify-center min-h-[44px] px-4 py-2 rounded-control bg-denim text-on-denim hover:bg-denim-hover hover:text-on-denim font-sans text-[15px] font-semibold leading-[1.3] no-underline hover:no-underline border whitespace-nowrap transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
+                  current === 'contact' ? 'border-transparent border-b-[3px] border-b-rust' : 'border-transparent'
+                }`}
               >
                 {siteCopy.cta.label}
               </a>
