@@ -5,72 +5,61 @@ services.page.awareness: warm
 services.page.register: Conservative B2B (DACH)
 services.page.language: en-GB
 services.meta.title: Services | The Website Fix and Rebuild by Evan Exanes
-services.meta.description: Full scope, exclusions, 14-day timeline and USD 600 fixed price for the Website Fix on sites up to 10 pages, plus how we decide if you need a Rebuild.
-services.cta.button: Book a 30-minute call
-services.cta.fud: USD 300 at scope sign-off, USD 300 at handover. No monthly retainer, and I check your site before our free call.
-services.hero.prooftop: For small service businesses on WordPress, Wix or a template site
+services.meta.description: Full scope, exclusions, 14-day timeline and USD 600 fixed price for the Website Fix on up to 10 pages, plus how a Rebuild is quoted.
+services.hero.audience: For small service businesses on WordPress, Wix or a template site
 services.hero.h1: The Website Fix: USD 600, finished in 14 days
-services.hero.sub: I repair slow loading, broken phone layouts, search basics and your enquiry path on a working copy first, then show you the readings before and after.
+services.hero.sub: I repair slow loading, broken phone layouts, search basics and your enquiry path on a copy first, then show you the readings before and after.
 services.hero.benefit1: Full backup taken before any work starts
 services.hero.benefit2: Working copy approved by you before it goes live
 services.hero.benefit3: Before-and-after PageSpeed Insights and Rich Results readings
 services.hero.benefit4: Every login, account and file kept in your name
-services.hero.cta: Book a 30-minute call
-services.hero.strip: Want proof first? Read the Sample Fix on a real practice site, or check my 33 certificates.
-services.hero.visual: Drawn handover package card listing the 5 handover deliverables (from Drawn Diagram Facts section 4), paired with real before/after reading badges from the Sample Fix
-services.value.h2: What is included, and what is not
-services.value.body: One-off technical work on your existing site of 10 pages or fewer. Every item is agreed in writing before you pay.
-services.value.block1: Backup, working copy and baseline: a full backup of your live site, a separate working copy, and baseline PageSpeed Insights and Rich Results readings.
-services.value.block2: Speed repairs on your current build: removing the technical bottlenecks slowing phone and desktop loading without rebuilding your site.
-services.value.block3: Mobile layout and enquiry path: fixing cramped phone layouts, tap targets and broken buttons so visitors can enquire cleanly on a phone.
-services.value.block4: Search basics and business details: page titles, descriptions, sitemap and valid structured data checked in Google's Rich Results Test.
-services.value.block5: Written updates and handover: milestone notes, calls in your morning or evening, and a walkthrough of every change.
-services.value.block6: Not included: full redesigns or migrations; monthly retainers or later edits; link schemes, ranking or enquiry promises; buying hosting, domains, themes or licences; writing new copy or resolving image-copyright claims.
-services.value.visual: Two-column scope comparison with small real evidence thumbnails beside the included items (samplefix-before-speed-crop.webp, samplefix-after-phone.webp) and a clear exclusions column
-services.compare.h2: Fix or Rebuild: how we decide on the call
-services.compare.body: Patching a broken foundation wastes money, and rebuilding a site that only needs repairs wastes more. I check your site beforehand so we pick the right job together.
-services.compare.row1: When it fits | Website Fix: your current site can load fast and stay steady once repaired in place. | Rebuild: frequent crashes, a locked-down builder, or fragile legacy code.
-services.compare.row2: Site size | Website Fix: up to 10 pages on WordPress, Wix or a template builder. | Rebuild: over 10 pages, a product catalogue shop, or a new platform.
-services.compare.row3: Price | Website Fix: USD 600 fixed. | Rebuild: quoted in writing after the call.
-services.compare.row4: Timeline | Website Fix: 14 days from working site access. | Rebuild: scoped per site after the call.
-services.compare.row5: How it is chosen | Website Fix: agreed on the call with a written scope. | Rebuild: recommended only on the call, never picked from a menu.
-services.compare.visual: Decision comparison table (the structured table is the visual, per Drawn Diagram Facts section 3)
-services.how.h2: How the 14 days run: your part and my part
-services.how.body: The 14 days start from working site access. Your side takes roughly 1 to 2 hours in total (estimate).
-services.how.step1: Before you pay | You: join the free 30-minute call. | Me: check your site beforehand and walk through what I found.
-services.how.step2: Sign-off | You: approve the written scope, share access and pay USD 300. | Me: confirm access and lock the handover date.
-services.how.step3: Day 1 | You: nothing needed; your live site stays untouched. | Me: take a full backup, build the working copy and log baseline readings.
-services.how.step4: Day 7 | You: read a short written update. | Me: send interim speed and search-basics readings from the working copy.
-services.how.step5: By day 14 | You: inspect the working copy and approve going live. | Me: switch the approved changes live after your sign-off.
-services.how.step6: Handover | You: join the walkthrough and pay the second USD 300. | Me: re-run final readings live with you and hand over every file.
-services.how.visual: Drawn two-lane timeline diagram separating owner actions from Evan's delivery steps (from Drawn Diagram Facts section 1)
-services.proof.h2: Your live site stays safe while I work
-services.proof.body: Nothing is edited directly on your live website. I take a full backup first, build and test every repair on a separate working copy, and switch it live only after you approve it. Every login, account and file stays yours throughout.
-services.proof.flow: Live site (untouched) -> Full backup kept safely + Separate working copy -> You inspect and approve -> Live switch.
-services.proof.rollback: Way back: if a page, form or feature that worked on the pre-work backup stops working within 14 days of going live because of the Fix, I restore it from the backup straight away and repair it within 3 working days at no charge.
-services.proof.visual: Drawn safety flow diagram (Live site -> Full backup + Working copy -> Owner approval -> Live switch, with direct restore path from Drawn Diagram Facts section 2)
-services.guarantee.h2: Price, payment split and acceptance terms
-services.guarantee.body: Fixed fee of USD 600 for up to 10 pages, with no monthly retainer: USD 300 at written scope sign-off, and USD 300 at handover only after you review the working copy and see the before-and-after readings. If any item in the written scope is not finished on the working copy by the agreed handover day, you keep everything already done and do not pay the second USD 300. I take two Fixes a month so every job finishes inside 14 days, with calls at 07:00 to 09:00 and 16:00 to 19:00 Manila time.
-services.guarantee.visual: Price and two-stage payment card pairing the USD 300 / USD 300 split with the written acceptance term
-services.faq.h2: Common questions before booking
+services.hero.secondary: Read the Sample Fix first
+services.hero.secondaryhref: /sample-fix.html
+services.hero.visual: Handover fact card paired with before/after readings from the Sample Fix
+services.fix.h2: What the Website Fix covers, and how the 14 days run
+services.fix.body: One fixed job on your existing site of 10 pages or fewer. Every item is agreed in writing before you pay anything.
+services.fix.outcome1: Backup, working copy and baseline: a full backup of your live site, a separate working copy, and baseline PageSpeed Insights and Rich Results readings.
+services.fix.outcome2: Speed repairs on your current build: removing the technical bottlenecks slowing phone and desktop loading without rebuilding your site.
+services.fix.outcome3: Mobile layout and enquiry path: fixing cramped phone layouts, tap targets and broken buttons so visitors can enquire cleanly on a phone.
+services.fix.outcome4: Search basics and business details: page titles, descriptions, sitemap and valid structured data checked in Google's Rich Results Test.
+services.fix.outcome5: Written updates and handover: milestone notes sent during working hours (07:00 to 09:00 and 16:00 to 19:00 Manila time) and a full walkthrough of every change.
+services.fix.stepsh3: The 14 days: your part and my part
+services.fix.stepsintro: The 14 days start when I get working access to your site. Your part takes about 1 to 2 hours in total, which is an estimate.
+services.fix.step1: Before you pay | You: ask for a free site check. | Me: email your readings within 2 working days and say whether the Fix fits.
+services.fix.step2: Sign-off | You: approve the written scope, share access and pay USD 300. | Me: confirm access and lock the handover date.
+services.fix.step3: Day 1 | You: nothing needed; your live site stays untouched. | Me: take a full backup, build the working copy and log baseline readings.
+services.fix.step4: Day 7 | You: read a short written update. | Me: send interim speed and search-basics readings from the working copy.
+services.fix.step5: By day 14 | You: inspect the working copy and approve going live. | Me: switch the approved changes live after your sign-off.
+services.fix.step6: Handover | You: go through the final readings and changes with me, then pay the second USD 300. | Me: run the final readings, record every change and hand over every file.
+services.fix.safetyh3: Your live site stays safe while I work
+services.fix.safetybody: Nothing is edited directly on your live site. I take a full backup first, build and test every repair on a separate working copy, and switch it live only after you approve it. Every login, account and file stays in your name.
+services.fix.safetyflow: Live site (untouched) -> Full backup kept safely + Separate working copy -> You inspect and approve -> Live switch.
+services.fix.restore: Way back: if a page, form or feature that worked on the pre-work backup stops working within 14 days of going live because of the Fix, I restore it from the backup straight away and repair it within 3 working days at no charge.
+services.fix.termsh3: Price, payment split and acceptance terms
+services.fix.termsbody: Fixed fee of USD 600 for up to 10 pages, with no monthly retainer: USD 300 at written scope sign-off, and USD 300 at handover only after you review the working copy and see the before-and-after readings. If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half. I take up to two Fixes a month so each job finishes inside 14 days.
+services.fix.visual: Two-lane owner/developer timeline diagram and live-site safety flow paired with Sample Fix before/after crops
+services.rebuild.h2: Fix or Rebuild: how we decide
+services.rebuild.body: Patching a broken foundation wastes money, and rebuilding a site that only needs repairs wastes more. I inspect your site during the free check and put the recommendation in writing.
+services.rebuild.row1: When it fits | Website Fix: your current site can load fast and stay steady once repaired in place. | Rebuild: frequent crashes, a locked-down builder or fragile legacy code.
+services.rebuild.row2: Site size | Website Fix: up to 10 pages on WordPress, Wix or a template builder. | Rebuild: over 10 pages, a product catalogue shop or a new platform.
+services.rebuild.row3: Price | Website Fix: USD 600 fixed. | Rebuild: quoted in writing after I look at your site.
+services.rebuild.row4: Timeline | Website Fix: 14 days from working site access. | Rebuild: scoped per site in writing after inspection.
+services.rebuild.row5: How it is chosen | Website Fix: agreed in writing before you pay. | Rebuild: recommended only in writing after I inspect your site, never picked from a menu.
+services.rebuild.visual: Comparison table of Fix vs Rebuild criteria
+services.fit.h2: Who this is for, and what sits outside it
+services.fit.forh3: Who the Website Fix fits
+services.fit.forbody: Owners of small service businesses with a WordPress, Wix or template site of up to 10 pages: trades, clinics, agencies, consultants and local firms whose site loads slowly, breaks on a phone or misses basic search setup.
+services.fit.noth3: Not included in the USD 600 Fix
+services.fit.not: Full redesigns or platform migrations; online shops with a product catalogue; sites over 10 pages unless quoted as a Rebuild; monthly retainers or later edits; link schemes, ranking or enquiry promises; buying hosting, domains, themes or licences; writing new copy or resolving image-copyright claims.
+services.fit.visual: none: plain structured fit and exclusions columns
+services.faq.h2: Questions about the Website Fix
 services.faq.q1: What counts towards the 10 pages?
-services.faq.a1: Up to 10 standard pages on WordPress, Wix or a template builder are covered by USD 600. I confirm your exact page count before our call. Larger sites or product shops are scoped after the call.
+services.faq.a1: Up to 10 standard pages on WordPress, Wix or a template builder are covered by USD 600. I check and confirm your exact page count during the free site check before any scope is agreed. Larger sites or product shops are quoted in writing as a Rebuild.
 services.faq.q2: How much of my time does this take?
-services.faq.a2: Roughly 1 to 2 hours across the 14 days (estimate): sharing access, checking the working copy, and joining the call and handover walkthrough.
+services.faq.a2: About 1 to 2 hours across the 14 days, which is an estimate: sharing access to your site, reading the day-7 note, inspecting the working copy and going through the final readings with me.
 services.faq.q3: What if my site needs a Rebuild instead of a Fix?
-services.faq.a3: If my pre-call check shows a Fix will not make your site fast and steady, I tell you plainly on the call and send a separate written Rebuild quote with the same copy-first safety and full login control.
+services.faq.a3: If the free site check shows a Fix will not make your site fast and steady, I tell you plainly in my email reply and send a separate written Rebuild quote with the same copy-first safety and full login control.
 services.faq.q4: Can you promise top Google rankings or more enquiries?
-services.faq.a4: No. Technical work removes speed, mobile, search-basics and contact-path faults, measured on handover day with Google's free tools. Rankings and enquiry volume depend on your market and search algorithms, and I never use link schemes.
+services.faq.a4: No. Technical work removes speed, mobile layout, search-basics and contact-path faults, measured at handover with Google's free tools. Rankings and enquiry numbers depend on your market and on Google, and I never use link schemes.
 services.faq.q5: What happens if something breaks after going live?
-services.faq.a5: If any page, form or feature that worked on your pre-work backup stops working within 14 days because of the Fix, I restore it from the backup right away and repair it within 3 working days at no charge.
-services.faq.q6: Can I write first instead of booking a call?
-services.faq.a6: Yes. Send your website address and a short note through the Contact page form or by email, and I reply within one working day.
-services.faq.visual: none: native accordion of six buyer questions (no image needed)
-services.closer.h2: Want to see what is holding your website back?
-services.closer.body: Book a 30-minute call, and I'll check your website's speed and search basics beforehand, so we look at real findings together. If the fixed-price Website Fix fits, we agree a written scope; if not, I tell you plainly.
-services.closer.bullet1: Fixed USD 600 fee (USD 300 on sign-off, USD 300 at handover) for up to 10 pages, finished in 14 days.
-services.closer.bullet2: Built and tested on a working copy backed by a full pre-work backup, with every login kept by you.
-services.closer.bullet3: Before-and-after readings in PageSpeed Insights and Rich Results Test, plus a 14-day restore and 3-working-day repair term.
-services.closer.proof: Check the Sample Fix on a real practice site, 33 certificates on About, or this site's public code on GitHub.
-services.closer.cta: Book a 30-minute call
-services.closer.visual: The deep-denim closing card itself (--grad-brand) with inverted white button
+services.faq.a5: If any page, form or feature that worked on your pre-work backup stops working within 14 days because of the Fix, I restore it from the backup straight away and repair it within 3 working days at no charge.

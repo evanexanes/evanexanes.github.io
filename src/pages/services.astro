@@ -1,7 +1,7 @@
 ---
 /*
 Program name : services.astro
-Description  : Services page rebuilt on Denim tokens from the approved deck and frame.
+Description  : Services page rebuilt on redesign-2 tokens, Ian's Fix layout and shared FAQ/FinalCta.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -13,23 +13,24 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: rebuild Services      EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.jsx';
 import ServicesHero from '../components/ServicesHero.astro';
-import ServicesScope from '../components/ServicesScope.astro';
+import FigureStrip from '../components/FigureStrip.astro';
+import ServicesFix from '../components/ServicesFix.astro';
 import ServicesCompare from '../components/ServicesCompare.astro';
-import ServicesTimeline from '../components/ServicesTimeline.astro';
-import ServicesSafety from '../components/ServicesSafety.astro';
-import ServicesTerms from '../components/ServicesTerms.astro';
-import ServicesFaq from '../components/ServicesFaq.astro';
-import ServicesClosing from '../components/ServicesClosing.astro';
+import ServicesFit from '../components/ServicesFit.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.jsx';
 import { SITE } from '../site/address.mjs';
+import { faqJsonLd } from '../site/faq.mjs';
 import { servicesCopy } from '../data/servicesCopy.js';
 
-// Emits Service + Offer (USD 600) and visible FAQPage structured data without Review/Rating fields.
+// Emits Service + Offer (USD 600) and visible 5-item FAQPage structured data.
 const meta = {
   title: servicesCopy.meta.title,
   description: servicesCopy.meta.description,
@@ -52,53 +53,39 @@ const meta = {
         url: `${SITE}/services.html`,
       },
     }),
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: servicesCopy.faq.items.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    }),
+    faqJsonLd(servicesCopy.faq.items),
   ],
 };
 ---
-{/* Renders the Services page with shared Denim header, eight sections and footer. */}
+{/* Renders the Services page in redesign-2 section order with shared chrome and parts. */}
 <BaseLayout
   slug="services"
   meta={meta}
 >
-  {/* Hydrated site header with navigation links, theme toggle and booking CTA. */}
+  {/* Hydrated site header with navigation links, theme toggle and site check link. */}
   <Navbar slot="header" current="services" client:load />
 
-  {/* Hero section with Website Fix offer headline, booking CTA and handover summary card. */}
+  {/* Hero offer headline, free site check link and handover package card. */}
   <ServicesHero />
 
-  {/* Two-column scope breakdown: included deliverables with thumbnails and exclusions. */}
-  <ServicesScope />
+  {/* Shared proof figures linking to About certificates and Work categories. */}
+  <FigureStrip />
 
-  {/* Decision comparison table distinguishing the Website Fix from a Rebuild. */}
+  {/* Full-width Website Fix section covering terms, deliverables, timeline and safety flow. */}
+  <ServicesFix />
+
+  {/* Fix vs written Rebuild comparison table. */}
   <ServicesCompare />
 
-  {/* Two-lane 14-day timeline separating owner actions from developer work. */}
-  <ServicesTimeline />
+  {/* Two-column audience fit and explicit exclusions list. */}
+  <ServicesFit />
 
-  {/* Five-stage copy-first safety workflow and 14-day restore guarantee note. */}
-  <ServicesSafety />
+  {/* Five buyer questions matching the FAQPage structured data. */}
+  <Faq heading={servicesCopy.faq.h2} items={servicesCopy.faq.items} />
 
-  {/* Fixed USD 600 price card with two-stage split and written acceptance terms. */}
-  <ServicesTerms />
+  {/* Shared short closing call to action with one denim link. */}
+  <FinalCta />
 
-  {/* Native details/summary accordion matching the FAQPage structured data. */}
-  <ServicesFaq />
-
-  {/* Deep-denim closing booking card with inverted CTA and proof links. */}
-  <ServicesClosing />
-
-  {/* Shared site footer with home-resolved Sample Fix anchor and page links. */}
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

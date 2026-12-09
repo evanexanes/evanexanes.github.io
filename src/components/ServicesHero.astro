@@ -1,7 +1,7 @@
 ---
 /*
 Program name : ServicesHero.astro
-Description  : Services hero section with offer headline, booking CTA and handover summary card.
+Description  : Services hero section with offer headline, free site check link and handover card.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,34 +11,40 @@ Date          Description                       Programmer name
 2026-12-06    Use themed panel surface          EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Replace booking with site check   EPPE
 */
 
-import BookButton from './BookButton.jsx';
+import { siteCopy } from '../data/siteCopy.js';
 import { servicesCopy } from '../data/servicesCopy.js';
 
-// Hero and CTA copy passed from services.astro or defaulted to servicesCopy.
-const { copy = servicesCopy.hero, cta = servicesCopy.cta } = Astro.props;
-const linkCls =
-  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
+// Hero copy passed from services.astro or defaulted to servicesCopy.
+const { copy = servicesCopy.hero } = Astro.props;
 ---
-{/* Hero value proposition, booking action and handover package summary card. */}
+{/* Hero value proposition, free site check link and handover package summary card. */}
 <section id="hero" class="bg-page border-b border-line py-[clamp(48px,6vw,80px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] max-[900px]:grid-cols-1 gap-[clamp(28px,4vw,56px)] items-start">
     <div class="min-w-0">
-      <p class="text-[0.9375rem] text-muted mb-3 max-w-[64ch]">{copy.proofTop}</p>
+      <p class="text-[0.9375rem] text-muted mb-3 max-w-[64ch]">{copy.audience}</p>
       <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,3rem)] max-w-[18ch] [text-wrap:balance]">
         {copy.h1}
       </h1>
       <p class="mt-4 max-w-[54ch] text-ink">{copy.sub}</p>
 
-      <div class="mt-6 flex flex-col items-start">
-        <BookButton placement="hero" />
-        <p class="mt-[10px] text-[0.9375rem] text-muted max-w-[52ch]">{cta.fud}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={siteCopy.cta.href}
+          data-cta="hero"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-control bg-denim text-on-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent transition-[filter] duration-[130ms] hover:brightness-[1.06] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {siteCopy.cta.label}
+        </a>
+        <a
+          href={copy.secondaryHref}
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-control border border-denim bg-surface text-denim hover:bg-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {copy.secondary}
+        </a>
       </div>
-
-      <p class="mt-5 pt-4 border-t border-line text-[0.9375rem] text-muted max-w-[58ch]">
-        {copy.stripPrefix}<a href={copy.stripSampleHref} class={linkCls}>{copy.stripSampleLabel}</a>{copy.stripMiddle}<a href={copy.stripAboutHref} class={linkCls}>{copy.stripAboutLabel}</a>{copy.stripSuffix}
-      </p>
     </div>
 
     <aside

@@ -1,7 +1,7 @@
 ---
 /*
 Program name : ServicesCompare.astro
-Description  : Decision comparison table distinguishing the Website Fix from a Rebuild.
+Description  : Decision comparison table distinguishing the Website Fix from a written Rebuild.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -12,15 +12,16 @@ Date          Description                       Programmer name
 2026-12-06    Make scroll region focusable      EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Rename section id to rebuild      EPPE
 */
 
 import { servicesCopy } from '../data/servicesCopy.js';
 
-// Comparison table copy passed from services.astro or defaulted to servicesCopy.
-const { copy = servicesCopy.compare } = Astro.props;
+// Comparison table copy passed from services.astro or defaulted to servicesCopy.rebuild.
+const { copy = servicesCopy.rebuild } = Astro.props;
 ---
 {/* Fix vs Rebuild comparison table wrapped for narrow-viewport scrolling. */}
-<section id="compare" class="bg-page border-b border-line py-[clamp(48px,6vw,80px)]">
+<section id="rebuild" class="bg-page border-t border-line py-[clamp(48px,6vw,80px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.625rem,2.8vw,2.125rem)] [text-wrap:balance]">
       {copy.h2}
