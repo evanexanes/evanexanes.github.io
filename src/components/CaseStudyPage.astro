@@ -1,35 +1,47 @@
 ---
 /*
 Program name : CaseStudyPage.astro
-Description  : Shared page shell rendering any of the eight case studies from caseStudies.js.
+Description  : Shared case study shell with sticky Contents, FAQPage JSON-LD, FAQ and FinalCta.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
 History
 Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
-2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: Contents, FAQ & CTA   EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from './Navbar.jsx';
 import CaseStudyHero from './CaseStudyHero.astro';
+import Contents from './Contents.astro';
 import CaseStudyGlance from './CaseStudyGlance.astro';
 import CaseStudyBuilt from './CaseStudyBuilt.astro';
 import CaseStudyResults from './CaseStudyResults.astro';
 import CaseStudyReflection from './CaseStudyReflection.astro';
-import CaseStudyClosing from './CaseStudyClosing.astro';
+import Faq from './Faq.astro';
+import FinalCta from './FinalCta.astro';
 import Footer from './Footer.jsx';
 import { SITE } from '../site/address.mjs';
+import { faqJsonLd } from '../site/faq.mjs';
 import { getCaseStudy } from '../data/caseStudies.js';
 
 // Case study slug passed from the dynamic [page] route.
 const { slug } = Astro.props;
 const study = getCaseStudy(slug);
 
-// Emits CreativeWork JSON-LD without Review/AggregateRating or employer names in metadata.
+// Five sticky-contents links mapping directly to the case-study sections and FAQ.
+const contentsItems = [
+  { id: 'at-a-glance', label: study.proof.h2 },
+  { id: 'what-i-built', label: study.value.h2 },
+  { id: 'results', label: study.compare.h2 },
+  { id: 'differently', label: study.how.h2 },
+  { id: 'faq', label: study.faq.h2 },
+];
+
+// Emits CreativeWork + visible 3-item FAQPage schema without Review/AggregateRating or employer metadata.
 const meta = {
   title: study.meta.title,
   description: study.meta.description,
@@ -47,10 +59,11 @@ const meta = {
       author: { '@id': `${SITE}/#person` },
       inLanguage: 'en-GB',
     }),
+    faqJsonLd(study.faq.items),
   ],
 };
 ---
-{/* Renders the rebuilt Denim case study page with shared header, six sections and footer. */}
+{/* Renders the case study with sticky Contents, prev/next links, 3-question FAQ and FinalCta. */}
 <BaseLayout
   slug={study.slug}
   meta={meta}
@@ -58,24 +71,48 @@ const meta = {
   {/* Hydrated site header marking Work active and excluding Contact. */}
   <Navbar slot="header" current="work" client:load />
 
-  {/* Hero band with breadcrumb, links, optional stats and variant visual. */}
+  {/* Hero band with breadcrumb, links, optional stats and visual. */}
   <CaseStudyHero hero={study.hero} breadcrumb={study.meta.breadcrumb} />
 
-  {/* Four-cell at-a-glance facts row. */}
-  <CaseStudyGlance proof={study.proof} />
+  {/* Two-column case-study shell pairing sticky Contents beside the four body sections. */}
+  <div class="bg-page border-b border-line">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 py-[clamp(32px,4.5vw,56px)] grid lg:grid-cols-[220px_minmax(0,1fr)] gap-8 items-start">
+      <Contents items={contentsItems} />
+      <div class="min-w-0 grid gap-2">
+        <CaseStudyGlance proof={study.proof} />
+        <CaseStudyBuilt value={study.value} />
+        <CaseStudyResults compare={study.compare} />
+        <CaseStudyReflection how={study.how} />
+      </div>
+    </div>
+  </div>
 
-  {/* Deliverables screenshots and optional structured item cards. */}
-  <CaseStudyBuilt value={study.value} />
+  {/* Clean prev/next case study navigation row without any booking block. */}
+  <section id="next-project" class="bg-page py-8">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+      <nav aria-label="Case study navigation" class="flex flex-wrap justify-between gap-3">
+        <a
+          href={study.closer.prev.href}
+          class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-surface text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {study.closer.prev.label}
+        </a>
+        <a
+          href={study.closer.next.href}
+          class="inline-flex items-center min-h-[44px] px-4 py-2 border border-denim rounded-control bg-surface text-denim no-underline font-semibold text-[0.9375rem] hover:bg-denim-hover hover:text-on-denim hover:border-denim-hover transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {study.closer.next.label}
+        </a>
+      </nav>
+    </div>
+  </section>
 
-  {/* Results metrics split paired with slot or drawn output card. */}
-  <CaseStudyResults compare={study.compare} />
+  {/* Three project-specific questions matching the FAQPage structured data. */}
+  <Faq heading={study.faq.h2} items={study.faq.items} />
 
-  {/* Short retrospective reflection box. */}
-  <CaseStudyReflection how={study.how} />
+  {/* Shared short closing call to action with one denim link. */}
+  <FinalCta />
 
-  {/* Prev/next case study navigation and quiet deep-denim closing strip. */}
-  <CaseStudyClosing closer={study.closer} />
-
-  {/* Shared Denim footer matching the approved 15-page order. */}
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>

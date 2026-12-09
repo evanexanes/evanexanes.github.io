@@ -24,6 +24,7 @@ Date          Description                       Programmer name
 2026-12-10    Header marks page; no em dash     EPPE
 2026-12-10    Final CTA is short, one button    EPPE
 2026-12-10    Check em dash on all 15 pages   EPPE
+2026-12-10    Every page but Privacy has FAQ  EPPE
 */
 
 import { test } from 'node:test';
@@ -138,5 +139,18 @@ test('every final CTA is short and has one button', () => {
     const links = [...cta.querySelectorAll('a')];
     assert.equal(links.length, 1, `${f}: links`);
     assert.equal(links[0].getAttribute('href'), CTA_HREF, `${f}: href`);
+  }
+});
+
+// Every built page except privacy.html has #faq with 3 to 5 details[name="faq"] items.
+test('every page but Privacy has a FAQ', () => {
+  for (const f of pages) {
+    const doc = parse(read(f));
+    if (f === 'privacy.html') {
+      assert.equal(doc.querySelector('#faq'), null, 'privacy.html must have no #faq');
+      continue;
+    }
+    const items = [...doc.querySelectorAll('#faq details[name="faq"]')];
+    assert.ok(items.length >= 3 && items.length <= 5, `${f}: expected 3 to 5 FAQ items, got ${items.length}`);
   }
 });

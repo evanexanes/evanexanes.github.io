@@ -10,14 +10,15 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Fit section in contents grid      EPPE
 */
 
 // Reflection heading and paragraph passed from CaseStudyPage.
 const { how } = Astro.props;
 ---
 {/* Raised retrospective note card on bone canvas. */}
-<section id="differently" class="bg-page border-b border-line py-[clamp(40px,5vw,68px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+<section id="differently" class="py-8 border-t border-line">
+  <div class="min-w-0">
     <h2 class="font-display font-semibold text-ink leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
       {how.h2}
     </h2>

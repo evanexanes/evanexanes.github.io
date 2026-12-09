@@ -16,23 +16,9 @@ Date          Description                       Programmer name
 2026-12-09    Wire 08, 09 and 11 visuals      EPPE
 2026-12-09    Wire NCTN Bank desktop shots    EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
+2026-12-10    Redesign 2: add FAQ, drop CTA   EPPE
 */
 
-
-/* Shared quiet closing strip copy drawn verbatim from the approved case study decks. */
-const SHARED_CLOSER_BASE = {
-  h2: 'Want a technical check on your own site?',
-  bodyPrefix: 'Read the Website Fix scope on ',
-  bodyServicesLabel: 'Services',
-  bodyServicesHref: 'services.html',
-  bodySuffix: ', or book a free 30-minute call.',
-};
-
-/* Shared CTA copy across all case studies. */
-export const caseStudyCta = {
-  button: 'Book a 30-minute call',
-  fud: 'Free 30-minute call with a pre-call check of your site.',
-};
 
 /* Ordered array of all eight case studies keyed by slug, matching the approved copy decks. */
 export const caseStudies = [
@@ -68,7 +54,7 @@ export const caseStudies = [
         {
           slug: 'sample-fix',
           label: 'Read the Sample Fix',
-          href: 'sample-fix.html',
+          href: '/sample-fix.html',
           external: false,
           primary: false,
         },
@@ -157,7 +143,7 @@ export const caseStudies = [
       ],
       link: {
         label: 'See full before-and-after evidence on Sample Fix',
-        href: 'sample-fix.html',
+        href: '/sample-fix.html',
       },
       visual: {
         kind: 'slot',
@@ -176,10 +162,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: "Every page here was built one by one with no saved Elementor templates, so adding a fifth page meant starting from a blank canvas. My later WooCommerce store build uses Elementor's theme builder with one reusable template per page type, and this company site would have been easier to maintain built the same way.",
     },
+    faq: {
+      h2: "Questions about this build",
+      items: [
+        {
+          slug: 'q1',
+          q: "How does this case study differ from the Sample Website Fix page?",
+          a: "This page documents how the four-page Elementor practice site was built originally. The Sample Fix page measures the technical speed, mobile layout, contact-path and search-basics repair run on top of it on 4 December 2026.",
+        },
+        {
+          slug: 'q2',
+          q: "Does the live WordPress contact form work without PHP on GitHub Pages?",
+          a: "Contact Form 7 cannot run natively on static hosting, so the exported Contact page submits through Web3Forms while keeping the four original fields.",
+        },
+        {
+          slug: 'q3',
+          q: "Can you fix an existing Elementor site built without saved templates?",
+          a: "Yes. Most small business Elementor sites are put together page by page, and the USD 600 Website Fix targets their heavy images, unused icon fonts, script weight and search basics without rebuilding your templates.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: Travel blog in WordPress', href: '03-case-study-blog.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: Travel blog in WordPress', href: '/03-case-study-blog.html' },
     },
   },
   {
@@ -319,10 +324,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'I configured Destinations as a hierarchy and never nested it: all 17 places sit flat at the top level, so Chicago is not under Illinois and cities sit beside countries. Tags drifted too ("Paragliding" and "Paraglding", "Jet-Ski" and "Jetski"), and Stays holds 1 post while Hotels and Airbnb hold 9 between them, showing Stays belonged as their parent category.',
     },
+    faq: {
+      h2: "Questions about this build",
+      items: [
+        {
+          slug: 'q1',
+          q: "Why separate trip type from destination in two WordPress taxonomies?",
+          a: "Keeping trip-type categories separate from a custom Destinations taxonomy lets visitors browse all Hotels regardless of country, or browse everything in Dubai regardless of format, without duplicating posts.",
+        },
+        {
+          slug: 'q2',
+          q: "Why is mobile LCP 6.6 s in the December 2026 Lighthouse run?",
+          a: "This build only had its demo text and unconfirmed images cleaned up; unlike the Corporate practice site, I did not run the USD 600 speed repair pass on the exported blog pages.",
+        },
+        {
+          slug: 'q3',
+          q: "Which parts of the exported travel blog do not work without PHP?",
+          a: "All 32 posts, six categories and 17 destination archives open normally on static hosting, while live WordPress search, comment posting and mailing-list storage require a live PHP server.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: OneStopShop WooCommerce store', href: '04-case-study-ecommerce.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: OneStopShop WooCommerce store', href: '/04-case-study-ecommerce.html' },
     },
   },
   {
@@ -466,10 +490,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'All 14 categories sit flat at the top level, mixing three levels of detail in one row: Aquatic, Citrus, Woody and Spicy belong under Fragrance; Desktop, Mobile and Laptops under Electronics; Shirts, Bottoms and Shoes under Clothing. Next time I would design the category hierarchy first and import products afterwards.',
     },
+    faq: {
+      h2: "Questions about this build",
+      items: [
+        {
+          slug: 'q1',
+          q: "Does the USD 600 Website Fix cover an online shop like this?",
+          a: "No. WooCommerce shops with a product catalogue sit outside the USD 600 Fix because plugins, variations and checkout flows need separate testing. If you run a store, I tell you plainly in my site-check reply and send a written Rebuild or store-scope quote instead.",
+        },
+        {
+          slug: 'q2',
+          q: "Why are mobile speed scores 59 performance and 11.7 s LCP here?",
+          a: "The December 2026 pass on this practice store only cleaned placeholder data and sideways scroll on 67 pages; no speed compression or script pass was run on it.",
+        },
+        {
+          slug: 'q3',
+          q: "Why show empty cart and login screens instead of product grids?",
+          a: "Sample product images uploaded during early practice had unconfirmed licences, so those grids stay off public screenshots while the 14 reusable Elementor layout templates remain visible.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: One-page personal site', href: '05-case-study-personal.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: One-page personal site', href: '/05-case-study-personal.html' },
     },
   },
   {
@@ -596,12 +639,31 @@ export const caseStudies = [
     },
     how: {
       h2: 'What I would do differently',
-      body: 'I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before calling any site finished.',
+      body: 'I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before treating any site as finished.',
+    },
+    faq: {
+      h2: "Questions about this build",
+      items: [
+        {
+          slug: 'q1',
+          q: "Why keep an early June 2025 student site on your portfolio?",
+          a: "Keeping early builds visible alongside later work shows what changed over 18 months: moving from duplicated desktop-and-mobile sections and percentage skill bars to single responsive layouts and measured proofs.",
+        },
+        {
+          slug: 'q2',
+          q: "Why did you remove the skill percentage bars in December 2026?",
+          a: "Self-assigned skill percentages have no real test behind them. Replacing them with plain skill names keeps the page honest with what can actually be verified.",
+        },
+        {
+          slug: 'q3',
+          q: "Can a one-page Elementor site qualify for the USD 600 Website Fix?",
+          a: "Yes, provided the build can load fast and stay steady after repairs in place. Send your URL through the free site check and I will tell you within 2 working days whether a Fix fits.",
+        },
+      ],
     },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: Published client blog articles', href: '08-case-study-tecadvance-blog.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: Published client blog articles', href: '/08-case-study-tecadvance-blog.html' },
     },
   },
   {
@@ -786,10 +848,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'I would set up a Search Console URL filter for all 56 addresses before publishing day one so outcomes can be tracked cleanly later. Because external citations ranged from 3 to 22 per article, I would also agree a clear minimum in the brief so lighter articles stay consistent with the rest.',
     },
+    faq: {
+      h2: "Questions about this work",
+      items: [
+        {
+          slug: 'q1',
+          q: "Did you write the German articles yourself?",
+          a: "No. I researched and wrote all 28 English articles from briefs, then built, formatted and linked the 28 German pages inside WordPress and Polylang from approved German drafts.",
+        },
+        {
+          slug: 'q2',
+          q: "Why are traffic and Google rankings not shown here?",
+          a: "Client analytics stay private to the company, and I never invent or estimate traffic numbers. What anyone can inspect publicly are all 56 paired pages, link counts and publishing dates.",
+        },
+        {
+          slug: 'q3',
+          q: "Does the USD 600 Website Fix include writing blog articles like this?",
+          a: "No. Writing new copy or articles sits outside the USD 600 technical Website Fix, which covers speed, mobile layouts, search metadata and your enquiry path on up to 10 existing pages.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: MotoPulse (Python)', href: '09-case-study-motopulse.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: MotoPulse (Python)', href: '/09-case-study-motopulse.html' },
     },
   },
   {
@@ -902,10 +983,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'Passwords are stored as unsalted SHA-256 hashes, which is not safe for real users and needs a slow salted hash instead. The alert view also rebuilds the heap every time it opens, and free-text date entry invites typos where a date picker would prevent them. Those three come first if I rebuild this for the web.',
     },
+    faq: {
+      h2: "Questions about this project",
+      items: [
+        {
+          slug: 'q1',
+          q: "Why include a Python terminal assignment on a web services portfolio?",
+          a: "Client site repairs fail when you skip backups, ignore inputs or miss edge cases. MotoPulse shows the data handling, undo paths and honest security review behind how I work on websites.",
+        },
+        {
+          slug: 'q2',
+          q: "Which part of MotoPulse did you build yourself?",
+          a: "Two of us shared design, data structures and the terminal interface, including MotoPulse_UX.py lines 164 to 179 (get_tasks_by_priority) linked on the About page.",
+        },
+        {
+          slug: 'q3',
+          q: "Can I inspect or run the MotoPulse code myself?",
+          a: "Yes. The full Python repository sits public on GitHub via the link at the top of this page, with no browser server required.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: NCTN Bank (Java)', href: '10-case-study-nctn-bank.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: NCTN Bank (Java)', href: '/10-case-study-nctn-bank.html' },
     },
   },
   {
@@ -1009,10 +1109,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'Accounts live strictly in memory, so closing the app wipes all data; real use requires file or database storage. Passwords are stored in plain text (the hardcoded admin password was replaced with an obvious demo value before publishing) and should be hashed. The hand-written digit check rejects decimals like 50.50, and a full Swing window with tables would beat chained dialog boxes.',
     },
+    faq: {
+      h2: "Questions about this project",
+      items: [
+        {
+          slug: 'q1',
+          q: "Why put an in-memory Java class assignment next to website work?",
+          a: "It shows the basics behind reliable site work: validating inputs, handling wrong credentials and testing what fails before putting logic in front of users.",
+        },
+        {
+          slug: 'q2',
+          q: "Is NCTN Bank safe to store real passwords or balances?",
+          a: "No. Accounts wipe when the window closes, decimals like 50.50 fail the digit check and demo passwords sit in plain text; those gaps stay listed above so nobody mistakes coursework for production software.",
+        },
+        {
+          slug: 'q3',
+          q: "Can I inspect the Java source code?",
+          a: "Yes. Both classes (`BankAccount` and `Bank`) and the Swing dialog code sit public on GitHub via the link in the header strip.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: SEO on this site', href: '11-case-study-seo.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: SEO on this site', href: '/11-case-study-seo.html' },
     },
   },
   {
@@ -1034,7 +1153,7 @@ export const caseStudies = [
         {
           slug: 'inspect-home',
           label: 'Inspect Home live',
-          href: 'index.html',
+          href: '/',
           external: false,
           primary: true,
         },
@@ -1157,10 +1276,29 @@ export const caseStudies = [
       h2: 'What I would do differently',
       body: 'Canonical tags, sitemap and structured data belong in the very first build rather than a second pass. I would also run Lighthouse on Chrome and a real phone instead of relying on emulated Edge, and run three-run medians on every page rather than single spot checks.',
     },
+    faq: {
+      h2: "Questions about this search work",
+      items: [
+        {
+          slug: 'q1',
+          q: "Why could Lighthouse SEO score 100 on a page missing canonicals and a sitemap?",
+          a: "Automated SEO audits check minimum mechanics like crawlability and status codes, not whether your canonical URLs match production or whether demo sub-sites are excluded with noindex. That is why the USD 600 Fix checks those tags directly rather than relying on one green badge.",
+        },
+        {
+          slug: 'q2',
+          q: "Did adding canonicals, Open Graph tags and JSON-LD improve loading speed?",
+          a: "No. Extra head markup adds bytes, so mobile performance stayed at 98 vs 99 on 5 October 2026. Speed comes from cutting heavy assets and unused scripts, while metadata makes pages readable to search engines.",
+        },
+        {
+          slug: 'q3',
+          q: "Do these automated gates also run on client WordPress or Wix Fixes?",
+          a: "On WordPress and Wix Fixes I verify the live HTML, canonical tags, sitemap and Google's Rich Results Test against your working copy and re-run them at handover so nothing ships broken.",
+        },
+      ],
+    },
     closer: {
-      ...SHARED_CLOSER_BASE,
-      prev: { label: 'Back to Work', href: 'work.html' },
-      next: { label: 'Next: Company site in Elementor', href: '02-case-study-corporate.html' },
+      prev: { label: 'Back to Work', href: '/work.html' },
+      next: { label: 'Next: Company site in Elementor', href: '/02-case-study-corporate.html' },
     },
   },
 ];

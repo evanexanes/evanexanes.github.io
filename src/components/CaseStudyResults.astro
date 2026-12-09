@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Pass results image to media     EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Fit section in contents grid      EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -20,8 +21,8 @@ const { compare } = Astro.props;
 const isPortrait = Boolean(compare.visual.width && compare.visual.height && compare.visual.height > compare.visual.width);
 ---
 {/* Two-column results band with honest limits, metric cards and visual or drawn summary. */}
-<section id="results" class="bg-surface border-b border-line py-[clamp(40px,5vw,68px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+<section id="results" class="py-8 border-t border-line">
+  <div class="min-w-0">
     <h2 class="font-display font-semibold text-ink leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
       {compare.h2}
     </h2>
@@ -30,7 +31,7 @@ const isPortrait = Boolean(compare.visual.width && compare.visual.height && comp
       <div class="min-w-0">
         <p class="m-0 text-ink max-w-[64ch]">{compare.body}</p>
 
-        <dl class="mt-5 mb-0 bg-page text-ink border border-line rounded-card p-5 grid gap-3">
+        <dl class="mt-5 mb-0 bg-surface text-ink border border-line rounded-card p-5 grid gap-3">
           {compare.metrics.map((metric) => (
             <div class="min-w-0 pb-3 border-b border-line last:pb-0 last:border-b-0">
               <dt class="text-[0.8125rem] font-semibold text-muted">{metric.label}</dt>
@@ -45,7 +46,7 @@ const isPortrait = Boolean(compare.visual.width && compare.visual.height && comp
           <p class="mt-5 mb-0">
             <a
               href={compare.link.href}
-              class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-page text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+              class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-surface text-ink no-underline font-semibold text-[0.9375rem] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
             >
               {compare.link.label}
             </a>
@@ -57,7 +58,7 @@ const isPortrait = Boolean(compare.visual.width && compare.visual.height && comp
         {compare.visual.kind === 'drawn-results' ? (
           <div
             aria-label={compare.visual.panel.ariaLabel}
-            class="min-w-0 bg-page text-ink border border-line rounded-card p-6"
+            class="min-w-0 bg-surface text-ink border border-line rounded-card p-6"
           >
             <div class="font-display text-[1rem] font-semibold text-ink mb-4">
               {compare.visual.panel.heading}
@@ -72,7 +73,7 @@ const isPortrait = Boolean(compare.visual.width && compare.visual.height && comp
             </dl>
           </div>
         ) : (
-          <figure class="min-w-0 m-0 bg-page text-ink border border-line rounded-card overflow-hidden">
+          <figure class="min-w-0 m-0 bg-surface text-ink border border-line rounded-card overflow-hidden">
             <CaseStudyMedia
               src={compare.visual.src}
               alt={compare.visual.alt}

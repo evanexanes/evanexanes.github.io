@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-11-28    Services Service and Offer      EPPE
 2026-12-06    15 pages in makeDist            EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    Require FAQPage except privacy  EPPE
 */
 
 import { test } from 'node:test';
@@ -47,13 +48,16 @@ const runGate = (...args) => {
    extra files (path: content, where null leaves that page out). Returns its path. */
 const makeDist = (extra = {}) => {
   const dir = mkdtempSync(join(tmpdir(), 'json-ld-'));
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<details name="faq"><summary>Is this covered?</summary><p>Yes.</p></details>';
   const files = {
-    'index.html': html([{ '@type': 'WebSite' }, { '@type': 'Person' }]),
-    'services.html': html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'USD' } }]),
-    '06-about.html': about(),
+    'index.html': html([{ '@type': 'WebSite' }, { '@type': 'Person' }, q], qMain),
+    'services.html': html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'USD' } }, q], qMain),
+    '06-about.html': html([{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person' } }, q], qMain),
     '07-contact.html': html([faq('Do you work remotely?', 'Yes.')], '<h3>Do you work remotely?</h3><p>Yes.</p>'),
+    'privacy.html': html([], '<p>Privacy notice.</p>'),
   };
-  for (const slug of SITEMAP_PAGES) files[`${slug}.html`] ??= html([], '<p>A case study.</p>');
+  for (const slug of SITEMAP_PAGES) files[`${slug}.html`] ??= html([q], `<p>Page content.</p>${qMain}`);
   Object.assign(files, extra);
   for (const [path, content] of Object.entries(files)) {
     if (content === null) continue;
@@ -84,37 +88,47 @@ test('typesIn finds every @type at any depth, in @graph and in type lists, witho
 
 // The types each page needs.
 
-test('Home needs WebSite and Person', () => {
-  assert.deepEqual(checkJsonLd('index', html([{ '@type': 'WebSite' }, { '@type': 'Person' }])), []);
-  assert.match(checkJsonLd('index', html([{ '@type': 'WebSite' }])).join(), /Person/);
-  assert.match(checkJsonLd('index', html([{ '@type': 'Person' }])).join(), /WebSite/);
+test('Home needs WebSite, Person and FAQPage', () => {
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<p>Is this covered? Yes.</p>';
+  assert.deepEqual(checkJsonLd('index', html([{ '@type': 'WebSite' }, { '@type': 'Person' }, q], qMain)), []);
+  assert.match(checkJsonLd('index', html([{ '@type': 'WebSite' }, q], qMain)).join(), /Person/);
+  assert.match(checkJsonLd('index', html([{ '@type': 'Person' }, q], qMain)).join(), /WebSite/);
+  assert.match(checkJsonLd('index', html([{ '@type': 'WebSite' }, { '@type': 'Person' }])).join(), /FAQPage/);
 });
 
-test('About needs a ProfilePage whose mainEntity is a Person, inline or by @id', () => {
-  assert.deepEqual(checkJsonLd('06-about', about()), []);
-  assert.deepEqual(checkJsonLd('06-about', html([{ '@type': 'Person', '@id': '#me' }, { '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }])), []);
-  assert.deepEqual(checkJsonLd('06-about', html([{ '@graph': [{ '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }, { '@type': 'Person', '@id': '#me' }] }])), []);
-  assert.match(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }])).join(), /ProfilePage/);
-  assert.match(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', mainEntity: { '@type': 'Organization' } }])).join(), /ProfilePage/);
-  assert.match(checkJsonLd('06-about', html([{ '@type': 'Person' }])).join(), /ProfilePage/);
+test('About needs a ProfilePage whose mainEntity is a Person, inline or by @id, plus FAQPage', () => {
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<p>Is this covered? Yes.</p>';
+  assert.deepEqual(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person' } }, q], qMain)), []);
+  assert.deepEqual(checkJsonLd('06-about', html([{ '@type': 'Person', '@id': '#me' }, { '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }, q], qMain)), []);
+  assert.deepEqual(checkJsonLd('06-about', html([{ '@graph': [{ '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }, { '@type': 'Person', '@id': '#me' }] }, q], qMain)), []);
+  assert.match(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', mainEntity: { '@id': '#me' } }, q], qMain)).join(), /ProfilePage/);
+  assert.match(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', mainEntity: { '@type': 'Organization' } }, q], qMain)).join(), /ProfilePage/);
+  assert.match(checkJsonLd('06-about', html([{ '@type': 'Person' }, q], qMain)).join(), /ProfilePage/);
+  assert.match(checkJsonLd('06-about', about()).join(), /FAQPage/);
 });
 
 test('Contact needs a FAQPage', () => {
   assert.match(checkJsonLd('07-contact', html([], '<p>Write to me.</p>')).join(), /FAQPage/);
 });
 
-test('Services needs a Service and an Offer of USD 600', () => {
+test('Services needs a Service, an Offer of USD 600 and FAQPage', () => {
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<p>Is this covered? Yes.</p>';
   const validOffer = { '@type': 'Offer', price: '600', priceCurrency: 'USD' };
-  assert.deepEqual(checkJsonLd('services', html([{ '@type': 'Service', offers: validOffer }])), []);
-  assert.deepEqual(checkJsonLd('services', html([{ '@graph': [{ '@type': 'Service' }, { '@type': 'Offer', price: 600, priceCurrency: 'USD' }] }])), []);
-  assert.match(checkJsonLd('services', html([validOffer])).join(), /Service/);
-  assert.match(checkJsonLd('services', html([{ '@type': 'Service' }])).join(), /Offer/);
-  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '500', priceCurrency: 'USD' } }])).join(), /Offer/);
-  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'PHP' } }])).join(), /Offer/);
+  assert.deepEqual(checkJsonLd('services', html([{ '@type': 'Service', offers: validOffer }, q], qMain)), []);
+  assert.deepEqual(checkJsonLd('services', html([{ '@graph': [{ '@type': 'Service' }, { '@type': 'Offer', price: 600, priceCurrency: 'USD' }] }, q], qMain)), []);
+  assert.match(checkJsonLd('services', html([validOffer, q], qMain)).join(), /Service/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service' }, q], qMain)).join(), /Offer/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '500', priceCurrency: 'USD' } }, q], qMain)).join(), /Offer/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: { '@type': 'Offer', price: '600', priceCurrency: 'PHP' } }, q], qMain)).join(), /Offer/);
+  assert.match(checkJsonLd('services', html([{ '@type': 'Service', offers: validOffer }])).join(), /FAQPage/);
 });
 
-test('a case study with no structured data has nothing to answer for', () => {
-  assert.deepEqual(checkJsonLd('02-case-study-corporate', html([], '<p>A case study.</p>')), []);
+test('every case study needs FAQPage, while Privacy needs no structured data', () => {
+  assert.match(checkJsonLd('02-case-study-corporate', html([], '<p>A case study.</p>')).join(), /FAQPage/);
+  assert.deepEqual(checkJsonLd('privacy', html([], '<p>Privacy notice.</p>')), []);
 });
 
 // No review or rating claims.
@@ -157,30 +171,37 @@ test('an FAQPage on any page is held to the same rule, and a page without <main>
 // Every address of the site's own is at SITE.
 
 test('an address at the site address passes, and SITE is the default', () => {
-  assert.deepEqual(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', url: `${SITE}/06-about.html`, mainEntity: { '@type': 'Person', '@id': `${SITE}/#person` } }])), []);
+  const q = faq('Do you work remotely?', 'Yes.');
+  assert.deepEqual(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', url: `${SITE}/06-about.html`, mainEntity: { '@type': 'Person', '@id': `${SITE}/#person` } }, q], '<p>Do you work remotely? Yes.</p>')), []);
 });
 
 test('after a domain move, an address on the old origin fails', () => {
-  const page = html([{ '@type': 'ProfilePage', url: 'https://evanexanes.github.io/06-about.html', mainEntity: { '@type': 'Person' } }]);
+  const q = faq('Do you work remotely?', 'Yes.');
+  const qMain = '<p>Do you work remotely? Yes.</p>';
+  const page = html([{ '@type': 'ProfilePage', url: 'https://evanexanes.github.io/06-about.html', mainEntity: { '@type': 'Person' } }, q], qMain);
   assert.match(checkJsonLd('06-about', page, 'https://evanexanes.com').join(), /github\.io\/06-about/);
   assert.deepEqual(checkJsonLd('06-about', page, 'https://evanexanes.github.io'), []);
 });
 
 test("an address on another of the site's hosts, over http, or without a scheme fails", () => {
   const site = 'https://evanexanes.github.io';
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<p>Is this covered? Yes.</p>';
   for (const url of ['https://evanexanes.com/06-about.html', 'http://evanexanes.github.io/06-about.html', '//evanexanes.github.io/06-about.html', 'https://www.evanexanes.com/']) {
-    assert.equal(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', url, mainEntity: { '@type': 'Person' } }]), site).length, 1, url);
+    assert.equal(checkJsonLd('06-about', html([{ '@type': 'ProfilePage', url, mainEntity: { '@type': 'Person' } }, q], qMain), site).length, 1, url);
   }
-  const sentence = html([{ '@type': 'ProfilePage', description: 'Moved to https://evanexanes.com.', mainEntity: { '@type': 'Person' } }]);
+  const sentence = html([{ '@type': 'ProfilePage', description: 'Moved to https://evanexanes.com.', mainEntity: { '@type': 'Person' } }, q], qMain);
   assert.equal(checkJsonLd('06-about', sentence, site).length, 1);
 });
 
 test('strings at any depth are checked; the repo link and other hosts are not site addresses', () => {
   const site = 'https://evanexanes.github.io';
   const ok = { '@type': 'Person', sameAs: ['https://github.com/evanexanes/evanexanes.github.io', 'https://www.linkedin.com/in/someone/', 'mailto:someone@example.org'] };
-  assert.deepEqual(checkJsonLd('index', html([{ '@type': 'WebSite' }, ok]), site), []);
+  const q = faq('Is this covered?', 'Yes.');
+  const qMain = '<p>Is this covered? Yes.</p>';
+  assert.deepEqual(checkJsonLd('index', html([{ '@type': 'WebSite' }, ok, q], qMain), site), []);
   const nested = { '@type': 'Person', sameAs: ['https://github.com/evanexanes', { url: 'https://evanexanes.com/#person' }] };
-  assert.match(checkJsonLd('index', html([{ '@type': 'WebSite' }, nested]), site).join(), /evanexanes\.com\/#person/);
+  assert.match(checkJsonLd('index', html([{ '@type': 'WebSite' }, nested, q], qMain), site).join(), /evanexanes\.com\/#person/);
 });
 
 // The command.
@@ -190,7 +211,7 @@ test('the command passes a good build and fails a bad page anywhere under dist, 
   assert.equal(good.code, 0, good.out);
   assert.match(good.out, /^json-ld: 15 pages, 0 problems$/m);
 
-  const bad = runGate('--dist', makeDist({ 'notes/extra.html': html([{ '@type': 'Review' }]) }));
+  const bad = runGate('--dist', makeDist({ 'notes/extra.html': html([{ '@type': 'Review' }, faq('Is this covered?', 'Yes.')], '<p>Is this covered? Yes.</p>') }));
   assert.equal(bad.code, 1, bad.out);
   assert.match(bad.out, /^FAIL notes\/extra: .*Review/m);
   assert.match(bad.out, /^json-ld: 16 pages, 1 problems?$/m);

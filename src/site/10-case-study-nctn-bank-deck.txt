@@ -6,8 +6,6 @@ cs10.page.register: Conservative B2B (DACH)
 cs10.page.language: en-GB
 cs10.meta.title: Case Study: NCTN Bank Java Desktop App | Evan Exanes
 cs10.meta.description: Java Swing desktop banking application built in a two-person team with three-strikes password lockout, transfers, transaction history and an admin menu.
-cs10.cta.button: Book a 30-minute call
-cs10.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs10.hero.prooftop: School project (two-person team, intermediate programming course, Asia Pacific College)
 cs10.hero.h1: A small bank that locks an account after three wrong passwords
 cs10.hero.sub: NCTN Bank is a Java Swing desktop app built with dialog menus: open accounts, deposit, withdraw, transfer funds and let an admin unlock locked-out accounts. Runs on desktop, with code on GitHub.
@@ -32,9 +30,13 @@ cs10.compare.visual: assets/shots/nctn-history-accounts-desktop.webp
 cs10.how.h2: What I would do differently
 cs10.how.body: Accounts live strictly in memory, so closing the app wipes all data; real use requires file or database storage. Passwords are stored in plain text (the hardcoded admin password was replaced with an obvious demo value before publishing) and should be hashed. The hand-written digit check rejects decimals like 50.50, and a full Swing window with tables would beat chained dialog boxes.
 cs10.how.visual: none: short retrospective reflection (Spec section 8)
-cs10.closer.h2: Want a technical check on your own site?
-cs10.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs10.closer.cta: Book a 30-minute call
-cs10.closer.prev: Back to Work | work.html
-cs10.closer.next: Next: SEO on this site | 11-case-study-seo.html
-cs10.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs10.faq.h2: Questions about this project
+cs10.faq.q1: Why put an in-memory Java class assignment next to website work?
+cs10.faq.a1: It shows the basics behind reliable site work: validating inputs, handling wrong credentials and testing what fails before putting logic in front of users.
+cs10.faq.q2: Is NCTN Bank safe to store real passwords or balances?
+cs10.faq.a2: No. Accounts wipe when the window closes, decimals like 50.50 fail the digit check and demo passwords sit in plain text; those gaps stay listed above so nobody mistakes coursework for production software.
+cs10.faq.q3: Can I inspect the Java source code?
+cs10.faq.a3: Yes. Both classes (`BankAccount` and `Bank`) and the Swing dialog code sit public on GitHub via the link in the header strip.
+cs10.closer.prev: Back to Work | /work.html
+cs10.closer.next: Next: SEO on this site | /11-case-study-seo.html
+cs10.closer.visual: none: case-study navigation row (Spec section 8)

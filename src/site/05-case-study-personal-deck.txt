@@ -6,8 +6,6 @@ cs05.page.register: Conservative B2B (DACH)
 cs05.page.language: en-GB
 cs05.meta.title: Case Study: One-Page Personal Site in Elementor | Evan Exanes
 cs05.meta.description: Earlier one-page personal website from June 2025 built in Elementor on OceanWP with a Popup Maker Hire Me enquiry form.
-cs05.cta.button: Book a 30-minute call
-cs05.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs05.hero.prooftop: Practice project: earlier personal site from June 2025, cleaned December 2026
 cs05.hero.h1: A one-page personal site with a Hire Me popup
 cs05.hero.sub: One scrolling page built in my first year of BSIT to learn Elementor on OceanWP: introduction, six skills, three services and a Hire Me enquiry popup.
@@ -30,11 +28,15 @@ cs05.compare.metric1: Speed benchmark | Not measured in this rebuild
 cs05.compare.metric2: December 2026 clean-up | Removed footer lorem ipsum, Apple Facebook box, dead social icons and unmeasured skill bars
 cs05.compare.visual: assets/shots/personal-popup-phone.webp | Cleaned Hire Me popup form rendered on a phone viewport
 cs05.how.h2: What I would do differently
-cs05.how.body: I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before calling any site finished.
+cs05.how.body: I built the About section twice (one copy for desktop, one for phones), so every text edit had to be repeated in two places; a single responsive section would have avoided that. I also originally shipped it with leftover theme demo blocks still visible, which I cleared in December 2026. Now I clear every piece of demo content before treating any site as finished.
 cs05.how.visual: none: short retrospective reflection (Spec section 8)
-cs05.closer.h2: Want a technical check on your own site?
-cs05.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs05.closer.cta: Book a 30-minute call
-cs05.closer.prev: Back to Work | work.html
-cs05.closer.next: Next: Published client blog articles | 08-case-study-tecadvance-blog.html
-cs05.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs05.faq.h2: Questions about this build
+cs05.faq.q1: Why keep an early June 2025 student site on your portfolio?
+cs05.faq.a1: Keeping early builds visible alongside later work shows what changed over 18 months: moving from duplicated desktop-and-mobile sections and percentage skill bars to single responsive layouts and measured proofs.
+cs05.faq.q2: Why did you remove the skill percentage bars in December 2026?
+cs05.faq.a2: Self-assigned skill percentages have no real test behind them. Replacing them with plain skill names keeps the page honest with what can actually be verified.
+cs05.faq.q3: Can a one-page Elementor site qualify for the USD 600 Website Fix?
+cs05.faq.a3: Yes, provided the build can load fast and stay steady after repairs in place. Send your URL through the free site check and I will tell you within 2 working days whether a Fix fits.
+cs05.closer.prev: Back to Work | /work.html
+cs05.closer.next: Next: Published client blog articles | /08-case-study-tecadvance-blog.html
+cs05.closer.visual: none: case-study navigation row (Spec section 8)

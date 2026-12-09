@@ -6,8 +6,6 @@ cs04.page.register: Conservative B2B (DACH)
 cs04.page.language: en-GB
 cs04.meta.title: Case Study: OneStopShop WooCommerce Store | Evan Exanes
 cs04.meta.description: Practice WooCommerce store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates.
-cs04.cta.button: Book a 30-minute call
-cs04.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs04.hero.prooftop: Practice project: sample catalogue data only, nothing is for sale
 cs04.hero.h1: A WooCommerce store with a template for every page type
 cs04.hero.sub: OneStopShop is a practice store on Hello Elementor with 30 products, 44 size and colour variations and 14 Elementor theme-builder templates across shop, product, cart and account pages.
@@ -33,9 +31,13 @@ cs04.compare.visual: assets/shots/shop-account-desktop.webp | Cleaned account te
 cs04.how.h2: What I would do differently
 cs04.how.body: All 14 categories sit flat at the top level, mixing three levels of detail in one row: Aquatic, Citrus, Woody and Spicy belong under Fragrance; Desktop, Mobile and Laptops under Electronics; Shirts, Bottoms and Shoes under Clothing. Next time I would design the category hierarchy first and import products afterwards.
 cs04.how.visual: none: short retrospective reflection (Spec section 8)
-cs04.closer.h2: Want a technical check on your own site?
-cs04.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs04.closer.cta: Book a 30-minute call
-cs04.closer.prev: Back to Work | work.html
-cs04.closer.next: Next: One-page personal site | 05-case-study-personal.html
-cs04.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs04.faq.h2: Questions about this build
+cs04.faq.q1: Does the USD 600 Website Fix cover an online shop like this?
+cs04.faq.a1: No. WooCommerce shops with a product catalogue sit outside the USD 600 Fix because plugins, variations and checkout flows need separate testing. If you run a store, I tell you plainly in my site-check reply and send a written Rebuild or store-scope quote instead.
+cs04.faq.q2: Why are mobile speed scores 59 performance and 11.7 s LCP here?
+cs04.faq.a2: The December 2026 pass on this practice store only cleaned placeholder data and sideways scroll on 67 pages; no speed compression or script pass was run on it.
+cs04.faq.q3: Why show empty cart and login screens instead of product grids?
+cs04.faq.a3: Sample product images uploaded during early practice had unconfirmed licences, so those grids stay off public screenshots while the 14 reusable Elementor layout templates remain visible.
+cs04.closer.prev: Back to Work | /work.html
+cs04.closer.next: Next: One-page personal site | /05-case-study-personal.html
+cs04.closer.visual: none: case-study navigation row (Spec section 8)

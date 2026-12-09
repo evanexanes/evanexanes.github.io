@@ -5,13 +5,11 @@ privacy.page.awareness: warm
 privacy.page.register: Conservative B2B (DACH)
 privacy.page.language: en-GB
 privacy.meta.title: Privacy Notice | Evan Exanes
-privacy.meta.description: How this portfolio site handles hosting, contact form submissions, Cal.com booking, click-to-load maps and saved light or dark theme preference.
+privacy.meta.description: How this portfolio site handles hosting on GitHub Pages, free site check submissions via Web3Forms and saved light or dark theme preference.
 privacy.hero.h1: Privacy notice
 privacy.notice.p1: This notice covers this site's own pages, not the practice builds, which are separate sites.
 privacy.notice.p2: The site is hosted on GitHub Pages, so GitHub receives the technical details every browser sends when it loads a page, such as your IP address, and handles them under GitHub's own privacy statement.
-privacy.notice.p3: When you send a message through the form on the Contact page, Web3Forms, the service that delivers the form, receives what you type and emails it to me so I can reply. Web3Forms handles it under its own privacy policy.
-privacy.notice.p4: The booking button opens Cal.com in a new tab, and no Cal.com code runs on this site. If you book a call, Cal.com receives the details you enter on its own site, under its own privacy policy.
-privacy.notice.p5: The Google map on the Contact page stays switched off until you click to load it. Until then, your visit sends nothing to Google.
-privacy.notice.p6: If you switch between the light and dark theme, your choice is saved only in your own browser, so the site remembers it next time. It is never sent anywhere.
-privacy.notice.p7: This site has no analytics, no advertising trackers and no tracking cookies.
-privacy.notice.p8: To ask me to delete a message you sent, or your email address, write to the email address on the Contact page.
+privacy.notice.p3: When you submit the form on the Contact page, Web3Forms, the service that delivers the form, receives your name, email address, website address and optional note and emails them to me so I can run your free site check and reply. Web3Forms handles that submission under its own privacy policy.
+privacy.notice.p4: If you switch between the light and dark theme, your choice is saved only in your own browser, so the site remembers it next time. It is never sent anywhere.
+privacy.notice.p5: This site has no analytics, no advertising trackers and no tracking cookies.
+privacy.notice.p6: To ask me to delete a message you sent, or your email address, write to the email address on the Contact page.

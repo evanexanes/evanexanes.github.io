@@ -1,6 +1,6 @@
 /*
 Program name : case-studies.test.mjs
-Description  : Checks all eight built case-study pages in dist against their deck snapshots and rules.
+Description  : Checks all eight built case-study pages in dist against decks, Contents, FAQ and rules.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
 2026-12-10    Drop deleted header/footer keys   EPPE
+2026-12-10    Redesign 2: Contents, FAQ & CTA   EPPE
 */
 
 import { test } from 'node:test';
@@ -22,8 +23,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CASE_STUDY_PAGES } from '../../src/site/pages.mjs';
 import { caseStudies } from '../../src/data/caseStudies.js';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
-import { CAL_URL } from '../../src/data/booking.js';
+import { CTA_LABEL, CTA_HREF } from '../../src/site/agreed.mjs';
 import { navLinks } from '../../src/data/navLinks.js';
 import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
@@ -59,7 +59,6 @@ const excludedKeysFor = (ns) => {
     [`${ns}.page.language`, 'HTML lang attribute on root element, not body text'],
     [`${ns}.meta.title`, 'head title element, not body text'],
     [`${ns}.meta.description`, 'head meta description attribute, not body text (employer name omitted on 08)'],
-    [`${ns}.cta.fud`, 'hero-CTA FUD note omitted because Case Studies cap booking links at header and closing'],
     [`${ns}.proof.visual`, 'visual slot note, not rendered copy'],
     [`${ns}.value.visual`, 'visual slot note, not rendered copy (shots render each slot directly)'],
     [`${ns}.how.visual`, 'visual slot note, not rendered copy'],
@@ -112,13 +111,6 @@ test('every non-excluded deck value appears verbatim in its dist case study page
       if (excludedSet.has(key)) continue;
       const suffix = key.slice(ns.length + 1);
 
-      if (suffix === 'header.nav') {
-        for (const item of value.split('; ').map((s) => s.trim())) {
-          assert.ok(bodyText.includes(item), `${slug} missing nav item for ${key}: ${item}`);
-        }
-        continue;
-      }
-
       if (suffix === 'hero.strip') {
         for (const chunk of value.split(';').map((s) => s.trim()).filter(Boolean)) {
           const [label, href] = chunk.split(' | ').map((s) => s.trim());
@@ -162,10 +154,8 @@ test('every non-excluded deck value appears verbatim in its dist case study page
       if (/^value\.item\d+$/.test(suffix)) {
         const colonIdx = value.indexOf(': ');
         assert.ok(colonIdx > 0, `${slug} expected colon in ${key}`);
-        const title = value.slice(0, colonIdx);
-        const body = value.slice(colonIdx + 2);
-        assert.ok(bodyText.includes(title), `${slug} missing item title for ${key}: ${title}`);
-        assert.ok(bodyText.includes(body), `${slug} missing item body for ${key}: ${body}`);
+        assert.ok(bodyText.includes(value.slice(0, colonIdx)), `${slug} missing item title for ${key}`);
+        assert.ok(bodyText.includes(value.slice(colonIdx + 2)), `${slug} missing item body for ${key}`);
         continue;
       }
 
@@ -181,30 +171,33 @@ test('every non-excluded deck value appears verbatim in its dist case study page
   }
 });
 
-test('all 8 case study pages share exact section id order, 1 booking link, Denim nav/footer and zero Contact in header', () => {
+test('all 8 case study pages share section order, Contents, 3 FAQs, 1 FinalCta and zero Cal.com', () => {
   for (const slug of CASE_STUDY_PAGES) {
     const doc = parse(read(`${slug}.html`));
     const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
     assert.deepEqual(
       sectionIds,
-      ['hero', 'at-a-glance', 'what-i-built', 'results', 'differently', 'next-project'],
+      ['hero', 'at-a-glance', 'what-i-built', 'results', 'differently', 'next-project', 'faq', 'final-cta'],
       slug,
     );
 
-    const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-    assert.equal(calLinks.length, 1, `${slug}: expected 1 cal.com links, got ${calLinks.length}`);
-    assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, `${slug}: footer must have no booking link`);
-    for (const link of calLinks) {
-      assert.equal(link.getAttribute('href'), CAL_URL);
-      assert.equal(link.getAttribute('target'), '_blank');
-      const rel = (link.getAttribute('rel') || '').split(/\s+/);
-      assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), `${slug}: booking rel`);
-      const label = textOf(link);
-      assert.ok(
-        label === BOOKING_LABEL_BUILT || label === `${BOOKING_LABEL_BUILT} ${HINT_BUILT}`,
-        `${slug}: unexpected cal.com link label: ${label}`,
-      );
+    const toc = doc.querySelector('main nav[data-contents]');
+    assert.ok(toc, `${slug}: Contents missing`);
+    const tocLinks = [...toc.querySelectorAll('a[href^="#"]')];
+    assert.ok(tocLinks.length >= 3, `${slug}: expected >= 3 Contents links`);
+    const idSet = new Set(sectionIds);
+    for (const link of tocLinks) {
+      assert.ok(idSet.has(link.getAttribute('href').slice(1)), `${slug}: Contents target missing`);
     }
+
+    assert.equal(doc.querySelectorAll('#faq details[name="faq"]').length, 3, `${slug}: 3 FAQ items required`);
+    assert.equal(doc.querySelectorAll('a[href*="cal.com"]').length, 0, `${slug}: zero Cal.com links`);
+
+    const finalCtas = [...doc.querySelectorAll('main #final-cta')];
+    assert.equal(finalCtas.length, 1, `${slug}: one #final-cta`);
+    const cta = finalCtas[0].querySelector('a[data-cta="final"]');
+    assert.equal(textOf(cta), CTA_LABEL, slug);
+    assert.equal(cta.getAttribute('href'), CTA_HREF, slug);
 
     const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
       label: textOf(a),
@@ -231,7 +224,7 @@ test('all 8 case study pages share exact section id order, 1 booking link, Denim
   }
 });
 
-test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JSON-LD, and have no dashes', () => {
+test('all 8 case studies emit CreativeWork plus FAQPage JSON-LD, keep employer out of head, and have no dashes', () => {
   for (const study of caseStudies) {
     const { slug } = study;
     const html = read(`${slug}.html`);
@@ -250,21 +243,29 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
     assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2'], slug);
 
     const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
-    assert.equal(blocks.length, 1, slug);
-    assert.equal(blocks[0]['@type'], 'CreativeWork', slug);
-    assert.equal(blocks[0].headline, study.hero.h1, slug);
-    assert.equal(blocks[0].description, study.meta.description, slug);
-    assert.equal(/Review|AggregateRating/i.test(JSON.stringify(blocks[0])), false, slug);
+    assert.equal(blocks.length, 2, slug);
+    const article = blocks.find((b) => b['@type'] === 'CreativeWork');
+    assert.ok(article, `${slug}: missing CreativeWork`);
+    assert.equal(article.headline, study.hero.h1, slug);
+    assert.equal(article.description, study.meta.description, slug);
+    assert.equal(blocks.find((b) => b['@type'] === 'FAQPage')?.mainEntity?.length, 3, slug);
+    assert.equal(
+      /"(?:review|reviews|aggregateRating)"\s*:|"@type"\s*:\s*"[^"]*(?:Review|AggregateRating)/i.test(
+        JSON.stringify(blocks),
+      ),
+      false,
+      slug,
+    );
 
     /* The page 08 file name itself carries the word, so only that URL is ignored. */
     const withoutOwnUrl = (text) => text.replaceAll('08-case-study-tecadvance-blog.html', '');
     assert.doesNotMatch(withoutOwnUrl(doc.querySelector('head').innerHTML), /tecadvance/i, `${slug}: employer in head`);
-    assert.doesNotMatch(withoutOwnUrl(JSON.stringify(blocks[0])), /tecadvance/i, `${slug}: employer in JSON-LD`);
+    assert.doesNotMatch(withoutOwnUrl(JSON.stringify(blocks)), /tecadvance/i, `${slug}: employer in JSON-LD`);
     if (slug !== '08-case-study-tecadvance-blog') {
       const clone = parse(html);
       if (slug === '05-case-study-personal') {
-        const nextLink = clone.querySelector('main a[href="08-case-study-tecadvance-blog.html"]');
-        assert.ok(nextLink, '05 must link to 08');
+        const nextLink = clone.querySelector('main a[href="/08-case-study-tecadvance-blog.html"]');
+        assert.ok(nextLink, '05 must link to /08-case-study-tecadvance-blog.html');
         nextLink.remove();
       }
       assert.doesNotMatch(textOf(clone.body), /tecadvance/i, `${slug}: employer outside 08`);
@@ -272,11 +273,6 @@ test('all 8 case studies emit CreativeWork JSON-LD, keep employer out of head/JS
 
     assert.doesNotMatch(cleanText(doc.body), /[–—]/, `${slug}: no em/en dashes`);
     assert.equal(doc.querySelectorAll('astro-island').length, 1, `${slug}: one Navbar island`);
-
-    const slots = [...doc.querySelectorAll('main [role="img"]')];
-    for (const slot of slots) {
-      assert.match(slot.getAttribute('style') || '', /aspect-ratio:/, `${slug}: slot reserves aspect ratio`);
-    }
-    assert.equal(slots.length, 0, `${slug}: expected zero remaining NEEDED slots`);
+    assert.equal(doc.querySelectorAll('main [role="img"]').length, 0, `${slug}: zero NEEDED slots`);
   }
 });

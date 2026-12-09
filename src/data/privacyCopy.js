@@ -1,6 +1,6 @@
 /*
 Program name : privacyCopy.js
-Description  : Approved verbatim Privacy notice paragraphs from Shared Copy.
+Description  : Approved verbatim 6-paragraph Privacy notice naming Web3Forms and excluding Cal.com/map.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,16 +11,16 @@ Date          Description                       Programmer name
 2026-12-06    Add new-tab hint copy             EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
+2026-12-10    Redesign 2: drop Cal.com and map  EPPE
 */
 
-
-/* Structured Privacy notice copy drawn verbatim from Shared Copy 2026-12-05. */
+/* Structured Privacy notice copy drawn verbatim from src/site/privacy-deck.txt. */
 export const privacyCopy = {
   newTabHint: '(opens in a new tab)',
   meta: {
     title: 'Privacy Notice | Evan Exanes',
     description:
-      'How this portfolio site handles hosting, contact form submissions, Cal.com booking, click-to-load maps and saved light or dark theme preference.',
+      'How this portfolio site handles hosting on GitHub Pages, free site check submissions via Web3Forms and saved light or dark theme preference.',
   },
   hero: {
     h1: 'Privacy notice',
@@ -43,32 +43,14 @@ export const privacyCopy = {
     },
     {
       slug: 'web3forms',
-      before: 'When you send a message through the form on the ',
+      before: 'When you submit the form on the ',
       contactLabel: 'Contact',
-      contactHref: '07-contact.html',
+      contactHref: '/07-contact.html',
       middle:
-        ' page, Web3Forms, the service that delivers the form, receives what you type and emails it to me so I can reply. Web3Forms handles it under ',
+        ' page, Web3Forms, the service that delivers the form, receives your name, email address, website address and optional note and emails them to me so I can run your free site check and reply. Web3Forms handles that submission under ',
       policyLabel: 'its own privacy policy',
       policyHref: 'https://web3forms.com/privacy',
       after: '.',
-    },
-    {
-      slug: 'cal-com',
-      before:
-        'The booking button opens Cal.com in a new tab, and no Cal.com code runs on this site. If you book a call, Cal.com receives the details you enter on its own site, under ',
-      linkLabel: 'its own privacy policy',
-      linkHref: 'https://cal.com/privacy',
-      external: true,
-      after: '.',
-    },
-    {
-      slug: 'google-map',
-      before: 'The Google map on the ',
-      linkLabel: 'Contact page',
-      linkHref: '07-contact.html',
-      external: false,
-      after:
-        ' stays switched off until you click to load it. Until then, your visit sends nothing to Google.',
     },
     {
       slug: 'theme-choice',
@@ -83,7 +65,7 @@ export const privacyCopy = {
       before:
         'To ask me to delete a message you sent, or your email address, write to the email address on the ',
       linkLabel: 'Contact page',
-      linkHref: '07-contact.html',
+      linkHref: '/07-contact.html',
       external: false,
       after: '.',
     },

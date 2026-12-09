@@ -6,8 +6,6 @@ cs09.page.register: Conservative B2B (DACH)
 cs09.page.language: en-GB
 cs09.meta.title: Case Study: MotoPulse Python Maintenance Tracker | Evan Exanes
 cs09.meta.description: Terminal motorcycle maintenance tracker built in Python with heapq priority queues, dictionary lookup, undo stack and JSON storage in a two-person team.
-cs09.cta.button: Book a 30-minute call
-cs09.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs09.hero.prooftop: School project (two-person team, data structures course, Asia Pacific College)
 cs09.hero.h1: A maintenance reminder that tells you which job to do first
 cs09.hero.sub: MotoPulse is a Python terminal app for motorcycle owners that stores service records and ranks the most overdue job at the top using a priority queue. Runs on a computer, with full source on GitHub.
@@ -32,9 +30,13 @@ cs09.compare.visual: assets/shots/motopulse-history-desktop.webp
 cs09.how.h2: What I would do differently
 cs09.how.body: Passwords are stored as unsalted SHA-256 hashes, which is not safe for real users and needs a slow salted hash instead. The alert view also rebuilds the heap every time it opens, and free-text date entry invites typos where a date picker would prevent them. Those three come first if I rebuild this for the web.
 cs09.how.visual: none: short retrospective reflection (Spec section 8)
-cs09.closer.h2: Want a technical check on your own site?
-cs09.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs09.closer.cta: Book a 30-minute call
-cs09.closer.prev: Back to Work | work.html
-cs09.closer.next: Next: NCTN Bank (Java) | 10-case-study-nctn-bank.html
-cs09.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs09.faq.h2: Questions about this project
+cs09.faq.q1: Why include a Python terminal assignment on a web services portfolio?
+cs09.faq.a1: Client site repairs fail when you skip backups, ignore inputs or miss edge cases. MotoPulse shows the data handling, undo paths and honest security review behind how I work on websites.
+cs09.faq.q2: Which part of MotoPulse did you build yourself?
+cs09.faq.a2: Two of us shared design, data structures and the terminal interface, including MotoPulse_UX.py lines 164 to 179 (get_tasks_by_priority) linked on the About page.
+cs09.faq.q3: Can I inspect or run the MotoPulse code myself?
+cs09.faq.a3: Yes. The full Python repository sits public on GitHub via the link at the top of this page, with no browser server required.
+cs09.closer.prev: Back to Work | /work.html
+cs09.closer.next: Next: NCTN Bank (Java) | /10-case-study-nctn-bank.html
+cs09.closer.visual: none: case-study navigation row (Spec section 8)

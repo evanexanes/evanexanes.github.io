@@ -1,7 +1,7 @@
 ---
 /*
 Program name : PrivacyNotice.astro
-Description  : Renders the Privacy notice heading band and eight approved paragraphs on Denim tokens.
+Description  : Renders the Privacy notice heading band and six approved paragraphs on Denim tokens.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-06    Add new-tab hint to links         EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Update copy comment to 6 paras  EPPE
 */
 
 import { privacyCopy } from '../data/privacyCopy.js';
@@ -29,7 +30,7 @@ const linkCls =
   </div>
 </section>
 
-{/* Eight-paragraph plain-English privacy notice sourced verbatim from Shared Copy. */}
+{/* Six-paragraph plain-English privacy notice sourced from the approved deck. */}
 <section id="details" aria-label={copy.detailsAriaLabel} class="bg-surface py-[clamp(44px,5.5vw,72px)]">
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
     <div class="max-w-[68ch] grid gap-4 text-ink">

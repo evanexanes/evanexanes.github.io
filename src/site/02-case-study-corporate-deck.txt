@@ -6,12 +6,10 @@ cs02.page.register: Conservative B2B (DACH)
 cs02.page.language: en-GB
 cs02.meta.title: Case Study: Four-Page Company Site in Elementor | Evan Exanes
 cs02.meta.description: Four-page WordPress and Elementor practice company site on OceanWP, later used as the site for the measured Sample Website Fix.
-cs02.cta.button: Book a 30-minute call
-cs02.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs02.hero.prooftop: Practice project: sample company content, not a client
 cs02.hero.h1: A four-page company site, built in Elementor
 cs02.hero.sub: Home, About, Services and Contact for a made-up company, built from Elementor's standard widgets on the OceanWP theme. Later used for the measured Sample Website Fix.
-cs02.hero.strip: View live site | https://evanexanes.github.io/corporate-website/ ; View on GitHub | https://github.com/evanexanes/corporate-website ; Read the Sample Fix | sample-fix.html
+cs02.hero.strip: View live site | https://evanexanes.github.io/corporate-website/ ; View on GitHub | https://github.com/evanexanes/corporate-website ; Read the Sample Fix | /sample-fix.html
 cs02.hero.visual: assets/shots/corporate-home-desktop.webp | assets/shots/corporate-home-phone.webp | Cleaned desktop and phone captures of the four-page corporate practice site
 cs02.proof.h2: At a glance
 cs02.proof.fact1: Role | Solo build
@@ -30,14 +28,18 @@ cs02.compare.body: The live version is a static copy because GitHub Pages cannot
 cs02.compare.metric1: Mobile PageSpeed (Fix-only) | 78 before to 85 after
 cs02.compare.metric2: Lighthouse mobile LCP (Fix-only) | 5.3 s before to 3.1 s after
 cs02.compare.metric3: First phone screen enquiry | None to visible Free Consultation button
-cs02.compare.link: See full before-and-after evidence on Sample Fix | sample-fix.html
+cs02.compare.link: See full before-and-after evidence on Sample Fix | /sample-fix.html
 cs02.compare.visual: assets/shots/samplefix-after-pagespeed-mobile.webp | Google PageSpeed Insights mobile capture after the Fix-only pass (4 December 2026, score 85)
 cs02.how.h2: What I would do differently
 cs02.how.body: Every page here was built one by one with no saved Elementor templates, so adding a fifth page meant starting from a blank canvas. My later WooCommerce store build uses Elementor's theme builder with one reusable template per page type, and this company site would have been easier to maintain built the same way.
 cs02.how.visual: none: short retrospective reflection (Spec section 8)
-cs02.closer.h2: Want a technical check on your own site?
-cs02.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs02.closer.cta: Book a 30-minute call
-cs02.closer.prev: Back to Work | work.html
-cs02.closer.next: Next: Travel blog in WordPress | 03-case-study-blog.html
-cs02.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs02.faq.h2: Questions about this build
+cs02.faq.q1: How does this case study differ from the Sample Website Fix page?
+cs02.faq.a1: This page documents how the four-page Elementor practice site was built originally. The Sample Fix page measures the technical speed, mobile layout, contact-path and search-basics repair run on top of it on 4 December 2026.
+cs02.faq.q2: Does the live WordPress contact form work without PHP on GitHub Pages?
+cs02.faq.a2: Contact Form 7 cannot run natively on static hosting, so the exported Contact page submits through Web3Forms while keeping the four original fields.
+cs02.faq.q3: Can you fix an existing Elementor site built without saved templates?
+cs02.faq.a3: Yes. Most small business Elementor sites are put together page by page, and the USD 600 Website Fix targets their heavy images, unused icon fonts, script weight and search basics without rebuilding your templates.
+cs02.closer.prev: Back to Work | /work.html
+cs02.closer.next: Next: Travel blog in WordPress | /03-case-study-blog.html
+cs02.closer.visual: none: case-study navigation row (Spec section 8)

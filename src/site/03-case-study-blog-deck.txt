@@ -6,8 +6,6 @@ cs03.page.register: Conservative B2B (DACH)
 cs03.page.language: en-GB
 cs03.meta.title: Case Study: Travel Blog in WordPress | Evan Exanes
 cs03.meta.description: WordPress travel blog on Blocksy with 32 posts, six categories and a custom Destinations taxonomy built with Custom Post Type UI.
-cs03.cta.button: Book a 30-minute call
-cs03.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs03.hero.prooftop: Practice project: sample article text, not a client
 cs03.hero.h1: A travel blog you can browse by trip type or by place
 cs03.hero.sub: Thirty-two posts sorted two ways at once on the Blocksy theme: six categories for the kind of post, and a custom Destinations taxonomy for 17 places.
@@ -33,9 +31,13 @@ cs03.compare.visual: assets/shots/blog-destination-dubai-desktop.webp | Cleaned 
 cs03.how.h2: What I would do differently
 cs03.how.body: I configured Destinations as a hierarchy and never nested it: all 17 places sit flat at the top level, so Chicago is not under Illinois and cities sit beside countries. Tags drifted too ("Paragliding" and "Paraglding", "Jet-Ski" and "Jetski"), and Stays holds 1 post while Hotels and Airbnb hold 9 between them, showing Stays belonged as their parent category.
 cs03.how.visual: none: short retrospective reflection (Spec section 8)
-cs03.closer.h2: Want a technical check on your own site?
-cs03.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs03.closer.cta: Book a 30-minute call
-cs03.closer.prev: Back to Work | work.html
-cs03.closer.next: Next: OneStopShop WooCommerce store | 04-case-study-ecommerce.html
-cs03.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs03.faq.h2: Questions about this build
+cs03.faq.q1: Why separate trip type from destination in two WordPress taxonomies?
+cs03.faq.a1: Keeping trip-type categories separate from a custom Destinations taxonomy lets visitors browse all Hotels regardless of country, or browse everything in Dubai regardless of format, without duplicating posts.
+cs03.faq.q2: Why is mobile LCP 6.6 s in the December 2026 Lighthouse run?
+cs03.faq.a2: This build only had its demo text and unconfirmed images cleaned up; unlike the Corporate practice site, I did not run the USD 600 speed repair pass on the exported blog pages.
+cs03.faq.q3: Which parts of the exported travel blog do not work without PHP?
+cs03.faq.a3: All 32 posts, six categories and 17 destination archives open normally on static hosting, while live WordPress search, comment posting and mailing-list storage require a live PHP server.
+cs03.closer.prev: Back to Work | /work.html
+cs03.closer.next: Next: OneStopShop WooCommerce store | /04-case-study-ecommerce.html
+cs03.closer.visual: none: case-study navigation row (Spec section 8)

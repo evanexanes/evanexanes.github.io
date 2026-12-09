@@ -6,12 +6,10 @@ cs11.page.register: Conservative B2B (DACH)
 cs11.page.language: en-GB
 cs11.meta.title: Case Study: Technical SEO on This Portfolio Site | Evan Exanes
 cs11.meta.description: Technical SEO pass on evanexanes.github.io (canonical tags, sitemap, JSON-LD, noindex practice isolation) measured 5 October 2026, plus what Lighthouse 100 could not show.
-cs11.cta.button: Book a 30-minute call
-cs11.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs11.hero.prooftop: Measured on the previous version of this site, 5 October 2026 (Phase 7 rebuild readings added after launch)
 cs11.hero.h1: What I did to make this site findable, and what Lighthouse 100 could not show
 cs11.hero.sub: The first build of this portfolio had zero canonical tags, zero Open Graph tags, no sitemap and no robots file, yet still scored 100 in Lighthouse SEO. Below is what I added, what I measured, and why tag counts mattered more than the score.
-cs11.hero.strip: Inspect Home live | index.html ; View code on GitHub | https://github.com/evanexanes/evanexanes.github.io
+cs11.hero.strip: Inspect Home live | / ; View code on GitHub | https://github.com/evanexanes/evanexanes.github.io
 cs11.hero.benefit1: Canonical tags | 0 of 7 -> 8 of 8 pages
 cs11.hero.benefit2: Open Graph tags | 0 of 7 -> 8 of 8 pages
 cs11.hero.benefit3: JSON-LD blocks | 2 -> 4 blocks (Person, WebSite, ProfilePage)
@@ -38,9 +36,13 @@ cs11.compare.visual: assets/shots/portfolio-pagespeed-desktop.webp
 cs11.how.h2: What I would do differently
 cs11.how.body: Canonical tags, sitemap and structured data belong in the very first build rather than a second pass. I would also run Lighthouse on Chrome and a real phone instead of relying on emulated Edge, and run three-run medians on every page rather than single spot checks.
 cs11.how.visual: none: short retrospective reflection (Spec section 8)
-cs11.closer.h2: Want a technical check on your own site?
-cs11.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs11.closer.cta: Book a 30-minute call
-cs11.closer.prev: Back to Work | work.html
-cs11.closer.next: Next: Company site in Elementor | 02-case-study-corporate.html
-cs11.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs11.faq.h2: Questions about this search work
+cs11.faq.q1: Why could Lighthouse SEO score 100 on a page missing canonicals and a sitemap?
+cs11.faq.a1: Automated SEO audits check minimum mechanics like crawlability and status codes, not whether your canonical URLs match production or whether demo sub-sites are excluded with noindex. That is why the USD 600 Fix checks those tags directly rather than relying on one green badge.
+cs11.faq.q2: Did adding canonicals, Open Graph tags and JSON-LD improve loading speed?
+cs11.faq.a2: No. Extra head markup adds bytes, so mobile performance stayed at 98 vs 99 on 5 October 2026. Speed comes from cutting heavy assets and unused scripts, while metadata makes pages readable to search engines.
+cs11.faq.q3: Do these automated gates also run on client WordPress or Wix Fixes?
+cs11.faq.a3: On WordPress and Wix Fixes I verify the live HTML, canonical tags, sitemap and Google's Rich Results Test against your working copy and re-run them at handover so nothing ships broken.
+cs11.closer.prev: Back to Work | /work.html
+cs11.closer.next: Next: Company site in Elementor | /02-case-study-corporate.html
+cs11.closer.visual: none: case-study navigation row (Spec section 8)

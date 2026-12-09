@@ -6,8 +6,6 @@ cs08.page.register: Conservative B2B (DACH)
 cs08.page.language: en-GB
 cs08.meta.title: Case Study: 28 Bilingual B2B Blog Articles | Evan Exanes
 cs08.meta.description: 28 English B2B articles written and 28 matching German pages built in WordPress and Polylang for Tecadvance GmbH between 12 March and 5 May 2026.
-cs08.cta.button: Book a 30-minute call
-cs08.cta.fud: Free 30-minute call with a pre-call check of your site.
 cs08.hero.prooftop: Published client work for Tecadvance GmbH, shared with the company's agreement
 cs08.hero.h1: 28 B2B articles for a Swiss company blog, in English and German
 cs08.hero.sub: For Tecadvance GmbH in Hallau, Switzerland, I wrote 28 English articles (2,000 to 2,500 words each), built the 28 matching German pages from approved drafts, linked every post across the site and scheduled all 56 pages in pairs.
@@ -36,9 +34,13 @@ cs08.compare.visual: drawn:page08-results | Summary card of 28 bilingual pairs, 
 cs08.how.h2: What I would do differently
 cs08.how.body: I would set up a Search Console URL filter for all 56 addresses before publishing day one so outcomes can be tracked cleanly later. Because external citations ranged from 3 to 22 per article, I would also agree a clear minimum in the brief so lighter articles stay consistent with the rest.
 cs08.how.visual: none: short retrospective reflection (Spec section 8)
-cs08.closer.h2: Want a technical check on your own site?
-cs08.closer.body: Read the Website Fix scope on Services, or book a free 30-minute call.
-cs08.closer.cta: Book a 30-minute call
-cs08.closer.prev: Back to Work | work.html
-cs08.closer.next: Next: MotoPulse (Python) | 09-case-study-motopulse.html
-cs08.closer.visual: none: case-study navigation row plus quiet closing bar (Spec section 8)
+cs08.faq.h2: Questions about this work
+cs08.faq.q1: Did you write the German articles yourself?
+cs08.faq.a1: No. I researched and wrote all 28 English articles from briefs, then built, formatted and linked the 28 German pages inside WordPress and Polylang from approved German drafts.
+cs08.faq.q2: Why are traffic and Google rankings not shown here?
+cs08.faq.a2: Client analytics stay private to the company, and I never invent or estimate traffic numbers. What anyone can inspect publicly are all 56 paired pages, link counts and publishing dates.
+cs08.faq.q3: Does the USD 600 Website Fix include writing blog articles like this?
+cs08.faq.a3: No. Writing new copy or articles sits outside the USD 600 technical Website Fix, which covers speed, mobile layouts, search metadata and your enquiry path on up to 10 existing pages.
+cs08.closer.prev: Back to Work | /work.html
+cs08.closer.next: Next: MotoPulse (Python) | /09-case-study-motopulse.html
+cs08.closer.visual: none: case-study navigation row (Spec section 8)

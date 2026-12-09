@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-09    Render drawn breakdown visuals    EPPE
 2026-12-07    Keep phone shots uncropped      EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Fit section in contents grid      EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -27,8 +28,8 @@ const gridColsClass =
       : 'grid-cols-3 max-[900px]:grid-cols-2 max-[680px]:grid-cols-1';
 ---
 {/* Deliverables gallery and optional structured breakdown for client bilingual work. */}
-<section id="what-i-built" class="bg-page border-b border-line py-[clamp(40px,5vw,68px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+<section id="what-i-built" class="py-8 border-t border-line">
+  <div class="min-w-0">
     <h2 class="font-display font-semibold text-ink leading-[1.22] text-[clamp(1.5rem,2.5vw,1.95rem)] [text-wrap:balance]">
       {value.h2}
     </h2>

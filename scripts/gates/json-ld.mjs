@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-11-26    Initial Implementation            EPPE
 2026-11-26    FAQPage needs questions           EPPE
 2026-11-28    Services Service and Offer      EPPE
+2026-12-10    Require FAQPage except privacy  EPPE
 */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -232,9 +233,9 @@ export function checkJsonLd(slug, html, site = SITE) {
     }
   }
 
-  // Contact needs a FAQPage.
+  // Every page except Privacy needs a FAQPage.
   const faqPages = findNodesOfType(blocks, 'FAQPage');
-  if (slug === '07-contact' && faqPages.length === 0) {
+  if (slug !== 'privacy' && faqPages.length === 0) {
     problems.push('missing required FAQPage');
   }
 

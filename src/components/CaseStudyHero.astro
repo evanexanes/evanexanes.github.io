@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-07    Pass hero image props to media  EPPE
 2026-12-10    Redesign 2: one token block       EPPE
+2026-12-10    Root-absolute breadcrumb link   EPPE
 */
 
 import CaseStudyMedia from './CaseStudyMedia.astro';
@@ -25,7 +26,7 @@ const linkCls =
   <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid gap-7">
     <div class="min-w-0 max-w-[72ch]">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[0.875rem] text-muted mb-4">
-        <a href="work.html" class={`inline-flex items-center min-h-[44px] ${linkCls}`}>Work</a>
+        <a href="/work.html" class={`inline-flex items-center min-h-[44px] ${linkCls}`}>Work</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page" class="text-muted">{breadcrumb}</span>
       </nav>
