@@ -18,6 +18,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
 2026-12-10    Rebuild Home for redesign 2       EPPE
+2026-12-10    Add HomeBlog editorial band     EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -31,6 +32,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Proof from '../components/Proof.jsx';
 import Projects from '../components/Projects.jsx';
 import WhoFor from '../components/WhoFor.jsx';
+import HomeBlog from '../components/HomeBlog.astro';
 import HomeAbout from '../components/HomeAbout.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
@@ -139,7 +141,10 @@ const meta = {
   {/* Text-only audience fit summary and exclusions. */}
   <WhoFor />
 
-  {/* About teaser with public GitHub code link and portrait. */}
+  {/* Three-card technical articles teaser linking to /blog.html and individual posts. */}
+  <HomeBlog />
+
+  {/* About teaser with public GitHub code link and white-matted portrait. */}
   <HomeAbout />
 
   {/* Five buyer questions from the Conversion Brief with native single-open details. */}

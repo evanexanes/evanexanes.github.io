@@ -1,13 +1,14 @@
 ---
 /*
 Program name : HomeAbout.astro
-Description  : About teaser section on Home with public GitHub code link and portrait.
+Description  : Warm tinted About teaser vertically centered with white-matted portrait.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Warm surface, white mat, centered EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -15,41 +16,41 @@ import { homeCopy } from '../data/homeCopy.js';
 // About teaser copy passed from index.astro or defaulted to homeCopy.about.
 const { copy = homeCopy.about } = Astro.props;
 const linkCls =
-  'inline-flex items-center min-h-[44px] font-semibold text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
-{/* About teaser with Evan's bio, public code repository link, About link and portrait. */}
-<section id="about" class="bg-surface border-t border-line py-16 lg:py-24">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1fr)_280px] max-[720px]:grid-cols-1 gap-12 max-[720px]:gap-6 items-start">
+{/* About teaser on warm paper contrasting with a crisp white-matted portrait frame. */}
+<section id="about" class="bg-page border-t border-line py-16 lg:py-24">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,360px)] gap-10 lg:gap-14 items-center">
     <div class="min-w-0">
-      <h2 class="font-display font-semibold text-ink leading-[1.15] text-[clamp(1.625rem,2.6vw,2.125rem)] max-w-[28ch] mb-4">
+      <p class="text-[0.9375rem] font-medium text-muted mb-2">{copy.eyebrow}</p>
+      <h2 class="font-display font-medium text-ink leading-[1.15] text-[clamp(1.75rem,2.8vw,2.35rem)] max-w-[24ch] mb-4">
         {copy.h2}
       </h2>
-      <p class="text-ink mb-4 max-w-[64ch]">{copy.body1}</p>
-      <p class="text-ink mb-4 max-w-[64ch]">{copy.body2}</p>
-      <p class="text-muted mb-5 max-w-[64ch]">
-        {copy.code}{' '}
+      <p class="text-ink text-[17px] leading-[1.65] mb-6 max-w-[60ch]">
+        {copy.body1}{' '}
         <a
           href={copy.codeHref}
           target="_blank"
           rel="noopener noreferrer"
-          class={linkCls}
+          class={`font-medium ${linkCls}`}
         >
           {copy.codeLink}
-        </a>
+        </a>.
       </p>
-      <a href={copy.href} class={linkCls}>
-        {copy.link}
+      <a href={copy.href} class={`inline-flex items-center min-h-[44px] font-semibold ${linkCls}`}>
+        {copy.link} &rsaquo;
       </a>
     </div>
 
-    <figure class="w-full rounded-card overflow-hidden border border-line bg-page max-[720px]:order-first max-[720px]:max-w-[280px]">
+    <figure class="m-0 w-full max-w-[360px] mx-auto md:ml-auto bg-surface border border-line rounded-card p-3 max-[767px]:order-first">
       <img
-        src="assets/evan-exanes-portrait-720.webp"
+        src="/assets/evan-exanes-portrait-720.webp"
         width="720"
         height="900"
         alt="Portrait of Evan Exanes"
         loading="lazy"
-        class="w-full h-auto object-cover block"
+        decoding="async"
+        class="w-full h-auto aspect-[4/5] object-cover object-top rounded-control block"
       />
     </figure>
   </div>

@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-11-26    FAQPage needs questions           EPPE
 2026-11-28    Services Service and Offer      EPPE
 2026-12-10    Require FAQPage except privacy  EPPE
+2026-12-10    Require BlogPosting on blog     EPPE
 */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -231,6 +232,11 @@ export function checkJsonLd(slug, html, site = SITE) {
     if (!hasFixedOffer) {
       problems.push('missing Offer with price 600 USD');
     }
+  }
+
+  // Blog posts need BlogPosting schema alongside FAQPage.
+  if (slug.startsWith('blog/') && !allTypes.has('BlogPosting')) {
+    problems.push('missing required type "BlogPosting"');
   }
 
   // Every page except Privacy needs a FAQPage.

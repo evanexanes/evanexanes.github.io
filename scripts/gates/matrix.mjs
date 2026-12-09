@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-06    Initial Implementation            EPPE
 2026-12-06    Check nav links show without JS   EPPE
 2026-12-07    Squash for launch                 EPPE
+2026-12-10    List nested blog HTML pages       EPPE
 */
 
 import { createServer } from 'node:http';
@@ -75,9 +76,17 @@ export async function serve(dist) {
   return { server, origin: `http://127.0.0.1:${server.address().port}` };
 }
 
-/* Lists the built pages: every .html file at the top of dist. */
+/* Lists the built pages: every .html file under dist, including /blog/ articles. */
 export function listPages(dist) {
-  return readdirSync(dist).filter((name) => name.endsWith('.html')).sort();
+  const out = [];
+  for (const entry of readdirSync(dist, { recursive: true })) {
+    const rel = (typeof entry === 'string' ? entry : entry.name).replaceAll('\\', '/');
+    if (!rel.endsWith('.html')) continue;
+    try {
+      if (statSync(join(dist, rel)).isFile()) out.push(rel);
+    } catch {}
+  }
+  return out.sort();
 }
 
 /* Opens one page and returns the problems it shows; the screenshot hash is returned too. */

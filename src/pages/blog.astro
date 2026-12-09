@@ -1,0 +1,154 @@
+---
+/*
+Program name : blog.astro
+Description  : Blog index page with topic filter chips, featured card, article grid and FAQ.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.jsx';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.jsx';
+import { blogCopy, blogPosts } from '../data/blogPosts.js';
+import { faqJsonLd } from '../site/faq.mjs';
+
+const featured = blogPosts[0];
+const rest = blogPosts.slice(1);
+
+// Page metadata and FAQPage structured data for the blog index.
+const meta = {
+  title: blogCopy.meta.title,
+  description: blogCopy.meta.description,
+  ogTitle: blogCopy.meta.title,
+  ogDescription: blogCopy.meta.description,
+  ogType: 'website',
+  jsonLd: [faqJsonLd(blogCopy.faq.items)],
+};
+---
+{/* Editorial Blog hub pairing topic filter chips with grounded technical write-ups. */}
+<BaseLayout slug="blog" meta={meta}>
+  <Navbar slot="header" current="blog" client:load />
+
+  <section id="hero" class="bg-page border-b border-line py-14 lg:py-20">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+      <p class="text-[0.9375rem] font-medium text-muted mb-3">{blogCopy.hero.eyebrow}</p>
+      <h1 class="font-display font-medium text-ink leading-[1.08] text-[clamp(2.25rem,4.5vw,3.5rem)] max-w-[20ch] [text-wrap:balance]">
+        {blogCopy.hero.h1}
+      </h1>
+      <p class="mt-4 text-muted text-[17px] leading-[1.6] max-w-[58ch] m-0">
+        {blogCopy.hero.intro}
+      </p>
+
+      <div role="group" aria-label="Filter articles by topic" class="mt-7 flex flex-wrap gap-2">
+        {blogCopy.topics.map((topic, i) => (
+          <button
+            type="button"
+            data-blog-filter={topic}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="inline-flex items-center min-h-[44px] px-4 py-1.5 rounded-full border border-field-border bg-surface text-ink text-[14px] font-medium cursor-pointer transition-colors duration-150 hover:border-denim hover:text-denim aria-[pressed=true]:bg-denim aria-[pressed=true]:text-on-denim aria-[pressed=true]:border-denim focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+          >
+            {topic}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="bg-surface py-14 lg:py-20">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid gap-8">
+      <article
+        data-blog-topic={featured.topic}
+        class="min-w-0 bg-page border border-line rounded-card overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-stretch"
+      >
+        <img
+          src={featured.image.src}
+          alt={featured.image.alt}
+          width={featured.image.width}
+          height={featured.image.height}
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full aspect-[16/10] object-cover object-top block border-b lg:border-b-0 lg:border-r border-line"
+        />
+        <div class="p-6 lg:p-8 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 text-[13px]">
+              <span class="text-muted font-medium">Featured article</span>
+              <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 font-medium text-ink">{featured.topic}</span>
+            </div>
+            <h2 class="mt-3 font-display font-medium text-ink leading-[1.18] text-[clamp(1.5rem,2.4vw,2rem)]">
+              {featured.title}
+            </h2>
+            <p class="mt-3 text-muted text-[16px] leading-[1.6] m-0">{featured.summary}</p>
+          </div>
+
+          <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[14px] text-muted">{featured.author} · {featured.date}</span>
+            <a
+              href={`/blog/${featured.slug}.html`}
+              class="inline-flex items-center min-h-[44px] font-semibold text-denim hover:text-denim-hover underline underline-offset-[4px] transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+            >
+              Read the article &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {rest.map((post) => (
+          <article
+            data-blog-topic={post.topic}
+            class="min-w-0 bg-page border border-line rounded-card overflow-hidden flex flex-col"
+          >
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[16/10] object-cover object-top block border-b border-line"
+            />
+            <div class="p-6 flex flex-col flex-1 gap-3">
+              <div class="flex flex-wrap items-center gap-2.5 text-[13px]">
+                <span class="text-muted font-medium">Article</span>
+                <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 font-medium text-ink">{post.topic}</span>
+              </div>
+              <h2 class="font-display font-medium text-ink leading-[1.2] text-[1.4rem]">
+                {post.title}
+              </h2>
+              <p class="text-muted text-[15px] leading-[1.6] m-0">{post.summary}</p>
+              <div class="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2 text-[14px]">
+                <span class="text-muted">{post.date} · {post.readTime}</span>
+                <a
+                  href={`/blog/${post.slug}.html`}
+                  class="inline-flex items-center min-h-[44px] font-semibold text-denim hover:text-denim-hover underline underline-offset-[4px] transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+                >
+                  Read the article &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq heading={blogCopy.faq.h2} items={blogCopy.faq.items} />
+  <FinalCta />
+  <Footer slot="footer" />
+</BaseLayout>
+
+<script>
+  import { initBlogFilter } from '../scripts/blog-filter.js';
+
+  // Binds topic filter controls progressively while keeping all articles visible without script.
+  const startBlogFilter = () => initBlogFilter(document);
+  if (document.readyState !== 'loading') startBlogFilter();
+  else document.addEventListener('DOMContentLoaded', startBlogFilter);
+</script>

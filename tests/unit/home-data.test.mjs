@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-10    Update tests for redesign-2       EPPE
 2026-12-10    Drop removed skills module        EPPE
 2026-12-10    Drop removed repoDenylist check   EPPE
+2026-12-10    Add blog nav and section checks EPPE
 */
 
 import { test } from 'node:test';
@@ -31,7 +32,7 @@ const strings = (value) => (typeof value === 'string' ? [value]
   : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 
 test('homeCopy has one object for every section', () => {
-  for (const key of ['meta', 'hero', 'problem', 'outcome', 'steps', 'proof', 'recent', 'whoFor', 'about', 'faq']) {
+  for (const key of ['meta', 'hero', 'problem', 'outcome', 'steps', 'proof', 'recent', 'whoFor', 'blog', 'about', 'faq']) {
     assert.equal(typeof homeCopy[key], 'object', key);
     assert.ok(strings(homeCopy[key]).length, key);
   }
@@ -56,11 +57,12 @@ test('slugs are present and unique within each array', () => {
   }
 });
 
-test('the header links are the five pages, in order', () => {
+test('the header links are the six pages, in order', () => {
   assert.deepEqual(navLinks.map((l) => [l.slug, l.label, l.href]), [
     ['home', 'Home', '/'],
     ['services', 'Services', '/services.html'],
     ['work', 'Work', '/work.html'],
+    ['blog', 'Blog', '/blog.html'],
     ['sample-fix', 'Sample Fix', '/sample-fix.html'],
     ['about', 'About', '/06-about.html'],
   ]);

@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-07    Label Now row as post clean-up    EPPE
 2026-12-09    Add 14-day restore note           EPPE
 2026-12-10    Redesign 2 Home copy from deck    EPPE
+2026-12-10    Add editorial eyebrows and blog   EPPE
 */
 
 /* Structured section copy drawn verbatim from src/site/home-deck.txt. */
@@ -36,8 +37,10 @@ export const homeCopy = {
     ],
   },
   problem: {
+    eyebrow: 'Where small sites lose enquiries',
     h2: 'Three faults that can cost you enquiries',
     body: 'I found all three on a practice company site I built, and measured them before fixing it.',
+    takeaway: 'From the inside, all three look like a quiet inbox. Measuring the page shows which fault stopped the visitor first.',
     cards: [
       {
         slug: 'slow-phone',
@@ -61,8 +64,10 @@ export const homeCopy = {
     ],
   },
   outcome: {
+    eyebrow: 'What you get',
     h2: 'What the Website Fix gets you',
     body: 'One fixed job on the site you already have, for USD 600 and up to 10 pages. Every item is agreed in writing before you pay.',
+    note: 'I do not promise rankings or a set number of leads. I commit to the written scope, the 14-day dates and verifiable readings before and after.',
     items: [
       'A site that loads faster on a phone, repaired in place without a rebuild.',
       'Phone layouts and buttons visitors can use, with a clear way to enquire.',
@@ -109,6 +114,7 @@ export const homeCopy = {
     href: '/sample-fix.html',
   },
   recent: {
+    eyebrow: 'Selected work',
     h2: 'Work you can check',
     intro: 'One client job and two sites of my own, each with a case study you can read in full.',
     slugs: ['08-tecadvance-blog', '11-seo-this-site', '02-corporate-website'],
@@ -118,17 +124,23 @@ export const homeCopy = {
   },
   whoFor: {
     h2: 'Who this is for',
+    fitLabel: 'Built for',
     body: 'Owners of small service businesses with a WordPress, Wix or template site of up to 10 pages: trades, clinics, agencies, consultants and local firms.',
+    notLabel: 'Not covered',
     not: 'It does not cover shops with a product catalogue, full redesigns or monthly upkeep. If your site needs more than a Fix, I say so in my reply and quote the rebuild in writing.',
   },
+  blog: {
+    eyebrow: 'Technical notes',
+    h2: 'Questions small businesses ask',
+    allLabel: 'See all articles',
+  },
   about: {
-    h2: 'Who does the work',
-    body1: "I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. You deal with me directly and get written progress notes. Every login stays yours.",
-    body2: 'I study IT at Asia Pacific College, graduating in 2029, and work evenings in junior web and digital support for a company in Switzerland, mostly in WordPress, Elementor and Wix.',
-    code: 'The code for this site is public on GitHub.',
+    eyebrow: 'About',
+    h2: 'I fix it on a copy first, not directly on your live site',
+    body1: "I'm Evan Exanes, a web developer and SEO specialist in Metro Manila studying IT at Asia Pacific College while working evenings in junior web support for a company in Switzerland. You deal with me directly, every login stays yours, and this portfolio's own code is public on GitHub.",
     codeLink: "View this site's code",
     codeHref: 'https://github.com/evanexanes/evanexanes.github.io',
-    link: 'More about me',
+    link: 'More about my background',
     href: '/06-about.html',
   },
   faq: {

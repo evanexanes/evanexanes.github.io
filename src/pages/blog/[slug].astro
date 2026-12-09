@@ -1,0 +1,135 @@
+---
+/*
+Program name : [slug].astro
+Description  : Dynamic static route for grounded technical blog articles with BlogPosting and FAQPage schema.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.jsx';
+import Contents from '../../components/Contents.astro';
+import Faq from '../../components/Faq.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Footer from '../../components/Footer.jsx';
+import { blogPosts } from '../../data/blogPosts.js';
+import { SITE } from '../../site/address.mjs';
+import { faqJsonLd } from '../../site/faq.mjs';
+
+// Generates one static HTML route per article in blogPosts.
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const index = blogPosts.findIndex((p) => p.slug === Astro.params.slug);
+const post = blogPosts[index];
+const prev = blogPosts[(index - 1 + blogPosts.length) % blogPosts.length];
+const next = blogPosts[(index + 1) % blogPosts.length];
+const slug = `blog/${post.slug}`;
+
+const contentsItems = post.sections.map(({ id, label }) => ({ id, label }));
+
+const linkCls =
+  'text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
+
+// Structured metadata combining BlogPosting and visible FAQPage schema.
+const meta = {
+  title: `${post.title} | Evan Exanes`,
+  description: post.metaDescription,
+  ogTitle: post.title,
+  ogDescription: post.metaDescription,
+  ogType: 'article',
+  jsonLd: [
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.metaDescription,
+      datePublished: post.dateIso,
+      dateModified: post.dateIso,
+      mainEntityOfPage: `${SITE}/blog/${post.slug}.html`,
+      author: { '@id': `${SITE}/#person`, '@type': 'Person', name: 'Evan Prens P. Exanes' },
+      publisher: { '@id': `${SITE}/#person`, '@type': 'Person', name: 'Evan Prens P. Exanes' },
+    }),
+    faqJsonLd(post.faq),
+  ],
+};
+---
+{/* Individual technical article with sticky Contents rail, prose sections, FAQ and closing CTA. */}
+<BaseLayout slug={slug} meta={meta}>
+  <Navbar slot="header" current="blog" client:load />
+
+  <section id="hero" class="bg-page border-b border-line py-12 lg:py-16">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[0.875rem] text-muted mb-5">
+        <a href="/blog.html" class={`inline-flex items-center min-h-[44px] ${linkCls}`}>Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-muted">{post.topic}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3 text-[14px] text-muted mb-3">
+        <span class="rounded-full border border-line bg-surface px-3 py-0.5 font-medium text-ink">{post.topic}</span>
+        <span>{post.date}</span>
+        <span>·</span>
+        <span>{post.readTime}</span>
+      </div>
+
+      <h1 class="font-display font-medium text-ink leading-[1.12] text-[clamp(2rem,3.8vw,3.125rem)] max-w-[24ch] [text-wrap:balance]">
+        {post.title}
+      </h1>
+      <p class="mt-4 text-ink text-[18px] leading-[1.6] max-w-[64ch] m-0">{post.summary}</p>
+
+      <figure class="mt-8 m-0 bg-surface border border-line rounded-card overflow-hidden max-w-[820px]">
+        <img
+          src={post.image.src}
+          alt={post.image.alt}
+          width={post.image.width}
+          height={post.image.height}
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto block"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <div class="bg-surface py-12 lg:py-16">
+    <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+      <Contents items={contentsItems} />
+
+      <div class="min-w-0 grid gap-10">
+        {post.sections.map((section) => (
+          <section id={section.id} class="border-b border-line pb-8 last:border-b-0 last:pb-0">
+            <h2 class="font-display font-medium text-ink leading-[1.2] text-[clamp(1.5rem,2.4vw,1.95rem)]">
+              {section.label}
+            </h2>
+            <p class="mt-3 text-ink text-[17px] leading-[1.7] max-w-[65ch] m-0">{section.body}</p>
+          </section>
+        ))}
+
+        <nav aria-label="More articles" class="pt-4 border-t border-line flex flex-wrap justify-between gap-4">
+          <a
+            href={`/blog/${prev.slug}.html`}
+            class="inline-flex items-center min-h-[44px] px-4 py-2 border border-field-border rounded-control bg-page text-ink no-underline font-medium text-[15px] hover:border-denim hover:text-denim transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+          >
+            &larr; {prev.topic}
+          </a>
+          <a
+            href={`/blog/${next.slug}.html`}
+            class="inline-flex items-center min-h-[44px] px-4 py-2 border border-denim rounded-control bg-page text-denim no-underline font-semibold text-[15px] hover:bg-denim-hover hover:text-on-denim hover:border-denim-hover transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+          >
+            Next: {next.topic} &rarr;
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <Faq heading="Questions on this topic" items={post.faq} />
+  <FinalCta />
+  <Footer slot="footer" />
+</BaseLayout>
