@@ -1,6 +1,6 @@
 /*
 Program name : Navbar.jsx
-Description  : Sticky header with skip link, brand, menu, theme toggle and the free site check link.
+Description  : Sticky 3-zone header with hamburger Menu button and mobile CTA tucked inside the menu panel.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-05
 
@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Shared copy, Home link, plain CTA EPPE
 2026-12-10    Collapse nav below 1024px         EPPE
+2026-12-10    Hamburger icon, 3-zone, menu CTA  EPPE
 */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -23,7 +24,7 @@ import { siteCopy } from '../data/siteCopy.js';
 import { navLinks } from '../data/navLinks.js';
 import ThemeToggle from './ThemeToggle.jsx';
 
-/* Renders the site header with skip link, responsive navigation and actions. */
+/* Renders the site header with skip link, centered desktop nav, hamburger button and menu-contained CTA on mobile. */
 export default function Navbar({ current = null, showCta = true }) {
   const links = navLinks;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function Navbar({ current = null, showCta = true }) {
 
   /* Adds a shadow under the bar once the page has scrolled. */
   useEffect(() => {
-    /* Reads the scroll position and updates the raised state. */
+    /* Reads scroll offset to toggle raised header shadow. */
     function handleScroll() {
       setRaised(window.scrollY > 0);
     }
@@ -45,16 +46,15 @@ export default function Navbar({ current = null, showCta = true }) {
     };
   }, []);
 
-  /* Closes the mobile menu on Escape and returns focus to the menu button. */
+  /* Moves focus into the menu on open, closes on Escape, and restores focus to the hamburger button. */
   useEffect(() => {
     if (!menuOpen) {
       return;
     }
 
-    /* The nav sits before the button in the page order, so move focus into it on open. */
     navRef.current?.querySelector('a')?.focus();
 
-    /* Handles keydown events while the mobile menu is expanded. */
+    /* Closes expanded mobile panel on Escape keydown. */
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
         setMenuOpen(false);
@@ -73,7 +73,7 @@ export default function Navbar({ current = null, showCta = true }) {
     setMenuOpen((open) => !open);
   }
 
-  /* Closes the mobile menu when a link is chosen and restores button focus. */
+  /* Closes mobile drawer on link activation and restores menu button focus. */
   function handleLinkClick() {
     if (menuOpen) {
       setMenuOpen(false);
@@ -93,35 +93,55 @@ export default function Navbar({ current = null, showCta = true }) {
         {siteCopy.skip}
       </a>
 
-      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap lg:flex-nowrap items-center gap-4 max-[960px]:gap-[10px] max-[480px]:gap-[6px] py-[10px]">
-        {/* Brand link showing text above 360px and logo mark below 360px. */}
+      <div className="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 flex flex-wrap lg:flex-nowrap items-center justify-between gap-4 py-2.5">
+        {/* Brand link returning to Home cleanly across desktop and narrow phones. */}
         <a
           href="/"
-          className="inline-flex items-center max-[359px]:justify-center max-[359px]:min-w-[44px] min-h-[44px] mr-auto text-ink hover:text-denim font-display text-[1.125rem] max-[480px]:text-[15px] font-semibold no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+          className="inline-flex items-center gap-2 min-h-[44px] text-ink hover:text-denim font-display text-[1.25rem] font-medium no-underline hover:no-underline whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
         >
-          <span className="max-[359px]:sr-only">{siteCopy.logo}</span>
-          <img
-            src="/assets/favicon.svg"
-            alt=""
-            width={32}
-            height={32}
-            aria-hidden="true"
-            className="hidden max-[359px]:block w-8 h-8 shrink-0"
-          />
+          <span>{siteCopy.logo}</span>
         </a>
 
-        {/* Primary navigation list and theme toggle, always mounted in the DOM. */}
+        {/* Mobile hamburger button shown only under 1024px when scripts are active. */}
+        <button
+          ref={menuBtnRef}
+          type="button"
+          onClick={handleToggle}
+          aria-expanded={menuOpen}
+          aria-controls={navId}
+          className="hidden max-lg:[html.js_&]:inline-flex lg:hidden items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap shrink-0 transition-[background-color,border-color] duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {menuOpen ? (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+          {menuOpen ? (
+            <>
+              <span>{siteCopy.menu.closeShort}</span>
+              <span className="sr-only">{siteCopy.menu.close.slice(siteCopy.menu.closeShort.length)}</span>
+            </>
+          ) : (
+            <span>{siteCopy.menu.open}</span>
+          )}
+        </button>
+
+        {/* Primary nav panel: 3-zone centered links + right utilities on desktop, stacked inside drawer on mobile. */}
         <nav
           id={navId}
           ref={navRef}
           aria-label="Main"
           className={
             menuOpen
-              ? 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line lg:order-none lg:w-auto lg:flex-row lg:items-center lg:gap-2 lg:py-0 lg:border-t-0'
-              : 'flex order-3 w-full flex-col items-start gap-[6px] pt-3 pb-2 border-t border-line max-lg:[html.js_&]:hidden lg:order-none lg:w-auto lg:flex-row lg:items-center lg:gap-2 lg:py-0 lg:border-t-0'
+              ? 'flex order-3 w-full flex-col items-stretch gap-2 pt-3 pb-2 border-t border-line lg:order-none lg:flex-1 lg:w-auto lg:flex-row lg:items-center lg:gap-4 lg:py-0 lg:border-t-0'
+              : 'flex order-3 w-full flex-col items-stretch gap-2 pt-3 pb-2 border-t border-line max-lg:[html.js_&]:hidden lg:order-none lg:flex-1 lg:w-auto lg:flex-row lg:items-center lg:gap-4 lg:py-0 lg:border-t-0'
           }
         >
-          <ul className="flex flex-col lg:flex-row items-start lg:items-center w-full lg:w-auto list-none gap-1">
+          <ul className="flex flex-col lg:flex-row items-start lg:items-center w-full lg:w-auto lg:mx-auto list-none gap-1 m-0 p-0">
             {links.map((link) => {
               const isCurrent = link.slug === current;
               return (
@@ -130,7 +150,7 @@ export default function Navbar({ current = null, showCta = true }) {
                     href={link.href}
                     aria-current={isCurrent ? 'page' : undefined}
                     onClick={handleLinkClick}
-                    className={`inline-flex items-center w-full lg:w-auto min-h-[44px] px-3 py-2 rounded-control hover:bg-surface hover:text-ink text-[15px] whitespace-nowrap transition-[background-color,color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
+                    className={`inline-flex items-center w-full lg:w-auto min-h-[44px] px-2.5 py-2 rounded-control hover:bg-surface hover:text-ink text-[15px] whitespace-nowrap transition-[background-color,color] duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 ${
                       isCurrent
                         ? 'text-ink font-semibold underline decoration-rust decoration-2 underline-offset-[8px]'
                         : 'text-ink font-medium no-underline hover:no-underline'
@@ -142,40 +162,22 @@ export default function Navbar({ current = null, showCta = true }) {
               );
             })}
           </ul>
-          <ThemeToggle />
-        </nav>
 
-        {/* Mobile menu trigger and the free site check link. */}
-        <div className="flex flex-wrap items-center gap-2 max-[480px]:gap-[6px] min-w-0 max-w-full shrink-0">
-          <button
-            ref={menuBtnRef}
-            type="button"
-            onClick={handleToggle}
-            aria-expanded={menuOpen}
-            aria-controls={navId}
-            className="hidden max-lg:[html.js_&]:inline-flex lg:hidden items-center justify-center min-h-[44px] min-w-[72px] max-[480px]:min-w-[58px] px-[14px] py-[9px] max-[480px]:px-2 max-[480px]:py-2 rounded-control bg-transparent hover:bg-surface text-ink border border-field-border hover:border-ink font-sans text-[15px] max-[480px]:text-[14px] font-medium leading-[1.2] cursor-pointer whitespace-nowrap transition-[background-color,border-color] duration-[130ms] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
-          >
-            {/* Short visible word keeps the width; the rest is for screen readers. */}
-            {menuOpen ? (
-              <>
-                {siteCopy.menu.closeShort}
-                <span className="sr-only">{siteCopy.menu.close.slice(siteCopy.menu.closeShort.length)}</span>
-              </>
-            ) : (
-              siteCopy.menu.open
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 pt-2 mt-1 border-t border-line lg:border-t-0 lg:pt-0 lg:mt-0 shrink-0">
+            <ThemeToggle />
+            {showCta && (
+              <a
+                href={siteCopy.cta.href}
+                data-cta="header"
+                onClick={handleLinkClick}
+                aria-current={current === 'contact' ? 'page' : undefined}
+                className="inline-flex flex-1 lg:flex-none items-center justify-center min-h-[44px] px-4 py-2 rounded-control bg-denim text-on-denim hover:bg-denim-hover hover:text-on-denim font-sans text-[15px] font-semibold leading-[1.3] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+              >
+                {siteCopy.cta.label}
+              </a>
             )}
-          </button>
-          {showCta && (
-            <a
-              href={siteCopy.cta.href}
-              data-cta="header"
-              aria-current={current === 'contact' ? 'page' : undefined}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[14px] rounded-control bg-denim text-on-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent whitespace-nowrap transition-[filter] duration-[130ms] hover:brightness-[1.06] hover:duration-200 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
-            >
-              {siteCopy.cta.label}
-            </a>
-          )}
-        </div>
+          </div>
+        </nav>
       </div>
     </header>
   );

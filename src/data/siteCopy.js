@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Update role and figure captions EPPE
 */
 
 import { CTA_LABEL, CTA_HREF } from '../site/agreed.mjs';
@@ -23,7 +24,7 @@ export const siteCopy = {
     promise: 'Send your name, email and website address. Within 2 working days I email you your site\'s speed and search readings and tell you whether the Fix fits.',
   },
   finalCta: {
-    role: 'Free site check',
+    role: 'Evan Exanes, Web Developer and SEO Specialist',
     h2: 'Get your website\'s speed and search readings in 2 working days',
     body: 'Send your name, email and website address. I reply by email with the readings and tell you whether the Fix fits. The check is free and you owe nothing afterwards.',
   },
@@ -31,21 +32,21 @@ export const siteCopy = {
     {
       slug: 'certificates',
       value: '33',
-      label: 'certificates',
-      meaning: 'Each one opens as a PDF on my About page, so you can check it yourself.',
+      label: 'verified PDF certificates',
+      meaning: 'Every certificate opens as a readable PDF.',
       href: '/06-about.html#certificates',
     },
     {
       slug: 'sites',
       value: '5',
-      label: 'sites of my own',
+      label: 'websites built and measured',
       meaning: 'Practice and personal sites I built, each with a case study that shows the work.',
       href: '/work.html#own-sites',
     },
     {
       slug: 'school',
       value: '4',
-      label: 'school projects',
+      label: 'software engineering projects',
       meaning: 'Coursework in Python, Java and web development, each linked to its write-up, live site or code.',
       href: '/work.html#school-projects',
     },

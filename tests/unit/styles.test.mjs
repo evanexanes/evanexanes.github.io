@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Test redesign-2 tokens and fonts  EPPE
 2026-12-10    Rust marks only where you are     EPPE
 2026-12-10    Drop deleted conversion.css       EPPE
+2026-12-10    Warm paper, Newsreader, footer  EPPE
 */
 
 import { test } from 'node:test';
@@ -41,22 +42,26 @@ const hits = (pattern) => SOURCES.flatMap(({ path, text }) => text.split('\n')
 
 /* Redesign-2 token table, pinned 2026-12-10: CSS name -> [light, dark]. */
 const TOKENS = {
-  bg: ['#F3F5F8', '#0F1520'],
-  surface: ['#FFFFFF', '#172030'],
-  ink: ['#16202E', '#E8EDF4'],
-  muted: ['#4A5566', '#A9B4C4'],
-  denim: ['#2F5185', '#8FABD4'],
-  'denim-hover': ['#243F68', '#A9C0E0'],
-  'on-denim': ['#FFFFFF', '#0F1520'],
+  bg: ['#F7F5F2', '#13161C'],
+  surface: ['#FFFFFF', '#1B2029'],
+  ink: ['#1A1C1E', '#ECEAE4'],
+  muted: ['#52575E', '#ABA8A0'],
+  denim: ['#2B4D82', '#8FABD4'],
+  'denim-hover': ['#203B66', '#A9C0E0'],
+  'on-denim': ['#FFFFFF', '#13161C'],
   rust: ['#A8432A', '#E0906B'],
-  line: ['#D5DBE5', '#2A3547'],
-  'field-border': ['#7B8698', '#6B7A91'],
+  line: ['#DFDDD7', '#2B313C'],
+  'field-border': ['#767B84', '#737B89'],
   danger: ['#B42335', '#FF8A94'],
   success: ['#1F6B3F', '#7FCF9C'],
+  'footer-bg': ['#191919', '#0D0F13'],
+  'footer-ink': ['#F5F3EF', '#F5F3EF'],
+  'footer-muted': ['#B3B0A8', '#ABA8A0'],
+  'footer-line': ['#2E2D2A', '#252A34'],
 };
 
-/* The twelve Tailwind colour names later tasks may use. */
-const THEME_COLOURS = ['page', 'surface', 'ink', 'muted', 'denim', 'denim-hover', 'on-denim', 'rust', 'line', 'field-border', 'danger', 'success'];
+/* The sixteen Tailwind colour names components may use. */
+const THEME_COLOURS = ['page', 'surface', 'ink', 'muted', 'denim', 'denim-hover', 'on-denim', 'rust', 'line', 'field-border', 'danger', 'success', 'footer-bg', 'footer-ink', 'footer-muted', 'footer-line'];
 
 /* Returns the declarations of the first block whose selector matches. */
 const block = (css, selector) => {
@@ -105,7 +110,7 @@ test('tokens.css self-hosts exactly the two redesign-2 font files and public/ass
   const fontUrls = [...tokens.matchAll(/url\(['"]?(\/assets\/fonts\/[^'")]+)['"]?\)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(fontUrls)].sort(), [
     '/assets/fonts/ibm-plex-sans-latin.woff2',
-    '/assets/fonts/schibsted-grotesk-latin.woff2',
+    '/assets/fonts/newsreader-latin.woff2',
   ]);
   for (const url of fontUrls) {
     const filePath = join('public', url);
@@ -132,8 +137,8 @@ test('@theme exposes exactly the twelve redesign-2 colours', () => {
 });
 
 test('no stylesheet or component uses a retired font, colour or utility', () => {
-  assert.deepEqual(hits(/Newsreader|DM Sans|\bInter\b|Outfit|Fraunces|Public Sans/), [], 'retired font');
-  assert.deepEqual(hits(/#14532D|#F7F5F2|#B8422E/i), [], 'retired colour');
+  assert.deepEqual(hits(/DM Sans|\bInter\b|Outfit|Fraunces|Public Sans|Schibsted Grotesk/), [], 'retired font');
+  assert.deepEqual(hits(/#14532D|#F3F5F8|#B8422E/i), [], 'retired colour');
   assert.deepEqual(hits(/gradient\(/), [], 'gradient');
   assert.deepEqual(hits(/\b(bg|text|border|outline|decoration|ring)-(bone|panel|rule|heading|card|slate|clay|paper|denim-brand|denim-dark|action[a-z-]*|footer-solid|brand-solid|on-brand[a-z-]*|btn-ink|header-bg)\b/), [], 'retired utility');
 });

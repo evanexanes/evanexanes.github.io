@@ -18,6 +18,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Add js class; panel shown no-JS   EPPE
+2026-12-10    Preload Newsreader, root icon     EPPE
 */
 
 import '../styles/global.css';
@@ -27,7 +28,7 @@ import { pathFor } from '../site/pages.mjs';
 const {
   slug,
   meta,
-  fonts = ['/assets/fonts/schibsted-grotesk-latin.woff2'],
+  fonts = ['/assets/fonts/newsreader-latin.woff2'],
 } = Astro.props;
 
 // Computes canonical and social preview URLs for the current page.
@@ -55,7 +56,7 @@ const socialImage = new URL('/assets/social-preview.png', Astro.site).href;
   {/* Page-specific extra meta tags. */}
   {(meta.extraMeta ?? []).map((tag) => <Fragment set:html={tag} />)}
   {/* Site favicon and preloaded self-hosted variable fonts for zero layout shift. */}
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   {fonts.map((href) => (
     <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>
   ))}

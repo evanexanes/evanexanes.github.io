@@ -1,7 +1,7 @@
 ---
 /*
 Program name : FigureStrip.astro
-Description  : Three proof figures as a list: value, label and what it means.
+Description  : Centered three-figure proof strip with single hairline, display numerals and short labels.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -9,21 +9,36 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Use bg-page token on strip        EPPE
+2026-12-10    Centered 3-stat strip, 1 rule     EPPE
 */
 
 import { siteCopy } from '../data/siteCopy.js';
 
-// The three figures; defaults to the shared proof figures.
-const { figures = siteCopy.figures } = Astro.props;
+// The three figures and optional currentPage context so About jumps locally to #certificates.
+const { figures = siteCopy.figures, currentPage = null } = Astro.props;
 ---
-{/* Each figure links to the page that shows the evidence. */}
-<section id="figures" class="bg-page border-t border-line py-[clamp(32px,4vw,48px)]">
-  <ul class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid gap-6 md:grid-cols-3 list-none">
-    {figures.map((figure) => (
-      <li class="border-t border-line pt-4">
-        <p class="font-display font-semibold text-ink text-[2.25rem] leading-none tabular-nums">{figure.value} <span class="text-[1.0625rem] text-muted font-semibold">{figure.label}</span></p>
-        <p class="mt-2 text-muted text-[15px]">{figure.meaning} <a href={figure.href} class="text-denim hover:text-denim-hover underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">See them</a></p>
-      </li>
-    ))}
-  </ul>
+{/* Three real evidence counts centered cleanly under a single container-width hairline. */}
+<section id="figures" class="bg-page py-8 lg:py-12">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
+    <ul class="border-t border-line pt-8 lg:pt-10 grid gap-8 sm:grid-cols-3 text-center list-none m-0 p-0">
+      {figures.map((figure) => {
+        const href = currentPage === 'about' && figure.slug === 'certificates' ? '#certificates' : figure.href;
+        return (
+          <li class="min-w-0">
+            <a
+              href={href}
+              class="inline-flex flex-col items-center justify-center min-h-[44px] px-3 py-2 text-ink no-underline group focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control"
+            >
+              <span class="font-display font-medium text-ink text-[clamp(2.5rem,4vw,3.25rem)] leading-none tabular-nums">
+                {figure.value}
+              </span>
+              <span class="mt-2.5 text-muted group-hover:text-ink text-[15px] leading-[1.4] group-hover:underline underline-offset-[4px]">
+                {figure.label}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </section>

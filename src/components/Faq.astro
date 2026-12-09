@@ -1,7 +1,7 @@
 ---
 /*
 Program name : Faq.astro
-Description  : Native details/summary FAQ; opening one answer closes the others through the shared name.
+Description  : Centered white hairline FAQ accordion matching the benchmark: #1 open, chevrons, no card boxes.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -9,20 +9,37 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Set FAQ band to page background   EPPE
+2026-12-10    Hairline chevron FAQ, first open  EPPE
 */
 
 // Heading and 3 to 5 items { q, a, link? } for this page.
 const { heading, items } = Astro.props;
 ---
-{/* Items share name="faq" so the browser closes the others; the open question's summary carries the rust mark. */}
-<section id="faq" class="bg-page border-t border-line py-[clamp(44px,5.5vw,72px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <h2 class="font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] [text-wrap:balance]">{heading}</h2>
-    <div class="mt-6 grid gap-[10px] max-w-[78ch]">
-      {items.map((item) => (
-        <details name="faq" class="faq-item bg-surface border border-line rounded-card px-5">
-          <summary class="faq-summary cursor-pointer list-none min-h-[52px] flex items-center justify-between font-display font-semibold text-ink py-3 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">{item.q}</summary>
-          <p class="pb-[18px] text-ink text-[0.975rem] m-0">
+{/* Centered white hairline divider accordion; opening one item closes others with zero horizontal text shift. */}
+<section id="faq" class="bg-surface border-t border-line py-16 lg:py-24">
+  <div class="w-full max-w-[820px] mx-auto px-6 max-[560px]:px-4">
+    <h2 class="font-display font-medium text-ink leading-[1.15] text-[clamp(1.85rem,3vw,2.5rem)] [text-wrap:balance]">
+      {heading}
+    </h2>
+    <div class="mt-8 border-t border-line">
+      {items.map((item, index) => (
+        <details name="faq" open={index === 0} class="faq-item border-b border-line">
+          <summary class="faq-summary cursor-pointer list-none min-h-[56px] flex items-center justify-between gap-4 font-display font-medium text-ink text-[1.125rem] lg:text-[1.25rem] py-5 lg:py-6 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control">
+            <span class="min-w-0">{item.q}</span>
+            <svg
+              class="faq-chevron w-5 h-5 shrink-0 text-muted transition-transform duration-150"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <p class="pb-6 text-muted text-[16px] leading-[1.65] max-w-[70ch] m-0">
             {item.a}
             {item.link && <> <a href={item.link.href} class="text-denim hover:text-denim-hover underline underline-offset-[3px] font-semibold">{item.link.text}</a></>}
           </p>
@@ -33,9 +50,8 @@ const { heading, items } = Astro.props;
 </section>
 
 <style>
-  /* Hides the browser marker and draws a plus or minus that screen readers skip. */
+  /* Hide browser triangle, underline the open question with rust, and flip the chevron. */
   .faq-summary::-webkit-details-marker { display: none; }
-  .faq-summary::after { content: "+" / ""; font-size: 1.25rem; color: var(--denim); padding-left: 12px; flex-shrink: 0; }
-  details[open] > .faq-summary { color: var(--ink); box-shadow: inset 3px 0 0 var(--rust); padding-left: 12px; }
-  details[open] > .faq-summary::after { content: "-" / ""; }
+  details[open] > .faq-summary { text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .faq-item[open] .faq-chevron { transform: rotate(180deg); color: var(--ink); }
 </style>

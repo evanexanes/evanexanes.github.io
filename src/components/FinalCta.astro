@@ -1,13 +1,14 @@
 ---
 /*
 Program name : FinalCta.astro
-Description  : Closing band: role line, heading, one sentence and one denim link.
+Description  : Warm editorial two-column closing band with role line, serif heading and one denim button.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Warm 2-col closing split above ft EPPE
 */
 
 import { siteCopy } from '../data/siteCopy.js';
@@ -15,12 +16,26 @@ import { siteCopy } from '../data/siteCopy.js';
 // Copy for the closing band; defaults to the shared final CTA.
 const { copy = siteCopy.finalCta } = Astro.props;
 ---
-{/* Plain surface band with one link to the contact page. */}
-<section id="final-cta" class="bg-surface border-t border-line py-[clamp(44px,5.5vw,72px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4">
-    <p class="text-muted text-[15px] font-semibold">{copy.role}</p>
-    <h2 class="mt-2 font-display font-semibold text-ink leading-[1.2] text-[clamp(1.5625rem,2.7vw,2.0625rem)] max-w-[24ch] [text-wrap:balance]">{copy.h2}</h2>
-    <p class="mt-4 text-ink max-w-[62ch]">{copy.body}</p>
-    <a href={siteCopy.cta.href} data-cta="final" class="mt-6 inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-control bg-denim text-on-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent transition-[filter] duration-[130ms] hover:brightness-[1.06] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2">{siteCopy.cta.label}</a>
+{/* Warm paper two-column split contrasting against the white FAQ above and dark footer below. */}
+<section id="final-cta" class="bg-page border-t border-line py-16 lg:py-20">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] items-start lg:items-center gap-6 lg:gap-12">
+    <div class="min-w-0">
+      <p class="text-[0.9375rem] font-medium text-muted mb-2">{copy.role}</p>
+      <h2 class="font-display font-medium text-ink leading-[1.14] text-[clamp(1.85rem,3vw,2.5rem)] max-w-[26ch] [text-wrap:balance]">
+        {copy.h2}
+      </h2>
+      <p class="mt-3 text-muted text-[16px] leading-[1.6] max-w-[56ch] m-0">
+        {copy.body}
+      </p>
+    </div>
+
+    <div class="shrink-0">
+      <a
+        href={siteCopy.cta.href}
+        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-control bg-denim text-on-denim hover:bg-denim-hover hover:text-on-denim font-sans text-[16px] font-semibold no-underline hover:no-underline whitespace-nowrap transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+      >
+        {siteCopy.cta.label}
+      </a>
+    </div>
   </div>
 </section>

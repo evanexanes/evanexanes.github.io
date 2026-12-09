@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Pin footer links without home   EPPE
+2026-12-10    Include Blog link in navLinks   EPPE
 */
 
 import { test } from 'node:test';
@@ -95,11 +96,12 @@ test('site-wide links are root-absolute or external', () => {
   for (const href of hrefs) assert.match(href, /^(\/|mailto:|https:\/\/)/, href);
 });
 
-test('navLinks run Home, Services, Work, Sample Fix, About', () => {
+test('navLinks run Home, Services, Work, Blog, Sample Fix, About', () => {
   assert.deepEqual(navLinks.map((l) => [l.slug, l.label, l.href]), [
     ['home', 'Home', '/'],
     ['services', 'Services', '/services.html'],
     ['work', 'Work', '/work.html'],
+    ['blog', 'Blog', '/blog.html'],
     ['sample-fix', 'Sample Fix', '/sample-fix.html'],
     ['about', 'About', '/06-about.html'],
   ]);

@@ -1,6 +1,6 @@
 /*
 Program name : tokens.css
-Description  : Redesign 2 self-hosted fonts, light and dark denim-paper tokens and the Tailwind theme.
+Description  : Redesign 2 self-hosted fonts, warm editorial light/dark tokens, dark footer and Tailwind theme.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-11-28
 
@@ -13,15 +13,26 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Tune font fallback CLS metrics    EPPE
+2026-12-10    Warm paper, Newsreader, footer    EPPE
 */
 
-/* Heading font: Schibsted Grotesk, self-hosted Latin variable subset (weights 400 to 800). */
+/* Heading font: Newsreader, self-hosted Latin variable subset (weights 500 to 600). */
 @font-face {
-  font-family: "Schibsted Grotesk";
+  font-family: "Newsreader";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 500 600;
   font-display: swap;
-  src: url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  src: url("/assets/fonts/newsreader-latin.woff2") format("woff2");
+}
+
+/* Metric-adjusted local serif fallback for Newsreader before font swap. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Liberation Serif"), local("Times New Roman");
+  size-adjust: 97%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
 }
 
 /* Body font: IBM Plex Sans, self-hosted Latin variable subset (weights 400 to 600). */
@@ -43,22 +54,26 @@ Date          Description                       Programmer name
   line-gap-override: 0%;
 }
 
-/* Light theme (default): denim paper. Rust is only ever the "you are here" marker. */
+/* Light theme (default): warm editorial paper, denim actions, charcoal footer, rare rust marker. */
 :root {
-  --bg: #F3F5F8;
+  --bg: #F7F5F2;
   --surface: #FFFFFF;
-  --ink: #16202E;
-  --muted: #4A5566;
-  --denim: #2F5185;
-  --denim-hover: #243F68;
+  --ink: #1A1C1E;
+  --muted: #52575E;
+  --denim: #2B4D82;
+  --denim-hover: #203B66;
   --on-denim: #FFFFFF;
   --rust: #A8432A;
-  --line: #D5DBE5;
-  --field-border: #7B8698;
+  --line: #DFDDD7;
+  --field-border: #767B84;
   --danger: #B42335;
   --success: #1F6B3F;
+  --footer-bg: #191919;
+  --footer-ink: #F5F3EF;
+  --footer-muted: #B3B0A8;
+  --footer-line: #2E2D2A;
 
-  --shadow-raised: 0 6px 18px rgba(22, 32, 46, 0.12);
+  --shadow-raised: 0 6px 18px rgba(26, 28, 30, 0.10);
   --tap: 44px;
   --gutter: 24px;
   --maxw: 72rem;
@@ -66,26 +81,30 @@ Date          Description                       Programmer name
   color-scheme: light;
 }
 
-/* Dark theme: same twelve tokens, values measured in the design pass. */
+/* Dark theme: measured slate surfaces paired with accessible denim, rust and footer tokens. */
 html[data-theme="dark"] {
-  --bg: #0F1520;
-  --surface: #172030;
-  --ink: #E8EDF4;
-  --muted: #A9B4C4;
+  --bg: #13161C;
+  --surface: #1B2029;
+  --ink: #ECEAE4;
+  --muted: #ABA8A0;
   --denim: #8FABD4;
   --denim-hover: #A9C0E0;
-  --on-denim: #0F1520;
+  --on-denim: #13161C;
   --rust: #E0906B;
-  --line: #2A3547;
-  --field-border: #6B7A91;
+  --line: #2B313C;
+  --field-border: #737B89;
   --danger: #FF8A94;
   --success: #7FCF9C;
+  --footer-bg: #0D0F13;
+  --footer-ink: #F5F3EF;
+  --footer-muted: #ABA8A0;
+  --footer-line: #252A34;
 
-  --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.42);
   color-scheme: dark;
 }
 
-/* Tailwind theme: the default palette is switched off, so only these twelve colours exist. */
+/* Tailwind theme: default palette disabled so only these sixteen design tokens exist. */
 @theme {
   --color-*: initial;
   --color-page: var(--bg);
@@ -100,11 +119,15 @@ html[data-theme="dark"] {
   --color-field-border: var(--field-border);
   --color-danger: var(--danger);
   --color-success: var(--success);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-line: var(--footer-line);
 
-  --radius-control: 6px;
-  --radius-card: 10px;
+  --radius-control: 4px;
+  --radius-card: 8px;
 
-  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

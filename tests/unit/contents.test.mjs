@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Sync desktop details open state   EPPE
+2026-12-10    Mark first section on load      EPPE
 */
 
 import { test } from 'node:test';
@@ -69,8 +70,14 @@ test('syncs the contents panel open at desktop width and closed on narrow width'
   assert.equal(details.open, false);
 });
 
+test('marks the first link immediately on initial load before scroll events', () => {
+  const doc = setup();
+  initContents(doc, FakeObserver);
+  assert.deepEqual(current(doc), ['#a']);
+});
+
 test('no Observer, no error', () => {
   const doc = setup();
   assert.doesNotThrow(() => initContents(doc, undefined));
-  assert.deepEqual(current(doc), []);
+  assert.deepEqual(current(doc), ['#a']);
 });
