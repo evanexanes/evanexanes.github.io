@@ -12,24 +12,8 @@ Date          Description                       Programmer name
 2026-12-09    Wire About workspace visual       EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
 2026-12-10    Redesign 2: rebuild About         EPPE
+2026-12-10    Redesign 2b About visual        EPPE
 */
-
-/* Dedented lines 164 to 179 of MotoPulse_UX.py in the public motopulse repository (get_tasks_by_priority). */
-const MOTOPULSE_SNIPPET = `def get_tasks_by_priority(self) -> List[Tuple[int, MaintenanceTask]]:
-    """Return (urgency, task) pairs, most urgent first.
-
-    Scores are negated so the min-heap pops the highest first. Ties go to the smaller task_id.
-    """
-    task_heap = []
-    for task in self.pending_tasks:
-        urgency = task.calculate_urgency(self.current_mileage)
-        heapq.heappush(task_heap, (-urgency, task.task_id, task))
-
-    urgent_tasks = []
-    while task_heap:
-        neg_urgency, _, task = heapq.heappop(task_heap)
-        urgent_tasks.append((-neg_urgency, task))
-    return urgent_tasks`;
 
 /* Structured section copy drawn verbatim from src/site/06-about-deck.txt. */
 export const aboutCopy = {
@@ -39,6 +23,7 @@ export const aboutCopy = {
       'Meet Evan Exanes, a web developer and SEO specialist in Metro Manila fixing WordPress, Wix and template sites on a working copy first.',
   },
   hero: {
+    eyebrow: 'Web developer and SEO specialist, Metro Manila',
     h1: 'I fix it on a copy first, and nothing goes live until you approve it',
     body: "I'm Evan Exanes, a web developer and SEO specialist in Metro Manila fixing slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe. You deal with me directly from the free site check to handover, with written progress notes and every login kept in your name.",
     stripPrefix: 'Check the Website Fix scope on ',
@@ -88,9 +73,13 @@ export const aboutCopy = {
       "Before building client pages, I learned data structures through MotoPulse, a two-person first-year project at Asia Pacific College. In MotoPulse_UX.py (lines 164 to 179), get_tasks_by_priority orders overdue motorcycle maintenance with Python's heapq priority queue.",
     codeLinkLabel: 'Read the MotoPulse case study',
     codeHref: '/09-case-study-motopulse.html',
-    codeCaption: 'MotoPulse_UX.py, lines 164 to 179 (get_tasks_by_priority)',
-    regionAriaLabel: 'First-year Python code excerpt',
-    snippet: MOTOPULSE_SNIPPET,
+    codeCaption: 'MotoPulse priority screen showing get_tasks_by_priority ordering overdue work.',
+    motoImage: {
+      src: 'assets/shots/motopulse-priority-desktop.webp',
+      alt: 'MotoPulse desktop screen ordering overdue motorcycle maintenance by urgency',
+      width: 1280,
+      height: 800,
+    },
   },
   glance: {
     h2: 'At a glance',

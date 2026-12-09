@@ -60,7 +60,6 @@ async function phonePath(browser, origin, page) {
   await tab.keyboard.press('Escape');
   const back = await tab.evaluate(() => document.activeElement === document.querySelector('header button[aria-expanded]'));
   if (!back) problems.push('phone: Escape did not return focus to the Menu button');
-  if (page === '06-about.html') problems.push(...(await checkCodeWrap(tab, 390)));
   await tab.close();
   return problems;
 }
@@ -115,25 +114,8 @@ async function desktopPath(browser, origin, page) {
   await tab.click(toggleSel);
   await tab.waitForFunction(() => document.documentElement.dataset.theme === 'light', { timeout: 3000 }).catch(() => {});
   if ((await themeOf(tab)) !== 'light') problems.push('desktop: theme button did not switch back to light');
-  if (page === '06-about.html') {
-    await tab.setViewport({ width: 1440, height: 900 });
-    problems.push(...(await checkCodeWrap(tab, 1440)));
-  }
   await tab.close();
   return problems;
-}
-
-/* Checks that the MotoPulse code block wraps cleanly inside its card without horizontal scrolling. */
-async function checkCodeWrap(tab, width) {
-  return tab.evaluate((w) => {
-    const pre = document.querySelector('#story pre');
-    if (!pre) return [`code-wrap(${w}): missing #story pre`];
-    const out = [];
-    const cs = getComputedStyle(pre);
-    if (cs.whiteSpace !== 'pre-wrap') out.push(`code-wrap(${w}): white-space is ${cs.whiteSpace}`);
-    if (pre.scrollWidth !== pre.clientWidth) out.push(`code-wrap(${w}): scrollWidth ${pre.scrollWidth} !== clientWidth ${pre.clientWidth}`);
-    return out;
-  }, width);
 }
 
 /* FAQ path: where a page has #faq, opening a second answer closes the first (real Chrome, native name grouping). */

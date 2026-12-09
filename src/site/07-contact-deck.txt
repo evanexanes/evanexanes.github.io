@@ -1,26 +1,25 @@
 contact.page.mode: direct
-contact.page.role: support
-contact.page.traffic: warm
+contact.page.role: contact
+contact.page.traffic: mixed
 contact.page.awareness: warm
 contact.page.register: Conservative B2B (DACH)
 contact.page.language: en-GB
 contact.meta.title: Contact Evan Exanes | Request a Free Site Check
 contact.meta.description: Request a free site check for your WordPress, Wix or template website. Send your website address and email, and I reply with measured readings within 2 working days.
+contact.hero.eyebrow: Free site check
 contact.hero.h1: Request a free site check
-contact.hero.body: Send your name, email address and website URL below. I test your pages myself, check what is slowing visitors down and email my readings within 2 working days with a plain recommendation.
-contact.form.h2: Send your website for a free check
-contact.form.intro: No obligation. You get real PageSpeed Insights, mobile layout and search-basics findings by email within 2 working days.
+contact.hero.body: I read only what any visitor can see, so there are no logins to share and nothing to set up. Send your website URL below and I email your readings within 2 working days.
+contact.next.heading: What happens after you send it
+contact.next.step1: 1 | Inspect live pages | I run mobile PageSpeed Insights, layout checks and search-basics checks myself.
+contact.next.step2: 2 | Written readings in 2 working days | You receive the measured numbers by email with what is slowing enquiries down.
+contact.next.step3: 3 | Plain recommendation | I say honestly whether the USD 600 Fix fits, whether a Rebuild fits, or if nothing needs doing.
 contact.form.namelabel: Name
-contact.form.nameplaceholder: Your name
 contact.form.emaillabel: Email address
-contact.form.emailhint: So I can email your site check readings.
-contact.form.emailplaceholder: you@email.com
+contact.form.emailhint: Where I email your site check readings.
 contact.form.websitelabel: Website address
 contact.form.websitehint: With or without https://, for example mysite.com.
-contact.form.websiteplaceholder: mysite.com
 contact.form.messagelabel: Notes (optional)
-contact.form.messagehint: Tell me what looks broken or slow, or leave this blank.
-contact.form.messageplaceholder: Optional note about your site
+contact.form.messagehint: What looks slow or broken, or leave this blank.
 contact.form.errname: Please enter your name.
 contact.form.erremail: Please enter an email address I can reply to.
 contact.form.errwebsite: Please enter your website address.
@@ -28,17 +27,13 @@ contact.form.button: Request a free site check
 contact.form.sending: Sending...
 contact.form.success: Thanks, your request has been sent. I will inspect your site and email your readings within 2 working days.
 contact.form.error: Sorry, that did not send. Your text is still in the boxes above so nothing was lost. Please email me directly at exanesevan@gmail.com.
-contact.form.note: Web3Forms delivers your request straight to my inbox. What it receives is explained in the
-contact.form.notelink: Privacy notice
-contact.form.notehref: /privacy.html
+contact.form.noteprefix: I use your details only to write your site check and reply to you. Read the 
+contact.form.notelinklabel: Privacy notice
+contact.form.notelinkhref: /privacy.html
 contact.direct.h2: Direct email and working hours
-contact.direct.emaillabel: Email
 contact.direct.email: exanesevan@gmail.com
-contact.direct.hourslabel: Working hours
 contact.direct.hours: Monday to Friday, 07:00 to 09:00 and 16:00 to 19:00 Manila time
-contact.direct.zonelabel: Time zone
 contact.direct.zone: UTC+8 all year, with no daylight saving
-contact.direct.locationlabel: Location
 contact.direct.location: Metro Manila, Philippines
 contact.faq.h2: Questions before you write
 contact.faq.q1: What happens after I send my website address?

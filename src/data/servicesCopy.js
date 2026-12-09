@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
 2026-12-10    Redesign 2: rebuild Services      EPPE
+2026-12-10    Add dotted progression, clean row EPPE
 */
 
 /* Structured section copy drawn verbatim from src/site/services-deck.txt. */
@@ -39,6 +40,57 @@ export const servicesCopy = {
       { slug: 'turnaround', label: 'Turnaround', value: '14 days' },
     ],
   },
+  ladder: {
+    eyebrow: 'How the work runs',
+    h2: 'Each step priced clearly, and you can stop after checking your site',
+    intro: 'Start with a free check of your live pages before paying anything.',
+    linkLabel: 'Read the Sample Fix first',
+    linkHref: '/sample-fix.html',
+    steps: [
+      {
+        slug: 'step-check',
+        num: '1',
+        title: 'Free Site Check',
+        price: 'Free',
+        timing: 'Within 2 working days',
+        body: 'Send your name, email and website URL. I measure speed, phone layout and search basics and tell you whether the Fix fits.',
+        image: {
+          src: '/assets/shots/samplefix-before-pagespeed-mobile.webp',
+          alt: 'Mobile PageSpeed baseline diagnostic measurement',
+          width: 1280,
+          height: 1000,
+        },
+      },
+      {
+        slug: 'step-fix',
+        num: '2',
+        title: 'The Website Fix',
+        price: 'USD 600',
+        timing: '14 days (USD 300 start, USD 300 handover)',
+        body: 'Up to 10 pages repaired on an isolated working copy, approved by you before anything switches live.',
+        image: {
+          src: '/assets/shots/samplefix-after-desktop.webp',
+          alt: 'Repaired website reviewed on a staging copy before publishing live',
+          width: 1440,
+          height: 900,
+        },
+      },
+      {
+        slug: 'step-rebuild',
+        num: '3',
+        title: 'Full Rebuild',
+        price: 'Quoted in writing',
+        timing: 'Scoped after inspection',
+        body: 'Recommended only when fragile templates or broken themes cannot hold repairs reliably.',
+        image: {
+          src: '/assets/shots/corporate-home-desktop.webp',
+          alt: 'Structured multi-page business website rebuild example',
+          width: 1280,
+          height: 800,
+        },
+      },
+    ],
+  },
   fix: {
     h2: 'What the Website Fix covers, and how the 14 days run',
     body: 'One fixed job on your existing site of 10 pages or fewer. Every item is agreed in writing before you pay anything.',
@@ -49,36 +101,21 @@ export const servicesCopy = {
     outcomes: [
       {
         slug: 'backup-baseline',
+        badge: '01',
         title: 'Backup, working copy and baseline',
         body: 'a full backup of your live site, a separate working copy, and baseline PageSpeed Insights and Rich Results readings.',
-        image: {
-          src: 'assets/shots/samplefix-before-speed-crop.webp',
-          alt: 'Baseline PageSpeed reading',
-          width: 56,
-          height: 56,
-        },
       },
       {
         slug: 'speed-repairs',
+        badge: '02',
         title: 'Speed repairs on your current build',
         body: 'removing the technical bottlenecks slowing phone and desktop loading without rebuilding your site.',
-        image: {
-          src: 'assets/shots/samplefix-before-speed-crop.webp',
-          alt: 'Speed repair evidence',
-          width: 56,
-          height: 56,
-        },
       },
       {
         slug: 'mobile-enquiry',
+        badge: '03',
         title: 'Mobile layout and enquiry path',
         body: 'fixing cramped phone layouts, tap targets and broken buttons so visitors can enquire cleanly on a phone.',
-        image: {
-          src: 'assets/shots/samplefix-after-phone.webp',
-          alt: 'Mobile layout after fix',
-          width: 56,
-          height: 56,
-        },
       },
       {
         slug: 'search-basics',
@@ -91,6 +128,32 @@ export const servicesCopy = {
         badge: '05',
         title: 'Written updates and handover',
         body: 'milestone notes sent during working hours (07:00 to 09:00 and 16:00 to 19:00 Manila time) and a full walkthrough of every change.',
+      },
+    ],
+    evidenceStrip: [
+      {
+        slug: 'speed-after',
+        src: '/assets/shots/samplefix-after-pagespeed-mobile.webp',
+        alt: 'Mobile PageSpeed score lifted to 85 after cleanup',
+        caption: 'Mobile speed: 78 to 85',
+        width: 1280,
+        height: 1000,
+      },
+      {
+        slug: 'phone-after',
+        src: '/assets/shots/samplefix-after-phone.webp',
+        alt: 'Working enquiry button visible on first phone screen',
+        caption: 'First-screen phone enquiry path',
+        width: 780,
+        height: 1688,
+      },
+      {
+        slug: 'schema-gate',
+        src: '/assets/shots/portfolio-seo-jsonld-gate.webp',
+        alt: 'Automated JSON-LD schema check passing across all pages',
+        caption: 'Verified structured data and URLs',
+        width: 1280,
+        height: 800,
       },
     ],
     stepsHeading: 'The 14 days: your part and my part',
@@ -151,7 +214,7 @@ export const servicesCopy = {
       { slug: 'live-switch', num: '05', title: 'Live switch', note: 'Published with restore path' },
     ],
     safetyFlow:
-      'Live site (untouched) -> Full backup kept safely + Separate working copy -> You inspect and approve -> Live switch.',
+      'Live site (untouched) → Full backup kept safely + Separate working copy → You inspect and approve → Live switch.',
     restore:
       'Way back: if a page, form or feature that worked on the pre-work backup stops working within 14 days of going live because of the Fix, I restore it from the backup straight away and repair it within 3 working days at no charge.',
   },

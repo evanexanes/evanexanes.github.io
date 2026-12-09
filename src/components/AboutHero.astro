@@ -11,8 +11,10 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Use copy.h1 belief and body     EPPE
+2026-12-10    Redesign 2b About hero CTA      EPPE
 */
 
+import { siteCopy } from '../data/siteCopy.js';
 import { aboutCopy } from '../data/aboutCopy.js';
 
 // Hero copy and portrait metadata passed from 06-about.astro.
@@ -21,19 +23,31 @@ const linkCls =
   'text-denim hover:text-denim-hover underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2 focus-visible:rounded-control';
 ---
 {/* Two-column About hero pairing work-first bio and links with single portrait. */}
-<section id="hero" class="bg-page py-[clamp(36px,5vw,68px)]">
-  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,320px)] max-[820px]:grid-cols-1 gap-[clamp(24px,4vw,56px)] items-center">
+<section id="hero" class="bg-page py-[clamp(44px,5.5vw,76px)]">
+  <div class="w-full max-w-[1200px] mx-auto px-6 max-[560px]:px-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,380px)] max-[860px]:grid-cols-1 gap-[clamp(24px,4vw,56px)] items-center">
     <div class="min-w-0">
-      <h1 class="font-display font-semibold text-ink leading-[1.14] text-[clamp(2.125rem,3.8vw,2.875rem)] [text-wrap:balance]">
+      <p class="text-[0.875rem] font-semibold uppercase tracking-[0.06em] text-rust mb-3">
+        {copy.eyebrow}
+      </p>
+      <h1 class="font-display font-semibold text-ink leading-[1.12] text-[clamp(2.125rem,3.8vw,3rem)] [text-wrap:balance]">
         {copy.h1}
       </h1>
       <p class="mt-4 max-w-[60ch] text-ink">{copy.body}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={siteCopy.cta.href}
+          data-cta="hero"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-[11px] rounded-control bg-denim text-on-denim hover:text-on-denim font-sans text-[16px] font-semibold leading-[1.35] no-underline hover:no-underline border border-transparent transition-[filter] duration-[130ms] hover:brightness-[1.06] focus-visible:outline-[3px] focus-visible:outline-denim focus-visible:outline-offset-2"
+        >
+          {siteCopy.cta.label}
+        </a>
+      </div>
       <p class="mt-4 text-[0.975rem] text-muted max-w-[60ch]">
         {copy.stripPrefix}<a href={copy.stripServicesHref} class={linkCls}>{copy.stripServicesLabel}</a>{copy.stripMid1}<a href={copy.stripSampleHref} class={linkCls}>{copy.stripSampleLabel}</a>{copy.stripMid2}<a href={copy.stripWorkHref} class={linkCls}>{copy.stripWorkLabel}</a>{copy.stripSuffix}
       </p>
     </div>
 
-    <figure class="m-0 w-full max-w-[320px]">
+    <figure class="m-0 w-full max-w-[380px] mx-auto lg:ml-auto bg-surface border border-line rounded-card p-3">
       <img
         src={copy.portrait.src}
         alt={copy.portrait.alt}
@@ -41,7 +55,7 @@ const linkCls =
         height={copy.portrait.height}
         fetchpriority="high"
         decoding="async"
-        class="w-full h-auto aspect-[4/5] object-cover rounded-card border border-line block"
+        class="w-full h-auto aspect-[4/5] object-cover rounded-control block"
       />
     </figure>
   </div>

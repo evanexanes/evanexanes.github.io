@@ -6,10 +6,11 @@ about.page.register: Conservative B2B (DACH)
 about.page.language: en-GB
 about.meta.title: About Evan Exanes | Web Developer and SEO Specialist
 about.meta.description: Meet Evan Exanes, a web developer and SEO specialist in Metro Manila fixing WordPress, Wix and template sites on a working copy first.
+about.hero.eyebrow: Web developer and SEO specialist, Metro Manila
 about.hero.h1: I fix it on a copy first, and nothing goes live until you approve it
 about.hero.body: I'm Evan Exanes, a web developer and SEO specialist in Metro Manila fixing slow, fragile WordPress, Wix and template websites for small service businesses in the US, UK, Australia and Europe. You deal with me directly from the free site check to handover, with written progress notes and every login kept in your name.
 about.hero.strip: Check the Website Fix scope on Services, read the Sample Fix, or browse my work.
-about.hero.visual: Existing portrait (assets/evan-exanes-portrait-720.webp) with 1px hairline border and no mat
+about.hero.visual: Portrait of Evan Exanes (assets/evan-exanes-portrait-720.webp) inside white-matted surface frame
 about.story.h2: Where I work from and how I learned
 about.story.lead: Three parts explain who handles your website and how I learned to build and test safely.
 about.story.ch1title: Evening web support for Switzerland
@@ -22,7 +23,8 @@ about.story.ch3title: First code before client sites
 about.story.ch3body: Before building client pages, I learned data structures through MotoPulse, a two-person first-year project at Asia Pacific College. In MotoPulse_UX.py (lines 164 to 179), get_tasks_by_priority orders overdue motorcycle maintenance with Python's heapq priority queue.
 about.story.codelink: Read the MotoPulse case study
 about.story.codehref: /09-case-study-motopulse.html
-about.story.codecaption: MotoPulse_UX.py, lines 164 to 179 (get_tasks_by_priority)
+about.story.codecaption: MotoPulse priority screen showing get_tasks_by_priority ordering overdue work.
+about.story.motoimage: assets/shots/motopulse-priority-desktop.webp | MotoPulse desktop screen ordering overdue motorcycle maintenance by urgency
 about.glance.h2: At a glance
 about.glance.row1: Location | Metro Manila, Philippines | Working with small service businesses in the US, UK, Australia and Europe.
 about.glance.row2: Working hours | 07:00 to 09:00 and 16:00 to 19:00 Manila time | Overlaps US evenings, Australian mornings, and UK and European mornings.

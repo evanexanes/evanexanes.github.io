@@ -13,7 +13,7 @@ Date          Description                       Programmer name
 2026-12-06    Retire remaining ported pages     EPPE
 2026-12-06    Remove the empty ported list      EPPE
 2026-12-07    Squash for launch                 EPPE
-2026-12-10    Add blog index and three articles EPPE
+2026-12-10    Add blog index and 3 articles     EPPE
 */
 
 /* The eight case study pages rebuilt on editorial tokens from approved copy decks. */

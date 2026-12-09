@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer moved to siteCopy          EPPE
 2026-12-10    Redesign 2: rebuild Contact       EPPE
+2026-12-10    Ian 2-col layout + 1-2-3 stepper  EPPE
 */
 
 /* Structured section copy drawn verbatim from src/site/07-contact-deck.txt. */
@@ -21,23 +22,38 @@ export const contactCopy = {
       'Request a free site check for your WordPress, Wix or template website. Send your website address and email, and I reply with measured readings within 2 working days.',
   },
   hero: {
+    eyebrow: 'Free site check',
     h1: 'Request a free site check',
-    body: 'Send your name, email address and website URL below. I test your pages myself, check what is slowing visitors down and email my readings within 2 working days with a plain recommendation.',
+    body: 'I read only what any visitor can see, so there are no logins to share and nothing to set up. Send your website URL below and I email your readings within 2 working days.',
+  },
+  next: {
+    heading: 'What happens after you send it',
+    steps: [
+      {
+        num: '1',
+        title: 'Inspect live pages',
+        body: 'I run mobile PageSpeed Insights, layout checks and search-basics checks myself.',
+      },
+      {
+        num: '2',
+        title: 'Written readings in 2 working days',
+        body: 'You receive the measured numbers by email with what is slowing enquiries down.',
+      },
+      {
+        num: '3',
+        title: 'Plain recommendation',
+        body: 'I say honestly whether the USD 600 Fix fits, whether a Rebuild fits, or if nothing needs doing.',
+      },
+    ],
   },
   form: {
-    h2: 'Send your website for a free check',
-    intro: 'No obligation. You get real PageSpeed Insights, mobile layout and search-basics findings by email within 2 working days.',
     nameLabel: 'Name',
-    namePlaceholder: 'Your name',
     emailLabel: 'Email address',
-    emailHint: 'So I can email your site check readings.',
-    emailPlaceholder: 'you@email.com',
+    emailHint: 'Where I email your site check readings.',
     websiteLabel: 'Website address',
     websiteHint: 'With or without https://, for example mysite.com.',
-    websitePlaceholder: 'mysite.com',
     messageLabel: 'Notes (optional)',
-    messageHint: 'Tell me what looks broken or slow, or leave this blank.',
-    messagePlaceholder: 'Optional note about your site',
+    messageHint: 'What looks slow or broken, or leave this blank.',
     errName: 'Please enter your name.',
     errEmail: 'Please enter an email address I can reply to.',
     errWebsite: 'Please enter your website address.',
@@ -45,7 +61,7 @@ export const contactCopy = {
     sending: 'Sending...',
     success: 'Thanks, your request has been sent. I will inspect your site and email your readings within 2 working days.',
     error: 'Sorry, that did not send. Your text is still in the boxes above so nothing was lost. Please email me directly at exanesevan@gmail.com.',
-    notePrefix: 'Web3Forms delivers your request straight to my inbox. What it receives is explained in the ',
+    notePrefix: 'I use your details only to write your site check and reply to you. Read the ',
     noteLinkLabel: 'Privacy notice',
     noteLinkHref: '/privacy.html',
   },
