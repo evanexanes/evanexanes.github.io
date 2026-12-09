@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
 2026-12-05    Wire hero image and priority      EPPE
+2026-12-09    Phone card above photo            EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -87,7 +88,7 @@ export default function Hero({ copy = homeCopy.hero, image = heroImage }) {
           </p>
         </div>
 
-        <div className="relative pb-9 max-w-[420px] w-full justify-self-end max-[900px]:justify-self-stretch max-[900px]:max-w-none">
+        <div className="relative pb-9 max-[560px]:pb-0 max-w-[420px] w-full justify-self-end max-[900px]:justify-self-stretch max-[900px]:max-w-none max-[560px]:flex max-[560px]:flex-col-reverse max-[560px]:gap-3">
           {image?.src ? (
             <img
               src={image.src}
@@ -107,7 +108,7 @@ export default function Hero({ copy = homeCopy.hero, image = heroImage }) {
             />
           )}
 
-          <div className="relative z-[2] mt-[-88px] mx-4 max-[560px]:mt-[-64px] max-[560px]:mx-3 px-5 py-[18px] bg-card border border-border-ui rounded-2xl shadow-lift">
+          <div className="relative z-[2] mt-[-88px] mx-4 max-[560px]:mt-0 max-[560px]:mx-0 px-5 py-[18px] bg-card border border-border-ui rounded-2xl shadow-lift">
             <p className="text-slate text-[14px] leading-[1.45] mb-[10px] max-w-[64ch]">
               {cardLabel}
             </p>

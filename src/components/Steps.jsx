@@ -7,6 +7,7 @@ Date Compiled: 2026-12-05
 History
 Date          Description                       Programmer name
 2026-12-05    Initial Implementation            EPPE
+2026-12-09    Add 14-day restore note           EPPE
 */
 
 import { homeCopy } from '../data/homeCopy.js';
@@ -41,9 +42,20 @@ export default function Steps({ copy = homeCopy.steps, items = defaultSteps }) {
             ))}
           </ol>
 
-          <p className="max-w-[66ch] px-[22px] py-[18px] bg-card border border-rule-strong rounded-2xl text-ink">
-            {copy.term}
-          </p>
+          {/* Payment term, then the 14-day restore term with a link to the full Services questions. */}
+          <div className="max-w-[66ch] px-[22px] py-[18px] bg-card border border-rule-strong rounded-2xl text-ink">
+            <p className="mb-3">{copy.term}</p>
+            <p className="mb-0">
+              {copy.restore}{' '}
+              <a
+                href="services.html#faq"
+                className="text-denim hover:text-denim-dark underline underline-offset-[3px] decoration-1 transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-denim-brand focus-visible:outline-offset-2 focus-visible:rounded-lg"
+              >
+                {copy.restoreLink}
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </section>

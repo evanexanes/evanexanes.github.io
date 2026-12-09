@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-06    Link footer Sample Fix to page  EPPE
 2026-12-06    Swap in Sample Fix strings        EPPE
 2026-12-07    Label Now row as post clean-up    EPPE
+2026-12-09    Add 14-day restore note           EPPE
 */
 
 /* Structured section copy drawn verbatim from the approved Home copy deck. */
@@ -111,6 +112,8 @@ export const homeCopy = {
     h2: 'How the 14 days run',
     intro: 'The 14 days start when I get access to your site.',
     term: 'If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.',
+    restore: 'After it goes live, if something that worked on your backup stops working within 14 days because of the Fix, I restore it and repair it within 3 working days at no charge.',
+    restoreLink: 'Read the Services questions',
   },
   whoFor: {
     h2: 'Who this is for',

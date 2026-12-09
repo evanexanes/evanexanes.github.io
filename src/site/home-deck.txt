@@ -67,6 +67,8 @@ home.how.step5what: You check the copy and approve it. Then it goes live.
 home.how.step6when: Handover
 home.how.step6what: Final readings on a call. You pay the second USD 300.
 home.how.term: If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.
+home.how.restore: After it goes live, if something that worked on your backup stops working within 14 days because of the Fix, I restore it and repair it within 3 working days at no charge.
+home.how.restoreLink: Read the Services questions
 home.how.visual: Drawn timeline of the six steps
 home.compare.h2: Who this is for
 home.compare.body: Owners of small service businesses with a WordPress, Wix or template site of up to 10 pages: trades, clinics, agencies, consultants and local firms.
