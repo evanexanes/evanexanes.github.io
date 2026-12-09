@@ -1,6 +1,6 @@
 /*
 Program name : 07-contact.test.mjs
-Description  : Checks the built Contact page in dist against the deck, form, map and rules.
+Description  : Checks the built Contact page in dist against the deck, 4-field form and rules.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -10,13 +10,14 @@ Date          Description                       Programmer name
 2026-12-07    Rename deck keys to lower case    EPPE
 2026-12-10    Redesign 2: one token block       EPPE
 2026-12-10    Header, footer from siteCopy      EPPE
+2026-12-10    Redesign 2: rebuild Contact       EPPE
 */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HINT_BUILT, BOOKING_LABEL_BUILT } from '../../src/site/agreed.mjs';
-import { CAL_URL } from '../../src/data/booking.js';
+import { CTA_LABEL } from '../../src/site/agreed.mjs';
+import { WEB3FORMS_KEY } from '../../src/lib/contact.js';
 import { navLinks } from '../../src/data/navLinks.js';
 import { siteCopy } from '../../src/data/siteCopy.js';
 import { parse, textOf } from '../../scripts/gates/lib.mjs';
@@ -41,7 +42,7 @@ const loadDeck = () =>
       return [line.slice(0, idx), line.slice(idx + 2)];
     });
 
-// Keys from 07-contact-deck.txt that are not static visible body text in dist/07-contact.html.
+// Keys from 07-contact-deck.txt that are input placeholders, runtime messages, metadata or hrefs.
 const EXCLUDED_DECK_KEYS = [
   ['contact.page.mode', 'page configuration metadata, not body text'],
   ['contact.page.role', 'page configuration metadata, not body text'],
@@ -51,16 +52,17 @@ const EXCLUDED_DECK_KEYS = [
   ['contact.page.language', 'HTML lang attribute on root element, not body text'],
   ['contact.meta.title', 'head title element, not body text'],
   ['contact.meta.description', 'head meta description attribute, not body text'],
-  ['contact.cta.button', 'same label rendered via BookButton in header and call route card'],
-  ['contact.call.visual', 'visual slot note, not rendered copy'],
   ['contact.form.nameplaceholder', 'input placeholder attribute, not element text'],
   ['contact.form.emailplaceholder', 'input placeholder attribute, not element text'],
-  ['contact.form.errname', 'validation message kept in shared contact.js helper, native required used on form'],
-  ['contact.form.erremail', 'validation message kept in shared contact.js helper, native required used on form'],
-  ['contact.form.errmessage', 'validation message kept in shared contact.js helper, native required used on form'],
-  ['contact.form.sending', 'button/status wording reserved for async send state'],
+  ['contact.form.websiteplaceholder', 'input placeholder attribute, not element text'],
+  ['contact.form.messageplaceholder', 'textarea placeholder attribute, not element text'],
+  ['contact.form.errname', 'validation string reserved for form error handling'],
+  ['contact.form.erremail', 'validation string reserved for form error handling'],
+  ['contact.form.errwebsite', 'validation string displayed on invalid website submission'],
+  ['contact.form.sending', 'button text shown during active async submission'],
   ['contact.form.success', 'status message displayed by contact-form.js after successful send'],
   ['contact.form.error', 'status message displayed by contact-form.js after failed send'],
+  ['contact.form.notehref', 'href attribute pointing to /privacy.html'],
 ];
 
 test('every non-excluded value in 07-contact-deck.txt appears verbatim in dist/07-contact.html', () => {
@@ -77,43 +79,28 @@ test('every non-excluded value in 07-contact-deck.txt appears verbatim in dist/0
 
   for (const [key, value] of deck) {
     if (excludedSet.has(key)) continue;
-
-    if (key === 'contact.header.nav') {
-      for (const item of value.split('; ').map((s) => s.trim())) {
-        assert.ok(bodyText.includes(item), `missing nav item for ${key}: ${item}`);
-      }
-      continue;
-    }
-
     assert.ok(bodyText.includes(value), `missing deck text for ${key}: ${value}`);
   }
+  assert.ok(doc.querySelector('main a[href="/privacy.html"]'), 'Privacy notice href missing');
 });
 
-test('the four Contact section ids exist in the approved order', () => {
+test('Contact has two sections in order (contact, faq) and no #final-cta, map, iframe or Cal.com', () => {
   const doc = parse(read('07-contact.html'));
-  const sectionIds = [...doc.querySelectorAll('main section[id]')].map((el) => el.getAttribute('id'));
-  assert.deepEqual(sectionIds, ['hero', 'routes', 'direct', 'faq']);
+  const sectionIds = [...doc.querySelectorAll('main > section[id]')].map((el) => el.getAttribute('id'));
+  assert.deepEqual(sectionIds, ['contact', 'faq']);
+
+  assert.equal(doc.querySelector('#final-cta'), null, 'Contact must have no #final-cta');
+  assert.equal(doc.querySelectorAll('iframe').length, 0, 'no iframes allowed');
+  assert.equal(doc.querySelector('[data-map-src]'), null, 'no map element allowed');
+  assert.equal(doc.querySelectorAll('a[href*="cal.com"]').length, 0, 'no Cal.com links allowed');
+
+  const bodyText = cleanText(doc.body);
+  assert.ok(bodyText.includes('Metro Manila, Philippines'));
+  assert.ok(bodyText.includes('UTC+8 all year, with no daylight saving'));
+  assert.doesNotMatch(read('07-contact.html'), /taguig/i, 'street/city subdivision must stay out of Contact');
 });
 
-test('exactly 1 booking link to cal.com (call route) and zero in footer', () => {
-  const doc = parse(read('07-contact.html'));
-  const calLinks = [...doc.querySelectorAll('a[href*="cal.com"]')];
-  assert.equal(calLinks.length, 1, `expected 1 cal.com links, got ${calLinks.length}`);
-  assert.equal(doc.querySelectorAll('footer a[href*="cal.com"]').length, 0, 'footer must have no booking link');
-  for (const link of calLinks) {
-    assert.equal(link.getAttribute('href'), CAL_URL);
-    assert.equal(link.getAttribute('target'), '_blank');
-    const rel = (link.getAttribute('rel') || '').split(/\s+/);
-    assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), 'booking link must use rel noopener noreferrer');
-    const label = textOf(link);
-    assert.ok(
-      label === BOOKING_LABEL_BUILT || label === `${BOOKING_LABEL_BUILT} ${HINT_BUILT}`,
-      `unexpected cal.com link label: ${label}`,
-    );
-  }
-});
-
-test('header nav matches navLinks with no Contact link and footer matches agreed order', () => {
+test('header nav matches navLinks with header CTA marked current, no Contact link and footer matches siteCopy', () => {
   const doc = parse(read('07-contact.html'));
   const headerLinks = [...doc.querySelectorAll('header nav a')].map((a) => ({
     label: textOf(a),
@@ -129,6 +116,7 @@ test('header nav matches navLinks with no Contact link and footer matches agreed
     })),
   );
   assert.equal(doc.querySelector('header nav a[href*="07-contact"]'), null, 'header nav must exclude Contact');
+  assert.equal(doc.querySelector('header a[data-cta="header"]')?.getAttribute('aria-current'), 'page');
 
   const footerLabels = [...doc.querySelectorAll('footer a')].map((a) => textOf(a));
   assert.deepEqual(
@@ -137,7 +125,7 @@ test('header nav matches navLinks with no Contact link and footer matches agreed
   );
 });
 
-test('Contact meta, FAQPage JSON-LD, plain-JS Web3Forms form and gated map match spec', () => {
+test('Contact meta, 4-item FAQPage JSON-LD and Web3Forms 4-field form match spec', () => {
   const deckMap = new Map(loadDeck());
   const html = read('07-contact.html');
   const doc = parse(html);
@@ -148,7 +136,7 @@ test('Contact meta, FAQPage JSON-LD, plain-JS Web3Forms form and gated map match
     deckMap.get('contact.meta.description'),
   );
   assert.equal(doc.documentElement.hasAttribute('data-page'), false);
-  assert.equal(doc.querySelector('.pre-footer'), null, 'Contact has no PreFooter');
+  assert.equal(doc.querySelector('.pre-footer'), null);
 
   const preloads = [...doc.querySelectorAll('head link[rel="preload"][as="font"]')].map((el) => el.getAttribute('href'));
   assert.deepEqual(preloads, ['/assets/fonts/schibsted-grotesk-latin.woff2']);
@@ -156,10 +144,9 @@ test('Contact meta, FAQPage JSON-LD, plain-JS Web3Forms form and gated map match
   const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
   assert.equal(blocks.length, 1);
   assert.equal(blocks[0]['@type'], 'FAQPage');
-  assert.equal(blocks[0].mainEntity?.length, 3);
+  assert.equal(blocks[0].mainEntity?.length, 4);
 
   assert.doesNotMatch(html, /tecadvance/i, 'employer name must not appear on Contact');
-  assert.doesNotMatch(html, /taguig/i, 'street/city subdivision must stay out of Contact');
   assert.doesNotMatch(cleanText(doc.body), /[–—]/, 'body text must not contain em or en dashes');
   assert.equal(doc.querySelectorAll('astro-island').length, 1, 'only Navbar should ship as an interactive island');
 
@@ -167,16 +154,24 @@ test('Contact meta, FAQPage JSON-LD, plain-JS Web3Forms form and gated map match
   assert.ok(form, 'plain-JS #contact-form missing');
   assert.equal(form.getAttribute('action'), 'https://api.web3forms.com/submit');
   assert.equal((form.getAttribute('method') || '').toLowerCase(), 'post');
-  assert.equal(form.hasAttribute('novalidate'), false, 'SSR form keeps native required validation for no-JS');
-  assert.ok(form.querySelector('input[type="hidden"][name="access_key"]')?.getAttribute('value'));
-  assert.equal(form.querySelector('input[type="hidden"][name="from_name"]')?.getAttribute('value'), 'Portfolio contact form');
-  for (const name of ['name', 'email', 'message']) {
+  assert.equal(form.querySelector('input[type="hidden"][name="access_key"]')?.getAttribute('value'), WEB3FORMS_KEY);
+
+  for (const name of ['name', 'email', 'website', 'message']) {
+    const field = form.querySelector(`[name="${name}"]`);
+    assert.ok(field, `missing field ${name}`);
+    const id = field.getAttribute('id');
+    assert.ok(id && form.querySelector(`label[for="${id}"]`), `missing visible label for ${name}`);
+  }
+  for (const name of ['name', 'email', 'website']) {
     assert.ok(form.querySelector(`[name="${name}"]`)?.hasAttribute('required'), `${name} should be required`);
   }
-  assert.ok(doc.querySelector('p#form-status[role="status"][hidden]'), '#form-status region missing');
+  assert.equal(form.querySelector('[name="message"]')?.hasAttribute('required'), false, 'message should be optional');
 
-  assert.equal(doc.querySelectorAll('iframe').length, 0, 'Google Maps iframe must not load before button press');
-  const mapFig = doc.querySelector('figure[data-map-src]');
-  assert.ok(mapFig, 'map figure missing');
-  assert.ok(mapFig.querySelector('button[data-map-load][hidden]'), 'map load button should start hidden until JS runs');
+  const website = form.querySelector('[name="website"]');
+  assert.equal(website.getAttribute('type'), 'text');
+  assert.equal(website.getAttribute('inputmode'), 'url');
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  assert.equal(textOf(submitBtn), CTA_LABEL);
+  assert.ok(doc.querySelector('p#form-status[role="status"][hidden]'), '#form-status region missing');
 });

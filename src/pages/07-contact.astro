@@ -1,7 +1,7 @@
 ---
 /*
 Program name : 07-contact.astro
-Description  : Contact page rebuilt on Denim tokens with plain-JS form, click-to-load map and FAQ.
+Description  : Contact page with free site check form, Manila hours, shared FAQ and no final CTA.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-06
 
@@ -11,60 +11,41 @@ Date          Description                       Programmer name
 2026-12-06    Drop the chrome and fonts props   EPPE
 2026-12-07    Squash for launch                 EPPE
 2026-12-10    Footer takes no props             EPPE
+2026-12-10    Redesign 2: rebuild Contact       EPPE
 */
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.jsx';
-import ContactHero from '../components/ContactHero.astro';
-import ContactRoutes from '../components/ContactRoutes.astro';
-import ContactDirect from '../components/ContactDirect.astro';
-import ContactFaq from '../components/ContactFaq.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.jsx';
+import { faqJsonLd } from '../site/faq.mjs';
 import { contactCopy } from '../data/contactCopy.js';
 
-// Emits FAQPage JSON-LD matching the three visible Contact FAQ items and nothing beyond existing schema.
+// Emits visible 4-item FAQPage schema for the Contact page.
 const meta = {
   title: contactCopy.meta.title,
   description: contactCopy.meta.description,
   ogTitle: contactCopy.meta.title,
   ogDescription: contactCopy.meta.description,
   ogType: 'website',
-  jsonLd: [
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: contactCopy.faq.items.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    }),
-  ],
+  jsonLd: [faqJsonLd(contactCopy.faq.items)],
 };
 ---
-{/* Renders the rebuilt Contact page with shared Denim header, four sections and footer. */}
+{/* Renders the Contact page with shared header (CTA active), form, FAQ and footer. */}
 <BaseLayout
   slug="07-contact"
   meta={meta}
 >
-  {/* Hydrated site header excluding Contact from top navigation and keeping 2 Cal.com links total. */}
+  {/* Hydrated site header marking the Contact CTA current and excluding Contact from top nav. */}
   <Navbar slot="header" current="contact" client:load />
 
-  {/* Hero band introducing call booking and direct written message options. */}
-  <ContactHero />
+  {/* Free site check Web3Forms form alongside Manila working hours and email fallback. */}
+  <ContactForm />
 
-  {/* Two side-by-side route cards: free 30-minute call and plain-JS Web3Forms message form. */}
-  <ContactRoutes />
+  {/* Four questions matching the FAQPage structured data. */}
+  <Faq heading={contactCopy.faq.h2} items={contactCopy.faq.items} />
 
-  {/* Email address, city-level location and click-to-load Google Maps widget. */}
-  <ContactDirect />
-
-  {/* Three-question accordion matching FAQPage JSON-LD. */}
-  <ContactFaq />
-
-  {/* Shared site footer with Sample Fix link and page links. */}
+  {/* Shared one-line site footer. */}
   <Footer slot="footer" />
 </BaseLayout>
