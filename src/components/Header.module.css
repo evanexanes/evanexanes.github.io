@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the reference phone menu    EPPE
 2026-12-10    Space the stuck phone button      EPPE
 2026-12-10    Drop the old theme button styles  EPPE
+2026-12-10    Style the theme icon by Menu      EPPE
 */
 
 /* Compact header and keyboard access */
@@ -34,6 +35,10 @@ Date          Description                       Programmer name
 .nav a, .nav a:link, .nav a:visited { display: flex; min-height: 48px; align-items: center; border-top: 1px solid var(--line); color: var(--ink); font-size: 0.9375rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+
+/* Theme icon: left of Menu on phones, left of the links on wide screens. */
+.inner :global(.theme-toggle) { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink); cursor: pointer; }
+.inner :global(.theme-toggle:hover) { background: var(--tint); }
 
 /* The wordmark row scrolls away; its last 0.75rem stays as space above the button. */
 @media (max-width: 74.99em) {

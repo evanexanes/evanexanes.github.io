@@ -1,6 +1,6 @@
 /*
 Program name : ThemeToggle.jsx
-Description  : Choose a light, dark or device-following colour theme.
+Description  : Switch between the light and dark theme with one icon.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -10,26 +10,27 @@ Date          Description                       Programmer name
 2026-12-10    Show the theme as a switch        EPPE
 2026-12-10    Use an icon with a text label     EPPE
 2026-12-10    Offer Light, Dark and Auto        EPPE
+2026-12-10    Move one icon beside the menu     EPPE
 */
 
-import { useContext, useId } from 'react'
+import { useContext } from 'react'
 import { ThemeContext } from '../context/ThemeContext'
 
-const options = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']]
+// Line drawings: the moon offers the dark theme, the sun offers the light one.
+const moon = <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+const sun = <>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+</>
 
-// Radio buttons, so arrow keys work and the current choice is announced.
-export default function ThemeToggle({ className = '' }) {
+// One tap switches; until then the site follows the device.
+export default function ThemeToggle() {
   const context = useContext(ThemeContext)
-  const id = useId()
   if (!context) return null
-  const { choice, setTheme, clearTheme } = context
-  return <div role="radiogroup" aria-labelledby={id} className={('theme-picker ' + className).trim()}>
-    <span id={id}>Theme</span>
-    <div className="theme-picker__options">
-      {options.map(([value, label]) => <label key={value}>
-        <input type="radio" name={id} value={value} checked={choice === value} onChange={() => value === 'auto' ? clearTheme() : setTheme(value)} />
-        <span>{label}</span>
-      </label>)}
-    </div>
-  </div>
+  const { theme, toggleTheme } = context
+  return <button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={toggleTheme}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {theme === 'dark' ? sun : moon}
+    </svg>
+  </button>
 }

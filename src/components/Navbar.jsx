@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Show a hamburger icon             EPPE
 2026-12-10    Move theme switch into the menu   EPPE
 2026-12-10    Place the three-way theme choice  EPPE
+2026-12-10    Put the theme icon left of Menu   EPPE
 */
 
 import { useEffect, useRef, useState } from 'react'
@@ -37,6 +38,7 @@ export default function Navbar({ children }) {
     return () => document.removeEventListener('keydown', handleKey)
   }, [menuOpen])
   return <>
+    <ThemeToggle />
     <button ref={menuButton} type="button" className={styles.menu} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>
       Menu
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" aria-hidden="true" focusable="false">
@@ -48,7 +50,6 @@ export default function Navbar({ children }) {
       {navLinks.filter(link => link.inNav).map(link =>
         <NavLink key={link.path} end to={link.path} className={link.path === '/contact' ? styles.contact : undefined} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>
       )}
-      <ThemeToggle className="theme-picker--menu" />
     </nav>
   </>
 }

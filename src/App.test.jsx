@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Cover the details modal           EPPE
 2026-12-10    Match the new Home headline       EPPE
 2026-12-10    Choose Dark from the menu         EPPE
+2026-12-10    Toggle from the header icon       EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -68,7 +69,7 @@ it('updates the theme-color metadata when theme toggles', async () => {
   renderAt('/')
   const meta = document.querySelector('meta[name="theme-color"]')
   const light = meta.content
-  await userEvent.click(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('radio', { name: 'Dark' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Dark theme' }))
   expect(meta.content).not.toBe(light)
 })
 

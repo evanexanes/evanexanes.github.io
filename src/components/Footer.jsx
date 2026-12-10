@@ -16,13 +16,13 @@ Date          Description                       Programmer name
 2026-12-10    Show my mark by my name           EPPE
 2026-12-10    Add cookie settings               EPPE
 2026-12-10    Offer the theme on wide screens   EPPE
+2026-12-10    Remove the footer theme buttons   EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import Logo from './Logo'
 import CookieSettings from './CookieSettings'
-import ThemeToggle from './ThemeToggle'
 import { links, sourceRepo } from '../data/links'
 
 // Pages listed in the footer, Credits included.
@@ -36,7 +36,6 @@ export default function Footer() {
         <div>
           <p className="site-footer__brand"><Logo />Evan Exanes</p>
           <p>Fixed on a copy first, then live.</p>
-          <ThemeToggle className="theme-picker--footer" />
         </div>
         <ul className="site-footer__links">
           {links.map(link => <li key={link.label}><a href={link.href}><Icon name={link.label === 'Email' ? 'mail' : link.label.toLowerCase()} plain />{link.label}</a></li>)}
