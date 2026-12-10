@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Show my portrait                  EPPE
 2026-12-10    Remove the questions block        EPPE
 2026-12-10    Redesign the whole About page     EPPE
+2026-12-10    Use the reference About layout    EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -22,98 +23,117 @@ import SkillList from '../components/SkillList'
 import LegacyBadge from '../components/LegacyBadge'
 import RepoList from '../components/RepoList'
 import FinalCta from '../components/FinalCta'
-import Contents from '../components/Contents'
+import Icon from '../components/Icon'
+import FigureStrip from '../components/FigureStrip'
 import CertificateList from '../components/CertificateList'
 import { certificates } from '../data/certificates'
 import { skills } from '../data/skills'
 import { jobLine, steps } from '../data/facts'
 import { assetUrl } from '../utils/assetUrl'
 
-// Rows for the at-a-glance table.
+// Icon, label and answer for the at-a-glance list.
 const glance = [
-  ['Course', 'BSIT, Asia Pacific College, class of 2029'],
-  ['Senior high', 'Monlimar Development Academy, ICT track'],
-  ['Work', jobLine],
-  ['Time zone', 'Manila, UTC+8'],
-  ['Certificates', <a href="#certificates">{certificates.length} certificates</a>],
+  ['title', 'Title', 'Web developer and SEO specialist'],
+  ['focus', 'Focus', 'Website fixes and search basics for small service businesses'],
+  ['work', 'Work', jobLine],
+  ['course', 'Course', 'BSIT, Asia Pacific College, class of 2029'],
+  ['school', 'Senior high', 'Monlimar Development Academy, ICT track'],
+  ['place', 'Based in', 'Metro Manila, Philippines'],
+  ['time', 'Time zone', 'Manila, UTC+8'],
+  ['stack', 'Platforms', 'WordPress, Elementor, Wix, HTML and CSS'],
+  ['award', 'Certificates', <a href="#certificates">{certificates.length} certificates</a>],
 ]
 
-// Sections listed beside the page.
-const sections = [['glance-title', 'At a glance'], ['story-title', 'My path'], ['habits-title', 'How I work'], ['skills-title', 'Tools I use'], ['certificates-title', 'Certificates'], ['repos-title', 'Repositories']]
+// What a client can expect, each line already promised on Services.
+const habits = [
+  ['page', 'In writing first', 'The scope is agreed in writing before you pay anything.'],
+  ['copy', 'A copy before your live site', steps[0].body],
+  ['gauge', 'Measured before and after', steps[1].body],
+  ['person', 'You deal with me directly', 'There is no account manager between us, and every login stays yours.'],
+]
 
-// My face and the promise first, then the facts that back it.
+// A heading on the left and the story on the right.
+function Story({ label, title, id, children }) {
+  return <section className="story" aria-labelledby={id}>
+    <div className="wrap story__inner">
+      <div><p className="kicker">{label}</p><h2 id={id}>{title}</h2></div>
+      <div className="story__text">{children}</div>
+    </div>
+  </section>
+}
+
+// Introduction, story, facts, proof, then how working together goes.
 export default function AboutPage() {
   return <>
-    <Block white>
+    <Block>
       <div className="intro">
-        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" />
         <div className="stack">
+          <p className="kicker">About Evan Exanes</p>
           <h1>I fix it on a copy first</h1>
           <p className="lead">I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
-          <div className="actions">
-            <Link className="button button--primary" to="/contact">Contact me</Link>
-            <Link className="button button--secondary" to="/work">See my work</Link>
-          </div>
+          <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
         </div>
+        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" />
+      </div>
+      <FigureStrip />
+    </Block>
+
+    <div className="stories">
+      <Story label="Evan's work" id="work-title" title="Evening web support for a Swiss agency">
+        <p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p>
+        <p>When I look at your website, I read what any visitor can see, so there are no logins to share for the first check.</p>
+      </Story>
+      <Story label="Evan's studies" id="studies-title" title="ICT in senior high, then BSIT">
+        <p>I took the ICT track at Monlimar Development Academy. I now study Bachelor of Science in Information Technology at Asia Pacific College, graduating in 2029.</p>
+        <LegacyBadge />
+      </Story>
+      <Story label="Evan's first code" id="code-title" title="MotoPulse taught me data structures">
+        <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p>
+        <p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p>
+      </Story>
+      <Story label="How Evan builds with AI tools" id="ai-title" title="How I build with AI tools">
+        <p>I use Claude, ChatGPT and Gemini to plan, write and test much of my code and to draft page text. I make the project decisions, including the design direction.</p>
+        <p>This site has automated tests and an HTML and CSS check, so a broken change shows up before you do.</p>
+      </Story>
+    </div>
+
+    <Block labelledBy="glance-title"><div className="stack">
+      <h2 id="glance-title">Evan at a glance</h2>
+      <table className="glance">
+        <caption className="sr-only">At a glance</caption>
+        <tbody>
+          {glance.map(([icon, label, value]) => <tr key={label}><th scope="row"><Icon name={icon} />{label}</th><td>{value}</td></tr>)}
+        </tbody>
+      </table>
+    </div></Block>
+
+    <Block white labelledBy="skills-title"><div className="stack">
+      <h2 id="skills-title">Tools I use</h2>
+      <SkillList groups={skills} />
+    </div></Block>
+
+    <Block id="certificates" labelledBy="certificates-title"><div className="stack">
+      <div className="story__inner">
+        <div><p className="kicker">Evan's certificates</p><h2 id="certificates-title">Certificates and badges</h2></div>
+        <p>I hold {certificates.length} course and training certificates, each with its PDF. The first two can be verified on Credly; the rest are the courses I completed.</p>
+      </div>
+      <CertificateList />
+    </div></Block>
+
+    <Block white labelledBy="habits-title">
+      <div className="working">
+        <div><p className="kicker">How Evan works with clients</p><h2 id="habits-title">What working with me looks like</h2></div>
+        <ul className="working__grid">
+          {habits.map(([icon, title, text]) => <li key={title}><Icon name={icon} /><div><h3>{title}</h3><p>{text}</p></div></li>)}
+        </ul>
       </div>
     </Block>
 
-    <div className="with-contents">
-      <Contents items={sections} />
-      <div className="with-contents__body">
-        <Block labelledBy="glance-title"><div className="stack">
-          <h2 id="glance-title">At a glance</h2>
-          <div className="table-wrap" role="region" aria-labelledby="glance-title" tabIndex={0}>
-            <table>
-              <caption className="sr-only">At a glance</caption>
-              <tbody>
-                {glance.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}
-              </tbody>
-            </table>
-          </div>
-          <LegacyBadge />
-        </div></Block>
-
-        <Block white labelledBy="story-title"><div className="stack">
-          <h2 id="story-title">My path so far</h2>
-          <ol className="path">
-            <li>
-              <p className="path__when">Senior high</p>
-              <div><h3>ICT track at Monlimar Development Academy</h3><p>Where the IT route started, before BSIT at Asia Pacific College (class of 2029).</p></div>
-            </li>
-            <li>
-              <p className="path__when">First year of BSIT</p>
-              <div><h3>First code before websites</h3><p>I learned data structures through MotoPulse, a two-person project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p><p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p></div>
-            </li>
-            <li>
-              <p className="path__when">Since April 2026</p>
-              <div><h3>Evening web support</h3><p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p></div>
-            </li>
-          </ol>
-        </div></Block>
-
-        <Block labelledBy="habits-title"><div className="stack">
-          <h2 id="habits-title">How I work</h2>
-          <ul className="habits">{steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ul>
-        </div></Block>
-
-        <Block white labelledBy="skills-title"><div className="stack">
-          <h2 id="skills-title">Tools I use</h2>
-          <SkillList groups={skills} />
-        </div></Block>
-
-        <Block id="certificates" labelledBy="certificates-title"><div className="stack">
-          <h2 id="certificates-title">{certificates.length} certificates</h2>
-          <CertificateList />
-        </div></Block>
-
-        <Block white labelledBy="repos-title"><div className="stack">
-          <h2 id="repos-title">Public repositories</h2>
-          <p>The list comes live from GitHub, so it is always current.</p>
-          <RepoList />
-        </div></Block>
-      </div>
-    </div>
+    <Block labelledBy="repos-title"><div className="stack">
+      <h2 id="repos-title">Public repositories</h2>
+      <p>The list comes live from GitHub, so it is always current.</p>
+      <RepoList />
+    </div></Block>
     <FinalCta />
   </>
 }

@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Match the new pages and routes    EPPE
 2026-12-10    Match the new page rules          EPPE
+2026-12-10    Match the new About headings      EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -91,7 +92,7 @@ describe('phase 2', () => {
     await at('/about')
     const table = screen.getByRole('table', { name: /At a glance/ })
     for (const r of ['Course', 'Senior high', 'Work', 'Time zone', 'Certificates']) within(table).getByRole('rowheader', { name: r })
-    screen.getByRole('heading', { level: 2, name: 'How I work' })
+    screen.getByRole('heading', { level: 2, name: 'What working with me looks like' })
     const pdfs = [...document.querySelectorAll('#certificates a')].map(a => a.getAttribute('href')).filter(h => h.endsWith('.pdf'))
     expect(new Set(pdfs).size).toBe(33)
     for (const h of pdfs) expect(fs.existsSync('public/' + decodeURIComponent(h).replace(/^\//, ''))).toBe(true)

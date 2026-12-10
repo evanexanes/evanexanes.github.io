@@ -18,6 +18,7 @@ Date          Description                       Programmer name
 2026-12-10    Style cards and gallery tiles     EPPE
 2026-12-10    Redesign About and form marks     EPPE
 2026-12-10    Style the photo hero              EPPE
+2026-12-10    Lay out About like the reference  EPPE
 */
 
 /* Local typefaces */
@@ -474,3 +475,31 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 .hero-photo__proof small { color: #55585C; }
 @media (min-width: 64em) { .hero-photo__inner { grid-template-columns: minmax(0, 1fr) 19rem; gap: 4rem; padding-block: 6rem; } }
 main:has(> .hero-photo) { padding-top: 0; }
+
+/* About, following the reference order in my own colours. */
+@media (min-width: 48em) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); } }
+.stories { background: var(--surface); }
+.story { padding-block: 3.5rem; border-bottom: 1px solid var(--line); }
+.story__inner { display: grid; gap: 1.5rem; align-items: start; }
+.story__text { display: grid; gap: 1rem; }
+@media (min-width: 64em) { .story__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
+.icon { display: inline-grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tint); color: var(--accent); }
+.glance { background: transparent; border-top: 1px solid var(--line); }
+.glance th { display: flex; align-items: center; gap: 1rem; width: auto; font-weight: 600; color: var(--muted); }
+.glance td { font-weight: 600; font-size: 1.125rem; vertical-align: middle; }
+.glance tr { border-bottom: 1px solid var(--line); }
+.glance th, .glance td { border-bottom: 0; padding-block: 1rem; }
+@media (min-width: 48em) { .glance th { width: 20rem; } .glance tr { display: grid; grid-template-columns: 20rem minmax(0, 1fr); align-items: center; } }
+@media (max-width: 47.99em) { .glance tr { display: grid; } }
+.certs__featured { display: grid; gap: 1.5rem; padding: 0; margin: 0; list-style: none; }
+.certs__featured li { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.certs__featured li > div { display: grid; gap: 0.25rem; }
+.certs__title { font-weight: 600; }
+@media (min-width: 64em) { .certs__featured { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.working { display: grid; gap: 2rem; align-items: start; }
+.working__grid { display: grid; gap: 1.5rem; padding: 0; margin: 0; list-style: none; }
+.working__grid li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; border-radius: 6px; background: var(--bg); }
+.working__grid .icon { background: var(--accent); color: var(--on-accent); }
+@media (min-width: 40em) { .working__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .working { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
+.certs__grid li > div { display: grid; gap: 0.25rem; justify-items: start; }
