@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add shared layout and type        EPPE
 2026-12-10    Arrange footer and page shell     EPPE
+2026-12-10    Style cards and filter controls   EPPE
 */
 
 /* Local typefaces */
@@ -124,3 +125,16 @@ thead th { background: var(--tint); border-bottom: 2px solid var(--field-border)
 main.wrap { flex: 1; width: 100%; }
 .site-footer { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .site-footer small { margin-right: auto; }
+
+/* Work list, responsive project cards and filter actions */
+.page-stack, .project-grid, .project-body { display: grid; gap: 1rem; }
+.filters, .actions, .tech-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.filters button, .actions button { min-height: 44px; padding: 0.5rem 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--field-border); border-radius: var(--radius-control); }
+.filters button { border-radius: 999px; }
+.filters button[aria-pressed="true"] { color: var(--on-denim); background: var(--denim); border-color: var(--denim); }
+.project-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.project-body { padding: 1rem; }
+.tech-list { padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: 0.9375rem; }
+.badge--completed { color: var(--success); }
+@media (min-width: 48em) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-body { padding: 1.5rem; } }
+@media (min-width: 64em) { .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

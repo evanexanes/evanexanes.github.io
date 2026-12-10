@@ -1,15 +1,32 @@
 /*
 Program name : WorkPage.jsx
-Description  : Display the work page.
+Description  : Show project evidence and category filters.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add project filters and cards     EPPE
 */
 
-// Identify the current route for visitors.
-export default function WorkPage() {
-  return <h1>Work you can check</h1>
+import ProjectCard from '../components/ProjectCard'
+
+// Offer one pressed control per category and announce the visible total.
+export default function WorkPage({ projects, totalCount, filter, onFilterChange, isPending, listStyle, onOpenProject }) {
+  return <section className="page-stack">
+    <h1>Work you can check</h1>
+    <p className="lead">School projects and sites of my own, with links to the code.</p>
+    <div className="filters" aria-label="Project categories" role="group">
+      {Object.entries({ all: 'All', school: 'School projects', 'own-site': 'Sites of my own' }).map(([value, label]) =>
+        <button type="button" key={value} aria-pressed={filter === value} onClick={() => onFilterChange(value)}>{label}</button>)}
+    </div>
+    <h2 className="sr-only">Projects</h2>
+    <p role="status">Showing {projects.length} of {totalCount} projects</p>
+    <div className="project-grid" style={listStyle} aria-busy={isPending}>
+      {projects.map(project => <ProjectCard key={project.slug} {...project}>
+        <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>
+      </ProjectCard>)}
+    </div>
+  </section>
 }

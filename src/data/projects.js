@@ -1,0 +1,230 @@
+/*
+Program name : projects.js
+Description  : Describe public school projects and independently built sites.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+// Approved work samples and their public destinations.
+export const projects = [
+  {
+    "slug": "corporate-website",
+    "title": "Company site in Elementor",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "Practice site",
+    "featured": true,
+    "year": 2026,
+    "status": "completed",
+    "summary": "An Elementor practice site for a fictional company. I used a copy of it to measure the Sample Fix.",
+    "tech": [
+      "WordPress",
+      "Elementor",
+      "OceanWP",
+      "Contact Form 7"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/corporate-website/",
+      "code": "https://github.com/evanexanes/corporate-website"
+    },
+    "image": {
+      "src": "gallery/corporate-home-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Company website home page"
+    }
+  },
+  {
+    "slug": "blog-website",
+    "title": "Travel blog in WordPress",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "Practice site",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A WordPress travel blog with category archives and a custom Destinations taxonomy.",
+    "tech": [
+      "WordPress",
+      "Blocksy",
+      "Custom Post Type UI"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/blog-website/",
+      "code": "https://github.com/evanexanes/blog-website"
+    },
+    "image": null
+  },
+  {
+    "slug": "ecommerce-website",
+    "title": "OneStopShop WooCommerce store",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "Practice site",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A practice shop with Elementor templates for the catalogue and product pages.",
+    "tech": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/ecommerce-website/",
+      "code": "https://github.com/evanexanes/ecommerce-website"
+    },
+    "image": {
+      "src": "gallery/shop-home-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "OneStopShop storefront"
+    }
+  },
+  {
+    "slug": "personal-website",
+    "title": "One-page personal site",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "Practice site",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A personal site with a Hire Me form that opens in a popup.",
+    "tech": [
+      "WordPress",
+      "Elementor",
+      "OceanWP",
+      "Popup Maker"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/personal-website/",
+      "code": "https://github.com/evanexanes/personal-website"
+    },
+    "image": {
+      "src": "gallery/personal-home-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Personal website home page"
+    }
+  },
+  {
+    "slug": "evanexanes.github.io",
+    "title": "Technical SEO on my portfolio",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "Live site",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "I added canonical tags, structured data and a sitemap to my earlier portfolio.",
+    "tech": [
+      "Technical SEO",
+      "JSON-LD",
+      "Lighthouse"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/",
+      "code": "https://github.com/evanexanes/evanexanes.github.io"
+    },
+    "image": null
+  },
+  {
+    "slug": "motopulse",
+    "title": "MotoPulse",
+    "course": "School project",
+    "kind": "school",
+    "label": "School project",
+    "featured": true,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A terminal app that puts the most overdue motorcycle service job first. Built with a classmate.",
+    "tech": [
+      "Python",
+      "heapq",
+      "JSON"
+    ],
+    "links": {
+      "live": null,
+      "code": "https://github.com/evanexanes/motopulse"
+    },
+    "image": {
+      "src": "gallery/motopulse-alerts-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Motorcycle maintenance alerts in MotoPulse"
+    }
+  },
+  {
+    "slug": "nctn-bank-java",
+    "title": "NCTN Bank",
+    "course": "School project",
+    "kind": "school",
+    "label": "School project",
+    "featured": true,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A Java desktop bank simulator with account operations and a login lockout. Built with a classmate.",
+    "tech": [
+      "Java",
+      "Swing"
+    ],
+    "links": {
+      "live": null,
+      "code": "https://github.com/evanexanes/nctn-bank-java"
+    },
+    "image": {
+      "src": "gallery/nctn-main-menu-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "NCTN Bank main menu"
+    }
+  },
+  {
+    "slug": "webprog-activity4-bootstrap",
+    "title": "Portfolio prototype in Bootstrap",
+    "course": "WEBPROG",
+    "kind": "school",
+    "label": "School project",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "My USERDES portfolio prototype from Figma, rebuilt in Bootstrap for WEBPROG.",
+    "tech": [
+      "Bootstrap 5",
+      "HTML",
+      "CSS",
+      "Figma"
+    ],
+    "links": {
+      "live": null,
+      "code": "https://github.com/evanexanes/webprog-activity4-bootstrap"
+    },
+    "image": null
+  },
+  {
+    "slug": "webprog-activity3-term-by-term",
+    "title": "Term-by-term blog",
+    "course": "WEBPROG",
+    "kind": "school",
+    "label": "School project",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "A blog about my second year of IT, with CSS Grid and a phone menu.",
+    "tech": [
+      "HTML",
+      "CSS Grid",
+      "JavaScript"
+    ],
+    "links": {
+      "live": "https://evanexanes.github.io/webprog-activity3-term-by-term/",
+      "code": "https://github.com/evanexanes/webprog-activity3-term-by-term"
+    },
+    "image": null
+  }
+]

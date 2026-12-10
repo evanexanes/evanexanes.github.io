@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Cover real route navigation       EPPE
+2026-12-10    Exercise project filters          EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -16,6 +17,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
+import { projects } from './data/projects'
 import { navLinks, titleForPath } from './data/navLinks'
 
 // Render the real portfolio starting at a selected route.
@@ -65,4 +67,13 @@ it('updates the theme-color metadata when theme toggles', async () => {
   const light = meta.content
   await userEvent.click(screen.getByRole('button', { name: 'Dark theme' }))
   expect(meta.content).not.toBe(light)
+})
+
+// Filtering changes both the visible cards and the announced count.
+it('Work filter shows only school projects', async () => {
+  renderAt('/work')
+  await userEvent.click(screen.getByRole('button', { name: 'School projects' }))
+  const count = projects.filter(p => p.kind === 'school').length
+  expect(screen.getAllByRole('article')).toHaveLength(count)
+  expect(screen.getByText('Showing ' + count + ' of ' + projects.length + ' projects')).toHaveAttribute('role', 'status')
 })
