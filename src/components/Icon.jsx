@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add contact icons                 EPPE
 */
 
 // One path per icon, all drawn with the same stroke.
@@ -23,12 +24,15 @@ const paths = {
   page: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   gauge: 'M4 18a8 8 0 1116 0M12 18l4-5',
+  mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  linkedin: 'M4 4h16v16H4zM8 10v7M8 7v.01M12 17v-7M12 13c0-4 5-4 5 0v4',
+  github: 'M8 6l-5 6 5 6M16 6l5 6-5 6',
   person: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 15-5 16 0',
 }
 
 // Decorative only: the text beside the icon carries the meaning.
-export default function Icon({ name }) {
-  return <span className="icon" aria-hidden="true">
+export default function Icon({ name, plain = false }) {
+  return <span className={plain ? 'icon icon--plain' : 'icon'} aria-hidden="true">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false">
       <path d={paths[name]} />
     </svg>

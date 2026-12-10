@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Remove the questions block        EPPE
 2026-12-10    Redesign the whole About page     EPPE
 2026-12-10    Use the reference About layout    EPPE
+2026-12-10    Match the reference order         EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -73,9 +74,9 @@ export default function AboutPage() {
           <p className="lead">I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
           <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
         </div>
-        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" />
+        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-cutout.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" /></div>
       </div>
-      <FigureStrip />
+      <FigureStrip plain />
     </Block>
 
     <div className="stories">
@@ -94,6 +95,14 @@ export default function AboutPage() {
       <Story label="How Evan builds with AI tools" id="ai-title" title="How I build with AI tools">
         <p>I use Claude, ChatGPT and Gemini to plan, write and test much of my code and to draft page text. I make the project decisions, including the design direction.</p>
         <p>This site has automated tests and an HTML and CSS check, so a broken change shows up before you do.</p>
+        <p className="story__tools">Claude, ChatGPT, Gemini, Git, GitHub, Vercel</p>
+      </Story>
+      <section className="story" aria-labelledby="skills-title">
+        <div className="wrap stack"><p className="kicker">Evan's toolkit</p><h2 id="skills-title">Tools I use</h2><SkillList groups={skills} /></div>
+      </section>
+      <Story label="Evan's code" id="repos-title" title="Public repositories">
+        <p>The list comes live from GitHub, so it is always current.</p>
+        <RepoList />
       </Story>
     </div>
 
@@ -105,11 +114,6 @@ export default function AboutPage() {
           {glance.map(([icon, label, value]) => <tr key={label}><th scope="row"><Icon name={icon} />{label}</th><td>{value}</td></tr>)}
         </tbody>
       </table>
-    </div></Block>
-
-    <Block white labelledBy="skills-title"><div className="stack">
-      <h2 id="skills-title">Tools I use</h2>
-      <SkillList groups={skills} />
     </div></Block>
 
     <Block id="certificates" labelledBy="certificates-title"><div className="stack">
@@ -129,11 +133,6 @@ export default function AboutPage() {
       </div>
     </Block>
 
-    <Block labelledBy="repos-title"><div className="stack">
-      <h2 id="repos-title">Public repositories</h2>
-      <p>The list comes live from GitHub, so it is always current.</p>
-      <RepoList />
-    </div></Block>
     <FinalCta />
   </>
 }

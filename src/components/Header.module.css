@@ -11,6 +11,8 @@ Date          Description                       Programmer name
 2026-12-10    Enlarge wordmark tap target       EPPE
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Fit the shorter header            EPPE
+2026-12-10    Match the phone header            EPPE
+2026-12-10    Fit eight header links            EPPE
 */
 
 /* Compact header and keyboard access */
@@ -28,7 +30,24 @@ Date          Description                       Programmer name
 .nav a.contact { justify-content: center; margin-left: 0.5rem; padding-inline: 1.25rem; background: var(--accent); color: var(--on-accent); border-radius: 4px; font: 500 0.875rem var(--font-action); }
 
 /* Full-width navigation replaces the mobile disclosure. */
-@media (min-width: 64em) {
+@media (min-width: 75em) {
   .menu { display: none; }
   .nav, .nav[data-open="true"] { display: flex; position: static; align-items: center; gap: 0.25rem; padding: 0; background: var(--bg); box-shadow: none; }
+}
+
+/* Phones: icon controls, then a full-width button that stays on scroll. */
+.header { display: block; }
+.inner { position: relative; }
+.menu, :global(.theme-toggle) { display: inline-grid; place-items: center; border: 0; background: transparent; }
+.menu { cursor: pointer; }
+.nav { z-index: 2; border-bottom: 1px solid var(--line); }
+.bar { display: flex; padding-block: 0.25rem 0.75rem; }
+.bar > a { width: 100%; }
+@media (max-width: 74.99em) {
+  .withBar { top: calc(-1 * var(--header-h)); }
+  .nav a.contact { display: none; }
+}
+@media (min-width: 75em) {
+  .menu, .bar { display: none; }
+  .nav { border-bottom: 0; }
 }

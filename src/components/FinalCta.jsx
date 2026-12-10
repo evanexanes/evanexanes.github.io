@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Fit the closing to each page      EPPE
 2026-12-10    Add a second choice on About      EPPE
+2026-12-10    Add the role line                 EPPE
 */
 
 import { Link, useLocation } from 'react-router-dom'
@@ -37,6 +38,7 @@ export default function FinalCta() {
   return <section className="block final-cta" aria-labelledby="final-cta-title">
     <div className="wrap final-cta__inner">
       <div>
+        <p className="kicker">Evan Exanes, web developer and SEO specialist</p>
         <h2 id="final-cta-title">{title}</h2>
         <p>{text}</p>
       </div>

@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the new pages and routes    EPPE
 2026-12-10    Match the new page rules          EPPE
 2026-12-10    Match the new About headings      EPPE
+2026-12-10    Match the new FAQ placement       EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -30,7 +31,7 @@ async function at(path) {
 }
 const main = () => document.getElementById('main')
 const hrefs = () => [...main().querySelectorAll('a')].map(a => a.getAttribute('href'))
-const FAQ_PATHS = ['/', '/services']
+const FAQ_PATHS = ['/services', '/contact']
 
 describe('phase 2', () => {
   it('D1 figures', async () => {
@@ -135,7 +136,7 @@ describe('phase 2', () => {
     expect(document.querySelectorAll('meta[name="description"]').length).toBeLessThanOrEqual(1)
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
   })
-  it.each(['/work', '/about', '/contact', '/gallery'])('D9 no questions block on %s', async path => {
+  it.each(['/', '/work', '/about', '/gallery'])('D9 no questions block on %s', async path => {
     await at(path)
     expect(main().querySelector('.faq')).toBeNull()
   })

@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Credit the two brand fonts        EPPE
 2026-12-10    Credit my portrait                EPPE
 2026-12-10    Credit the hero photo             EPPE
+2026-12-10    Credit the cut-out tool           EPPE
 */
 
 // kind is one of package, font, learning, asset or tool.
@@ -39,6 +40,7 @@ export const credits = [
   { kind: 'asset', name: 'Photo of hands editing code (Pexels 574071)', usedFor: 'Home hero', licence: 'Pexels License', url: 'https://www.pexels.com/photo/574071/' },
   { kind: 'asset', name: 'My portrait photograph', usedFor: 'Home and About', licence: 'My own photo', url: 'https://github.com/evanexanes' },
   { kind: 'asset', name: 'Screenshots of my own sites and school projects', usedFor: 'Work cards and the gallery', licence: 'My own work', url: 'https://github.com/evanexanes' },
+  { kind: 'tool', name: 'rembg', usedFor: 'Removing the portrait background', licence: 'MIT License', url: 'https://github.com/danielgatis/rembg' },
   { kind: 'tool', name: 'GitHub Pages and GitHub Actions', usedFor: 'Hosting and the build pipeline', licence: 'Service', url: 'https://pages.github.com/' },
   { kind: 'tool', name: 'Vercel', usedFor: 'Second host for the same build', licence: 'Service', url: 'https://vercel.com/' },
   { kind: 'tool', name: 'W3C Markup and CSS validators', usedFor: 'Checking the HTML and CSS', licence: 'Service', url: 'https://validator.w3.org/' },

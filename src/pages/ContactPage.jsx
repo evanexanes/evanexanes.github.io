@@ -11,12 +11,15 @@ Date          Description                       Programmer name
 2026-12-10    Add copy button and questions     EPPE
 2026-12-10    Add the site check form           EPPE
 2026-12-10    Remove the questions block        EPPE
+2026-12-10    Answer questions before sending   EPPE
 */
 
 import { useState } from 'react'
 import ContactLinks from '../components/ContactLinks'
 import CheckForm from '../components/CheckForm'
 import Block from '../components/Block'
+import Faq from '../components/Faq'
+import { faqs } from '../data/faqs'
 import { links } from '../data/links'
 
 // The page is the action, so it ends without a closing band.
@@ -61,5 +64,6 @@ export default function ContactPage() {
         <ContactLinks items={links} />
       </div>
     </Block>
+    <Block white><Faq items={faqs['/contact']} title="Before you send" /></Block>
   </>
 }

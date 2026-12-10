@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Add the Work with me section      EPPE
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Keep only pictures that prove it  EPPE
+2026-12-10    Replace the FAQ with promises     EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -20,11 +21,9 @@ import FigureStrip from '../components/FigureStrip'
 import ProjectCard from '../components/ProjectCard'
 import PostCards from '../components/PostCards'
 import SampleFixCard from '../components/SampleFixCard'
-import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import { projects } from '../data/projects'
 import { ladder, faults, outcomes, readings, audience } from '../data/site'
-import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
 
 // Featured cards open the same details dialog as the Work page.
@@ -145,7 +144,19 @@ export default function HomePage({ onOpenProject = () => {} }) {
       </div>
     </Block>
 
-    <Block white><Faq items={faqs['/']} title="Questions before you start" /></Block>
+    <Block white labelledBy="reassure-title">
+      <div className="split">
+        <div className="stack">
+          <h2 id="reassure-title">Before you start</h2>
+          <Link className="arrow-link" to="/services#faq-title">Read all the questions</Link>
+        </div>
+        <ul className="ticks">
+          <li>Nothing is edited on your live site until you approve the copy.</li>
+          <li>USD 300 when we agree the scope, USD 300 at handover.</li>
+          <li>If something in the scope is not done by the agreed day, you do not pay the second half.</li>
+        </ul>
+      </div>
+    </Block>
     <FinalCta />
   </>
 }

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Show a hamburger icon             EPPE
 */
 
 import { useEffect, useRef, useState } from 'react'
@@ -33,7 +34,11 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleKey)
   }, [menuOpen])
   return <>
-    <button ref={menuButton} type="button" className={styles.menu} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
+    <button ref={menuButton} type="button" className={styles.menu} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
+        <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+      </svg>
+    </button>
     <nav aria-label="Main" id="main-navigation" className={styles.nav} data-open={menuOpen}>
       {navLinks.filter(link => link.inNav).map(link =>
         <NavLink key={link.path} end to={link.path} className={link.path === '/contact' ? styles.contact : undefined} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>

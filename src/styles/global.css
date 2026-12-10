@@ -19,6 +19,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign About and form marks     EPPE
 2026-12-10    Style the photo hero              EPPE
 2026-12-10    Lay out About like the reference  EPPE
+2026-12-10    Balance cards, hero and About     EPPE
 */
 
 /* Local typefaces */
@@ -48,7 +49,7 @@ Date          Description                       Programmer name
   --visited: #2B4D82;
   --on-accent: #FFFFFF;
   --rust: #A8432A;
-  --line: #DFD9D0;
+  --line: #D8D1C6;
   --field-border: #857F74;
   --danger: #A11D2E;
   --success: #1F6B3F;
@@ -459,23 +460,6 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 .toolkit__row:last-child .toolkit__tiles li { border-style: dashed; }
 @media (min-width: 48em) { .toolkit__row { grid-template-columns: 12rem minmax(0, 1fr); } }
 
-/* Home hero: working photo under a denim shade, proof beside the promise. */
-.hero-photo { position: relative; isolation: isolate; background: var(--night); }
-.hero-photo__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #0F1A2EBF; }
-.hero-photo__inner { display: grid; gap: 2rem; align-items: end; padding-block: 4rem; color: #FFFFFF; }
-.hero-photo .kicker, .hero-photo .note, .hero-photo h1, .hero-photo .hero__accent { color: #FFFFFF; }
-.hero-photo .hero__accent { color: #BFD3F2; }
-.hero-photo .button--primary, .hero-photo .button--primary:link, .hero-photo .button--primary:visited { background: #FFFFFF; border-color: #FFFFFF; color: #1F3A63; }
-.hero-photo .button--secondary, .hero-photo .button--secondary:link, .hero-photo .button--secondary:visited { border-color: #FFFFFF; color: #FFFFFF; }
-.hero-photo .button--secondary:hover { background: #FFFFFF26; color: #FFFFFF; }
-.hero-photo :focus-visible { outline-color: #FFFFFF; }
-.hero-photo__proof { display: grid; gap: 0.75rem; padding: 1.5rem; border-radius: 6px; background: #FFFFFF; color: #1A1C1E; }
-.hero-photo__proof strong { display: block; font: 500 2.25rem/1.1 var(--font-display); color: #1F3A63; }
-.hero-photo__proof small { color: #55585C; }
-@media (min-width: 64em) { .hero-photo__inner { grid-template-columns: minmax(0, 1fr) 19rem; gap: 4rem; padding-block: 6rem; } }
-main:has(> .hero-photo) { padding-top: 0; }
-
 /* About, following the reference order in my own colours. */
 @media (min-width: 48em) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); } }
 .stories { background: var(--surface); }
@@ -503,3 +487,57 @@ main:has(> .hero-photo) { padding-top: 0; }
 @media (min-width: 40em) { .working__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64em) { .working { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
 .certs__grid li > div { display: grid; gap: 0.25rem; justify-items: start; }
+
+/* Home hero on paper or dark, photo with the readings resting on it. */
+.hero2 { padding-block: 2rem 3rem; }
+.hero2__inner { display: grid; gap: 2rem; align-items: center; }
+.hero2 h1 { text-wrap: balance; }
+.hero2 .note { font: 400 0.9375rem/1.5 var(--font-body); color: var(--muted); }
+.hero2 .actions { display: grid; gap: 0.75rem; }
+.hero2__media { display: grid; margin: 0; min-width: 0; }
+.hero2__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.hero2__proof { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; margin: -2.5rem 0.75rem 0; padding: 1.25rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.hero2__proof strong { display: block; margin-bottom: 0.25rem; font: 500 1.5rem/1.2 var(--font-display); color: var(--accent); }
+.hero2__proof small { grid-column: 1 / -1; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+@media (min-width: 40em) { .hero2 .actions { display: flex; flex-wrap: wrap; } }
+@media (min-width: 64em) {
+  .hero2 { padding-block: 4rem 5rem; }
+  .hero2__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+  .hero2__proof { margin: -3rem 1.5rem 0; }
+}
+main:has(> .hero2) { padding-top: 0; }
+
+/* One card style: the same edge and corner, shaded against its band. */
+.card, .readings li, .sample-fix, .panel, .working__grid li, .toolkit__tiles li, .certs__grid li, .certs__featured li { border: 1px solid var(--line); border-radius: 8px; }
+.card, .readings li, .sample-fix, .panel { background: var(--surface); }
+.block--white .card, .block--white .readings li, .block--white .sample-fix, .block--white .panel { background: var(--bg); }
+.card > img { border-radius: 8px 8px 0 0; }
+@media (max-width: 47.99em) {
+  .figures__list { gap: 0; }
+  .figures__item { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+  .figures__item p { margin-inline: 0; }
+  .figures__value { grid-row: span 2; align-self: center; text-align: center; }
+  .figures__label { align-self: center; }
+  .figures__meaning a { display: inline-flex; }
+}
+
+/* About details taken from the reference. */
+.portrait-card { display: grid; align-items: end; justify-self: center; width: 100%; max-width: 27.5rem; padding-top: 1.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; }
+.portrait-card img { width: 100%; height: auto; }
+@media (min-width: 48em) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); } }
+.story__tools { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+@media (min-width: 48em) { .glance tr { grid-template-columns: minmax(0, 37%) minmax(0, 1fr); } .glance th { width: auto; } }
+.certs__grid { gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.certs__grid li, .certs__featured li { padding: 1.5rem; background: var(--surface); }
+.certs__grid li { gap: 1rem; }
+.certs .certs__title { color: var(--ink); text-decoration: none; font-size: 1.0625rem; }
+.certs .certs__title:hover { text-decoration: underline; }
+.certs li small { display: block; }
+
+/* Closing buttons side by side. */
+.final-cta .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* Footer: brand left, contacts right. */
+.site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+.site-footer__top a { gap: 0.5rem; text-decoration: none; }
+.icon--plain { width: auto; height: auto; background: none; color: inherit; }

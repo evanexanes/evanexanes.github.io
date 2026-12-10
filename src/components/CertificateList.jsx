@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Show each certificate as a card   EPPE
 2026-12-10    Show all certificates at first    EPPE
 2026-12-10    Feature two verified badges       EPPE
+2026-12-10    Add dates and larger cards        EPPE
 */
 
 import { certificates } from '../data/certificates'
@@ -23,7 +24,7 @@ const featured = certificates.filter(certificate => certificate.verifyUrl && cer
 const courses = certificates.filter(certificate => !featured.includes(certificate))
 
 // One certificate: its picture, name, issuer and any verification link.
-function Card({ certificate }) {
+function Card({ certificate, badge = false }) {
   return <li>
     <a className="certs__picture" href={assetUrl(certificate.pdf)} tabIndex={-1} aria-hidden="true">
       <img src={assetUrl(thumb(certificate.pdf))} alt="" width="560" height="420" loading="lazy" />
@@ -31,7 +32,8 @@ function Card({ certificate }) {
     <div>
       <a className="certs__title" href={assetUrl(certificate.pdf)}>{certificate.title}</a>
       <small>{certificate.issuer}</small>
-      {certificate.verifyUrl ? <a href={certificate.verifyUrl}>Verify<span className="sr-only"> {certificate.title}</span></a> : null}
+      {certificate.date ? <small>{badge ? 'Earned ' : ''}{certificate.date}</small> : null}
+      {certificate.verifyUrl ? <a href={certificate.verifyUrl}>{badge ? 'Verify on Credly' : 'Verify'}<span className="sr-only"> {certificate.title}</span></a> : null}
     </div>
   </li>
 }
@@ -39,7 +41,7 @@ function Card({ certificate }) {
 // Verified badges first, then every other course.
 export default function CertificateList() {
   return <div className="certs">
-    <ul className="certs__featured">{featured.map(certificate => <Card key={certificate.slug} certificate={certificate} />)}</ul>
+    <ul className="certs__featured">{featured.map(certificate => <Card key={certificate.slug} certificate={certificate} badge />)}</ul>
     <h3>Courses completed</h3>
     <ul className="certs__grid">{courses.map(certificate => <Card key={certificate.slug} certificate={certificate} />)}</ul>
   </div>
