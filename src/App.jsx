@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Connect router and page shell     EPPE
 2026-12-10    Connect Work state and filters    EPPE
+2026-12-10    Open project details modal        EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -21,6 +22,8 @@ import { filterProjects } from './utils/filterProjects'
 import { withLogger } from './hoc/withLogger'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import Modal from './components/Modal'
+import ProjectDetails from './components/ProjectDetails'
 import HomePage from './pages/HomePage'
 import WorkPage from './pages/WorkPage'
 import AboutPage from './pages/AboutPage'
@@ -48,6 +51,7 @@ export function PortfolioContent() {
   const handleOpenProject = useCallback(slug => setOpenSlug(slug), [])
   const handleCloseProject = useCallback(() => setOpenSlug(null), [])
   const pendingStyle = { opacity: isPending ? 0.6 : 1 }
+  const openProject = useMemo(() => projects.find(project => project.slug === openSlug) ?? null, [openSlug])
   const { pathname } = useLocation()
   const { theme } = useContext(ThemeContext)
   useEffect(() => {
@@ -63,7 +67,9 @@ export function PortfolioContent() {
         <Routes>
           {navLinks.map(({ path }) => {
             const Page = pages[path]
-            const element = path === '/work' ? <Page projects={filtered} totalCount={projects.length} filter={filter} onFilterChange={handleFilterChange} isPending={isPending} listStyle={pendingStyle} onOpenProject={handleOpenProject} /> : <Page />
+            let element = <Page />
+            if (path === '/work') element = <Page projects={filtered} totalCount={projects.length} filter={filter} onFilterChange={handleFilterChange} isPending={isPending} listStyle={pendingStyle} onOpenProject={handleOpenProject} />
+            if (path === '/') element = <Page onOpenProject={handleOpenProject} />
             return <Route key={path} path={path} element={element} />
           })}
           <Route path="*" element={<NotFoundPage />} />
@@ -71,6 +77,9 @@ export function PortfolioContent() {
       </Suspense>
     </main>
     <Footer />
+    <Modal isOpen={openProject !== null} onClose={handleCloseProject} title={openProject ? openProject.title : ''}>
+      {openProject ? <ProjectDetails project={openProject} /> : null}
+    </Modal>
   </>
 }
 

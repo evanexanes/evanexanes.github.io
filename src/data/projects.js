@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add modal headlines               EPPE
 */
 
 // Approved work samples and their public destinations.
@@ -135,6 +136,7 @@ export const projects = [
   },
   {
     "slug": "motopulse",
+    "headline": "A maintenance reminder that tells you which job to do first.",
     "title": "MotoPulse",
     "course": "School project",
     "kind": "school",
@@ -161,6 +163,7 @@ export const projects = [
   },
   {
     "slug": "nctn-bank-java",
+    "headline": "A Java bank simulator that locks an account after three wrong passwords.",
     "title": "NCTN Bank",
     "course": "School project",
     "kind": "school",

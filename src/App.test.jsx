@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Cover real route navigation       EPPE
 2026-12-10    Exercise project filters          EPPE
+2026-12-10    Cover the details modal           EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -76,4 +77,14 @@ it('Work filter shows only school projects', async () => {
   const count = projects.filter(p => p.kind === 'school').length
   expect(screen.getAllByRole('article')).toHaveLength(count)
   expect(screen.getByText('Showing ' + count + ' of ' + projects.length + ' projects')).toHaveAttribute('role', 'status')
+})
+
+it('opens project details in the portal modal and closes it', async () => {
+  renderAt('/work')
+  const first = screen.getAllByRole('button', { name: 'Details' })[0]
+  await userEvent.click(first)
+  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: projects[0].title })
+  expect(dialog).toHaveTextContent(projects[0].summary)
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+  expect(document.getElementById('modal-root')).toBeEmptyDOMElement()
 })
