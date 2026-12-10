@@ -13,11 +13,11 @@ Date          Description                       Programmer name
 2026-12-10    Add the section list              EPPE
 2026-12-10    Show my portrait                  EPPE
 2026-12-10    Remove the questions block        EPPE
+2026-12-10    Redesign the whole About page     EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Block from '../components/Block'
-import FigureStrip from '../components/FigureStrip'
 import SkillList from '../components/SkillList'
 import LegacyBadge from '../components/LegacyBadge'
 import RepoList from '../components/RepoList'
@@ -39,27 +39,29 @@ const glance = [
 ]
 
 // Sections listed beside the page.
-const sections = [['glance-title', 'At a glance'], ['story-title', 'How I learned'], ['habits-title', 'How I work'], ['skills-title', 'Tools I use'], ['certificates-title', 'Certificates'], ['repos-title', 'Repositories']]
+const sections = [['glance-title', 'At a glance'], ['story-title', 'My path'], ['habits-title', 'How I work'], ['skills-title', 'Tools I use'], ['certificates-title', 'Certificates'], ['repos-title', 'Repositories']]
 
-// A belief first, then the facts and the story behind it.
+// My face and the promise first, then the facts that back it.
 export default function AboutPage() {
   return <>
-    <Block>
-      <div className="split">
-        <div className="stack">
-          <p className="kicker">Web developer and SEO specialist, Metro Manila</p>
-          <h1>I fix it on a copy first, and nothing goes live until you approve it</h1>
-          <p className="lead">I'm Evan Exanes. I fix slow, fragile WordPress, Wix and template websites for small service businesses, and you deal with me directly.</p>
-        </div>
+    <Block white>
+      <div className="intro">
         <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" />
+        <div className="stack">
+          <h1>I fix it on a copy first</h1>
+          <p className="lead">I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
+          <div className="actions">
+            <Link className="button button--primary" to="/contact">Contact me</Link>
+            <Link className="button button--secondary" to="/work">See my work</Link>
+          </div>
+        </div>
       </div>
-      <FigureStrip />
     </Block>
 
     <div className="with-contents">
       <Contents items={sections} />
       <div className="with-contents__body">
-        <Block white labelledBy="glance-title"><div className="stack">
+        <Block labelledBy="glance-title"><div className="stack">
           <h2 id="glance-title">At a glance</h2>
           <div className="table-wrap" role="region" aria-labelledby="glance-title" tabIndex={0}>
             <table>
@@ -72,46 +74,44 @@ export default function AboutPage() {
           <LegacyBadge />
         </div></Block>
 
-        <Block labelledBy="story-title"><div className="stack">
-          <h2 id="story-title">Where I work and how I learned</h2>
-          <div className="chapters">
-            <article>
-              <h3>Evening web support</h3>
-              <p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p>
-            </article>
-            <article>
-              <h3>Study in Manila</h3>
-              <p>I study Bachelor of Science in Information Technology at Asia Pacific College, graduating in 2029, after Senior High School on the ICT track at Monlimar Development Academy.</p>
-            </article>
-            <article>
-              <h3>First code before websites</h3>
-              <p>I learned data structures through MotoPulse, a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p>
-              <p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p>
-            </article>
-          </div>
+        <Block white labelledBy="story-title"><div className="stack">
+          <h2 id="story-title">My path so far</h2>
+          <ol className="path">
+            <li>
+              <p className="path__when">Senior high</p>
+              <div><h3>ICT track at Monlimar Development Academy</h3><p>Where the IT route started, before BSIT at Asia Pacific College (class of 2029).</p></div>
+            </li>
+            <li>
+              <p className="path__when">First year of BSIT</p>
+              <div><h3>First code before websites</h3><p>I learned data structures through MotoPulse, a two-person project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p><p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p></div>
+            </li>
+            <li>
+              <p className="path__when">Since April 2026</p>
+              <div><h3>Evening web support</h3><p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p></div>
+            </li>
+          </ol>
         </div></Block>
 
-        <Block white labelledBy="habits-title"><div className="stack">
+        <Block labelledBy="habits-title"><div className="stack">
           <h2 id="habits-title">How I work</h2>
-          <ol className="steps">{steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
+          <ul className="habits">{steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ul>
         </div></Block>
 
-        <Block labelledBy="skills-title"><div className="stack">
+        <Block white labelledBy="skills-title"><div className="stack">
           <h2 id="skills-title">Tools I use</h2>
           <SkillList groups={skills} />
         </div></Block>
 
-        <Block white id="certificates" labelledBy="certificates-title"><div className="stack">
+        <Block id="certificates" labelledBy="certificates-title"><div className="stack">
           <h2 id="certificates-title">{certificates.length} certificates</h2>
           <CertificateList />
         </div></Block>
 
-        <Block labelledBy="repos-title"><div className="stack">
+        <Block white labelledBy="repos-title"><div className="stack">
           <h2 id="repos-title">Public repositories</h2>
-          <p>The list comes live from GitHub, so it is always current. <Link to="/work">See the projects with screenshots</Link>.</p>
+          <p>The list comes live from GitHub, so it is always current.</p>
           <RepoList />
         </div></Block>
-
       </div>
     </div>
     <FinalCta />

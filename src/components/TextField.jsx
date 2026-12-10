@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Mark required fields              EPPE
 */
 
 import { forwardRef } from 'react'
@@ -15,7 +16,7 @@ import { forwardRef } from 'react'
 const TextField = forwardRef(function TextField({ id, label, error, ...inputProps }, ref) {
   const errorId = id + '-error'
   return <div className="field">
-    <label htmlFor={id}>{label}</label>
+    <label htmlFor={id} data-required={inputProps.required || undefined}>{label}</label>
     <input ref={ref} id={id} type="text" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? errorId : undefined} {...inputProps} />
     {error ? <p id={errorId} className="field__error">{error}</p> : null}
   </div>

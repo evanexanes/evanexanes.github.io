@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add hints and required marks      EPPE
 */
 
 import { useRef, useState } from 'react'
@@ -16,9 +17,9 @@ import { validateCheck } from '../utils/validateCheck'
 // Public form key of the Web3Forms service, safe to ship in the browser.
 const accessKey = 'dae31f1c-c049-45db-a905-1a70c41cd405'
 const fields = [
-  { name: 'name', label: 'Name', type: 'text', auto: 'name' },
-  { name: 'email', label: 'Email address', type: 'email', auto: 'email' },
-  { name: 'website', label: 'Website address', type: 'text', auto: 'url' },
+  { name: 'name', label: 'Name', type: 'text', auto: 'name', hint: 'Your name' },
+  { name: 'email', label: 'Email address', type: 'email', auto: 'email', hint: 'you@yourbusiness.com' },
+  { name: 'website', label: 'Website address', type: 'text', auto: 'url', hint: 'yourwebsite.com' },
 ]
 
 // Keep the typed text when sending fails, so nothing is lost.
@@ -32,6 +33,7 @@ export default function CheckForm() {
   function handleChange(event) {
     const { name, value } = event.target
     setValues(prev => ({ ...prev, [name]: value }))
+    setErrors(prev => ({ ...prev, [name]: undefined }))
   }
 
   // Validate, focus the first problem, then post the request.
@@ -56,17 +58,19 @@ export default function CheckForm() {
 
   if (status === 'sent') return <div className="form-card" role="status"><h2>Request sent</h2><p>I will check your site and email your readings within 2 working days.</p></div>
   return <form ref={form} className="form form-card" onSubmit={handleSubmit} noValidate aria-label="Free site check">
+    <p className="field__hint">* Required</p>
     {fields.map(field => <p className="field" key={field.name}>
-      <label htmlFor={'check-' + field.name}>{field.label}</label>
-      <input id={'check-' + field.name} name={field.name} type={field.type} autoComplete={field.auto} value={values[field.name]} onChange={handleChange}
+      <label htmlFor={'check-' + field.name} data-required>{field.label}</label>
+      <input id={'check-' + field.name} name={field.name} type={field.type} placeholder={field.hint} required autoComplete={field.auto} value={values[field.name]} onChange={handleChange}
         aria-invalid={errors[field.name] ? 'true' : undefined} aria-describedby={errors[field.name] ? 'check-' + field.name + '-error' : undefined} />
       {errors[field.name] && <span className="field__error" id={'check-' + field.name + '-error'}>{errors[field.name]}</span>}
     </p>)}
     <p className="field">
-      <label htmlFor="check-message">Notes (optional)</label>
-      <textarea id="check-message" name="message" rows="3" value={values.message} onChange={handleChange} />
+      <label htmlFor="check-message">Notes</label>
+      <textarea id="check-message" name="message" rows="3" placeholder="What feels slow or broken?" value={values.message} onChange={handleChange} />
     </p>
     <input className="hp" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.botcheck} onChange={handleChange} />
+    {Object.values(errors).some(Boolean) && <p className="field__error" role="alert">Please fill in the marked fields.</p>}
     <button className="button button--primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send my request'}</button>
     {status === 'failed' && <p className="field__error" role="alert">That did not send. Your text is still here. Email me at exanesevan@gmail.com.</p>}
     <small>I use these details only to reply to you. Read the <Link to="/privacy">privacy notice</Link>.</small>

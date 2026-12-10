@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Report the visitor type           EPPE
+2026-12-10    Add hints and required marks      EPPE
 */
 
 import { useRef, useState } from 'react'
@@ -63,10 +64,11 @@ export default function ContactForm({ onSigned }) {
   }
 
   return <form className="form" noValidate onSubmit={handleSubmit}>
-    <TextField ref={nameRef} id="guest-name" name="name" label="Your name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
+    <p className="field__hint">* Required</p>
+    <TextField ref={nameRef} id="guest-name" name="name" label="Your name" required placeholder="Type your name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
 
     <div className="field">
-      <label htmlFor="guest-role">You are a...</label>
+      <label htmlFor="guest-role" data-required>You are a...</label>
       <select ref={roleRef} id="guest-role" name="role" value={values.role} onChange={handleChange} {...errorProps(errors.role, 'guest-role')}>
         <option value="">Choose one</option>
         {roles.map(role => <option key={role} value={role}>{role}</option>)}
@@ -75,7 +77,7 @@ export default function ContactForm({ onSigned }) {
     </div>
 
     <fieldset className="field" role="radiogroup" {...errorProps(errors.part, 'guest-part')}>
-      <legend>Which part did you look at most?</legend>
+      <legend data-required>Which part did you look at most?</legend>
       {parts.map((part, position) =>
         <label key={part} className="choice">
           <input ref={position === 0 ? partRef : undefined} type="radio" name="part" value={part} checked={values.part === part} onChange={handleChange} />
@@ -94,12 +96,13 @@ export default function ContactForm({ onSigned }) {
     </fieldset>
 
     <div className="field">
-      <label htmlFor="guest-note">Leave a note (optional)</label>
-      <textarea ref={noteRef} id="guest-note" name="note" rows="4" value={values.note} onChange={handleChange} {...errorProps(errors.note, 'guest-note')} />
+      <label htmlFor="guest-note">Leave a note</label>
+      <textarea ref={noteRef} id="guest-note" name="note" rows="4" placeholder="Anything you want to tell me" value={values.note} onChange={handleChange} {...errorProps(errors.note, 'guest-note')} />
       <p className="field__hint">{values.note.length} of 500 characters</p>
       {errors.note ? <p id="guest-note-error" className="field__error">{errors.note}</p> : null}
     </div>
 
+    {Object.values(errors).some(Boolean) ? <p className="field__error" role="alert">Please fill in the marked fields.</p> : null}
     <button type="submit" className="button button--primary">Sign the guestbook</button>
   </form>
 }

@@ -8,23 +8,30 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Link tools to project code        EPPE
+2026-12-10    Redesign the tools section        EPPE
 */
 
 import { projects } from '../data/projects'
 
-// A tool links to code only when a project's own list names it.
-function Skill({ name }) {
+// A tool shows proof only when a project's own list names it.
+function Tool({ name }) {
   const used = projects.find(project => project.tech.includes(name))
-  return used ? <a href={used.links.code} title={'Used in ' + used.title}>{name}</a> : name
+  return <li>
+    <strong>{name}</strong>
+    {used ? <a href={used.links.code}>Used in {used.title}</a> : null}
+  </li>
 }
 
-// One heading and one list per skill group.
+// One row per group: what it is for on the left, the tools on the right.
 export default function SkillList({ groups }) {
-  return <div className="skills">
-    {groups.map(({ group, items }) =>
-      <div key={group} className="skills__group">
-        <h3>{group}</h3>
-        <ul className="chips">{items.map(item => <li key={item}><Skill name={item} /></li>)}</ul>
+  return <div className="toolkit">
+    {groups.map(({ group, note, items }) =>
+      <div key={group} className="toolkit__row">
+        <div>
+          <h3>{group}</h3>
+          <p>{note}</p>
+        </div>
+        <ul className="toolkit__tiles">{items.map(item => <Tool key={item} name={item} />)}</ul>
       </div>)}
   </div>
 }
