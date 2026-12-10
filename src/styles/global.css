@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add shared layout and type        EPPE
 */
 
 /* Local typefaces */
@@ -77,3 +78,42 @@ a:active { color: var(--denim-active); }
 header { display: flex; gap: 1rem; }
 @media (min-width: 48em) { main { padding-block: 2rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; } }
+
+/* Shared layout, type and interaction tokens */
+:root {
+  --section-space: 3rem;
+  --gutter: 1rem;
+  --header-h: 56px;
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-1: 0 1px 2px #16202E0F, 0 6px 16px #16202E14;
+  --scrim: #0F1520EB;
+}
+[data-theme="dark"] { --shadow-1: none; }
+html { scroll-padding-top: var(--header-h); font-synthesis: none; }
+body { line-height: 1.65; }
+h1, h2, h3, p { margin: 0; }
+h2 { font: 700 clamp(1.625rem, 1.429rem + 0.87vw, 2.125rem)/1.15 var(--font-display); letter-spacing: -0.015em; }
+h3 { font: 600 clamp(1.25rem, 1.201rem + 0.217vw, 1.375rem)/1.25 var(--font-display); }
+p { max-width: 68ch; }
+.lead { font-size: clamp(1.1875rem, 1.139rem + 0.217vw, 1.3125rem); line-height: 1.5; max-width: 52ch; }
+small, figcaption { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-space); }
+a { text-underline-offset: 0.2em; }
+a:hover, a:active { text-decoration-thickness: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+img { display: block; }
+
+/* Table cells stay readable on narrow screens. */
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+thead th { background: var(--tint); border-bottom: 2px solid var(--field-border); }
+
+@media (min-width: 48em) { :root { --section-space: 4rem; --gutter: 1.5rem; } }
+@media (min-width: 64em) { :root { --section-space: 6rem; --header-h: 64px; } }
+@media (min-width: 80em) { :root { --gutter: 2rem; } }
