@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Show the readings under hero      EPPE
+2026-12-10    Lead with before and after        EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -25,9 +26,16 @@ export default function Hero() {
       <Link className="button button--secondary" to="/sample-fix">See the Sample Fix</Link>
     </div>
     <p className="note">Evan Exanes, web developer and SEO specialist. The check is free and you owe nothing afterwards.</p>
-    <figure className="frame">
-      <img src={assetUrl('gallery/corporate-home-desktop.webp')} alt="Home page of my practice company site on a desktop screen" width="1280" height="800" fetchPriority="high" />
-    </figure>
+    <div className="proof-pair">
+      <figure>
+        <img src={assetUrl('gallery/samplefix-before-phone.webp')} alt="Practice company home page on a phone before the fix, with no enquiry button" width="780" height="1688" fetchPriority="high" />
+        <figcaption>Before: no way to enquire</figcaption>
+      </figure>
+      <figure>
+        <img src={assetUrl('gallery/samplefix-after-phone.webp')} alt="The same page after the fix, with a Free Consultation button" width="780" height="1688" />
+        <figcaption>After: an enquiry button</figcaption>
+      </figure>
+    </div>
     <p className="note">My own practice site, not a client. A copy of it, fixed on 4 December 2026, went from 78 to 85 on PageSpeed and from 5.3 s to 4.0 s to show its main content.</p>
   </section>
 }

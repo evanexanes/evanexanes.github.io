@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Add certificates and habits       EPPE
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Add the section list              EPPE
+2026-12-10    Show my portrait                  EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -51,7 +52,7 @@ export default function AboutPage() {
           <h1>I fix it on a copy first, and nothing goes live until you approve it</h1>
           <p className="lead">I'm Evan Exanes. I fix slow, fragile WordPress, Wix and template websites for small service businesses, and you deal with me directly.</p>
         </div>
-        <figure className="frame"><img src={assetUrl('gallery/motopulse-priority-desktop.webp')} alt="MotoPulse screen ordering overdue motorcycle maintenance by urgency" width="1280" height="800" /></figure>
+        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" />
       </div>
       <FigureStrip />
     </Block>

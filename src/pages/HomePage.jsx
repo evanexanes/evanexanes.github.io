@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Add page sections                 EPPE
 2026-12-10    Add the Work with me section      EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-10    Keep only pictures that prove it  EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -42,10 +43,10 @@ export default function HomePage({ onOpenProject = () => {} }) {
           <h2 id="faults-title">Three faults that can cost you enquiries</h2>
           <p>I found all three on a practice company site I built, and measured them before fixing it.</p>
           <p className="note">From the inside, all three look like a quiet inbox.</p>
+          <img className="shot" src={assetUrl(faults[0].image)} alt={faults[0].alt} width="720" height="440" loading="lazy" />
         </div>
-        <ul className="cards cards--2">
+        <ul className="cards">
           {faults.map(fault => <li className="card" key={fault.title}>
-            <img src={assetUrl(fault.image)} alt={fault.alt} loading="lazy" />
             <div><h3>{fault.title}</h3><p>{fault.body}</p></div>
           </li>)}
         </ul>
@@ -140,9 +141,7 @@ export default function HomePage({ onOpenProject = () => {} }) {
           <p>I'm Evan Exanes, a web developer and SEO specialist in Metro Manila, studying IT at Asia Pacific College while working evenings in junior web support. You deal with me directly, and every login stays yours.</p>
           <Link className="arrow-link" to="/about">More about my background</Link>
         </div>
-        <figure className="frame">
-          <img src={assetUrl('gallery/motopulse-priority-desktop.webp')} alt="MotoPulse screen ordering overdue motorcycle maintenance by urgency" width="1280" height="800" loading="lazy" />
-        </figure>
+        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" loading="lazy" />
       </div>
     </Block>
 

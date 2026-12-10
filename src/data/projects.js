@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Add modal headlines               EPPE
 2026-12-10    Add case study pages              EPPE
 2026-12-10    Add two project pictures          EPPE
+2026-12-10    Picture the last two projects     EPPE
 */
 
 // Approved work samples and their public destinations.
@@ -219,7 +220,12 @@ export const projects = [
       "live": null,
       "code": "https://github.com/evanexanes/webprog-activity4-bootstrap"
     },
-    "image": null
+    "image": {
+      "src": "gallery/bootstrap-portfolio-desktop.webp",
+      "alt": "Home page of my Bootstrap portfolio prototype",
+      "width": 1280,
+      "height": 800
+    }
   },
   {
     "slug": "webprog-activity3-term-by-term",
@@ -240,6 +246,11 @@ export const projects = [
       "live": "https://evanexanes.github.io/webprog-activity3-term-by-term/",
       "code": "https://github.com/evanexanes/webprog-activity3-term-by-term"
     },
-    "image": null
+    "image": {
+      "src": "gallery/term-blog-home-desktop.webp",
+      "alt": "Home page of the Term by Term blog with its course map",
+      "width": 1280,
+      "height": 800
+    }
   }
 ]

@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add the section list              EPPE
+2026-12-10    Show a real reading               EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -37,7 +38,10 @@ export default function ServicesPage() {
             <Link className="button button--secondary" to="/sample-fix">Read the Sample Fix first</Link>
           </div>
         </div>
-        <figure className="frame"><img src={assetUrl('gallery/corporate-contact-desktop.webp')} alt="Contact page of my practice company site, with its enquiry form" width="1280" height="800" /></figure>
+        <figure className="plain">
+          <img className="shot" src={assetUrl('gallery/samplefix-after-pagespeed-mobile.webp')} alt="PageSpeed Insights mobile report for my practice site after the fix, scoring 85 for performance" width="1280" height="1000" />
+          <figcaption>The kind of reading you get: my practice site after its fix.</figcaption>
+        </figure>
       </div>
       <FigureStrip />
     </Block>
