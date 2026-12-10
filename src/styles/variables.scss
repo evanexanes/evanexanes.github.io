@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Style badge toggle                EPPE
 */
 
 $apc-blue: #003366;
@@ -16,5 +17,15 @@ $apc-gold: #F2A900;
 .apc-badge {
   background-color: $apc-blue;
   border: 1px solid $apc-gold;
+  color: #FFFFFF;
   &__label { color: $apc-gold; }
+  &__toggle {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    color: $apc-blue;
+    background-color: $apc-gold;
+    border: 0;
+    border-radius: 4px;
+    font-weight: 600;
+  }
 }
