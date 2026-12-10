@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Open project details modal        EPPE
 2026-12-10    Link filter, privacy and SEO      EPPE
 2026-12-10    Add offer and blog routes         EPPE
+2026-12-10    Let Privacy use full-width bands  EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -50,7 +51,7 @@ const pages = Object.fromEntries(navLinks.map(({ path, label }) => [path, withLo
 
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 // These pages draw their own full-width bands.
-const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact']
+const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact', '/privacy']
 
 // Update the browser chrome and render the requested page.
 export function PortfolioContent() {

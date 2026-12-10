@@ -25,6 +25,7 @@ Date          Description                       Programmer name
 2026-12-10    Style the Sample Fix report       EPPE
 2026-12-10    Space the logo mark               EPPE
 2026-12-10    Style report visuals and cookies  EPPE
+2026-12-10    Style the privacy notice          EPPE
 */
 
 /* Local typefaces */
@@ -647,3 +648,11 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 
 /* Footer button that reads like the links beside it. */
 .footer-button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--on-night); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Privacy notice: short answer cards, one table and the saved setting. */
+.privacy-summary { display: grid; gap: 1rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.privacy-summary h2 { font: 600 1.125rem/1.4 var(--font-body); }
+.privacy-summary .icon { background: var(--accent); color: var(--on-accent); }
+.privacy-table th, .privacy-table td { vertical-align: top; }
+.privacy-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+@media (min-width: 48em) { .privacy-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

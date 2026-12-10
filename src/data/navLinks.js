@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-10    Keep course pages in the header   EPPE
 2026-12-10    Return the offer pages to header  EPPE
 2026-12-10    Describe the full report          EPPE
+2026-12-10    Describe the privacy notice       EPPE
 */
 
 // Header order follows the portfolio's reading order.
@@ -27,7 +28,7 @@ export const navLinks = [
   { path: '/guestbook', label: 'Guestbook', title: 'Guestbook | Evan Exanes', inNav: true, description: 'A working React form demo. Nothing typed here is saved or sent.' },
   { path: '/contact', label: 'Request a free site check', title: 'Contact | Evan Exanes', inNav: true, description: 'Request a free site check, or reach Evan Exanes by email, LinkedIn or GitHub.' },
   { path: '/credits', label: 'Credits', title: 'Credits | Evan Exanes', inNav: false, description: 'Packages, fonts, lessons, pictures and tools used to build this portfolio.' },
-  { path: '/privacy', label: 'Privacy', title: 'Privacy | Evan Exanes', inNav: false, description: 'What this portfolio stores on your device and what it does not collect.' },
+  { path: '/privacy', label: 'Privacy', title: 'Privacy | Evan Exanes', inNav: false, description: 'What this portfolio sends, who receives it, and what is saved in your browser. No analytics and no cookies.' },
 ]
 export const notFoundTitle = 'Page not found | Evan Exanes'
 
