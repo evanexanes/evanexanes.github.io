@@ -1,0 +1,20 @@
+/*
+Program name : variables.scss
+Description  : Define the school badge colours and label.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+$apc-blue: #003366;
+$apc-gold: #F2A900;
+
+/* Keep school colours inside the education badge. */
+.apc-badge {
+  background-color: $apc-blue;
+  border: 1px solid $apc-gold;
+  &__label { color: $apc-gold; }
+}

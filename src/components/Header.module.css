@@ -1,0 +1,13 @@
+/*
+Program name : Header.module.css
+Description  : Align the wordmark and header controls.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+/* Shared header alignment */
+.header { display: flex; align-items: center; justify-content: space-between; }

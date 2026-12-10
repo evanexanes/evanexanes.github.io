@@ -1,0 +1,12 @@
+<!--
+Program name : favicon.svg
+Description  : Draw the portfolio initial.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="#2F5185"/><path fill="#FFFFFF" d="M13 10h23v6H20v5h13v6H20v5h16v6H13z"/></svg>

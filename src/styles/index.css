@@ -1,0 +1,14 @@
+/*
+Program name : index.css
+Description  : Generate the portfolio utilities.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

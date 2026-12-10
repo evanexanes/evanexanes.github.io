@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+Program name : index.html
+Description  : Provide document metadata and apply the initial theme.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+-->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evan Exanes | Web developer and SEO specialist</title>
+  <meta name="description" content="Evan Exanes is a web developer, SEO specialist and BSIT student at Asia Pacific College. See his school projects and websites, with links to the code.">
+  <meta name="theme-color" content="#F3F5F8">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="%BASE_URL%fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Apply the saved or preferred theme before first paint. */
+    (function () {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('portfolio-spa:theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch {
+        /* Keep the device theme when storage is blocked. */
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="modal-root"></div>
+  <noscript>Enable JavaScript to view Evan's portfolio.</noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
