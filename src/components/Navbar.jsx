@@ -11,9 +11,10 @@ Date          Description                       Programmer name
 2026-12-10    Move theme switch into the menu   EPPE
 2026-12-10    Place the three-way theme choice  EPPE
 2026-12-10    Put the theme icon left of Menu   EPPE
+2026-12-10    Show the icon by the wide button  EPPE
 */
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { navLinks } from '../data/navLinks'
 import ThemeToggle from './ThemeToggle'
@@ -47,8 +48,12 @@ export default function Navbar({ children }) {
     </button>
     {children}
     <nav aria-label="Main" id="main-navigation" className={styles.nav} data-open={menuOpen}>
+      {/* Wide screens show the theme icon just before the button; phones use the one above. */}
       {navLinks.filter(link => link.inNav).map(link =>
-        <NavLink key={link.path} end to={link.path} className={link.path === '/contact' ? styles.contact : undefined} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>
+        <Fragment key={link.path}>
+          {link.path === '/contact' ? <ThemeToggle /> : null}
+          <NavLink end to={link.path} className={link.path === '/contact' ? styles.contact : undefined} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>
+        </Fragment>
       )}
     </nav>
   </>
