@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the phone header            EPPE
 2026-12-10    Fit eight header links            EPPE
 2026-12-10    Match the reference phone menu    EPPE
+2026-12-10    Space the stuck phone button      EPPE
 */
 
 /* Compact header and keyboard access */
@@ -33,16 +34,13 @@ Date          Description                       Programmer name
 .nav a:hover { text-decoration: underline; }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 
-/* Theme switch: a labelled track and knob, last row of the menu. */
-.nav :global(.theme-toggle) { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 48px; padding: 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 0.9375rem; font-weight: 500; }
-.nav :global(.theme-switch) { position: relative; flex: none; width: 2.5rem; height: 1.5rem; border: 1px solid var(--field-border); border-radius: 999px; background: var(--surface); transition: background-color var(--dur-fast) var(--ease-out); }
-.nav :global(.theme-switch)::after { content: ''; position: absolute; top: 3px; left: 3px; width: 1rem; height: 1rem; border-radius: 50%; background: var(--field-border); transition: transform var(--dur-fast) var(--ease-out); }
-.nav :global(.theme-toggle[aria-pressed="true"] .theme-switch) { border-color: var(--accent); background: var(--accent); }
-.nav :global(.theme-toggle[aria-pressed="true"] .theme-switch)::after { transform: translateX(1rem); background: var(--on-accent); }
+/* Theme control: icon, label and state, the last row of the menu. */
+.nav :global(.theme-toggle) { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 0.9375rem; font-weight: 500; }
+.nav :global(.theme-toggle__state) { margin-left: auto; color: var(--muted); font-weight: 400; }
 
-/* The wordmark row scrolls away and the button stays. */
+/* The wordmark row scrolls away; its last 0.75rem stays as space above the button. */
 @media (max-width: 74.99em) {
-  .withBar { top: calc(-1 * var(--header-h)); }
+  .withBar { top: calc(0.75rem - var(--header-h)); }
   .nav a.contact { display: none; }
 }
 
@@ -55,5 +53,6 @@ Date          Description                       Programmer name
   .nav a[aria-current="page"] { font-weight: 600; text-decoration: none; box-shadow: inset 0 -2px var(--rust); }
   .nav a.contact { justify-content: center; margin-left: 0.5rem; padding-inline: 1rem; background: var(--accent); color: var(--on-accent); border-radius: 4px; font: 500 0.875rem var(--font-action); }
   .nav :global(.theme-toggle) { margin-left: 0.5rem; border: 0; font-size: 0.875rem; }
-  .nav :global(.theme-toggle__more) { display: none; }
+  .nav :global(.theme-toggle__more), .nav :global(.theme-toggle__state) { display: none; }
+  .nav :global(.theme-toggle) { gap: 0.375rem; }
 }

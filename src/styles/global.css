@@ -27,6 +27,7 @@ Date          Description                       Programmer name
 2026-12-10    Style report visuals and cookies  EPPE
 2026-12-10    Style the privacy notice          EPPE
 2026-12-10    Redesign the phone layout         EPPE
+2026-12-10    Clear the stuck button on jumps   EPPE
 */
 
 /* Local typefaces */
@@ -657,6 +658,9 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .privacy-table th, .privacy-table td { vertical-align: top; }
 .privacy-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 @media (min-width: 48em) { .privacy-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Jump links land below the stuck phone button. */
+@media (max-width: 74.99em) { html { scroll-padding-top: 5rem; } }
 
 /* Phones follow the reference: large serif title, intro on a card, ruled rows. */
 @media (max-width: 47.99em) {
