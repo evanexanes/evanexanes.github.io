@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Style responsive navigation       EPPE
 2026-12-10    Enlarge wordmark tap target       EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-10    Fit the shorter header            EPPE
 */
 
 /* Compact header and keyboard access */
@@ -21,13 +22,13 @@ Date          Description                       Programmer name
 .menu, :global(.theme-toggle) { min-width: 44px; min-height: 44px; border: 1px solid var(--field-border); background: var(--surface); color: var(--ink); border-radius: var(--radius-control); }
 .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 1rem; background: var(--surface); box-shadow: var(--shadow-1); }
 .nav[data-open="true"] { display: grid; }
-.nav a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 0.625rem; color: var(--ink); font-size: 0.9375rem; white-space: nowrap; text-decoration: none; }
+.nav a, .nav a:link, .nav a:visited { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 0.625rem; color: var(--ink); font-size: 0.9375rem; white-space: nowrap; text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
 .nav a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -2px var(--rust); }
 .nav a.contact { justify-content: center; margin-left: 0.5rem; padding-inline: 1.25rem; background: var(--accent); color: var(--on-accent); border-radius: 4px; font: 500 0.875rem var(--font-action); }
 
 /* Full-width navigation replaces the mobile disclosure. */
-@media (min-width: 75em) {
+@media (min-width: 64em) {
   .menu { display: none; }
   .nav, .nav[data-open="true"] { display: flex; position: static; align-items: center; gap: 0.25rem; padding: 0; background: var(--bg); box-shadow: none; }
 }

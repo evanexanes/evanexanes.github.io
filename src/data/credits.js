@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    List the new typefaces            EPPE
+2026-12-10    Credit the two brand fonts        EPPE
 */
 
 // kind is one of package, font, learning, asset or tool.
@@ -27,9 +28,8 @@ export const credits = [
   { kind: 'package', name: '@testing-library/jest-dom', usedFor: 'Readable test assertions', licence: 'MIT', url: 'https://github.com/testing-library/jest-dom' },
   { kind: 'package', name: '@testing-library/user-event', usedFor: 'Typing and clicking in tests', licence: 'MIT', url: 'https://testing-library.com/docs/user-event/intro/' },
   { kind: 'package', name: 'oxlint', usedFor: 'Checking the code for mistakes', licence: 'MIT', url: 'https://oxc.rs/docs/guide/usage/linter.html' },
-  { kind: 'font', name: 'Fraunces', usedFor: 'Headings', licence: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Fraunces' },
-  { kind: 'font', name: 'Public Sans', usedFor: 'Body text', licence: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Public+Sans' },
-  { kind: 'font', name: 'Space Grotesk', usedFor: 'Buttons', licence: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Space+Grotesk' },
+  { kind: 'font', name: 'Newsreader', usedFor: 'Headings', licence: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Newsreader' },
+  { kind: 'font', name: 'IBM Plex Sans', usedFor: 'Body text and buttons', licence: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/IBM+Plex+Sans' },
   { kind: 'learning', name: 'React documentation', usedFor: 'Hooks, portals, forwardRef and lazy loading', licence: 'Reference', url: 'https://react.dev/learn' },
   { kind: 'learning', name: 'MDN Web Docs', usedFor: 'The dialog element, forms and CSS', licence: 'Reference', url: 'https://developer.mozilla.org/' },
   { kind: 'learning', name: 'W3Schools React tutorial', usedFor: 'The MOBPROG class exercises', licence: 'Reference', url: 'https://www.w3schools.com/react/' },

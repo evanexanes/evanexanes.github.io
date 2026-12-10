@@ -10,13 +10,14 @@ Date          Description                       Programmer name
 2026-12-10    Add page and source links         EPPE
 2026-12-10    Link the privacy page             EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-10    Move offer pages to the footer    EPPE
 */
 
 import { Link } from 'react-router-dom'
 import { links, sourceRepo } from '../data/links'
 
 // Pages listed in the footer, Credits included.
-const footerPages = [['/gallery', 'Gallery'], ['/guestbook', 'Guestbook'], ['/credits', 'Credits'], ['/privacy', 'Privacy']]
+const footerPages = [['/services', 'Services'], ['/blog', 'Blog'], ['/sample-fix', 'Sample Fix'], ['/credits', 'Credits'], ['/privacy', 'Privacy']]
 
 // Keep footer contact details available from every route.
 export default function Footer() {

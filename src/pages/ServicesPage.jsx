@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Add the section list              EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -14,9 +15,13 @@ import Block from '../components/Block'
 import FigureStrip from '../components/FigureStrip'
 import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
+import Contents from '../components/Contents'
 import { ladder, schedule, outcomes, audience } from '../data/site'
 import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
+
+// Sections listed beside the page.
+const sections = [['ladder-title', 'Steps and prices'], ['covers-title', 'What is covered'], ['who-title', 'Who it is for'], ['faq-title', 'Questions']]
 
 // One timeline for the three steps, then the detail of the paid one.
 export default function ServicesPage() {
@@ -37,42 +42,47 @@ export default function ServicesPage() {
       <FigureStrip />
     </Block>
 
-    <Block white labelledBy="ladder-title">
-      <div className="split">
-        <div className="stack">
-          <h2 id="ladder-title">Each step priced before it starts</h2>
-          <p>Start with a free check of your live pages before paying anything.</p>
-        </div>
-        <ol className="timeline">
-          {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
-        </ol>
-      </div>
-    </Block>
+    <div className="with-contents">
+      <Contents items={sections} />
+      <div className="with-contents__body">
+        <Block white labelledBy="ladder-title">
+          <div className="split">
+            <div className="stack">
+              <h2 id="ladder-title">Each step priced before it starts</h2>
+              <p>Start with a free check of your live pages before paying anything.</p>
+            </div>
+            <ol className="timeline">
+              {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
+            </ol>
+          </div>
+        </Block>
 
-    <Block labelledBy="covers-title">
-      <div className="split">
-        <div className="stack">
-          <h2 id="covers-title">What the Website Fix covers</h2>
-          <ul className="ticks">{outcomes.map(item => <li key={item}>{item}</li>)}</ul>
-          <p>If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.</p>
-        </div>
-        <div className="panel">
-          <h3>The 14 days</h3>
-          <ul className="rows">{schedule.map(([when, what]) => <li key={when}><strong>{when}.</strong> {what}</li>)}</ul>
-        </div>
-      </div>
-    </Block>
+        <Block labelledBy="covers-title">
+          <div className="split">
+            <div className="stack">
+              <h2 id="covers-title">What the Website Fix covers</h2>
+              <ul className="ticks">{outcomes.map(item => <li key={item}>{item}</li>)}</ul>
+              <p>If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.</p>
+            </div>
+            <div className="panel">
+              <h3>The 14 days</h3>
+              <ul className="rows">{schedule.map(([when, what]) => <li key={when}><strong>{when}.</strong> {what}</li>)}</ul>
+            </div>
+          </div>
+        </Block>
 
-    <Block white labelledBy="who-title">
-      <div className="stack">
-        <h2 id="who-title">Who this is for, and what sits outside it</h2>
-        <ul className="cards cards--4">
-          {audience.map(item => <li className="card" key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
-        </ul>
-      </div>
-    </Block>
+        <Block white labelledBy="who-title">
+          <div className="stack">
+            <h2 id="who-title">Who this is for, and what sits outside it</h2>
+            <ul className="cards cards--4">
+              {audience.map(item => <li className="card" key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
+            </ul>
+          </div>
+        </Block>
 
-    <Block><Faq items={faqs['/services']} title="Questions about price and timing" /></Block>
+        <Block><Faq items={faqs['/services']} title="Questions about price and timing" /></Block>
+      </div>
+    </div>
     <FinalCta />
   </>
 }
