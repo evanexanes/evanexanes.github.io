@@ -14,11 +14,13 @@ Date          Description                       Programmer name
 2026-12-10    Put contacts on the right         EPPE
 2026-12-10    Remove duplicate footer links     EPPE
 2026-12-10    Show my mark by my name           EPPE
+2026-12-10    Add cookie settings               EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import Logo from './Logo'
+import CookieSettings from './CookieSettings'
 import { links, sourceRepo } from '../data/links'
 
 // Pages listed in the footer, Credits included.
@@ -43,6 +45,7 @@ export default function Footer() {
           <ul className="site-footer__links">
             <li><a href={sourceRepo}>View the code on GitHub</a></li>
             {footerPages.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+            <li><CookieSettings /></li>
           </ul>
         </nav>
       </div>

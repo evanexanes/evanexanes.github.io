@@ -10,18 +10,25 @@ Date          Description                       Programmer name
 2026-12-10    Add the section list              EPPE
 2026-12-10    Remove the questions block        EPPE
 2026-12-10    Restore the full approved report  EPPE
+2026-12-10    Show the report as pictures too   EPPE
 */
 
 import Block from '../components/Block'
 import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import Contents from '../components/Contents'
+import Icon from '../components/Icon'
+import { ReadingCharts, Checks, Snippets } from '../components/ReportVisuals'
 import { sampleReport, reportLinks } from '../data/sampleReport'
 import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
 
 // Sections listed beside the page.
 const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['contact-title', 'Phone and contact path'], ['search-title', 'Search basics'], ['next-title', 'What I would fix next'], ['faq-title', 'Questions']]
+
+// One icon per headline change and per speed change, in list order.
+const statIcons = ['gauge', 'time', 'phone']
+const changeIcons = ['phone', 'stack', 'page', 'cross']
 
 // A table that scrolls on its own when a phone is too narrow for it.
 function Table({ label, head, rows }) {
@@ -69,20 +76,24 @@ export default function SampleFixPage() {
         <Block white labelledBy="summary-title"><div className="stack">
           <h2 id="summary-title">{summary.title}</h2>
           <p>{summary.body}</p>
-          <ul className="report__stats">{summary.stats.map(([label, value, note]) => <li key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></li>)}</ul>
+          <ul className="report__stats">{summary.stats.map(([label, value, note], position) => <li key={label}><Icon name={statIcons[position]} /><span>{label}</span><strong>{value}</strong><small>{note}</small></li>)}</ul>
         </div></Block>
 
         <Block labelledBy="speed-title"><div className="stack">
           <h2 id="speed-title">{speed.title}</h2>
           <p>{speed.body}</p>
-          <ul className="report__changes">{speed.changes.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+          <ReadingCharts />
+          <ul className="report__changes">{speed.changes.map(([title, text], position) => <li key={title}><Icon name={changeIcons[position]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>
           <div className="report__warning"><h3>{speed.notImproved[0]}</h3><p>{speed.notImproved[1]}</p></div>
           <Pair className="reports" items={[
             ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'Before: performance 78', 955, 607],
             ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'After: performance 85', 955, 607],
           ]} />
-          <Table label="Phone readings" head={['Reading', 'Before', 'After']} rows={speed.phone} />
-          <Table label="Desktop readings" head={['Reading', 'Before', 'After']} rows={speed.desktop} />
+          <details className="report__more">
+            <summary>See every phone and desktop reading</summary>
+            <Table label="Phone readings" head={['Reading', 'Before', 'After']} rows={speed.phone} />
+            <Table label="Desktop readings" head={['Reading', 'Before', 'After']} rows={speed.desktop} />
+          </details>
         </div></Block>
 
         <Block white labelledBy="contact-title"><div className="stack">
@@ -92,22 +103,26 @@ export default function SampleFixPage() {
             ['gallery/samplefix-before-phone.webp', 'The practice home page on a phone before the fix, with no enquiry button', 'Before', 780, 1688],
             ['gallery/samplefix-after-phone.webp', 'The same page after the fix, with a Free Consultation button', 'After', 780, 1688],
           ]} />
-          <Table label="Contact path checks" head={['Check', 'Before', 'After']} rows={contact.rows} />
+          <Checks rows={contact.rows} />
           <p className="note">{contact.note}</p>
         </div></Block>
 
         <Block labelledBy="search-title"><div className="stack">
           <h2 id="search-title">{search.title}</h2>
           <p>{search.body}</p>
-          <Table label="Search checks" head={['Check', 'Before', 'After']} rows={search.facts} />
-          <Table label="Page titles" head={['Page', 'Before', 'After']} rows={search.titles} />
+          <Snippets />
+          <Checks rows={search.facts} />
+          <details className="report__more">
+            <summary>See all seven page titles</summary>
+            <Table label="Page titles" head={['Page', 'Before', 'After']} rows={search.titles} />
+          </details>
         </div></Block>
 
         <Block white labelledBy="next-title"><div className="stack">
           <h2 id="next-title">{next.title}</h2>
           <p>{next.outside}</p>
           <p>{next.body}</p>
-          <Table label="Next priorities" head={['Order', 'Item', 'Why']} rows={next.items} />
+          <ol className="timeline">{next.items.map(([order, item, why]) => <li key={order}><h3 className="report__next">{item}</h3><p>{why}</p></li>)}</ol>
           <p className="report__warning">{next.excluded}</p>
         </div></Block>
 

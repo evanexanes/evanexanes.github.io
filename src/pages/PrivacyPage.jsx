@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Describe the site check form      EPPE
+2026-12-10    Mention the cookie settings       EPPE
 */
 
 import { useContext } from 'react'
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
       <h1>Privacy notice</h1>
       <p className="lead">This site has no analytics, no advertising trackers and no cookies.</p>
       <h2>What is stored</h2>
-      <p>Only your light or dark theme choice, saved in your own browser. It is never sent anywhere.</p>
+      <p>Only your light or dark theme choice, saved in your own browser. It is never sent anywhere. If you switch remembering off in Cookie settings, only that answer is kept.</p>
       <h2>What is not collected</h2>
       <p>This site keeps no form data. The guestbook sends nothing.</p>
       <h2>The site check form</h2>

@@ -8,12 +8,19 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Save only a real theme choice     EPPE
+2026-12-10    Allow the theme to be forgotten   EPPE
 */
 
-import { createContext, useEffect, useReducer } from 'react'
+import { createContext, useEffect, useReducer, useState } from 'react'
 
 export const ThemeContext = createContext(null)
 const storageKey = 'portfolio-spa:theme'
+const rememberKey = 'portfolio-spa:remember'
+
+// Remembering is on unless the visitor switched it off.
+function wantsMemory() {
+  try { return localStorage.getItem(rememberKey) !== 'no' } catch { return true }
+}
 
 // Resolve a toggle, an explicit choice or a request to forget the choice.
 export function themeReducer(state, action) {
@@ -48,7 +55,18 @@ export function getInitialTheme() {
 export function ThemeProvider({ children }) {
   const [{ theme, forgotten }, dispatch] = useReducer(themeReducer, undefined, () => ({ theme: getInitialTheme(), forgotten: savedTheme() === null }))
   // Only a real choice is kept, so a first visit follows the device.
-  const saved = !forgotten
+  const [remember, setRememberState] = useState(wantsMemory)
+  const saved = !forgotten && remember
+  // Keep the visitor's answer about remembering the theme.
+  const setRemember = value => {
+    setRememberState(value)
+    try {
+      if (value) localStorage.removeItem(rememberKey)
+      else localStorage.setItem(rememberKey, 'no')
+    } catch {
+      // The choice still applies to this visit.
+    }
+  }
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     try {
@@ -61,5 +79,5 @@ export function ThemeProvider({ children }) {
   const toggleTheme = () => dispatch({ type: 'toggle' })
   const setTheme = choice => dispatch({ type: 'set', theme: choice })
   const clearTheme = () => dispatch({ type: 'clear' })
-  return <ThemeContext.Provider value={{ theme, saved, toggleTheme, setTheme, clearTheme }}>{children}</ThemeContext.Provider>
+  return <ThemeContext.Provider value={{ theme, saved, remember, setRemember, toggleTheme, setTheme, clearTheme }}>{children}</ThemeContext.Provider>
 }

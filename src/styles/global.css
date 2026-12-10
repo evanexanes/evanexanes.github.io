@@ -24,6 +24,7 @@ Date          Description                       Programmer name
 2026-12-10    Redesign tools and repositories   EPPE
 2026-12-10    Style the Sample Fix report       EPPE
 2026-12-10    Space the logo mark               EPPE
+2026-12-10    Style report visuals and cookies  EPPE
 */
 
 /* Local typefaces */
@@ -58,6 +59,7 @@ Date          Description                       Programmer name
   --danger: #A11D2E;
   --success: #1F6B3F;
   --night: #191919;
+  --bar-before: #857F74;
   --on-night: #F7F5F2;
   --focus: var(--accent);
   --font-body: 'IBM Plex Sans', 'Liberation Sans', Arial, sans-serif;
@@ -65,6 +67,7 @@ Date          Description                       Programmer name
   --font-action: var(--font-body);
 }
 [data-theme="dark"] {
+  --bar-before: #6E737C;
   --bg: #17181A;
   --surface: #202226;
   --tint: #2A2C31;
@@ -601,3 +604,46 @@ main:has(> .hero2) { padding-top: 0; }
 /* My mark sits beside my name in the header and footer. */
 header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .site-footer__brand { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Before and after bars: neutral for before, denim for after. */
+.charts { display: grid; gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.charts li { display: grid; gap: 0.5rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.charts small { color: var(--muted); }
+.bar { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 5rem; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.bar__name { color: var(--muted); }
+.bar__track { display: block; height: 0.75rem; }
+.bar__track > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--bar-before); }
+.bar--after .bar__track > span { background: var(--accent); }
+.bar__value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.verdict { margin: 0; font-weight: 600; color: var(--success); }
+.verdict--worse { color: var(--danger); }
+@media (min-width: 48em) { .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Checks: one card each, the old state quiet and the new one marked. */
+.checks { display: grid; gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.checks li { display: grid; gap: 0.5rem; align-content: start; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.checks h3 { font-size: 1.0625rem; }
+.checks p { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.5rem; margin: 0; overflow-wrap: anywhere; }
+.checks span { color: var(--muted); font-size: 0.875rem; }
+.checks__after { padding-top: 0.5rem; border-top: 1px solid var(--line); font-weight: 600; }
+@media (min-width: 48em) { .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Search result preview. */
+.snippets { display: grid; gap: 1rem; }
+.snippets figure { margin: 0; }
+.snippet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.snippet small, .snippet strong, .snippet > span:last-child { grid-column: 2; overflow-wrap: anywhere; }
+.snippet .icon { grid-row: span 3; align-self: start; color: var(--muted); }
+.snippet small { color: var(--muted); }
+.snippet strong { color: var(--accent); font-size: 1.125rem; }
+.snippets figcaption { margin-top: 0.5rem; font-weight: 600; color: var(--ink); }
+@media (min-width: 48em) { .snippets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Long tables fold away until asked for. */
+.report__more summary { min-height: 44px; padding-block: 0.75rem; cursor: pointer; font-weight: 600; color: var(--accent); }
+.report__more .table-wrap { margin-top: 1rem; }
+.report__next { font: 600 1.125rem/1.4 var(--font-body) !important; }
+.report__stats .icon, .report__changes .icon { background: var(--accent); color: var(--on-accent); }
+
+/* Footer button that reads like the links beside it. */
+.footer-button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--on-night); font: inherit; text-decoration: underline; cursor: pointer; }
