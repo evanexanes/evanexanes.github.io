@@ -1,0 +1,56 @@
+# Program name : deploy.yml
+# Description  : Build and publish the portfolio to GitHub Pages.
+# Author       : Exanes, Evan Prens
+# Date Compiled: 2026-12-10
+# 
+# History
+# Date          Description                       Programmer name
+# 2026-12-10    Initial Implementation            EPPE
+
+# Publish pushes to the default branch and allow manual runs.
+name: Deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Keep each Pages deployment intact.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Run the suite and package the repository-prefixed build.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check:headers
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /portfolio/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  # Deploy only the artifact that passed the build job.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
