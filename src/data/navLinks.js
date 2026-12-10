@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Describe the offer on Home        EPPE
 2026-12-10    Keep course pages in the header   EPPE
 2026-12-10    Return the offer pages to header  EPPE
+2026-12-10    Describe the full report          EPPE
 */
 
 // Header order follows the portfolio's reading order.
@@ -20,7 +21,7 @@ export const navLinks = [
   { path: '/services', label: 'Services', title: 'Services | Evan Exanes', inNav: true, description: 'The free site check, the USD 600 Website Fix on up to 10 pages, and how a rebuild is quoted.' },
   { path: '/work', label: 'Work', title: 'Work | Evan Exanes', inNav: true, description: 'School projects and practice websites by Evan Exanes, each with its code and, where it exists, a live page.' },
   { path: '/blog', label: 'Blog', title: 'Blog | Evan Exanes', inNav: true, description: 'Short notes on page speed, search basics and safe website repairs from measured work.' },
-  { path: '/sample-fix', label: 'Sample Fix', title: 'Sample Fix | Evan Exanes', inNav: true, description: 'One Website Fix on a practice company site, measured before and after.' },
+  { path: '/sample-fix', label: 'Sample Fix', title: 'Sample Fix | Evan Exanes', inNav: true, description: 'One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.' },
   { path: '/about', label: 'About', title: 'About | Evan Exanes', inNav: true, description: 'About Evan Exanes: education, work, tools and 33 certificates with their PDF files.' },
   { path: '/gallery', label: 'Gallery', title: 'Gallery | Evan Exanes', inNav: true, description: 'Screenshots from the websites and school projects built by Evan Exanes.' },
   { path: '/guestbook', label: 'Guestbook', title: 'Guestbook | Evan Exanes', inNav: true, description: 'A working React form demo. Nothing typed here is saved or sent.' },

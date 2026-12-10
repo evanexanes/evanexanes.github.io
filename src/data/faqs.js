@@ -10,10 +10,18 @@ Date          Description                       Programmer name
 2026-12-10    Add the offer questions           EPPE
 2026-12-10    Keep six on Home and Services     EPPE
 2026-12-10    Place questions by page job       EPPE
+2026-12-10    Add the Sample Fix questions      EPPE
 */
 
 // Answers come only from facts shown elsewhere on this site.
 export const faqs = {
+  '/sample-fix': [
+    { q: "Why did you test on a practice site instead of a client website?", a: "My published client work was bilingual content, not technical speed repairs. Testing on my own practice company site meant I could freeze the original pages at /before/, publish honest before-and-after metrics and show exact commits without claiming results I did not measure." },
+    { q: "Why did Lighthouse blocking time rise from 333 ms to 472 ms?", a: "I did not investigate the single-metric jump at commit a5bade3, so this report logs it plainly instead of hiding it. Google PageSpeed Insights recorded 0 ms blocking time before and after, and checking that script behaviour sits second on the next-priorities list." },
+    { q: "What happened after commit a5bade3?", a: "A separate content clean-up later replaced the placeholder branding and made-up numbers on the practice site. None of those content changes are included in the Fix-only measurements or screenshots on this page." },
+    { q: "Is the work on a live WordPress or Wix site different from this exported demo?", a: "Static pages have no live plugins or database, so this test shows file weight, fonts, layout, search tags and contact links. On your live WordPress, Wix or template site I also back up the full site, test plugins on a separate working copy and run Google's free tools before and after." },
+    { q: "Can I check the change myself?", a: "Yes. The commit with the changes is public on GitHub." },
+  ],
   '/contact': [
     { q: "What happens after I send my website address?", a: "I check speed, phone layout and search basics myself and email the readings within 2 working days, with whether the Fix fits." },
     { q: "Do I owe anything for the site check?", a: "No. The check is free and carries no obligation." },

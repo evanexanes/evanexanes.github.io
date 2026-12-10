@@ -9,56 +9,109 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add the section list              EPPE
 2026-12-10    Remove the questions block        EPPE
+2026-12-10    Restore the full approved report  EPPE
 */
 
 import Block from '../components/Block'
+import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import Contents from '../components/Contents'
-import { sampleFix } from '../data/offer'
-import { readings } from '../data/site'
+import { sampleReport, reportLinks } from '../data/sampleReport'
+import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
 
 // Sections listed beside the page.
-const sections = [['lab-title', 'The laboratory runs']]
+const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['contact-title', 'Phone and contact path'], ['search-title', 'Search basics'], ['next-title', 'What I would fix next'], ['faq-title', 'Questions']]
 
-// Readings first, then the pictures and what did not improve.
+// A table that scrolls on its own when a phone is too narrow for it.
+function Table({ label, head, rows }) {
+  return <div className="table-wrap" role="region" aria-label={label} tabIndex={0}>
+    <table>
+      <caption className="report__caption">{label}</caption>
+      <thead><tr>{head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+      <tbody>{rows.map(row => <tr key={row[0]}>{row.map((cell, column) => column === 0 ? <th key={head[column]} scope="row">{cell}</th> : <td key={head[column]}>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+}
+
+// Two screenshots with a caption each.
+function Pair({ className, items }) {
+  return <div className={className}>
+    {items.map(([src, alt, caption, width, height]) => <figure key={src}>
+      <img src={assetUrl(src)} alt={alt} width={width} height={height} loading="lazy" />
+      <figcaption>{caption}</figcaption>
+    </figure>)}
+  </div>
+}
+
+// The report: what was tested, what moved, what did not and what is next.
 export default function SampleFixPage() {
+  const { hero, summary, speed, contact, search, next } = sampleReport
   return <>
     <Block>
-      <div className="stack">
-        <p className="kicker">{sampleFix.meta}</p>
-        <h1>A Website Fix you can read before you request one</h1>
-        <p className="lead">Run on my own practice company site for a made-up business, not a client.</p>
-        <ul className="readings">
-          {readings.map(item => <li key={item.label}><strong>{item.before} → {item.after}</strong><span>{item.label}</span></li>)}
-        </ul>
-        <p className="note">PageSpeed Insights, one run each; single runs vary.</p>
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">{hero.kicker}</p>
+          <h1>{hero.title}</h1>
+          <p className="lead">{hero.intro}</p>
+          <ul className="report__links">{reportLinks.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+        </div>
+        <div className="stack">
+          <img className="shot" src={assetUrl('gallery/samplefix-before-desktop.webp')} alt="Practice company home page on desktop before the fix" width="1440" height="900" />
+          <dl className="report__facts">{hero.facts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
       </div>
     </Block>
+
     <div className="with-contents">
       <Contents items={sections} />
       <div className="with-contents__body">
-        <Block white labelledBy="lab-title">
-          <div className="split">
-            <div className="stack">
-              <h2 id="lab-title">The laboratory runs</h2>
-              <p>{sampleFix.tool}. Two readings did not improve: blocking time rose, and accessibility stayed the same.</p>
-              <div className="table-wrap" role="region" aria-labelledby="lab-title" tabIndex={0}>
-                <table>
-                  <thead><tr><th scope="col">Reading</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                  <tbody>{sampleFix.rows.map(([name, before, after]) => <tr key={name}><th scope="row">{name}</th><td>{before}</td><td>{after}</td></tr>)}</tbody>
-                </table>
-              </div>
-              <a className="arrow-link" href={sampleFix.commit}>See the commit with the changes</a>
-            </div>
-            <div className="compare">
-              {sampleFix.pictures.map(picture => <figure key={picture.src}>
-                <img src={assetUrl(picture.src)} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" />
-                <figcaption>{picture.caption}</figcaption>
-              </figure>)}
-            </div>
-          </div>
-        </Block>
+        <Block white labelledBy="summary-title"><div className="stack">
+          <h2 id="summary-title">{summary.title}</h2>
+          <p>{summary.body}</p>
+          <ul className="report__stats">{summary.stats.map(([label, value, note]) => <li key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></li>)}</ul>
+        </div></Block>
+
+        <Block labelledBy="speed-title"><div className="stack">
+          <h2 id="speed-title">{speed.title}</h2>
+          <p>{speed.body}</p>
+          <ul className="report__changes">{speed.changes.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+          <div className="report__warning"><h3>{speed.notImproved[0]}</h3><p>{speed.notImproved[1]}</p></div>
+          <Pair className="reports" items={[
+            ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'Before: performance 78', 955, 607],
+            ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'After: performance 85', 955, 607],
+          ]} />
+          <Table label="Phone readings" head={['Reading', 'Before', 'After']} rows={speed.phone} />
+          <Table label="Desktop readings" head={['Reading', 'Before', 'After']} rows={speed.desktop} />
+        </div></Block>
+
+        <Block white labelledBy="contact-title"><div className="stack">
+          <h2 id="contact-title">{contact.title}</h2>
+          <p>{contact.body}</p>
+          <Pair className="proof-pair" items={[
+            ['gallery/samplefix-before-phone.webp', 'The practice home page on a phone before the fix, with no enquiry button', 'Before', 780, 1688],
+            ['gallery/samplefix-after-phone.webp', 'The same page after the fix, with a Free Consultation button', 'After', 780, 1688],
+          ]} />
+          <Table label="Contact path checks" head={['Check', 'Before', 'After']} rows={contact.rows} />
+          <p className="note">{contact.note}</p>
+        </div></Block>
+
+        <Block labelledBy="search-title"><div className="stack">
+          <h2 id="search-title">{search.title}</h2>
+          <p>{search.body}</p>
+          <Table label="Search checks" head={['Check', 'Before', 'After']} rows={search.facts} />
+          <Table label="Page titles" head={['Page', 'Before', 'After']} rows={search.titles} />
+        </div></Block>
+
+        <Block white labelledBy="next-title"><div className="stack">
+          <h2 id="next-title">{next.title}</h2>
+          <p>{next.outside}</p>
+          <p>{next.body}</p>
+          <Table label="Next priorities" head={['Order', 'Item', 'Why']} rows={next.items} />
+          <p className="report__warning">{next.excluded}</p>
+        </div></Block>
+
+        <Block><Faq items={faqs['/sample-fix']} title="Questions about this Sample Fix" /></Block>
       </div>
     </div>
     <FinalCta />

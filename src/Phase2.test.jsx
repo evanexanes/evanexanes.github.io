@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the new page rules          EPPE
 2026-12-10    Match the new About headings      EPPE
 2026-12-10    Match the new FAQ placement       EPPE
+2026-12-10    Expect questions on Sample Fix    EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -31,7 +32,7 @@ async function at(path) {
 }
 const main = () => document.getElementById('main')
 const hrefs = () => [...main().querySelectorAll('a')].map(a => a.getAttribute('href'))
-const FAQ_PATHS = ['/services', '/contact']
+const FAQ_PATHS = ['/services', '/contact', '/sample-fix']
 
 describe('phase 2', () => {
   it('D1 figures', async () => {

@@ -22,6 +22,7 @@ Date          Description                       Programmer name
 2026-12-10    Balance cards, hero and About     EPPE
 2026-12-10    Style the Home visuals            EPPE
 2026-12-10    Redesign tools and repositories   EPPE
+2026-12-10    Style the Sample Fix report       EPPE
 */
 
 /* Local typefaces */
@@ -577,3 +578,21 @@ main:has(> .hero2) { padding-top: 0; }
 .repo-panel .repos [role="status"] { color: var(--on-night); }
 @media (min-width: 40em) { .repo-panel__picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64em) { .repo-panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; padding: 3rem; } }
+
+/* The Sample Fix report: facts, readings, changes and honest misses. */
+.report__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; margin: 0; list-style: none; }
+.report__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.report__facts { margin: 0; border-top: 1px solid var(--line); }
+.report__facts div { padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
+.report__facts dt { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.report__facts dd { margin: 0; }
+.report__stats, .report__changes { display: grid; gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.report__stats li, .report__changes li { display: grid; align-content: start; gap: 0.375rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.report__changes li { background: var(--surface); }
+.report__stats strong { font: 500 1.5rem/1.25 var(--font-display); color: var(--accent); }
+.report__stats small { color: var(--muted); }
+.report__warning { padding: 1.25rem; border: 1px solid var(--field-border); border-radius: 8px; max-width: none; }
+.report__caption { padding: 0.75rem 1rem; text-align: left; font-weight: 600; background: var(--surface); }
+.table-wrap th, .table-wrap td { vertical-align: top; }
+@media (min-width: 48em) { .report__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .report__changes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.report__caption ~ tbody th { width: 40%; overflow-wrap: normal; }
