@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add shared layout and type        EPPE
+2026-12-10    Arrange footer and page shell     EPPE
 */
 
 /* Local typefaces */
@@ -117,3 +118,9 @@ thead th { background: var(--tint); border-bottom: 2px solid var(--field-border)
 @media (min-width: 48em) { :root { --section-space: 4rem; --gutter: 1.5rem; } }
 @media (min-width: 64em) { :root { --section-space: 6rem; --header-h: 64px; } }
 @media (min-width: 80em) { :root { --gutter: 2rem; } }
+
+/* Keep the footer below short pages; allow contact links to wrap. */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+main.wrap { flex: 1; width: 100%; }
+.site-footer { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.site-footer small { margin-right: auto; }

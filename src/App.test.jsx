@@ -1,22 +1,68 @@
 /*
 Program name : App.test.jsx
-Description  : Check the main heading on the portfolio shell.
+Description  : Check routing, navigation and document metadata.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Cover real route navigation       EPPE
 */
 
 import { it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import App from './App'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { PortfolioContent } from './App'
+import { ThemeProvider } from './context/ThemeContext'
+import { navLinks, titleForPath } from './data/navLinks'
 
-// The page identifies its author in one main heading.
-it("shows Evan's name as the only h1", () => {
-  render(<App />)
+// Render the real portfolio starting at a selected route.
+function renderAt(path) {
+  return render(<ThemeProvider><MemoryRouter initialEntries={[path]}><PortfolioContent /></MemoryRouter></ThemeProvider>)
+}
+it('renders Home at /', () => {
+  renderAt('/')
   const headings = screen.getAllByRole('heading', { level: 1 })
   expect(headings).toHaveLength(1)
   expect(headings[0]).toHaveTextContent(/Exanes/)
+})
+it('shows one nav link per inNav entry', () => {
+  renderAt('/')
+  const nav = within(screen.getByRole('navigation', { name: 'Main' }))
+  expect(nav.getAllByRole('link')).toHaveLength(navLinks.filter(link => link.inNav).length)
+  expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+})
+it('lazy-loads Gallery with a status fallback', async () => {
+  renderAt('/gallery')
+  expect(screen.getByText('Loading page')).toHaveAttribute('role', 'status')
+  expect(await screen.findByRole('heading', { level: 1, name: /screenshots from my projects/i })).toBeVisible()
+})
+it('shows Not Found for an unknown path', () => {
+  renderAt('/nope')
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Page not found/)
+  expect(within(screen.getByRole('main')).getByRole('link', { name: /home/i })).toHaveAttribute('href', '/')
+})
+it('sets the document title per route', () => {
+  renderAt('/work')
+  expect(document.title).toBe(titleForPath('/work'))
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+})
+it('opens and closes the menu', async () => {
+  renderAt('/')
+  const menu = screen.getByRole('button', { name: 'Menu' })
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await userEvent.click(menu)
+  expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await userEvent.keyboard('{Escape}')
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  expect(menu).toHaveFocus()
+})
+it('updates the theme-color metadata when theme toggles', async () => {
+  renderAt('/')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  const light = meta.content
+  await userEvent.click(screen.getByRole('button', { name: 'Dark theme' }))
+  expect(meta.content).not.toBe(light)
 })
