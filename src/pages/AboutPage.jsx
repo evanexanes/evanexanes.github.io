@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-10    Use the reference About layout    EPPE
 2026-12-10    Match the reference order         EPPE
 2026-12-10    Use the repository panel          EPPE
+2026-12-10    Add the Education section         EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -85,9 +86,18 @@ export default function AboutPage() {
         <p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p>
         <p>When I look at your website, I read what any visitor can see, so there are no logins to share for the first check.</p>
       </Story>
-      <Story label="Evan's studies" id="studies-title" title="ICT in senior high, then BSIT">
-        <p>I took the ICT track at Monlimar Development Academy. I now study Bachelor of Science in Information Technology at Asia Pacific College, graduating in 2029.</p>
-        <LegacyBadge />
+      <Story label="Evan's studies" id="studies-title" title="Education">
+        <div>
+          <LegacyBadge />
+          <div className="school">
+            <img className="school__logo" src={assetUrl('education/logo-mda.webp')} alt="" width="256" height="256" loading="lazy" />
+            <div className="school__text">
+              <h3>Monlimar Development Academy</h3>
+              <p>Senior High School, Information and Communications Technology (ICT) track</p>
+              <p className="school__years">2023 to 2025</p>
+            </div>
+          </div>
+        </div>
       </Story>
       <Story label="Evan's first code" id="code-title" title="MotoPulse taught me data structures">
         <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p>

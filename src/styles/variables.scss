@@ -1,6 +1,6 @@
 /*
 Program name : variables.scss
-Description  : Define the school badge colours and label.
+Description  : Style the education rows and the school colours.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -9,36 +9,43 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Style badge toggle                EPPE
 2026-12-10    Redesign the school badge         EPPE
+2026-12-10    Lay out the two schools           EPPE
 */
 
 $apc-blue: #003366;
 $apc-gold: #F2A900;
 
-/* A quiet education card; school colours stay on the small mark. */
-.apc-badge {
+/* One ruled row per school: seal, then name, course and years. */
+.school {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
   gap: 0.75rem 1rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  &__mark {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 6px;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  &:last-child { border-bottom: 1px solid var(--line); }
+  // The seals need white behind their lettering in the dark theme.
+  &__logo { width: 4.5rem; height: auto; padding: 2px; border-radius: 50%; background: #FFFFFF; }
+  &__text { display: grid; gap: 0.25rem; }
+  &__years { color: var(--muted); font-size: 0.9375rem; }
+}
+
+/* School colours stay on the small APC tag. */
+.apc-badge {
+  abbr {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0 0.375rem;
+    border-radius: 4px;
     background: $apc-blue;
     color: $apc-gold;
-    font-weight: 700;
-    font-size: 0.875rem;
-    &::before { content: 'APC'; }
+    font: 700 0.75rem/1.6 var(--font-body);
+    text-decoration: none;
+    vertical-align: middle;
   }
-  &__label { margin: 0; font-weight: 600; }
   &__toggle {
+    grid-column: 2;
+    justify-self: start;
     min-height: 44px;
     padding: 0.5rem 1rem;
     color: var(--ink);
@@ -46,5 +53,5 @@ $apc-gold: #F2A900;
     border: 1px solid var(--field-border);
     border-radius: 4px;
   }
-  &__details { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+  &__details { grid-column: 2; margin: 0; color: var(--muted); }
 }

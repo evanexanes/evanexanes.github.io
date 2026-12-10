@@ -1,6 +1,6 @@
 /*
 Program name : ThemeToggle.jsx
-Description  : Switch the colour theme and announce the new choice.
+Description  : Choose a light, dark or device-following colour theme.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -9,28 +9,27 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Show the theme as a switch        EPPE
 2026-12-10    Use an icon with a text label     EPPE
+2026-12-10    Offer Light, Dark and Auto        EPPE
 */
 
-import { useContext, useState } from 'react'
+import { useContext, useId } from 'react'
 import { ThemeContext } from '../context/ThemeContext'
 
-// Expose the dark theme as an accessible pressed state.
-export default function ThemeToggle() {
-  const { theme, toggleTheme } = useContext(ThemeContext)
-  const [status, setStatus] = useState('')
-  function changeTheme() {
-    toggleTheme()
-    setStatus(theme === 'dark' ? 'Light theme on' : 'Dark theme on')
-  }
-  return <>
-    <button className="theme-toggle" type="button" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={changeTheme}>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
-      </svg>
-      <span>Dark<span className="theme-toggle__more"> theme</span></span>
-      <span className="theme-toggle__state" aria-hidden="true">{theme === 'dark' ? 'On' : 'Off'}</span>
-    </button>
-    <span className="sr-only" role="status">{status}</span>
-  </>
+const options = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']]
+
+// Radio buttons, so arrow keys work and the current choice is announced.
+export default function ThemeToggle({ className = '' }) {
+  const context = useContext(ThemeContext)
+  const id = useId()
+  if (!context) return null
+  const { choice, setTheme, clearTheme } = context
+  return <div role="radiogroup" aria-labelledby={id} className={('theme-picker ' + className).trim()}>
+    <span id={id}>Theme</span>
+    <div className="theme-picker__options">
+      {options.map(([value, label]) => <label key={value}>
+        <input type="radio" name={id} value={value} checked={choice === value} onChange={() => value === 'auto' ? clearTheme() : setTheme(value)} />
+        <span>{label}</span>
+      </label>)}
+    </div>
+  </div>
 }

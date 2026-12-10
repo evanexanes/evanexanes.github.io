@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Show a hamburger icon             EPPE
 2026-12-10    Move theme switch into the menu   EPPE
+2026-12-10    Place the three-way theme choice  EPPE
 */
 
 import { useEffect, useRef, useState } from 'react'
@@ -47,7 +48,7 @@ export default function Navbar({ children }) {
       {navLinks.filter(link => link.inNav).map(link =>
         <NavLink key={link.path} end to={link.path} className={link.path === '/contact' ? styles.contact : undefined} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>
       )}
-      <ThemeToggle />
+      <ThemeToggle className="theme-picker--menu" />
     </nav>
   </>
 }

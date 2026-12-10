@@ -28,6 +28,7 @@ Date          Description                       Programmer name
 2026-12-10    Style the privacy notice          EPPE
 2026-12-10    Redesign the phone layout         EPPE
 2026-12-10    Clear the stuck button on jumps   EPPE
+2026-12-10    Style the theme choice            EPPE
 */
 
 /* Local typefaces */
@@ -239,10 +240,6 @@ main.wrap > section + section { margin-top: var(--section-space); }
 .repos__error { display: grid; gap: 0.75rem; justify-items: start; }
 .eyebrow + h1 { margin-top: -0.5rem; }
 
-/* School badge layout; its colours live in variables.scss */
-.apc-badge { display: grid; gap: 0.5rem; justify-items: start; padding: 1rem; border-radius: var(--radius-control); }
-.apc-badge__label { font-weight: 700; }
-.apc-badge__details { max-width: 40ch; }
 
 @media (min-width: 48em) {
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -658,6 +655,23 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .privacy-table th, .privacy-table td { vertical-align: top; }
 .privacy-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 @media (min-width: 48em) { .privacy-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Theme choice: three segments with the current one filled. */
+.theme-picker { display: grid; gap: 0.5rem; font-size: 0.9375rem; font-weight: 500; }
+.theme-picker__options { display: grid; grid-template-columns: repeat(3, minmax(4.5rem, 1fr)); gap: 2px; padding: 2px; border: 1px solid var(--field-border); border-radius: 6px; }
+.theme-picker label { position: relative; display: grid; min-height: 44px; }
+.theme-picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-picker label span { display: grid; place-items: center; border-radius: 4px; pointer-events: none; }
+.theme-picker input:hover + span { background: var(--tint); }
+.theme-picker input:checked + span { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.theme-picker input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.theme-picker--menu { padding-block: 0.75rem 0.5rem; border-top: 1px solid var(--line); }
+.theme-picker--footer { display: none; margin-top: 1rem; max-width: 18rem; }
+.site-footer .theme-picker__options { border-color: #FFFFFF55; }
+.site-footer .theme-picker input:hover + span { background: #FFFFFF1F; }
+.site-footer .theme-picker input:checked + span { background: var(--on-night); color: var(--night); }
+.site-footer .theme-picker input:focus-visible + span { outline-color: var(--on-night); }
+@media (min-width: 75em) { .theme-picker--footer { display: grid; } .theme-picker--menu { display: none; } }
 
 /* Jump links land below the stuck phone button. */
 @media (max-width: 74.99em) { html { scroll-padding-top: 5rem; } }

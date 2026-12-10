@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Save only a real theme choice     EPPE
 2026-12-10    Allow the theme to be forgotten   EPPE
+2026-12-10    Add Auto that follows the device  EPPE
 */
 
 import { createContext, useEffect, useReducer, useState } from 'react'
@@ -27,6 +28,8 @@ export function themeReducer(state, action) {
   if (action.type === 'toggle') return { theme: state.theme === 'dark' ? 'light' : 'dark' }
   if (action.type === 'set' && ['light', 'dark'].includes(action.theme)) return { theme: action.theme }
   if (action.type === 'clear') return { theme: deviceTheme(), forgotten: true }
+  // A device change only counts while no choice has been made.
+  if (action.type === 'device') return state.forgotten ? { theme: deviceTheme(), forgotten: true } : state
   return state
 }
 
@@ -76,8 +79,17 @@ export function ThemeProvider({ children }) {
       // Document state still reflects the choice for this visit.
     }
   }, [theme, saved])
+  // Follow the device while the visitor is on Auto.
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const follow = () => dispatch({ type: 'device' })
+    query?.addEventListener?.('change', follow)
+    return () => query?.removeEventListener?.('change', follow)
+  }, [])
+  // What the visitor picked: light, dark or auto.
+  const choice = forgotten ? 'auto' : theme
   const toggleTheme = () => dispatch({ type: 'toggle' })
   const setTheme = choice => dispatch({ type: 'set', theme: choice })
   const clearTheme = () => dispatch({ type: 'clear' })
-  return <ThemeContext.Provider value={{ theme, saved, remember, setRemember, toggleTheme, setTheme, clearTheme }}>{children}</ThemeContext.Provider>
+  return <ThemeContext.Provider value={{ theme, choice, saved, remember, setRemember, toggleTheme, setTheme, clearTheme }}>{children}</ThemeContext.Provider>
 }
