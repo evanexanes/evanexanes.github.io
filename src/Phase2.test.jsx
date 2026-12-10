@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the new About headings      EPPE
 2026-12-10    Match the new FAQ placement       EPPE
 2026-12-10    Expect questions on Sample Fix    EPPE
+2026-12-10    Expect a text-only privacy page   EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -142,15 +143,12 @@ describe('phase 2', () => {
     expect(main().querySelector('.faq')).toBeNull()
   })
   it('D10 privacy', async () => {
-    localStorage.setItem('portfolio-spa:theme', 'dark')
     await at('/privacy')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^Privacy/)
-    await userEvent.click(screen.getByRole('button', { name: 'Clear saved theme' }))
-    expect(localStorage.getItem('portfolio-spa:theme')).toBeNull()
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light')
+    expect(main().querySelector('button, table, img, svg, ul, .card, .faq, details')).toBeNull()
+    expect(main().textContent).toMatch(/Web3Forms/)
     expect(screen.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('/privacy')
     expect(document.title).toMatch(/Privacy/)
-    expect(main().querySelector('.faq, details')).toBeNull()
   })
   it('D12 noindex and focus', async () => {
     await at('/nothing-here')

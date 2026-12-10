@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Allow the theme to be forgotten   EPPE
 2026-12-10    Add Auto that follows the device  EPPE
 2026-12-10    Drop the unused choice value      EPPE
+2026-12-10    Remove the unused clear action    EPPE
 */
 
 import { createContext, useEffect, useReducer, useState } from 'react'
@@ -24,11 +25,10 @@ function wantsMemory() {
   try { return localStorage.getItem(rememberKey) !== 'no' } catch { return true }
 }
 
-// Resolve a toggle, an explicit choice or a request to forget the choice.
+// Resolve a toggle, an explicit choice or a device change.
 export function themeReducer(state, action) {
   if (action.type === 'toggle') return { theme: state.theme === 'dark' ? 'light' : 'dark' }
   if (action.type === 'set' && ['light', 'dark'].includes(action.theme)) return { theme: action.theme }
-  if (action.type === 'clear') return { theme: deviceTheme(), forgotten: true }
   // A device change only counts while no choice has been made.
   if (action.type === 'device') return state.forgotten ? { theme: deviceTheme(), forgotten: true } : state
   return state
@@ -89,6 +89,5 @@ export function ThemeProvider({ children }) {
   }, [])
   const toggleTheme = () => dispatch({ type: 'toggle' })
   const setTheme = choice => dispatch({ type: 'set', theme: choice })
-  const clearTheme = () => dispatch({ type: 'clear' })
-  return <ThemeContext.Provider value={{ theme, saved, remember, setRemember, toggleTheme, setTheme, clearTheme }}>{children}</ThemeContext.Provider>
+  return <ThemeContext.Provider value={{ theme, saved, remember, setRemember, toggleTheme, setTheme }}>{children}</ThemeContext.Provider>
 }

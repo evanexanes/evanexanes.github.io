@@ -1,6 +1,6 @@
 /*
 Program name : PrivacyPage.jsx
-Description  : Say what is stored and let the visitor clear it.
+Description  : Say in plain text what is sent and what is stored.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -10,91 +10,31 @@ Date          Description                       Programmer name
 2026-12-10    Describe the site check form      EPPE
 2026-12-10    Mention the cookie settings       EPPE
 2026-12-10    Rebuild the notice, answer first  EPPE
+2026-12-10    Make the notice plain text only   EPPE
 */
 
-import { useContext } from 'react'
-import Icon from '../components/Icon'
-import { ThemeContext } from '../context/ThemeContext'
-
-// The short answer, one card each.
-const summary = [
-  ['shield', 'No tracking', 'No analytics, no advertising trackers and no cookies.'],
-  ['mail', 'The form comes to me', 'I receive your details only when you send the site check form.'],
-  ['phone', 'Your theme stays with you', 'The light or dark choice is saved in your own browser.'],
-]
-
-// What leaves your browser, and when.
-const flows = [
-  ['Opening a page', 'Technical details your browser always sends, such as your IP address', 'The host: Vercel or GitHub Pages'],
-  ['Sending the site check form', 'Name, email address, website address and your note', 'Web3Forms, which emails it to me'],
-  ['Pressing the repository list button', 'A request for my public repositories', 'GitHub'],
-  ['Switching light or dark', 'Nothing', 'Nobody; it stays in your browser'],
-  ['Signing the guestbook', 'Nothing', 'Nobody; the page only shows it back'],
-]
-
-// A heading on the left and the plain statement on the right.
-function Topic({ id, title, children }) {
-  return <section className="story" aria-labelledby={id}>
-    <div className="wrap story__inner">
-      <h2 id={id}>{title}</h2>
-      <div className="story__text">{children}</div>
-    </div>
-  </section>
-}
-
-// Answer first, then the table, the detail and the one setting.
+// A plain notice: headings and paragraphs only.
 export default function PrivacyPage() {
-  const { theme, saved, clearTheme } = useContext(ThemeContext)
-  return <>
-    <section className="block">
-      <div className="wrap stack">
-        <h1>Privacy notice</h1>
-        <p className="lead">This site has no analytics, no advertising trackers and no cookies. I receive something about you only when you send me a message.</p>
-        <p className="note">Last updated 10 December 2026. It covers this site's own pages; the practice builds it links to are separate sites.</p>
-        <ul className="privacy-summary">
-          {summary.map(([icon, title, text]) => <li className="card" key={title}><div><Icon name={icon} /><h2>{title}</h2><p>{text}</p></div></li>)}
-        </ul>
-      </div>
-    </section>
+  return <article className="legal">
+    <h1>Privacy notice</h1>
+    <p>Last updated 10 December 2026. This notice covers this site's own pages, not the practice builds it links to, which are separate sites.</p>
 
-    <section className="block block--white" aria-labelledby="flows-title">
-      <div className="wrap stack">
-        <h2 id="flows-title">What is sent, and to whom</h2>
-        <div className="table-wrap" role="region" aria-labelledby="flows-title" tabIndex={0}>
-          <table className="privacy-table">
-            <thead><tr><th scope="col">When</th><th scope="col">What is sent</th><th scope="col">Who receives it</th></tr></thead>
-            <tbody>{flows.map(([when, what, who]) => <tr key={when}><th scope="row">{when}</th><td>{what}</td><td>{who}</td></tr>)}</tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    <h2>No tracking</h2>
+    <p>This site has no analytics, no advertising trackers and no cookies.</p>
 
-    <div className="stories">
-      <Topic id="form-title" title="The site check form">
-        <p>What you type goes through Web3Forms to my email. I use it to run your free site check and reply within 2 working days, and for nothing else.</p>
-        <p><a href="https://web3forms.com/privacy">Web3Forms privacy policy</a></p>
-      </Topic>
-      <Topic id="host-title" title="Hosting">
-        <p>Vercel and GitHub Pages serve this site and keep their own server logs, which include IP addresses. Fonts and pictures are served from the site itself.</p>
-        <p><a href="https://vercel.com/legal/privacy-policy">Vercel privacy policy</a></p>
-        <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></p>
-      </Topic>
-      <Topic id="delete-title" title="Asking me to delete something">
-        <p>To have a message you sent, or your email address, deleted, write to <a href="mailto:exanesevan@gmail.com">exanesevan@gmail.com</a>.</p>
-      </Topic>
-    </div>
+    <h2>Hosting</h2>
+    <p>This site is served by Vercel or GitHub Pages, depending on the address you use. The host receives the technical details every browser sends when it loads a page, such as your IP address, and handles them under its own terms: the <a href="https://vercel.com/legal/privacy-policy">Vercel privacy policy</a> or the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. Fonts and pictures are served from the site itself.</p>
 
-    <section className="block" aria-labelledby="saved-title">
-      <div className="wrap">
-        <div className="privacy-setting">
-          <div>
-            <h2 id="saved-title">Saved settings</h2>
-            <p>Your theme choice is the only thing kept. If you switch remembering off in Cookie settings, only that answer is kept.</p>
-            <p role="status">{saved ? 'Saved theme on this device: ' + theme + '.' : 'No theme is saved on this device.'}</p>
-          </div>
-          <button type="button" className="button button--secondary" onClick={clearTheme} disabled={!saved}>Clear saved theme</button>
-        </div>
-      </div>
-    </section>
-  </>
+    <h2>The site check form</h2>
+    <p>When you submit the form on the Contact page, Web3Forms, the service that delivers the form, receives your name, email address, website address and optional note and emails them to me. I use them to run your free site check and reply within 2 working days, and for nothing else. Web3Forms handles that submission under its own <a href="https://web3forms.com/privacy">privacy policy</a>.</p>
+
+    <h2>Repository list and guestbook</h2>
+    <p>The list of my public repositories is requested from GitHub only when you press its button. Signing the guestbook sends nothing; the page only shows your entry back to you.</p>
+
+    <h2>What your browser keeps</h2>
+    <p>If you switch between the light and dark theme, your choice is saved only in your own browser, so the site remembers it next time. It is never sent anywhere. To stop this, open Cookie settings at the bottom of the page and untick the box. The saved theme is then removed and only that answer is kept.</p>
+
+    <h2>Deleting your details</h2>
+    <p>To ask me to delete a message you sent, or your email address, write to <a href="mailto:exanesevan@gmail.com">exanesevan@gmail.com</a>.</p>
+  </article>
 }
