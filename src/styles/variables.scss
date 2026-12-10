@@ -8,24 +8,43 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Style badge toggle                EPPE
+2026-12-10    Redesign the school badge         EPPE
 */
 
 $apc-blue: #003366;
 $apc-gold: #F2A900;
 
-/* Keep school colours inside the education badge. */
+/* A quiet education card; school colours stay on the small mark. */
 .apc-badge {
-  background-color: $apc-blue;
-  border: 1px solid $apc-gold;
-  color: #FFFFFF;
-  &__label { color: $apc-gold; }
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 6px;
+    background: $apc-blue;
+    color: $apc-gold;
+    font-weight: 700;
+    font-size: 0.875rem;
+    &::before { content: 'APC'; }
+  }
+  &__label { margin: 0; font-weight: 600; }
   &__toggle {
     min-height: 44px;
     padding: 0.5rem 1rem;
-    color: $apc-blue;
-    background-color: $apc-gold;
-    border: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--field-border);
     border-radius: 4px;
-    font-weight: 600;
   }
+  &__details { grid-column: 1 / -1; margin: 0; color: var(--muted); }
 }

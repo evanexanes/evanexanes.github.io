@@ -9,14 +9,14 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add gallery filter and preview    EPPE
 2026-12-10    Add preview controls              EPPE
+2026-12-10    Remove the questions block        EPPE
+2026-12-10    Show twelve pictures at first     EPPE
 */
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Gallery from '../components/Gallery'
 import Modal from '../components/Modal'
 import FinalCta from '../components/FinalCta'
-import Faq from '../components/Faq'
-import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
 import { gallery, galleryCategories, filterGallery } from '../data/gallery'
 
@@ -29,6 +29,7 @@ const fixCount = gallery.filter(item => item.category === 'sample-fix').length
 export default function GalleryPage() {
   const [category, setCategory] = useState('all')
   const [openId, setOpenId] = useState(null)
+  const [showAll, setShowAll] = useState(false)
   const visible = useMemo(() => filterGallery(gallery, category), [category])
   const openItem = gallery.find(item => item.id === openId) ?? null
 
@@ -58,10 +59,10 @@ export default function GalleryPage() {
         {galleryCategories.map(({ value, label }) =>
           <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>)}
       </div>
-      <p role="status">Showing {visible.length} of {gallery.length} screenshots</p>
-      <Gallery items={visible} onOpen={setOpenId} />
+      <p role="status">Showing {showAll ? visible.length : Math.min(visible.length, 12)} of {gallery.length} screenshots</p>
+      <Gallery items={showAll ? visible : visible.slice(0, 12)} onOpen={setOpenId} />
+      {!showAll && visible.length > 12 ? <button type="button" className="button button--secondary gallery__more" onClick={() => setShowAll(true)}>Show all {visible.length} screenshots</button> : null}
     </section>
-    <Faq items={faqs['/gallery']} />
     <FinalCta />
     <Modal isOpen={openItem !== null} onClose={() => setOpenId(null)} title={openItem ? openItem.alt : ''} className="modal--dark">
       {openItem ? <figure className="preview">

@@ -9,13 +9,12 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add project filters and cards     EPPE
 2026-12-10    Add Sample Fix and questions      EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import ProjectCard from '../components/ProjectCard'
 import SampleFixCard from '../components/SampleFixCard'
-import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
-import { faqs } from '../data/faqs'
 
 // Offer one pressed control per category and announce the visible total.
 export default function WorkPage({ projects, totalCount, filter, onFilterChange, isPending, listStyle, onOpenProject }) {
@@ -36,7 +35,6 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
       </ProjectCard>)}
     </div>
   </section>
-    <Faq items={faqs['/work']} />
     <FinalCta />
   </>
 }

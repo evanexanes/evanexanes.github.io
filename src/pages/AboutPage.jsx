@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Add the section list              EPPE
 2026-12-10    Show my portrait                  EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -22,10 +23,8 @@ import LegacyBadge from '../components/LegacyBadge'
 import RepoList from '../components/RepoList'
 import FinalCta from '../components/FinalCta'
 import Contents from '../components/Contents'
-import Faq from '../components/Faq'
 import CertificateList from '../components/CertificateList'
 import { certificates } from '../data/certificates'
-import { faqs } from '../data/faqs'
 import { skills } from '../data/skills'
 import { jobLine, steps } from '../data/facts'
 import { assetUrl } from '../utils/assetUrl'
@@ -40,7 +39,7 @@ const glance = [
 ]
 
 // Sections listed beside the page.
-const sections = [['glance-title', 'At a glance'], ['story-title', 'How I learned'], ['habits-title', 'How I work'], ['skills-title', 'Tools I use'], ['certificates-title', 'Certificates'], ['repos-title', 'Repositories'], ['faq-title', 'Questions']]
+const sections = [['glance-title', 'At a glance'], ['story-title', 'How I learned'], ['habits-title', 'How I work'], ['skills-title', 'Tools I use'], ['certificates-title', 'Certificates'], ['repos-title', 'Repositories']]
 
 // A belief first, then the facts and the story behind it.
 export default function AboutPage() {
@@ -113,7 +112,6 @@ export default function AboutPage() {
           <RepoList />
         </div></Block>
 
-        <Block white><Faq items={faqs['/about']} title="Questions about working with me" /></Block>
       </div>
     </div>
     <FinalCta />

@@ -8,19 +8,18 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add the section list              EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import Block from '../components/Block'
-import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import Contents from '../components/Contents'
 import { sampleFix } from '../data/offer'
 import { readings } from '../data/site'
-import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
 
 // Sections listed beside the page.
-const sections = [['lab-title', 'The laboratory runs'], ['faq-title', 'Questions']]
+const sections = [['lab-title', 'The laboratory runs']]
 
 // Readings first, then the pictures and what did not improve.
 export default function SampleFixPage() {
@@ -60,7 +59,6 @@ export default function SampleFixPage() {
             </div>
           </div>
         </Block>
-        <Block><Faq items={faqs['/sample-fix']} title="Questions about the sample" /></Block>
       </div>
     </div>
     <FinalCta />

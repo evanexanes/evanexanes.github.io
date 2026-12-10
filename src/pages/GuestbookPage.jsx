@@ -10,13 +10,12 @@ Date          Description                       Programmer name
 2026-12-10    Add the guestbook form            EPPE
 2026-12-10    Add thank-you and questions       EPPE
 2026-12-10    Link the in-app contact page      EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
-import Faq from '../components/Faq'
-import { faqs } from '../data/faqs'
 import { sourceRepo } from '../data/links'
 import FinalCta from '../components/FinalCta'
 
@@ -40,7 +39,6 @@ export default function GuestbookPage() {
       <div role="status">{signedAs ? <div className="thanks"><p>Thanks for signing. Nothing was saved or sent.</p><div className="actions">{nextLinks(signedAs)}</div></div> : null}</div>
       <p><a href="https://github.com/evanexanes/evanexanes.github.io/blob/feature/2_EPPE_customize_my_website/src/components/ContactForm.jsx">Read this form's source code on GitHub</a></p>
     </section>
-    <Faq items={faqs['/guestbook']} />
     <FinalCta />
   </>
 }

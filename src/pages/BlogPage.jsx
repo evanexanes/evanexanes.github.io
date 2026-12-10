@@ -7,15 +7,14 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import { useState } from 'react'
 import Block from '../components/Block'
 import PostCards from '../components/PostCards'
-import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import { posts, topics } from '../data/blogPosts'
-import { faqs } from '../data/faqs'
 
 // One pressed chip filters the list.
 export default function BlogPage() {
@@ -34,7 +33,6 @@ export default function BlogPage() {
         <PostCards items={shown} />
       </div>
     </Block>
-    <Block white><Faq items={faqs['/blog']} /></Block>
     <FinalCta />
   </>
 }

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Redesign the school badge         EPPE
 */
 
 import { Component } from 'react'
@@ -29,6 +30,7 @@ class LegacyBadge extends Component {
   render() {
     const { expanded } = this.state
     return <div className="apc-badge">
+      <span className="apc-badge__mark" aria-hidden="true" />
       <p className="apc-badge__label"><abbr title="Asia Pacific College">APC</abbr> BSIT, class of 2029</p>
       <button type="button" className="apc-badge__toggle" aria-expanded={expanded} aria-controls="apc-badge-details" onClick={this.handleToggle}>
         {expanded ? 'Hide details' : 'Show details'}

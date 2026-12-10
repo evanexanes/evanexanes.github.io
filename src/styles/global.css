@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Restore denim brand and contents  EPPE
 2026-12-10    Style meaningful pictures         EPPE
+2026-12-10    Style cards and gallery tiles     EPPE
 */
 
 /* Local typefaces */
@@ -256,10 +257,6 @@ main.wrap > section + section { margin-top: var(--section-space); }
 
 /* Certificate groups */
 .certs { display: grid; gap: 0.5rem; }
-.certs details { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
-.certs summary { min-height: 44px; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; }
-.certs ul { margin: 0; padding: 0 1rem 0.75rem; list-style: none; }
-.certs li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; border-top: 1px solid var(--line); color: var(--muted); }
 .chips li { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
 .certs a, .chips a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -415,3 +412,17 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 .proof-pair figure { margin: 0; }
 .proof-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; }
 .proof-pair figcaption { margin-top: 0.5rem; text-align: center; }
+
+/* Certificate cards, three across on wide screens. */
+.certs { display: grid; gap: 2rem; }
+.certs__grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); padding: 0; margin: 0.75rem 0 0; list-style: none; }
+.certs__grid li { display: grid; align-content: start; gap: 0.25rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.certs__grid li[hidden] { display: none; }
+.certs__picture img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--tint); border: 1px solid var(--line); }
+.certs > .button, .gallery__more { justify-self: center; }
+
+/* Even gallery tiles; phone screens are shown whole. */
+.gallery__open img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: top; }
+.gallery__item--tall .gallery__open { max-width: none; background: var(--tint); }
+.gallery__item--tall .gallery__open img { object-fit: contain; }
+.gallery__more { margin-inline: auto; }

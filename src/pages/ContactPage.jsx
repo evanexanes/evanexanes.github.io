@@ -10,12 +10,11 @@ Date          Description                       Programmer name
 2026-12-10    Add page sections                 EPPE
 2026-12-10    Add copy button and questions     EPPE
 2026-12-10    Add the site check form           EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import { useState } from 'react'
 import ContactLinks from '../components/ContactLinks'
-import Faq from '../components/Faq'
-import { faqs } from '../data/faqs'
 import CheckForm from '../components/CheckForm'
 import Block from '../components/Block'
 import { links } from '../data/links'
@@ -62,6 +61,5 @@ export default function ContactPage() {
         <ContactLinks items={links} />
       </div>
     </Block>
-    <Block><Faq items={faqs['/contact']} title="Questions before you write" /></Block>
   </>
 }

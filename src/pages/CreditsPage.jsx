@@ -10,11 +10,10 @@ Date          Description                       Programmer name
 2026-12-10    Add page sections                 EPPE
 2026-12-10    Add questions                     EPPE
 2026-12-10    Name the layout reference         EPPE
+2026-12-10    Remove the questions block        EPPE
 */
 
 import FinalCta from '../components/FinalCta'
-import Faq from '../components/Faq'
-import { faqs } from '../data/faqs'
 import { credits, creditGroups } from '../data/credits'
 import { aiChats, visibleChats } from '../data/aiChats'
 import { sourceRepo } from '../data/links'
@@ -53,8 +52,6 @@ export default function CreditsPage() {
       <p>The page structure and visual style follow <a href="https://nocodealchemist.com/">nocodealchemist.com</a> as a reference. No text, code or images were taken from it.</p>
       <p><a href={sourceRepo}>View this site's code on GitHub</a></p>
     </section>
-
-    <Faq items={faqs['/credits']} />
     <FinalCta />
   </>
 }

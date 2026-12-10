@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Match the new pages and routes    EPPE
+2026-12-10    Match the new page rules          EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -28,7 +29,7 @@ async function at(path) {
 }
 const main = () => document.getElementById('main')
 const hrefs = () => [...main().querySelectorAll('a')].map(a => a.getAttribute('href'))
-const FAQ_PATHS = ['/', '/services', '/blog', '/sample-fix', '/work', '/about', '/gallery', '/guestbook', '/contact', '/credits']
+const FAQ_PATHS = ['/', '/services']
 
 describe('phase 2', () => {
   it('D1 figures', async () => {
@@ -97,6 +98,7 @@ describe('phase 2', () => {
   })
   it('D6 gallery', async () => {
     await at('/gallery')
+    await userEvent.click(screen.getByRole('button', { name: 'Show all 37 screenshots' }))
     const srcs = () => [...main().querySelectorAll('figure img')].map(i => i.getAttribute('src').split('/').pop())
     expect(new Set(srcs()).size).toBe(37)
     for (const s of srcs()) expect(fs.existsSync('public/gallery/' + s)).toBe(true)
@@ -122,8 +124,8 @@ describe('phase 2', () => {
   it.each(FAQ_PATHS)('D9 faq on %s', async path => {
     const { faqs } = await import('./data/faqs')
     await at(path)
-    expect(faqs[path].length).toBeGreaterThanOrEqual(3)
-    expect(faqs[path].length).toBeLessThanOrEqual(5)
+    expect(faqs[path].length).toBeGreaterThanOrEqual(5)
+    expect(faqs[path].length).toBeLessThanOrEqual(6)
     for (const { q } of faqs[path]) expect(main().textContent).toContain(q)
     const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join('')
     expect(ld).toContain('FAQPage')
@@ -131,6 +133,10 @@ describe('phase 2', () => {
     expect((ld.match(/"Person"/g) || []).length).toBeGreaterThanOrEqual(1)
     expect(document.querySelectorAll('meta[name="description"]').length).toBeLessThanOrEqual(1)
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
+  })
+  it.each(['/work', '/about', '/contact', '/gallery'])('D9 no questions block on %s', async path => {
+    await at(path)
+    expect(main().querySelector('.faq')).toBeNull()
   })
   it('D10 privacy', async () => {
     localStorage.setItem('portfolio-spa:theme', 'dark')

@@ -8,20 +8,38 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-10    Fit the closing to each page      EPPE
 */
 
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
-// A role line, one headline, one sentence and one button.
+const check = ['/contact', 'Request a free site check']
+
+// Each page closes with the next step its reader is likely to need.
+const closings = {
+  '/': ["Get your website's speed and search readings in 2 working days", 'Send your name, email and website address. I reply by email with the readings and tell you whether the Fix fits.', ...check],
+  '/services': ['Not sure the Website Fix fits your site?', 'The free check answers that before you pay anything. I reply within 2 working days.', ...check],
+  '/sample-fix': ['Want these readings for your own website?', 'Send the address. I check it and email you the numbers within 2 working days.', '/contact', 'Send my website address'],
+  '/work': ['See one fix measured before and after', 'The Sample Fix shows the readings, the commit and what did not improve.', '/sample-fix', 'Read the Sample Fix'],
+  '/about': ['Have a question about my work or studies?', 'Email me, or find me on LinkedIn and GitHub.', '/contact', 'Contact me'],
+  '/gallery': ['Read what is behind these pictures', 'Each project has a short description and a link to its code.', '/work', 'See my work'],
+  '/blog': ['Does your website have one of these problems?', 'Send the address and I reply within 2 working days with what I found.', ...check],
+}
+
+// Form, credits and privacy pages end without a sales message.
 export default function FinalCta() {
+  const { pathname } = useLocation()
+  const path = pathname.replace(/\/$/, '') || '/'
+  const closing = closings[path.startsWith('/blog') ? '/blog' : path]
+  if (!closing) return null
+  const [title, text, to, label] = closing
   return <section className="block final-cta" aria-labelledby="final-cta-title">
     <div className="wrap final-cta__inner">
       <div>
-        <p className="kicker">Evan Exanes, web developer and SEO specialist</p>
-        <h2 id="final-cta-title">Get your website's speed and search readings in 2 working days</h2>
-        <p>Send your name, email and website address. I reply by email with the readings and tell you whether the Fix fits.</p>
+        <h2 id="final-cta-title">{title}</h2>
+        <p>{text}</p>
       </div>
-      <Link className="button button--primary" to="/contact">Request a free site check</Link>
+      <Link className="button button--primary" to={to}>{label}</Link>
     </div>
   </section>
 }
