@@ -16,13 +16,14 @@ Date          Description                       Programmer name
 2026-12-10    Redesign the whole About page     EPPE
 2026-12-10    Use the reference About layout    EPPE
 2026-12-10    Match the reference order         EPPE
+2026-12-10    Use the repository panel          EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Block from '../components/Block'
 import SkillList from '../components/SkillList'
 import LegacyBadge from '../components/LegacyBadge'
-import RepoList from '../components/RepoList'
+import RepoPanel from '../components/RepoPanel'
 import FinalCta from '../components/FinalCta'
 import Icon from '../components/Icon'
 import FigureStrip from '../components/FigureStrip'
@@ -100,10 +101,7 @@ export default function AboutPage() {
       <section className="story" aria-labelledby="skills-title">
         <div className="wrap stack"><p className="kicker">Evan's toolkit</p><h2 id="skills-title">Tools I use</h2><SkillList groups={skills} /></div>
       </section>
-      <Story label="Evan's code" id="repos-title" title="Public repositories">
-        <p>The list comes live from GitHub, so it is always current.</p>
-        <RepoList />
-      </Story>
+      <RepoPanel />
     </div>
 
     <Block labelledBy="glance-title"><div className="stack">

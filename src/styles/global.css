@@ -21,6 +21,7 @@ Date          Description                       Programmer name
 2026-12-10    Lay out About like the reference  EPPE
 2026-12-10    Balance cards, hero and About     EPPE
 2026-12-10    Style the Home visuals            EPPE
+2026-12-10    Redesign tools and repositories   EPPE
 */
 
 /* Local typefaces */
@@ -451,15 +452,6 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 .habits li { padding-top: 1rem; border-top: 2px solid var(--accent); }
 @media (min-width: 48em) { .habits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Tool rows: purpose on the left, tiles with proof on the right. */
-.toolkit { border-top: 1px solid var(--line); }
-.toolkit__row { display: grid; gap: 1rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-.toolkit__row > div > p { color: var(--muted); font-size: 0.9375rem; }
-.toolkit__tiles { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); padding: 0; margin: 0; list-style: none; }
-.toolkit__tiles li { display: grid; align-content: center; min-height: 4rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-.toolkit__tiles a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
-.toolkit__row:last-child .toolkit__tiles li { border-style: dashed; }
-@media (min-width: 48em) { .toolkit__row { grid-template-columns: 12rem minmax(0, 1fr); } }
 
 /* About, following the reference order in my own colours. */
 @media (min-width: 48em) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); } }
@@ -509,7 +501,7 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 main:has(> .hero2) { padding-top: 0; }
 
 /* One card style: the same edge and corner, shaded against its band. */
-.card, .readings li, .sample-fix, .panel, .working__grid li, .toolkit__tiles li, .certs__grid li, .certs__featured li { border: 1px solid var(--line); border-radius: 8px; }
+.card, .readings li, .sample-fix, .panel, .working__grid li, .certs__grid li, .certs__featured li { border: 1px solid var(--line); border-radius: 8px; }
 .card, .readings li, .sample-fix, .panel { background: var(--surface); }
 .block--white .card, .block--white .readings li, .block--white .sample-fix, .block--white .panel { background: var(--bg); }
 .card > img { border-radius: 8px 8px 0 0; }
@@ -555,3 +547,33 @@ main:has(> .hero2) { padding-top: 0; }
 .reports figcaption { margin-top: 0.5rem; font-weight: 600; color: var(--ink); }
 @media (min-width: 48em) { .reports { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .reports + .readings { margin-top: 1.5rem; }
+
+/* Tools: four cards, one row for each tool. */
+.toolkit { display: grid; gap: 1.5rem; }
+.toolkit__card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.toolkit__card > p { color: var(--muted); font-size: 0.9375rem; }
+.toolkit__card ul { padding: 0; margin: 1rem 0 0; list-style: none; }
+.toolkit__card li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; column-gap: 0.75rem; min-height: 3.25rem; border-top: 1px solid var(--line); }
+.toolkit__card .icon { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); }
+.toolkit__card strong { font-weight: 600; }
+.toolkit__card a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; font-size: 0.875rem; }
+@media (min-width: 48em) { .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Repositories: a dark panel with real picks beside the introduction. */
+.repo-panel-band { padding-block: 3.5rem; }
+.repo-panel { display: grid; gap: 2rem; padding: 2rem 1.5rem; border-radius: 12px; background: var(--night); color: var(--on-night); }
+.repo-panel__intro { display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
+.repo-panel .kicker, .repo-panel h2 { color: var(--on-night); }
+.repo-panel__intro a:link, .repo-panel__intro a:visited { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-night); }
+.repo-panel__list { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.repo-panel__picks { display: grid; gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+.repo-panel__picks li { display: grid; gap: 0.125rem; padding: 0.75rem 1rem; border: 1px solid #FFFFFF33; border-radius: 8px; }
+.repo-panel__picks a:link, .repo-panel__picks a:visited { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-night); font-weight: 600; }
+.repo-panel__picks small { color: var(--on-night); }
+.repo-panel .button--secondary { border-color: var(--on-night); color: var(--on-night); }
+.repo-panel .button--secondary:hover { background: #FFFFFF1F; color: var(--on-night); }
+.repo-panel :focus-visible { outline-color: var(--on-night); }
+.repo-panel .repos__list li { background: var(--surface); color: var(--ink); }
+.repo-panel .repos [role="status"] { color: var(--on-night); }
+@media (min-width: 40em) { .repo-panel__picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .repo-panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; padding: 3rem; } }

@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Credit my portrait                EPPE
 2026-12-10    Credit the hero photo             EPPE
 2026-12-10    Credit the cut-out tool           EPPE
+2026-12-10    Credit the tool logos             EPPE
 */
 
 // kind is one of package, font, learning, asset or tool.
@@ -37,6 +38,7 @@ export const credits = [
   { kind: 'learning', name: 'MDN Web Docs', usedFor: 'The dialog element, forms and CSS', licence: 'Reference', url: 'https://developer.mozilla.org/' },
   { kind: 'learning', name: 'W3Schools React tutorial', usedFor: 'The MOBPROG class exercises', licence: 'Reference', url: 'https://www.w3schools.com/react/' },
   { kind: 'learning', name: 'LinkedIn Learning: React Essential Training', usedFor: 'Components, props and state', licence: 'Course', url: 'https://www.linkedin.com/learning/search?keywords=React%20Essential%20Training' },
+  { kind: 'asset', name: 'Simple Icons', usedFor: 'Tool logos on About', licence: 'CC0 1.0', url: 'https://simpleicons.org' },
   { kind: 'asset', name: 'Photo of hands editing code (Pexels 574071)', usedFor: 'Home hero', licence: 'Pexels License', url: 'https://www.pexels.com/photo/574071/' },
   { kind: 'asset', name: 'My portrait photograph', usedFor: 'Home and About', licence: 'My own photo', url: 'https://github.com/evanexanes' },
   { kind: 'asset', name: 'Screenshots of my own sites and school projects', usedFor: 'Work cards and the gallery', licence: 'My own work', url: 'https://github.com/evanexanes' },
