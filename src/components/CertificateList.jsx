@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Show each certificate as a card   EPPE
+2026-12-10    Show all certificates at first    EPPE
 */
 
 import { useState } from 'react'
@@ -19,7 +20,7 @@ const thumb = pdf => pdf.replace(/([^/]+)\.pdf$/, 'thumbs/$1.webp')
 
 // Three per subject at first, so the page stays short until asked.
 export default function CertificateList() {
-  const [showAll, setShowAll] = useState(false)
+  const [showAll, setShowAll] = useState(true)
   return <div className="certs">
     {certificateGroups.map(group => <section key={group.slug} aria-labelledby={group.slug}>
       <h3 id={group.slug}>{group.title} ({group.count})</h3>
