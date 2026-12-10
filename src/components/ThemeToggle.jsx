@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Show the theme as a switch        EPPE
 */
 
 import { useContext, useState } from 'react'
@@ -22,7 +23,8 @@ export default function ThemeToggle() {
   }
   return <>
     <button className="theme-toggle" type="button" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={changeTheme}>
-      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+      <span>Dark<span className="theme-toggle__more"> theme</span></span>
+      <span className="theme-switch" aria-hidden="true" />
     </button>
     <span className="sr-only" role="status">{status}</span>
   </>

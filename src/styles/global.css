@@ -26,6 +26,7 @@ Date          Description                       Programmer name
 2026-12-10    Space the logo mark               EPPE
 2026-12-10    Style report visuals and cookies  EPPE
 2026-12-10    Style the privacy notice          EPPE
+2026-12-10    Redesign the phone layout         EPPE
 */
 
 /* Local typefaces */
@@ -656,3 +657,35 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .privacy-table th, .privacy-table td { vertical-align: top; }
 .privacy-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 @media (min-width: 48em) { .privacy-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Phones follow the reference: large serif title, intro on a card, ruled rows. */
+@media (max-width: 47.99em) {
+  :root { --section-space: 3rem; }
+  body { font-size: 1rem; line-height: 1.625; }
+  main h1, main .hero2 h1 { font-size: 2.5rem; line-height: 1.1; }
+  main h2 { font-size: 1.5rem; line-height: 1.25; }
+  main .block { padding-block: var(--section-space); }
+  main .kicker { color: var(--muted); }
+  main .lead { padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1rem; line-height: 1.625; }
+  main .block--white .lead { background: var(--bg); }
+
+  /* The header already carries the same button, so the hero keeps one action. */
+  .hero2 .actions .button--primary { display: none; }
+  .hero2 .note { font: italic 400 1rem/1.625 var(--font-display); }
+
+  /* Repeated items become hairline rows instead of boxes. */
+  main .checks, main .report__stats, main .report__changes, main .readings, main .working__grid { gap: 0; border-bottom: 1px solid var(--line); }
+  main .checks li, main .report__stats li, main .report__changes li, main .readings li, main .working__grid li { padding: 1.25rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+  main .cards:not(:has(.card > img)) { gap: 0; border-bottom: 1px solid var(--line); }
+  main .cards:not(:has(.card > img)) .card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+  main .cards:not(:has(.card > img)) .card > div { padding: 1.25rem 0; }
+
+  /* The report states its facts before the first screenshot. */
+  .report__facts { order: -1; }
+  .report__links { display: grid; gap: 0; }
+
+  /* Section list: ruled rows with an arrow pointing down the page. */
+  .page-contents a:link, .page-contents a:visited { position: relative; padding-right: 2rem; }
+  .page-contents a::after { content: '\2193'; position: absolute; right: 0; }
+  .readings + .note { margin-top: 0.75rem; }
+}
