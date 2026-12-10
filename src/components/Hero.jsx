@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-10    Show the readings under hero      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -27,6 +28,6 @@ export default function Hero() {
     <figure className="frame">
       <img src={assetUrl('gallery/corporate-home-desktop.webp')} alt="Home page of my practice company site on a desktop screen" width="1280" height="800" fetchPriority="high" />
     </figure>
-    <p className="note">A practice company site of mine, for a made-up business. Not a client.</p>
+    <p className="note">My own practice site, not a client. A copy of it, fixed on 4 December 2026, went from 78 to 85 on PageSpeed and from 5.3 s to 4.0 s to show its main content.</p>
   </section>
 }
