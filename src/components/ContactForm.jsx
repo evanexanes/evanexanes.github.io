@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Report the visitor type           EPPE
 2026-12-10    Add hints and required marks      EPPE
+2026-12-10    Match the contact form hints      EPPE
 */
 
 import { useRef, useState } from 'react'
@@ -65,12 +66,12 @@ export default function ContactForm({ onSigned }) {
 
   return <form className="form" noValidate onSubmit={handleSubmit}>
     <p className="field__hint">* Required</p>
-    <TextField ref={nameRef} id="guest-name" name="name" label="Your name" required placeholder="Type your name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
+    <TextField ref={nameRef} id="guest-name" name="name" label="Your name" required placeholder="Your name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
 
     <div className="field">
       <label htmlFor="guest-role" data-required>You are a...</label>
       <select ref={roleRef} id="guest-role" name="role" value={values.role} onChange={handleChange} {...errorProps(errors.role, 'guest-role')}>
-        <option value="">Choose one</option>
+        <option value="">Choose who you are</option>
         {roles.map(role => <option key={role} value={role}>{role}</option>)}
       </select>
       {errors.role ? <p id="guest-role-error" className="field__error">{errors.role}</p> : null}
@@ -97,7 +98,7 @@ export default function ContactForm({ onSigned }) {
 
     <div className="field">
       <label htmlFor="guest-note">Leave a note</label>
-      <textarea ref={noteRef} id="guest-note" name="note" rows="4" placeholder="Anything you want to tell me" value={values.note} onChange={handleChange} {...errorProps(errors.note, 'guest-note')} />
+      <textarea ref={noteRef} id="guest-note" name="note" rows="4" placeholder="Your message: what did you like, or what would you change?" value={values.note} onChange={handleChange} {...errorProps(errors.note, 'guest-note')} />
       <p className="field__hint">{values.note.length} of 500 characters</p>
       {errors.note ? <p id="guest-note-error" className="field__error">{errors.note}</p> : null}
     </div>
