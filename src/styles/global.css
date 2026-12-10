@@ -20,6 +20,7 @@ Date          Description                       Programmer name
 2026-12-10    Style the photo hero              EPPE
 2026-12-10    Lay out About like the reference  EPPE
 2026-12-10    Balance cards, hero and About     EPPE
+2026-12-10    Style the Home visuals            EPPE
 */
 
 /* Local typefaces */
@@ -541,3 +542,16 @@ main:has(> .hero2) { padding-top: 0; }
 .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
 .site-footer__top a { gap: 0.5rem; text-decoration: none; }
 .icon--plain { width: auto; height: auto; background: none; color: inherit; }
+
+/* Outcomes as icon rows divided by hairlines. */
+.icon-rows { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.icon-rows li { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.icon-rows .icon, .card > div > .icon { background: var(--accent); color: var(--on-accent); }
+
+/* Real speed reports side by side. */
+.reports { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+.reports figure { margin: 0; }
+.reports img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; }
+.reports figcaption { margin-top: 0.5rem; font-weight: 600; color: var(--ink); }
+@media (min-width: 48em) { .reports { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.reports + .readings { margin-top: 1.5rem; }

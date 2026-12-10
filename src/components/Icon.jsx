@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add contact icons                 EPPE
+2026-12-10    Add Home section icons            EPPE
 */
 
 // One path per icon, all drawn with the same stroke.
@@ -27,6 +28,11 @@ const paths = {
   mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
   linkedin: 'M4 4h16v16H4zM8 10v7M8 7v.01M12 17v-7M12 13c0-4 5-4 5 0v4',
   github: 'M8 6l-5 6 5 6M16 6l5 6-5 6',
+  phone: 'M8 3h8v18H8zM11 18h2',
+  search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4 4',
+  chart: 'M4 4v16h16M8 16v-4M12 16V8M16 16v-6',
+  shield: 'M12 3l7 3v6c0 5-4 8-7 9-3-1-7-4-7-9V6z',
+  cross: 'M6 6l12 12M18 6L6 18',
   person: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 15-5 16 0',
 }
 

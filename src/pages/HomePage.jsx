@@ -12,11 +12,13 @@ Date          Description                       Programmer name
 2026-12-10    Follow the reference layout       EPPE
 2026-12-10    Keep only pictures that prove it  EPPE
 2026-12-10    Replace the FAQ with promises     EPPE
+2026-12-10    Add pictures and icons            EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Block from '../components/Block'
 import Hero from '../components/Hero'
+import Icon from '../components/Icon'
 import FigureStrip from '../components/FigureStrip'
 import ProjectCard from '../components/ProjectCard'
 import PostCards from '../components/PostCards'
@@ -28,6 +30,10 @@ import { assetUrl } from '../utils/assetUrl'
 
 // Featured cards open the same details dialog as the Work page.
 const featured = projects.filter(project => project.featured)
+
+// One icon per outcome and per audience card, in list order.
+const outcomeIcons = ['gauge', 'phone', 'search', 'chart', 'shield']
+const audienceIcons = ['work', 'page', 'person', 'cross']
 
 // Offer first, then the problem, the steps, the proof and the questions.
 export default function HomePage({ onOpenProject = () => {} }) {
@@ -58,9 +64,19 @@ export default function HomePage({ onOpenProject = () => {} }) {
           <p className="kicker">What you get</p>
           <h2 id="outcome-title">What the Website Fix gets you</h2>
           <p>One fixed job on the site you already have. Every item is agreed in writing before you pay.</p>
+          <div className="proof-pair">
+            <figure>
+              <img src={assetUrl('gallery/samplefix-before-phone.webp')} alt="Practice company home page on a phone before the fix, with no enquiry button" width="780" height="1688" loading="lazy" />
+              <figcaption>Before: no way to enquire</figcaption>
+            </figure>
+            <figure>
+              <img src={assetUrl('gallery/samplefix-after-phone.webp')} alt="The same page after the fix, with a Free Consultation button" width="780" height="1688" loading="lazy" />
+              <figcaption>After: an enquiry button</figcaption>
+            </figure>
+          </div>
         </div>
         <div className="stack">
-          <ul className="ticks">{outcomes.map(item => <li key={item}>{item}</li>)}</ul>
+          <ul className="icon-rows">{outcomes.map((item, index) => <li key={item}><Icon name={outcomeIcons[index]} /><p>{item}</p></li>)}</ul>
           <p className="note">I do not promise rankings or a set number of leads.</p>
         </div>
       </div>
@@ -92,6 +108,16 @@ export default function HomePage({ onOpenProject = () => {} }) {
         </div>
         <SampleFixCard />
       </div>
+      <div className="reports">
+        <figure>
+          <img src={assetUrl('proof/report-before.webp')} alt="PageSpeed Insights mobile report before the fix: performance 78, main content after 5.3 seconds" width="955" height="607" loading="lazy" />
+          <figcaption>Before: performance 78</figcaption>
+        </figure>
+        <figure>
+          <img src={assetUrl('proof/report-after.webp')} alt="PageSpeed Insights mobile report after the fix: performance 85, main content after 4.0 seconds" width="955" height="607" loading="lazy" />
+          <figcaption>After: performance 85</figcaption>
+        </figure>
+      </div>
       <ul className="readings">
         {readings.map(item => <li key={item.label}><strong>{item.before} → {item.after}</strong><span>{item.label}</span></li>)}
       </ul>
@@ -117,7 +143,7 @@ export default function HomePage({ onOpenProject = () => {} }) {
         <p className="kicker">Who this is for</p>
         <h2 id="audience-title">Owners whose website brings visitors but few enquiries</h2>
         <ul className="cards cards--4">
-          {audience.map(item => <li className="card" key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
+          {audience.map((item, index) => <li className="card" key={item.title}><div><Icon name={audienceIcons[index]} /><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
         </ul>
       </div>
     </Block>
