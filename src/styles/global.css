@@ -23,6 +23,7 @@ Date          Description                       Programmer name
 2026-12-10    Style the Home visuals            EPPE
 2026-12-10    Redesign tools and repositories   EPPE
 2026-12-10    Style the Sample Fix report       EPPE
+2026-12-10    Space the logo mark               EPPE
 */
 
 /* Local typefaces */
@@ -596,3 +597,7 @@ main:has(> .hero2) { padding-top: 0; }
 .table-wrap th, .table-wrap td { vertical-align: top; }
 @media (min-width: 48em) { .report__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .report__changes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .report__caption ~ tbody th { width: 40%; overflow-wrap: normal; }
+
+/* My mark sits beside my name in the header and footer. */
+header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
+.site-footer__brand { display: flex; align-items: center; gap: 0.5rem; }

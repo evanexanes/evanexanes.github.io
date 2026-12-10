@@ -13,10 +13,12 @@ Date          Description                       Programmer name
 2026-12-10    Move offer pages to the footer    EPPE
 2026-12-10    Put contacts on the right         EPPE
 2026-12-10    Remove duplicate footer links     EPPE
+2026-12-10    Show my mark by my name           EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
+import Logo from './Logo'
 import { links, sourceRepo } from '../data/links'
 
 // Pages listed in the footer, Credits included.
@@ -28,7 +30,7 @@ export default function Footer() {
     <div className="wrap site-footer__inner">
       <div className="site-footer__top">
         <div>
-          <p className="site-footer__brand">Evan Exanes</p>
+          <p className="site-footer__brand"><Logo />Evan Exanes</p>
           <p>Fixed on a copy first, then live.</p>
         </div>
         <ul className="site-footer__links">
