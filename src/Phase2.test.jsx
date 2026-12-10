@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Match the new pages and routes    EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -27,8 +28,7 @@ async function at(path) {
 }
 const main = () => document.getElementById('main')
 const hrefs = () => [...main().querySelectorAll('a')].map(a => a.getAttribute('href'))
-const LIVE = 'https://evanexanes.github.io/'
-const FAQ_PATHS = ['/', '/work', '/about', '/gallery', '/guestbook', '/contact', '/credits']
+const FAQ_PATHS = ['/', '/services', '/blog', '/sample-fix', '/work', '/about', '/gallery', '/guestbook', '/contact', '/credits']
 
 describe('phase 2', () => {
   it('D1 figures', async () => {
@@ -39,15 +39,25 @@ describe('phase 2', () => {
     expect(t).toMatch(/5\s*sites of my own/i)
     expect(t).toMatch(/4\s*school projects/i)
   })
-  it('D2 work with me', async () => {
-    await at('/')
-    screen.getByRole('heading', { level: 2, name: 'Work with me' })
-    for (const n of ['Free site check', 'Website Fix', 'Full rebuild']) expect(main().textContent).toContain(n)
-    const check = screen.getByRole('link', { name: 'Request a free site check' })
-    expect(check.getAttribute('href')).toBe(LIVE + '07-contact.html')
-    expect(check.className).not.toContain('button--primary')
-    expect(screen.getByRole('link', { name: 'How the Website Fix works' }).getAttribute('href')).toBe(LIVE + 'services.html')
-    expect(document.body.textContent).not.toMatch(/USD/)
+  it('D2 services and prices', async () => {
+    await at('/services')
+    for (const n of ['Free site check', 'Website Fix', 'Full rebuild', 'USD 600']) expect(main().textContent).toContain(n)
+    expect(hrefs()).toContain('/contact')
+    expect(hrefs()).toContain('/sample-fix')
+  })
+  it('blog filters by topic and opens a note', async () => {
+    await at('/blog')
+    await userEvent.click(screen.getByRole('button', { name: 'Technical SEO' }))
+    expect(screen.getAllByRole('link', { name: 'Read the article' })).toHaveLength(1)
+    await userEvent.click(screen.getByRole('link', { name: 'Read the article' }))
+    await waitFor(() => expect(where.pathname).toBe('/blog/why-your-site-shows-no-description-in-google'))
+    expect(document.querySelector('meta[name="robots"]')).toBeNull()
+  })
+  it('site check form refuses empty fields without sending', async () => {
+    await at('/contact')
+    await userEvent.click(screen.getByRole('button', { name: 'Send my request' }))
+    expect(main().textContent).toContain('Please enter your website address.')
+    expect(document.activeElement.getAttribute('name')).toBe('name')
   })
   it.each(['/', '/work'])('D3 sample fix on %s', async path => {
     await at(path)
@@ -58,7 +68,7 @@ describe('phase 2', () => {
     const dialog = document.querySelector('dialog[open]')
     for (const s of ['333 ms', '472 ms', '94']) expect(dialog.textContent).toContain(s)
     const out = [...dialog.querySelectorAll('a')].map(a => a.href)
-    expect(out).toContain(LIVE + 'sample-fix.html')
+    expect([...dialog.querySelectorAll('a')].map(a => a.getAttribute('href'))).toContain('/sample-fix')
     expect(out).toContain('https://github.com/evanexanes/corporate-website/commit/a5bade3')
     const imgs = [...dialog.querySelectorAll('img')]
     expect(imgs.length).toBeGreaterThanOrEqual(2)
@@ -107,7 +117,7 @@ describe('phase 2', () => {
   it('D8 contact', async () => {
     await at('/contact')
     screen.getByRole('button', { name: 'Copy email address' })
-    expect(hrefs()).toContain(LIVE + '07-contact.html')
+    screen.getByRole('form', { name: 'Free site check' })
   })
   it.each(FAQ_PATHS)('D9 faq on %s', async path => {
     const { faqs } = await import('./data/faqs')
@@ -143,7 +153,6 @@ describe('phase 2', () => {
   it('global bans', async () => {
     for (const p of [...FAQ_PATHS, '/privacy']) {
       const view = await at(p)
-      expect(document.body.textContent).not.toMatch(/USD|How much of my time does this take/i)
       expect(hrefs().filter(h => /08-case/i.test(h))).toEqual([])
       view.unmount()
     }

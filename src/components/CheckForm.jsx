@@ -1,0 +1,74 @@
+/*
+Program name : CheckForm.jsx
+Description  : Send a free site check request by email service.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { validateCheck } from '../utils/validateCheck'
+
+// Public form key of the Web3Forms service, safe to ship in the browser.
+const accessKey = 'dae31f1c-c049-45db-a905-1a70c41cd405'
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', auto: 'name' },
+  { name: 'email', label: 'Email address', type: 'email', auto: 'email' },
+  { name: 'website', label: 'Website address', type: 'text', auto: 'url' },
+]
+
+// Keep the typed text when sending fails, so nothing is lost.
+export default function CheckForm() {
+  const [values, setValues] = useState({ name: '', email: '', website: '', message: '', botcheck: '' })
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState('idle')
+  const form = useRef(null)
+
+  // Store each field under its own name.
+  function handleChange(event) {
+    const { name, value } = event.target
+    setValues(prev => ({ ...prev, [name]: value }))
+  }
+
+  // Validate, focus the first problem, then post the request.
+  async function handleSubmit(event) {
+    event.preventDefault()
+    const found = validateCheck(values)
+    setErrors(found)
+    const first = Object.keys(found)[0]
+    if (first) { form.current.elements[first].focus(); return }
+    setStatus('sending')
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: accessKey, subject: 'Free site check request', ...values }),
+      })
+      setStatus(response.ok ? 'sent' : 'failed')
+    } catch {
+      setStatus('failed')
+    }
+  }
+
+  if (status === 'sent') return <div className="form-card" role="status"><h2>Request sent</h2><p>I will check your site and email your readings within 2 working days.</p></div>
+  return <form ref={form} className="form form-card" onSubmit={handleSubmit} noValidate aria-label="Free site check">
+    {fields.map(field => <p className="field" key={field.name}>
+      <label htmlFor={'check-' + field.name}>{field.label}</label>
+      <input id={'check-' + field.name} name={field.name} type={field.type} autoComplete={field.auto} value={values[field.name]} onChange={handleChange}
+        aria-invalid={errors[field.name] ? 'true' : undefined} aria-describedby={errors[field.name] ? 'check-' + field.name + '-error' : undefined} />
+      {errors[field.name] && <span className="field__error" id={'check-' + field.name + '-error'}>{errors[field.name]}</span>}
+    </p>)}
+    <p className="field">
+      <label htmlFor="check-message">Notes (optional)</label>
+      <textarea id="check-message" name="message" rows="3" value={values.message} onChange={handleChange} />
+    </p>
+    <input className="hp" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.botcheck} onChange={handleChange} />
+    <button className="button button--primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send my request'}</button>
+    {status === 'failed' && <p className="field__error" role="alert">That did not send. Your text is still here. Email me at exanesevan@gmail.com.</p>}
+    <small>I use these details only to reply to you. Read the <Link to="/privacy">privacy notice</Link>.</small>
+  </form>
+}

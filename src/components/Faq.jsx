@@ -7,13 +7,14 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Open the first answer             EPPE
 */
 
 import { useState } from 'react'
 
 // Opening one answer closes the one that was open before.
 export default function Faq({ items, title = 'Questions people ask' }) {
-  const [openIndex, setOpenIndex] = useState(null)
+  const [openIndex, setOpenIndex] = useState(0)
 
   // Track which disclosure the visitor opened last.
   function handleToggle(index, event) {

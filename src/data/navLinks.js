@@ -8,16 +8,20 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add descriptions and privacy      EPPE
+2026-12-10    Add Services, Blog and sample     EPPE
 */
 
 // Header order follows the portfolio's reading order.
 export const navLinks = [
   { path: '/', label: 'Home', title: 'Evan Exanes | Web developer and SEO specialist', inNav: true, description: 'Evan Exanes is a web developer, SEO specialist and BSIT student at Asia Pacific College. See his school projects and websites, with links to the code.' },
+  { path: '/services', label: 'Services', title: 'Services | Evan Exanes', inNav: true, description: 'The free site check, the USD 600 Website Fix on up to 10 pages, and how a rebuild is quoted.' },
   { path: '/work', label: 'Work', title: 'Work | Evan Exanes', inNav: true, description: 'School projects and practice websites by Evan Exanes, each with its code and, where it exists, a live page.' },
+  { path: '/blog', label: 'Blog', title: 'Blog | Evan Exanes', inNav: true, description: 'Short notes on page speed, search basics and safe website repairs from measured work.' },
+  { path: '/sample-fix', label: 'Sample Fix', title: 'Sample Fix | Evan Exanes', inNav: true, description: 'One Website Fix on a practice company site, measured before and after.' },
   { path: '/about', label: 'About', title: 'About | Evan Exanes', inNav: true, description: 'About Evan Exanes: education, work, tools and 33 certificates with their PDF files.' },
   { path: '/gallery', label: 'Gallery', title: 'Gallery | Evan Exanes', inNav: true, description: 'Screenshots from the websites and school projects built by Evan Exanes.' },
   { path: '/guestbook', label: 'Guestbook', title: 'Guestbook | Evan Exanes', inNav: true, description: 'A working React form demo. Nothing typed here is saved or sent.' },
-  { path: '/contact', label: 'Contact me', title: 'Contact | Evan Exanes', inNav: true, description: 'Email, LinkedIn and GitHub links for Evan Exanes in Manila, UTC+8.' },
+  { path: '/contact', label: 'Request a free site check', title: 'Contact | Evan Exanes', inNav: true, description: 'Request a free site check, or reach Evan Exanes by email, LinkedIn or GitHub.' },
   { path: '/credits', label: 'Credits', title: 'Credits | Evan Exanes', inNav: false, description: 'Packages, fonts, lessons, pictures and tools used to build this portfolio.' },
   { path: '/privacy', label: 'Privacy', title: 'Privacy | Evan Exanes', inNav: false, description: 'What this portfolio stores on your device and what it does not collect.' },
 ]

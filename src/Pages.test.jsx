@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Match the new Home page           EPPE
 */
 
 import fs from 'node:fs'
@@ -34,9 +35,9 @@ it('Home has one h1 with Evan\'s name, role, tagline and a /work CTA', () => {
   renderIn(<HomePage />)
   const h1s = screen.getAllByRole('heading', { level: 1 })
   expect(h1s).toHaveLength(1)
-  expect(h1s[0]).toHaveTextContent('Evan Exanes, web developer and SEO specialist')
-  expect(screen.getByText(/measure their speed and search setup/)).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
+  expect(h1s[0]).toHaveTextContent('Your website fixed in 14 days, on a copy first')
+  expect(screen.getByText(/then show you the readings before and after/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'See all work' })).toHaveAttribute('href', '/work')
 })
 
 it('About renders background copy and every skills.js group and item via SkillList', () => {

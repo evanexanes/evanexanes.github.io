@@ -1,6 +1,6 @@
 /*
 Program name : HomePage.jsx
-Description  : Home: hero, figures, selected work, habits, FAQ and closing.
+Description  : Home: offer, problem, steps, proof, work, blog and FAQ.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -9,57 +9,144 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page sections                 EPPE
 2026-12-10    Add the Work with me section      EPPE
+2026-12-10    Follow the reference layout       EPPE
 */
 
 import { Link } from 'react-router-dom'
+import Block from '../components/Block'
 import Hero from '../components/Hero'
 import FigureStrip from '../components/FigureStrip'
 import ProjectCard from '../components/ProjectCard'
+import PostCards from '../components/PostCards'
+import SampleFixCard from '../components/SampleFixCard'
 import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
-import WorkWithMe from '../components/WorkWithMe'
 import { projects } from '../data/projects'
-import { steps, jobLine } from '../data/facts'
+import { ladder, faults, outcomes, readings, audience } from '../data/site'
 import { faqs } from '../data/faqs'
+import { assetUrl } from '../utils/assetUrl'
 
 // Featured cards open the same details dialog as the Work page.
 const featured = projects.filter(project => project.featured)
 
-// Proof first for a reader who already knows my name.
+// Offer first, then the problem, the steps, the proof and the questions.
 export default function HomePage({ onOpenProject = () => {} }) {
   return <>
     <Hero />
-    <FigureStrip />
+    <div className="wrap"><FigureStrip /></div>
 
-    <section className="band" aria-labelledby="home-work-title">
-      <div className="band__head">
-        <h2 id="home-work-title">Work you can check</h2>
-        <Link to="/work">See all work</Link>
+    <Block white labelledBy="faults-title">
+      <div className="split">
+        <div className="panel">
+          <p className="kicker">Where small sites lose enquiries</p>
+          <h2 id="faults-title">Three faults that can cost you enquiries</h2>
+          <p>I found all three on a practice company site I built, and measured them before fixing it.</p>
+          <p className="note">From the inside, all three look like a quiet inbox.</p>
+        </div>
+        <ul className="cards cards--2">
+          {faults.map(fault => <li className="card" key={fault.title}>
+            <img src={assetUrl(fault.image)} alt={fault.alt} loading="lazy" />
+            <div><h3>{fault.title}</h3><p>{fault.body}</p></div>
+          </li>)}
+        </ul>
       </div>
-      <div className="project-grid">
-        {featured.map(project => <ProjectCard key={project.slug} {...project}>
-          <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>
-        </ProjectCard>)}
+    </Block>
+
+    <Block labelledBy="outcome-title">
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">What you get</p>
+          <h2 id="outcome-title">What the Website Fix gets you</h2>
+          <p>One fixed job on the site you already have. Every item is agreed in writing before you pay.</p>
+        </div>
+        <div className="stack">
+          <ul className="ticks">{outcomes.map(item => <li key={item}>{item}</li>)}</ul>
+          <p className="note">I do not promise rankings or a set number of leads.</p>
+        </div>
       </div>
-    </section>
+    </Block>
 
-    <section className="band" aria-labelledby="home-steps-title">
-      <h2 id="home-steps-title">How I work</h2>
-      <ol className="steps">
-        {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}
-      </ol>
-      <div className="cta-band"><Link className="button button--primary" to="/contact">Contact me</Link></div>
-    </section>
+    <Block white labelledBy="steps-title">
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">How the work runs</p>
+          <h2 id="steps-title">Each step priced, and you can stop after the free check</h2>
+          <Link className="arrow-link" to="/services">See what each step includes</Link>
+        </div>
+        <div className="stack">
+          <ol className="timeline">
+            {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
+          </ol>
+          <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
+        </div>
+      </div>
+    </Block>
 
-    <section className="band" aria-labelledby="home-about-title">
-      <h2 id="home-about-title">About me</h2>
-      <p>I study BSIT at Asia Pacific College in Manila. Work: {jobLine}.</p>
-      <p><Link to="/about">More about me</Link></p>
-    </section>
+    <Block labelledBy="proof-title">
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">Proof you can check</p>
+          <h2 id="proof-title">Before and after, measured the same day</h2>
+          <p>Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.</p>
+          <Link className="arrow-link" to="/sample-fix">Read the whole Sample Fix</Link>
+        </div>
+        <SampleFixCard />
+      </div>
+      <ul className="readings">
+        {readings.map(item => <li key={item.label}><strong>{item.before} → {item.after}</strong><span>{item.label}</span></li>)}
+      </ul>
+      <p className="note">PageSpeed Insights, one run each; single runs vary.</p>
+    </Block>
 
-    <WorkWithMe />
+    <Block white labelledBy="home-work-title">
+      <div className="stack">
+        <div className="band__head">
+          <h2 id="home-work-title">Work you can check</h2>
+          <Link className="arrow-link" to="/work">See all work</Link>
+        </div>
+        <div className="project-grid">
+          {featured.map(project => <ProjectCard key={project.slug} {...project}>
+            <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>
+          </ProjectCard>)}
+        </div>
+      </div>
+    </Block>
 
-    <Faq items={faqs['/']} />
+    <Block labelledBy="audience-title">
+      <div className="stack">
+        <p className="kicker">Who this is for</p>
+        <h2 id="audience-title">Owners whose website brings visitors but few enquiries</h2>
+        <ul className="cards cards--4">
+          {audience.map(item => <li className="card" key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
+        </ul>
+      </div>
+    </Block>
+
+    <Block white labelledBy="home-blog-title">
+      <div className="stack">
+        <div className="band__head">
+          <h2 id="home-blog-title">Questions small businesses ask</h2>
+          <Link className="arrow-link" to="/blog">See all articles</Link>
+        </div>
+        <PostCards />
+      </div>
+    </Block>
+
+    <Block labelledBy="home-about-title">
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">About</p>
+          <h2 id="home-about-title">I fix it on a copy first, not on your live site</h2>
+          <p>I'm Evan Exanes, a web developer and SEO specialist in Metro Manila, studying IT at Asia Pacific College while working evenings in junior web support. You deal with me directly, and every login stays yours.</p>
+          <Link className="arrow-link" to="/about">More about my background</Link>
+        </div>
+        <figure className="frame">
+          <img src={assetUrl('gallery/motopulse-priority-desktop.webp')} alt="MotoPulse screen ordering overdue motorcycle maintenance by urgency" width="1280" height="800" loading="lazy" />
+        </figure>
+      </div>
+    </Block>
+
+    <Block white><Faq items={faqs['/']} title="Questions before you start" /></Block>
     <FinalCta />
   </>
 }

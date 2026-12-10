@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Describe the site check form      EPPE
 */
 
 import { useContext } from 'react'
@@ -23,7 +24,9 @@ export default function PrivacyPage() {
       <h2>What is stored</h2>
       <p>Only your light or dark theme choice, saved in your own browser. It is never sent anywhere.</p>
       <h2>What is not collected</h2>
-      <p>No form data is kept. The guestbook sends nothing.</p>
+      <p>This site keeps no form data. The guestbook sends nothing.</p>
+      <h2>The site check form</h2>
+      <p>What you type in the form on the Contact page goes to me by email through <a href="https://web3forms.com/privacy">Web3Forms</a>. I use it only to reply to you.</p>
       <h2>Hosting and other services</h2>
       <p>GitHub Pages and Vercel host this site and keep server logs that include IP addresses. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> and the <a href="https://vercel.com/legal/privacy-policy">Vercel privacy policy</a>.</p>
       <p>The repository list on the About page asks GitHub's API from your browser. Fonts are served from this site.</p>

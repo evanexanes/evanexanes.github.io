@@ -7,10 +7,11 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Follow the reference layout       EPPE
 */
 
 // Match the names shared by utility classes and the active theme.
-const palette = ['bg', 'surface', 'tint', 'ink', 'muted', 'denim', 'denim-hover', 'denim-active', 'visited', 'on-denim', 'line', 'field-border', 'danger', 'success']
+const palette = ['bg', 'surface', 'tint', 'ink', 'muted', 'accent', 'accent-hover', 'accent-active', 'visited', 'on-accent', 'line', 'field-border', 'danger', 'success']
 
 // Keep browser resets local and omit unused opacity controls.
 export default {

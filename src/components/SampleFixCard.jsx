@@ -7,12 +7,13 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Link the in-app sample page       EPPE
 */
 
 import { useState } from 'react'
 import Modal from './Modal'
 import { sampleFix } from '../data/offer'
-import { liveUrl } from '../data/liveSite'
+import { Link } from 'react-router-dom'
 import { assetUrl } from '../utils/assetUrl'
 
 // The card gives the headline reading; the dialog adds what did not improve.
@@ -42,7 +43,7 @@ export default function SampleFixCard() {
           </figure>)}
         </div>
         <div className="actions">
-          <a href={liveUrl('sample-fix.html')}>Read the full report</a>
+          <Link to="/sample-fix">Read the full report</Link>
           <a href={sampleFix.commit}>See the commit with the changes</a>
         </div>
       </div>

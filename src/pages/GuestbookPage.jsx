@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add the guestbook form            EPPE
 2026-12-10    Add thank-you and questions       EPPE
+2026-12-10    Link the in-app contact page      EPPE
 */
 
 import { useState } from 'react'
@@ -16,7 +17,6 @@ import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
 import Faq from '../components/Faq'
 import { faqs } from '../data/faqs'
-import { liveUrl } from '../data/liveSite'
 import { sourceRepo } from '../data/links'
 import FinalCta from '../components/FinalCta'
 
@@ -24,7 +24,7 @@ import FinalCta from '../components/FinalCta'
 function nextLinks(role) {
   if (role === 'Recruiter or hiring manager') return <><Link to="/work">See my work</Link><Link to="/contact">Contact me</Link></>
   if (role === 'Developer or tech peer' || role === 'Student or instructor') return <a href={sourceRepo}>View the code on GitHub</a>
-  if (role === 'Small business owner') return <a href={liveUrl('07-contact.html')}>Request a free site check</a>
+  if (role === 'Small business owner') return <Link to="/contact">Request a free site check</Link>
   return <Link to="/">Back to Home</Link>
 }
 

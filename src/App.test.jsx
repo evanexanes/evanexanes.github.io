@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Cover real route navigation       EPPE
 2026-12-10    Exercise project filters          EPPE
 2026-12-10    Cover the details modal           EPPE
+2026-12-10    Match the new Home headline       EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -29,7 +30,7 @@ it('renders Home at /', () => {
   renderAt('/')
   const headings = screen.getAllByRole('heading', { level: 1 })
   expect(headings).toHaveLength(1)
-  expect(headings[0]).toHaveTextContent(/Exanes/)
+  expect(headings[0]).toHaveTextContent(/Your website fixed/)
 })
 it('shows one nav link per inNav entry', () => {
   renderAt('/')

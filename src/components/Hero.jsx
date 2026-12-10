@@ -7,21 +7,26 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Follow the reference layout       EPPE
 */
 
 import { Link } from 'react-router-dom'
-import { jobLine } from '../data/facts'
+import { assetUrl } from '../utils/assetUrl'
 
-// Audience line, one heading, the tagline, the facts and two actions.
+// Audience, a two-part headline, one promise, two actions and the proof.
 export default function Hero() {
-  return <section className="hero" aria-labelledby="hero-title">
-    <p className="eyebrow">For recruiters and developers</p>
-    <h1 id="hero-title">Evan Exanes, web developer and SEO specialist</h1>
-    <p className="lead">I build websites, then measure their speed and search setup with public tools.</p>
-    <p className="hero__facts">BSIT student at Asia Pacific College, class of 2029. {jobLine}.</p>
+  return <section className="hero wrap" aria-labelledby="hero-title">
+    <p className="kicker">For small service businesses on WordPress, Wix or a template site</p>
+    <h1 id="hero-title">Your website fixed in 14 days, <span className="hero__accent">on a copy first</span></h1>
+    <p className="lead">I fix slow loading, broken phone layouts, search basics and your enquiry button, then show you the readings before and after.</p>
     <div className="actions">
-      <Link className="button button--primary" to="/contact">Contact me</Link>
-      <Link className="button button--secondary" to="/work">See my work</Link>
+      <Link className="button button--primary" to="/contact">Request a free site check</Link>
+      <Link className="button button--secondary" to="/sample-fix">See the Sample Fix</Link>
     </div>
+    <p className="note">Evan Exanes, web developer and SEO specialist. The check is free and you owe nothing afterwards.</p>
+    <figure className="frame">
+      <img src={assetUrl('gallery/corporate-home-desktop.webp')} alt="Home page of my practice company site on a desktop screen" width="1280" height="800" fetchPriority="high" />
+    </figure>
+    <p className="note">A practice company site of mine, for a made-up business. Not a client.</p>
   </section>
 }

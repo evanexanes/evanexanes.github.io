@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page sections                 EPPE
 2026-12-10    Add questions                     EPPE
+2026-12-10    Name the layout reference         EPPE
 */
 
 import FinalCta from '../components/FinalCta'
@@ -47,9 +48,9 @@ export default function CreditsPage() {
 
     <section className="band" aria-labelledby="credits-help">
       <h2 id="credits-help">How I used chat assistants</h2>
-      <p>I used Claude and ChatGPT to plan the routes and hooks, review code and explain validator errors. I wrote the page copy, chose the design, ran every test and validator myself, and checked each change in the browser.</p>
+      <p>I used Claude, ChatGPT and Gemini to plan, write and test much of this code and to draft page text. I made the project decisions, including the design direction.</p>
       {chats.length > 0 ? <ul>{chats.map(chat => <li key={chat.href}><a href={chat.href}>{chat.label}</a>: {chat.usedFor}</li>)}</ul> : null}
-      <p>Patterns such as the figure strip, the closing call-to-action band and the questions section were studied on professional portfolio and service sites. No text, code or images were reused.</p>
+      <p>The page structure and visual style follow <a href="https://nocodealchemist.com/">nocodealchemist.com</a> as a reference. No text, code or images were taken from it.</p>
       <p><a href={sourceRepo}>View this site's code on GitHub</a></p>
     </section>
 

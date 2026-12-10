@@ -9,13 +9,13 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add modal headlines               EPPE
 2026-12-10    Add case study pages              EPPE
+2026-12-10    Add two project pictures          EPPE
 */
 
 // Approved work samples and their public destinations.
 export const projects = [
   {
     "slug": "corporate-website",
-    "caseStudy": "02-case-study-corporate.html",
     "title": "Company site in Elementor",
     "course": "Independent project",
     "kind": "own-site",
@@ -43,7 +43,6 @@ export const projects = [
   },
   {
     "slug": "blog-website",
-    "caseStudy": "03-case-study-blog.html",
     "title": "Travel blog in WordPress",
     "course": "Independent project",
     "kind": "own-site",
@@ -61,11 +60,15 @@ export const projects = [
       "live": "https://evanexanes.github.io/blog-website/",
       "code": "https://github.com/evanexanes/blog-website"
     },
-    "image": null
+    "image": {
+      "src": "gallery/blog-home-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Travel blog home page"
+    }
   },
   {
     "slug": "ecommerce-website",
-    "caseStudy": "04-case-study-ecommerce.html",
     "title": "OneStopShop WooCommerce store",
     "course": "Independent project",
     "kind": "own-site",
@@ -92,7 +95,6 @@ export const projects = [
   },
   {
     "slug": "personal-website",
-    "caseStudy": "05-case-study-personal.html",
     "title": "One-page personal site",
     "course": "Independent project",
     "kind": "own-site",
@@ -120,7 +122,6 @@ export const projects = [
   },
   {
     "slug": "evanexanes.github.io",
-    "caseStudy": "11-case-study-seo.html",
     "title": "Technical SEO on my portfolio",
     "course": "Independent project",
     "kind": "own-site",
@@ -138,11 +139,15 @@ export const projects = [
       "live": "https://evanexanes.github.io/",
       "code": "https://github.com/evanexanes/evanexanes.github.io"
     },
-    "image": null
+    "image": {
+      "src": "gallery/portfolio-pagespeed-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "PageSpeed Insights desktop report of my earlier portfolio"
+    }
   },
   {
     "slug": "motopulse",
-    "caseStudy": "09-case-study-motopulse.html",
     "headline": "A maintenance reminder that tells you which job to do first.",
     "title": "MotoPulse",
     "course": "School project",
@@ -170,7 +175,6 @@ export const projects = [
   },
   {
     "slug": "nctn-bank-java",
-    "caseStudy": "10-case-study-nctn-bank.html",
     "headline": "A Java bank simulator that locks an account after three wrong passwords.",
     "title": "NCTN Bank",
     "course": "School project",

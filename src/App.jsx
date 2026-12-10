@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Connect Work state and filters    EPPE
 2026-12-10    Open project details modal        EPPE
 2026-12-10    Link filter, privacy and SEO      EPPE
+2026-12-10    Add offer and blog routes         EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -35,6 +36,9 @@ import NotFoundPage from './pages/NotFoundPage'
 // Load the larger secondary routes on demand.
 const components = {
   '/': HomePage, '/work': WorkPage, '/about': AboutPage, '/contact': ContactPage,
+  '/services': lazy(() => import('./pages/ServicesPage')),
+  '/blog': lazy(() => import('./pages/BlogPage')),
+  '/sample-fix': lazy(() => import('./pages/SampleFixPage')),
   '/gallery': lazy(() => import('./pages/GalleryPage')),
   '/guestbook': lazy(() => import('./pages/GuestbookPage')),
   '/credits': lazy(() => import('./pages/CreditsPage')),
@@ -43,6 +47,10 @@ const components = {
 
 // Wrap pages once to preserve component identity on state changes.
 const pages = Object.fromEntries(navLinks.map(({ path, label }) => [path, withLogger(components[path], label)]))
+
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
+// These pages draw their own full-width bands.
+const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact']
 
 // Update the browser chrome and render the requested page.
 export function PortfolioContent() {
@@ -66,11 +74,13 @@ export function PortfolioContent() {
     else window.scrollTo(0, 0)
   }, [pathname, hash])
   useSeo(pathname, hash)
+  const path = pathname.replace(/\/$/, '') || '/'
+  const isWide = widePages.includes(path) || path.startsWith('/blog/')
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0F1520' : '#F3F5F8'
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17181A' : '#F7F5F2'
   }, [theme])
   return <><Header />
-    <main id="main" tabIndex={-1} className="wrap section">
+    <main id="main" tabIndex={-1} className={isWide ? 'wide' : 'wrap section'}>
       <Suspense fallback={<p role="status">Loading page</p>}>
         <Routes>
           {navLinks.map(({ path }) => {
@@ -80,6 +90,7 @@ export function PortfolioContent() {
             if (path === '/') element = <Page onOpenProject={handleOpenProject} />
             return <Route key={path} path={path} element={element} />
           })}
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

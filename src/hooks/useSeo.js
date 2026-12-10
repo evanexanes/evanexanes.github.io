@@ -7,11 +7,13 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Describe each blog note           EPPE
 */
 
 import { useEffect, useRef } from 'react'
 import { navLinks } from '../data/navLinks'
 import { faqs } from '../data/faqs'
+import { postForPath } from '../data/blogPosts'
 import { links } from '../data/links'
 import { assetUrl } from '../utils/assetUrl'
 
@@ -64,7 +66,8 @@ export function useSeo(pathname, hash) {
   const previous = useRef(pathname)
   useEffect(() => {
     const path = pathname.replace(/\/$/, '') || '/'
-    const page = navLinks.find(link => link.path === path)
+    const post = postForPath(path)
+    const page = navLinks.find(link => link.path === path) ?? (post && { description: post.summary })
     const home = window.location.origin + assetUrl('')
     const description = page?.description ?? 'This address does not match a portfolio page.'
     headTag('meta[name="description"]', () => element('meta', { name: 'description' })).setAttribute('content', description)

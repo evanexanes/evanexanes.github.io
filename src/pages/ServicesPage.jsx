@@ -1,0 +1,78 @@
+/*
+Program name : ServicesPage.jsx
+Description  : Services: each step priced, the schedule and the limits.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+*/
+
+import { Link } from 'react-router-dom'
+import Block from '../components/Block'
+import FigureStrip from '../components/FigureStrip'
+import Faq from '../components/Faq'
+import FinalCta from '../components/FinalCta'
+import { ladder, schedule, outcomes, audience } from '../data/site'
+import { faqs } from '../data/faqs'
+import { assetUrl } from '../utils/assetUrl'
+
+// One timeline for the three steps, then the detail of the paid one.
+export default function ServicesPage() {
+  return <>
+    <Block>
+      <div className="split">
+        <div className="stack">
+          <p className="kicker">Services and prices</p>
+          <h1>The Website Fix: USD 600, finished in 14 days</h1>
+          <p className="lead">I repair slow loading, broken phone layouts, search basics and your enquiry path on a copy first, then show you the readings.</p>
+          <div className="actions">
+            <Link className="button button--primary" to="/contact">Request a free site check</Link>
+            <Link className="button button--secondary" to="/sample-fix">Read the Sample Fix first</Link>
+          </div>
+        </div>
+        <figure className="frame"><img src={assetUrl('gallery/corporate-contact-desktop.webp')} alt="Contact page of my practice company site, with its enquiry form" width="1280" height="800" /></figure>
+      </div>
+      <FigureStrip />
+    </Block>
+
+    <Block white labelledBy="ladder-title">
+      <div className="split">
+        <div className="stack">
+          <h2 id="ladder-title">Each step priced before it starts</h2>
+          <p>Start with a free check of your live pages before paying anything.</p>
+        </div>
+        <ol className="timeline">
+          {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
+        </ol>
+      </div>
+    </Block>
+
+    <Block labelledBy="covers-title">
+      <div className="split">
+        <div className="stack">
+          <h2 id="covers-title">What the Website Fix covers</h2>
+          <ul className="ticks">{outcomes.map(item => <li key={item}>{item}</li>)}</ul>
+          <p>If something in the written scope is not done on the copy by the agreed day, you keep what was done and do not pay the second half.</p>
+        </div>
+        <div className="panel">
+          <h3>The 14 days</h3>
+          <ul className="rows">{schedule.map(([when, what]) => <li key={when}><strong>{when}.</strong> {what}</li>)}</ul>
+        </div>
+      </div>
+    </Block>
+
+    <Block white labelledBy="who-title">
+      <div className="stack">
+        <h2 id="who-title">Who this is for, and what sits outside it</h2>
+        <ul className="cards cards--4">
+          {audience.map(item => <li className="card" key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
+        </ul>
+      </div>
+    </Block>
+
+    <Block><Faq items={faqs['/services']} title="Questions about price and timing" /></Block>
+    <FinalCta />
+  </>
+}
