@@ -7,13 +7,14 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Accept a style variant            EPPE
 */
 
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
 // Open a native modal dialog and hand focus back to its opener on close.
-export default function Modal({ isOpen, onClose, title, children }) {
+export default function Modal({ isOpen, onClose, title, children, className = '' }) {
   const dialogRef = useRef(null)
   const openerRef = useRef(null)
   const titleId = useId()
@@ -46,7 +47,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
   if (!modalRoot) return null
 
   return createPortal(
-    <dialog ref={dialogRef} className="modal" aria-labelledby={titleId} onCancel={handleCancel}>
+    <dialog ref={dialogRef} className={'modal ' + className} aria-labelledby={titleId} onCancel={handleCancel}>
       <div className="modal__head">
         <h2 id={titleId}>{title}</h2>
         <button type="button" className="button button--ghost" onClick={onClose}>Close</button>

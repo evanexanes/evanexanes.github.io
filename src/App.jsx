@@ -10,16 +10,18 @@ Date          Description                       Programmer name
 2026-12-10    Connect router and page shell     EPPE
 2026-12-10    Connect Work state and filters    EPPE
 2026-12-10    Open project details modal        EPPE
+2026-12-10    Link filter, privacy and SEO      EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
 import { ThemeContext, ThemeProvider } from './context/ThemeContext'
 import { navLinks, titleForPath } from './data/navLinks'
 import { routerBasename } from './utils/assetUrl'
 import { projects } from './data/projects'
 import { filterProjects } from './utils/filterProjects'
 import { withLogger } from './hoc/withLogger'
+import { useSeo } from './hooks/useSeo'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Modal from './components/Modal'
@@ -36,6 +38,7 @@ const components = {
   '/gallery': lazy(() => import('./pages/GalleryPage')),
   '/guestbook': lazy(() => import('./pages/GuestbookPage')),
   '/credits': lazy(() => import('./pages/CreditsPage')),
+  '/privacy': lazy(() => import('./pages/PrivacyPage')),
 }
 
 // Wrap pages once to preserve component identity on state changes.
@@ -43,21 +46,26 @@ const pages = Object.fromEntries(navLinks.map(({ path, label }) => [path, withLo
 
 // Update the browser chrome and render the requested page.
 export function PortfolioContent() {
-  const [filter, setFilter] = useState('all')
+  // The Work filter lives in the address, so a filtered list can be linked.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const category = searchParams.get('category')
+  const filter = category === 'school' || category === 'own-site' ? category : 'all'
   const [openSlug, setOpenSlug] = useState(null)
   const [isPending, startTransition] = useTransition()
   const filtered = useMemo(() => filterProjects(projects, filter), [filter])
-  const handleFilterChange = useCallback(next => startTransition(() => setFilter(next)), [])
+  const handleFilterChange = useCallback(next => startTransition(() => setSearchParams(next === 'all' ? {} : { category: next }, { replace: true })), [setSearchParams])
   const handleOpenProject = useCallback(slug => setOpenSlug(slug), [])
   const handleCloseProject = useCallback(() => setOpenSlug(null), [])
   const pendingStyle = { opacity: isPending ? 0.6 : 1 }
   const openProject = useMemo(() => projects.find(project => project.slug === openSlug) ?? null, [openSlug])
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const { theme } = useContext(ThemeContext)
   useEffect(() => {
     document.title = titleForPath(pathname)
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView?.()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
+  useSeo(pathname, hash)
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0F1520' : '#F3F5F8'
   }, [theme])

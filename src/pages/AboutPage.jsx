@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page sections                 EPPE
+2026-12-10    Add certificates and habits       EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -16,8 +17,12 @@ import SkillList from '../components/SkillList'
 import LegacyBadge from '../components/LegacyBadge'
 import RepoList from '../components/RepoList'
 import FinalCta from '../components/FinalCta'
+import Faq from '../components/Faq'
+import CertificateList from '../components/CertificateList'
+import { certificates } from '../data/certificates'
+import { faqs } from '../data/faqs'
 import { skills } from '../data/skills'
-import { jobLine } from '../data/facts'
+import { jobLine, steps } from '../data/facts'
 
 // Rows for the at-a-glance table.
 const glance = [
@@ -25,6 +30,7 @@ const glance = [
   ['Senior high', 'Monlimar Development Academy, ICT track'],
   ['Work', jobLine],
   ['Time zone', 'Manila, UTC+8'],
+  ['Certificates', <a href="#certificates">{certificates.length} certificates</a>],
 ]
 
 // A belief first, then the facts and the story behind it.
@@ -42,6 +48,7 @@ export default function AboutPage() {
       <h2 id="glance-title">At a glance</h2>
       <div className="table-wrap" role="region" aria-labelledby="glance-title" tabIndex={0}>
         <table>
+          <caption className="sr-only">At a glance</caption>
           <tbody>
             {glance.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}
           </tbody>
@@ -69,9 +76,19 @@ export default function AboutPage() {
       </div>
     </section>
 
+    <section className="band" aria-labelledby="habits-title">
+      <h2 id="habits-title">How I work</h2>
+      <ol className="steps">{steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
+    </section>
+
     <section className="band" aria-labelledby="skills-title">
       <h2 id="skills-title">Tools I use</h2>
       <SkillList groups={skills} />
+    </section>
+
+    <section className="band" id="certificates" aria-labelledby="certificates-title">
+      <h2 id="certificates-title">{certificates.length} certificates</h2>
+      <CertificateList />
     </section>
 
     <section className="band" aria-labelledby="repos-title">
@@ -80,6 +97,7 @@ export default function AboutPage() {
       <RepoList />
     </section>
 
+    <Faq items={faqs['/about']} />
     <FinalCta />
   </>
 }

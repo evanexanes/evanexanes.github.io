@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Report the visitor type           EPPE
 */
 
 import { useRef, useState } from 'react'
@@ -25,7 +26,7 @@ function errorProps(error, id) {
 }
 
 // Keep answers in state, validate on submit and show them back in an alert.
-export default function ContactForm() {
+export default function ContactForm({ onSigned }) {
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
   const nameRef = useRef(null)
@@ -56,6 +57,7 @@ export default function ContactForm() {
     }
     const seen = values.interests.length ? ' Wants to see: ' + values.interests.join(', ') + '.' : ''
     window.alert('Thanks, ' + values.name.trim() + ' (' + values.role + '). You looked at ' + values.part + ' most.' + seen + ' Nothing was saved or sent.')
+    onSigned?.(values.role)
     setValues(emptyValues)
     setErrors({})
   }

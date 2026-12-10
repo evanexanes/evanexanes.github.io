@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-10    Drop the repeated project label   EPPE
 */
 
 import { assetUrl } from '../utils/assetUrl'
@@ -20,7 +21,7 @@ const ProjectCard = ({ title, course, label, year, status, summary, tech, links,
   return <article className="project-card" style={image ? undefined : size}>
     {image && <div style={size}><img src={assetUrl(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
     <div className="project-body">
-      <small>{label} · {course} · {year}</small>
+      <small>{label}{course === label ? '' : ' · ' + course} · {year}</small>
       <h3>{title}</h3><p>{summary}</p>
       <ul className="tech-list">{tech.map(tag => <li key={tag}>{tag}</li>)}</ul>
       <small className={badgeClass}>{statusLabel}</small>

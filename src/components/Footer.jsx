@@ -8,13 +8,14 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page and source links         EPPE
+2026-12-10    Link the privacy page             EPPE
 */
 
 import { Link } from 'react-router-dom'
 import { links, sourceRepo } from '../data/links'
 
 // Pages listed in the footer, Credits included.
-const footerPages = [['/work', 'Work'], ['/about', 'About'], ['/gallery', 'Gallery'], ['/guestbook', 'Guestbook'], ['/contact', 'Contact'], ['/credits', 'Credits']]
+const footerPages = [['/work', 'Work'], ['/about', 'About'], ['/gallery', 'Gallery'], ['/guestbook', 'Guestbook'], ['/contact', 'Contact'], ['/credits', 'Credits'], ['/privacy', 'Privacy']]
 
 // Keep footer contact details available from every route.
 export default function Footer() {

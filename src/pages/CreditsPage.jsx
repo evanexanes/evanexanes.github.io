@@ -8,9 +8,12 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page sections                 EPPE
+2026-12-10    Add questions                     EPPE
 */
 
 import FinalCta from '../components/FinalCta'
+import Faq from '../components/Faq'
+import { faqs } from '../data/faqs'
 import { credits, creditGroups } from '../data/credits'
 import { aiChats, visibleChats } from '../data/aiChats'
 import { sourceRepo } from '../data/links'
@@ -50,6 +53,7 @@ export default function CreditsPage() {
       <p><a href={sourceRepo}>View this site's code on GitHub</a></p>
     </section>
 
+    <Faq items={faqs['/credits']} />
     <FinalCta />
   </>
 }

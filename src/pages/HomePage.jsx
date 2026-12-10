@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add page sections                 EPPE
+2026-12-10    Add the Work with me section      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -16,8 +17,10 @@ import FigureStrip from '../components/FigureStrip'
 import ProjectCard from '../components/ProjectCard'
 import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
+import WorkWithMe from '../components/WorkWithMe'
 import { projects } from '../data/projects'
-import { steps, homeFaq, jobLine } from '../data/facts'
+import { steps, jobLine } from '../data/facts'
+import { faqs } from '../data/faqs'
 
 // Featured cards open the same details dialog as the Work page.
 const featured = projects.filter(project => project.featured)
@@ -54,7 +57,9 @@ export default function HomePage({ onOpenProject = () => {} }) {
       <p><Link to="/about">More about me</Link></p>
     </section>
 
-    <Faq items={homeFaq} />
+    <WorkWithMe />
+
+    <Faq items={faqs['/']} />
     <FinalCta />
   </>
 }
