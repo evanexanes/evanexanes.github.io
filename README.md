@@ -2,6 +2,8 @@
 
 A personal portfolio built with React, Vite and Tailwind for MOBPROG and WEBPROG.
 
+[Live portfolio on GitHub Pages](https://evanexanes.github.io/portfolio/)
+
 ## Development
 
 Use Node 26 and run `npm ci` to install the project.
