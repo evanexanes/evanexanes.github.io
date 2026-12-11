@@ -2,7 +2,7 @@
 
 # Evan Exanes | Developer portfolio
 
-<p>This is the <code>main</code> branch: deployed on <b>GitHub Pages</b><br>WEBPROG and my professional website</p>
+<p>This is the <code>main</code> branch: the <b>source code</b>, published on GitHub Pages through <code>gh-pages</code><br>WEBPROG and my professional website</p>
 
 [![Deployed on GitHub Pages](https://img.shields.io/badge/Deployed_on-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)](https://evanexanes.github.io/)
 
@@ -18,9 +18,9 @@
 
 ## Branches and deployments
 
-| Branch | Hosted on | Used for | Live site |
+| Branch | Hosting | Used for | Live site |
 | --- | --- | --- | --- |
-| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | Source code, published through `gh-pages` | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | Published through `gh-pages` | Source code: WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
 | [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) | GitHub Pages | Built files only, created automatically | [evanexanes.github.io](https://evanexanes.github.io/) |
 | [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
 
