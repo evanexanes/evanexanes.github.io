@@ -8,6 +8,7 @@
 # 2026-12-10    Initial Implementation            EPPE
 # 2026-12-11    Serve the site at the root        EPPE
 # 2026-12-11    Publish the build to gh-pages     EPPE
+# 2026-12-11    Copy the gh-pages README file     EPPE
 
 # Publish pushes to the default branch and allow manual runs.
 name: Deploy portfolio
@@ -49,13 +50,7 @@ jobs:
         run: |
           touch dist/.nojekyll
           echo '{ "git": { "deploymentEnabled": false } }' > dist/vercel.json
-          cat > dist/README.md <<'NOTE'
-          # gh-pages: the published website
-
-          This branch is the built copy of the site that GitHub Pages shows at
-          https://evanexanes.github.io/. Do not edit it by hand: every push to
-          `main` rebuilds and replaces it. The source code is on the `main` branch.
-          NOTE
+          cp .github/gh-pages-README.md dist/README.md
           cd dist
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
