@@ -20,12 +20,13 @@
 
 | Branch | Hosted on | Used for | Live site |
 | --- | --- | --- | --- |
-| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | GitHub Pages | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | Source code, published through `gh-pages` | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) | GitHub Pages | Built files only, created automatically | [evanexanes.github.io](https://evanexanes.github.io/) |
 | [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
 
 ## How this branch is deployed
 
-A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which checks, tests and builds the site, then publishes it to GitHub Pages at the root address.
+Changes are made on a short-lived branch and merged into `main` through a pull request. A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which checks, tests and builds the site, then writes the result to the [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) branch. GitHub Pages publishes from `gh-pages`, so `main` holds source code only.
 
 ## Development
 

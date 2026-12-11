@@ -1,5 +1,5 @@
 # Program name : deploy.yml
-# Description  : Build and publish the portfolio to GitHub Pages.
+# Description  : Build the portfolio and publish it to the gh-pages branch.
 # Author       : Exanes, Evan Prens
 # Date Compiled: 2026-12-10
 # 
@@ -7,6 +7,7 @@
 # Date          Description                       Programmer name
 # 2026-12-10    Initial Implementation            EPPE
 # 2026-12-11    Serve the site at the root        EPPE
+# 2026-12-11    Publish the build to gh-pages     EPPE
 
 # Publish pushes to the default branch and allow manual runs.
 name: Deploy portfolio
@@ -15,19 +16,19 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Write the gh-pages branch and ask GitHub Pages to rebuild.
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
-# Keep each Pages deployment intact.
+# Let one publish finish before the next one starts.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  # Run the suite and package the repository-prefixed build.
-  build:
+  # Check, test and build; a failed step stops the publish.
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -41,17 +42,29 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
+      # Replace gh-pages with this build. The branch holds output only.
+      - name: Publish the build to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch dist/.nojekyll
+          echo '{ "git": { "deploymentEnabled": false } }' > dist/vercel.json
+          cat > dist/README.md <<'NOTE'
+          # gh-pages: the published website
 
-  # Deploy only the artifact that passed the build job.
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          This branch is the built copy of the site that GitHub Pages shows at
+          https://evanexanes.github.io/. Do not edit it by hand: every push to
+          `main` rebuilds and replaces it. The source code is on the `main` branch.
+          NOTE
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish build of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+      # A push made by a workflow does not start a Pages build by itself.
+      - name: Ask GitHub Pages to rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
