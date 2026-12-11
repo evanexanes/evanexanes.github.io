@@ -48,3 +48,7 @@ The stylesheet uses Tailwind 3.4.19. The W3C CSS level 3 + SVG checker reported 
 `App.jsx` connects the page routes. Page components live in `src/pages/` and shared components in `src/components/`.
 
 Author: Evan Prens P. Exanes
+
+## Home video
+
+The Home video is drawn with Remotion from screenshots in `public/gallery/`. Its source is in `video/`, with its own dependencies. To render it again, run `npm install` and then `npm run render` inside `video/`.

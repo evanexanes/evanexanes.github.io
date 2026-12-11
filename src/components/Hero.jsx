@@ -1,6 +1,6 @@
 /*
 Program name : Hero.jsx
-Description  : Open the home page with name, role, facts and two actions.
+Description  : Open Home with name, offer, two actions and the video.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -12,31 +12,51 @@ Date          Description                       Programmer name
 2026-12-10    Lead with before and after        EPPE
 2026-12-10    Lead with a full-width photo      EPPE
 2026-12-10    Make the hero follow the theme    EPPE
+2026-12-11    Centre the hero and add video     EPPE
 */
 
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { assetUrl } from '../utils/assetUrl'
 
-// Audience, a two-part headline, one promise, two actions and the proof.
+// Phones get the tall cut so the readings stay legible.
+const cuts = {
+  wide: { name: 'before-after', width: 1280, height: 720 },
+  tall: { name: 'before-after-tall', width: 720, height: 1100 },
+}
+const matches = query => window.matchMedia?.(query).matches ?? false
+
+// Name, headline, one promise, two actions, then the proof in motion.
 export default function Hero() {
-  return <section className="hero2" aria-labelledby="hero-title">
-    <div className="wrap hero2__inner">
-      <div className="stack">
-        <p className="kicker">For small service businesses on WordPress, Wix or a template site</p>
-        <h1 id="hero-title">Your website fixed in 14&nbsp;days, <span className="hero__accent">on a copy first</span></h1>
-        <p className="lead">I fix slow loading, broken phone layouts, search basics and your enquiry button, then show you the readings before and after.</p>
-        <div className="actions">
-          <Link className="button button--primary" to="/contact">Request a free site check</Link>
-          <Link className="button button--secondary" to="/sample-fix">See the Sample Fix</Link>
-        </div>
-        <p className="note">Evan Exanes, web developer and SEO specialist. The check is free and you owe nothing afterwards.</p>
+  const video = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [cut] = useState(() => (matches('(max-width: 40em)') ? cuts.tall : cuts.wide))
+
+  // Start by itself only for visitors who have not asked for less motion.
+  useEffect(() => {
+    if (window.matchMedia && !matches('(prefers-reduced-motion: reduce)')) video.current.play()?.catch(() => {})
+  }, [])
+
+  const toggle = () => (playing ? video.current.pause() : video.current.play()?.catch(() => {}))
+
+  return <section className="hero3" aria-labelledby="hero-title">
+    <div className="wrap hero3__inner">
+      <p className="kicker">Evan Exanes, web developer and SEO specialist</p>
+      <h1 id="hero-title">Your website fixed in 14&nbsp;days, <span className="hero__accent">on a copy first</span></h1>
+      <p className="lead">I fix slow loading, broken phone layouts, search basics and the enquiry button on small business websites, then show you the readings before and after.</p>
+      <div className="actions">
+        <Link className="button button--primary" to="/contact">Request a free site check</Link>
+        <Link className="button button--secondary" to="/sample-fix">See the Sample Fix</Link>
       </div>
-      <figure className="hero2__media">
-        <img src={assetUrl('hero/fixing-code.webp')} alt="" width="1400" height="933" fetchPriority="high" />
-        <figcaption className="hero2__proof">
-          <p><strong>78 → 85</strong>PageSpeed score on a phone</p>
-          <p><strong>5.3 → 4.0 s</strong>until the main content shows</p>
-          <small>My own practice site, not a client, fixed on 4 December 2026.</small>
+      <p className="note">The check is free and you owe nothing afterwards.</p>
+      <figure className="hero3__stage">
+        <video ref={video} src={assetUrl(`hero/${cut.name}.mp4`)} poster={assetUrl(`hero/${cut.name}-poster.jpeg`)}
+          width={cut.width} height={cut.height} muted loop playsInline preload="metadata"
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          aria-label="Practice company website before and after the fix. The PageSpeed score on a phone goes from 78 to 85, the main content shows after 4.0 seconds instead of 5.3, and an enquiry button appears on the first screen." />
+        <figcaption>
+          <span>My own practice site, not a client, fixed on 4 December 2026. PageSpeed Insights, one run each.</span>
+          <button type="button" className="hero3__toggle" onClick={toggle}>{playing ? 'Pause video' : 'Play video'}</button>
         </figcaption>
       </figure>
     </div>

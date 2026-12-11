@@ -15,11 +15,12 @@ Date          Description                       Programmer name
 2026-12-10    Describe the full report          EPPE
 2026-12-10    Describe the privacy notice       EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-11    Title with my name and role       EPPE
 */
 
 // Header order follows the portfolio's reading order.
 export const navLinks = [
-  { path: '/', label: 'Home', title: 'Website fixes and SEO | Evan Exanes', inNav: true, description: 'I fix slow loading, phone layouts, search basics and the enquiry button on small service business websites, on a copy first. Free site check.' },
+  { path: '/', label: 'Home', title: 'Evan Exanes | Web developer and SEO specialist', inNav: true, description: 'I fix slow loading, phone layouts, search basics and the enquiry button on small service business websites, on a copy first. Free site check.' },
   { path: '/services', label: 'Services', title: 'Services | Evan Exanes', inNav: true, description: 'The free site check, the USD 600 Website Fix on up to 10 pages, and how a rebuild is quoted.' },
   { path: '/work', label: 'Work', title: 'Work | Evan Exanes', inNav: true, description: 'School projects and practice websites by Evan Exanes, each with its code and, where it exists, a live page.' },
   { path: '/blog', label: 'Blog', title: 'Blog | Evan Exanes', inNav: true, description: 'Short notes on page speed, search basics and safe website repairs from measured work.' },

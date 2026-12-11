@@ -31,6 +31,7 @@ Date          Description                       Programmer name
 2026-12-10    Style the theme choice            EPPE
 2026-12-10    Remove the theme segment styles   EPPE
 2026-12-10    Strip the privacy page design     EPPE
+2026-12-11    Centre the hero and add video     EPPE
 */
 
 /* Local typefaces */
@@ -489,23 +490,19 @@ a.button:link, a.button:visited, a.button:hover { text-decoration: none; }
 .certs__grid li > div { display: grid; gap: 0.25rem; justify-items: start; }
 
 /* Home hero on paper or dark, photo with the readings resting on it. */
-.hero2 { padding-block: 2rem 3rem; }
-.hero2__inner { display: grid; gap: 2rem; align-items: center; }
-.hero2 h1 { text-wrap: balance; }
-.hero2 .note { font: 400 0.9375rem/1.5 var(--font-body); color: var(--muted); }
-.hero2 .actions { display: grid; gap: 0.75rem; }
-.hero2__media { display: grid; margin: 0; min-width: 0; }
-.hero2__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-.hero2__proof { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; margin: -2.5rem 0.75rem 0; padding: 1.25rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
-.hero2__proof strong { display: block; margin-bottom: 0.25rem; font: 500 1.5rem/1.2 var(--font-display); color: var(--accent); }
-.hero2__proof small { grid-column: 1 / -1; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-@media (min-width: 40em) { .hero2 .actions { display: flex; flex-wrap: wrap; } }
-@media (min-width: 64em) {
-  .hero2 { padding-block: 4rem 5rem; }
-  .hero2__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
-  .hero2__proof { margin: -3rem 1.5rem 0; }
-}
-main:has(> .hero2) { padding-top: 0; }
+.hero3 { padding-block: 2rem 1rem; text-align: center; }
+.hero3__inner { display: grid; justify-items: center; gap: 1.25rem; }
+.hero3 h1 { max-width: 28ch; text-wrap: balance; }
+.hero3 .lead { max-width: 56ch; text-wrap: pretty; }
+.hero3 .actions { justify-content: center; }
+.hero3 .note { font: italic 400 1rem/1.5 var(--font-display); color: var(--muted); }
+.hero3__stage { width: 100%; max-width: 62rem; margin: 1rem 0 0; }
+.hero3__stage video { display: block; width: 100%; height: auto; border-radius: 12px; background: #14233D; box-shadow: 0 24px 60px -24px rgba(20, 35, 61, 0.55); }
+.hero3__toggle { min-height: 44px; padding: 0.5rem 0.875rem; border: 1px solid var(--field-border); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font: 500 0.875rem/1 var(--font-action); cursor: pointer; }
+.hero3__stage figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.875rem; color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 40em) { .hero3__stage video { max-width: 24rem; margin-inline: auto; } }
+@media (min-width: 64em) { .hero3 { padding-block: 2.5rem 2rem; } }
+main:has(> .hero3) { padding-top: 0; }
 
 /* One card style: the same edge and corner, shaded against its band. */
 .card, .readings li, .sample-fix, .panel, .working__grid li, .certs__grid li, .certs__featured li { border: 1px solid var(--line); border-radius: 8px; }
@@ -662,16 +659,16 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 @media (max-width: 47.99em) {
   :root { --section-space: 3rem; }
   body { font-size: 1rem; line-height: 1.625; }
-  main h1, main .hero2 h1 { font-size: 2.5rem; line-height: 1.1; }
+  main h1, main .hero3 h1 { font-size: 2.5rem; line-height: 1.1; }
   main h2 { font-size: 1.5rem; line-height: 1.25; }
   main .block { padding-block: var(--section-space); }
   main .kicker { color: var(--muted); }
   main .lead { padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1rem; line-height: 1.625; }
   main .block--white .lead { background: var(--bg); }
+  main .hero3 .lead { padding: 0; border: 0; background: none; }
 
   /* The header already carries the same button, so the hero keeps one action. */
-  .hero2 .actions .button--primary { display: none; }
-  .hero2 .note { font: italic 400 1rem/1.625 var(--font-display); }
+  .hero3 .actions .button--primary { display: none; }
 
   /* Repeated items become hairline rows instead of boxes. */
   main .checks, main .report__stats, main .report__changes, main .readings, main .working__grid { gap: 0; border-bottom: 1px solid var(--line); }
