@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Choose Dark from the menu         EPPE
 2026-12-10    Toggle from the header icon       EPPE
 2026-12-10    Allow both header icon copies     EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -41,10 +42,10 @@ it('shows one nav link per inNav entry', () => {
   expect(nav.getAllByRole('link')).toHaveLength(navLinks.filter(link => link.inNav).length)
   expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 })
-it('lazy-loads Gallery with a status fallback', async () => {
-  renderAt('/gallery')
+it('lazy-loads Credits with a status fallback', async () => {
+  renderAt('/credits')
   expect(screen.getByText('Loading page')).toHaveAttribute('role', 'status')
-  expect(await screen.findByRole('heading', { level: 1, name: /screenshots from my projects/i })).toBeVisible()
+  expect(await screen.findByRole('heading', { level: 1, name: /credits/i })).toBeVisible()
 })
 it('shows Not Found for an unknown path', () => {
   renderAt('/nope')

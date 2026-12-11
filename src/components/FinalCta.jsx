@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Fit the closing to each page      EPPE
 2026-12-10    Add a second choice on About      EPPE
 2026-12-10    Add the role line                 EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
 */
 
 import { Link, useLocation } from 'react-router-dom'
@@ -24,7 +25,6 @@ const closings = {
   '/sample-fix': ['Want these readings for your own website?', 'Send the address. I check it and email you the numbers within 2 working days.', '/contact', 'Send my website address'],
   '/work': ['See one fix measured before and after', 'The Sample Fix shows the readings, the commit and what did not improve.', '/sample-fix', 'Read the Sample Fix'],
   '/about': ['The first step is a free site check', 'Send your name, email and website address. Within 2 working days I email your speed and search readings. To see how a fix is measured, read the sample.', ...check, '/sample-fix', 'See the Sample Fix'],
-  '/gallery': ['Read what is behind these pictures', 'Each project has a short description and a link to its code.', '/work', 'See my work'],
   '/blog': ['Does your website have one of these problems?', 'Send the address and I reply within 2 working days with what I found.', ...check],
 }
 

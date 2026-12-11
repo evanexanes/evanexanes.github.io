@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Return the offer pages to header  EPPE
 2026-12-10    Describe the full report          EPPE
 2026-12-10    Describe the privacy notice       EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
 */
 
 // Header order follows the portfolio's reading order.
@@ -24,8 +25,6 @@ export const navLinks = [
   { path: '/blog', label: 'Blog', title: 'Blog | Evan Exanes', inNav: true, description: 'Short notes on page speed, search basics and safe website repairs from measured work.' },
   { path: '/sample-fix', label: 'Sample Fix', title: 'Sample Fix | Evan Exanes', inNav: true, description: 'One full Website Fix on a four-page practice company site, measured before and after with Lighthouse 13.6.0, PageSpeed Insights and Playwright on 4 December 2026.' },
   { path: '/about', label: 'About', title: 'About | Evan Exanes', inNav: true, description: 'About Evan Exanes: education, work, tools and 33 certificates with their PDF files.' },
-  { path: '/gallery', label: 'Gallery', title: 'Gallery | Evan Exanes', inNav: true, description: 'Screenshots from the websites and school projects built by Evan Exanes.' },
-  { path: '/guestbook', label: 'Guestbook', title: 'Guestbook | Evan Exanes', inNav: true, description: 'A working React form demo. Nothing typed here is saved or sent.' },
   { path: '/contact', label: 'Request a free site check', title: 'Contact | Evan Exanes', inNav: true, description: 'Request a free site check, or reach Evan Exanes by email, LinkedIn or GitHub.' },
   { path: '/credits', label: 'Credits', title: 'Credits | Evan Exanes', inNav: false, description: 'Packages, fonts, lessons, pictures and tools used to build this portfolio.' },
   { path: '/privacy', label: 'Privacy', title: 'Privacy | Evan Exanes', inNav: false, description: 'What this portfolio sends, who receives it, and what is saved in your browser. No analytics and no cookies.' },

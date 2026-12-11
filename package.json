@@ -8,8 +8,7 @@
     "build": "vite build && node scripts/spa-routes.mjs",
     "preview": "vite preview",
     "lint": "oxlint src scripts",
-    "check:headers": "node scripts/check-headers.mjs",
-    "check:concepts": "node scripts/check-concepts.mjs"
+    "check:headers": "node scripts/check-headers.mjs"
   },
   "keywords": [],
   "author": "",

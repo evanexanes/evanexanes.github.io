@@ -38,7 +38,6 @@ Use Node 26 and run `npm ci` to install the project.
 | `npm test` | Run the test suite |
 | `npm run lint` | Check source code |
 | `npm run check:headers` | Check file headers |
-| `npm run check:concepts` | Check the course concept list |
 | `npm run build` | Build the site and deep links |
 | `npm run preview` | Serve the production build locally |
 
@@ -46,6 +45,6 @@ The stylesheet uses Tailwind 3.4.19. The W3C CSS level 3 + SVG checker reported 
 
 ## Component map
 
-`App.jsx` connects the page routes. Page components live in `src/pages/` and shared components in `src/components/`. `ContactForm.jsx` implements the Guestbook form.
+`App.jsx` connects the page routes. Page components live in `src/pages/` and shared components in `src/components/`.
 
 Author: Evan Prens P. Exanes

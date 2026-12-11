@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Add offer and blog routes         EPPE
 2026-12-10    Let Privacy use full-width bands  EPPE
 2026-12-10    Give Privacy the plain layout     EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -41,8 +42,6 @@ const components = {
   '/services': lazy(() => import('./pages/ServicesPage')),
   '/blog': lazy(() => import('./pages/BlogPage')),
   '/sample-fix': lazy(() => import('./pages/SampleFixPage')),
-  '/gallery': lazy(() => import('./pages/GalleryPage')),
-  '/guestbook': lazy(() => import('./pages/GuestbookPage')),
   '/credits': lazy(() => import('./pages/CreditsPage')),
   '/privacy': lazy(() => import('./pages/PrivacyPage')),
 }
