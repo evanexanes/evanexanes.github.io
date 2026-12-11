@@ -1,8 +1,31 @@
+<div align="center">
+
 # Evan Exanes | Developer portfolio
 
-A personal portfolio built with React, Vite and Tailwind for MOBPROG and WEBPROG.
+<p>This is the <code>main</code> branch: deployed on <b>GitHub Pages</b><br>WEBPROG and my professional website</p>
 
-[Live portfolio on GitHub Pages](https://evanexanes.github.io/)
+[![Deployed on GitHub Pages](https://img.shields.io/badge/Deployed_on-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)](https://evanexanes.github.io/)
+
+**Live site: [evanexanes.github.io](https://evanexanes.github.io/)**
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8)
+
+<a href="https://evanexanes.github.io/"><img src="docs/readme-home.webp" alt="Home page of Evan Exanes' portfolio" width="860"></a>
+
+</div>
+
+## Branches and deployments
+
+| Branch | Hosted on | Used for | Live site |
+| --- | --- | --- | --- |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | GitHub Pages | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+
+## How this branch is deployed
+
+A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which checks, tests and builds the site, then publishes it to GitHub Pages at the root address.
 
 ## Development
 
