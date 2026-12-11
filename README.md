@@ -2,7 +2,7 @@
 
 A personal portfolio built with React, Vite and Tailwind for MOBPROG and WEBPROG.
 
-[Live portfolio on GitHub Pages](https://evanexanes.github.io/portfolio/)
+[Live portfolio on GitHub Pages](https://evanexanes.github.io/)
 
 ## Development
 

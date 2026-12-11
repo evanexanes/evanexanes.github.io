@@ -6,6 +6,7 @@
 # History
 # Date          Description                       Programmer name
 # 2026-12-10    Initial Implementation            EPPE
+# 2026-12-11    Serve the site at the root        EPPE
 
 # Publish pushes to the default branch and allow manual runs.
 name: Deploy portfolio
@@ -39,7 +40,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          BASE_PATH: /portfolio/
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
