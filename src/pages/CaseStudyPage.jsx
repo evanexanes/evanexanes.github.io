@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Put headings in the article       EPPE
 2026-12-12    Show three related studies        EPPE
+2026-12-12    Open pictures at full size        EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -16,6 +17,7 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
+import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import { caseStudyForSlug, relatedStudies } from '../data/caseStudies'
 import { assetUrl } from '../utils/assetUrl'
 
@@ -38,6 +40,8 @@ function RelatedCards({ current }) {
 export default function CaseStudyPage() {
   const { slug } = useParams()
   const study = caseStudyForSlug(slug)
+  // The viewer steps through the top picture, then the project files.
+  const { open, viewer } = useViewer(study ? [study.hero, ...study.gallery] : [])
   if (!study) return <div className="wrap section"><NotFoundPage /></div>
   const { diagnosis } = study
   const contents = [['summary', 'In summary'], ['problem', 'The problem'], ...(diagnosis ? [['diagnosis', diagnosis.heading]] : []), ['did', 'What I did'], ['after', 'What came after'], ['files', 'From the project files']]
@@ -63,7 +67,7 @@ export default function CaseStudyPage() {
         </dl>
         <figure className="frame">
           {study.address ? <div className="frame__bar"><span className="frame__dots" aria-hidden="true" /><span className="frame__address">{study.address}</span></div> : null}
-          <img src={assetUrl(study.hero.src)} alt={study.hero.alt} width={study.hero.width} height={study.hero.height} fetchPriority="high" />
+          <ZoomPicture onOpen={() => open(0)} src={study.hero.src} alt={study.hero.alt} width={study.hero.width} height={study.hero.height} fetchPriority="high" />
         </figure>
       </div>
     </Block>
@@ -89,8 +93,8 @@ export default function CaseStudyPage() {
           <section className="wrap stack" aria-labelledby="files">
             <h2 id="files">From the project files</h2>
             <div className="gallery">
-              {study.gallery.map(item => <figure key={item.src}>
-                <img src={assetUrl(item.src)} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
+              {study.gallery.map((item, index) => <figure key={item.src}>
+                <ZoomPicture onOpen={() => open(index + 1)} src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
                 <figcaption>{item.caption}</figcaption>
               </figure>)}
             </div>
@@ -105,5 +109,6 @@ export default function CaseStudyPage() {
       </section>
     </Block>
     <FinalCta />
+    {viewer}
   </>
 }

@@ -7,12 +7,14 @@ Date Compiled: 2026-12-12
 History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
+2026-12-12    Show the figures band             EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
 import Block from '../components/Block'
 import Contents from '../components/Contents'
 import Faq from '../components/Faq'
+import FigureStrip from '../components/FigureStrip'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
 import { servicePageForSlug } from '../data/servicePages'
@@ -53,6 +55,7 @@ export default function ServicePage() {
           {page.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       </div>
+      <FigureStrip />
     </Block>
     <div className="with-contents">
       <Contents items={contents} />

@@ -8,13 +8,15 @@ History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-12    Test the See it target width      EPPE
+2026-12-12    Check the service pages band      EPPE
 */
 
 import fs from 'node:fs'
 import { it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import FigureStrip from './FigureStrip'
+import ServicePage from '../pages/ServicePage'
 
 // The strip links to other pages, so it renders inside a router.
 const show = props => render(<MemoryRouter><FigureStrip {...props} /></MemoryRouter>)
@@ -40,4 +42,10 @@ it('gives the See it link a target at least 44 px wide and tall', () => {
   const rule = css.match(/\.figures__meaning a\s*\{([^}]*)\}/)[1]
   expect(rule).toMatch(/min-height:\s*44px/)
   expect(rule).toMatch(/min-width:\s*44px/)
+})
+
+// Both service pages carry the band under their top section, as the services hub does.
+it.each(['free-site-check', 'website-fix'])('shows the figures on the %s page', slug => {
+  render(<MemoryRouter initialEntries={['/services/' + slug]}><Routes><Route path="/services/:slug" element={<ServicePage />} /></Routes></MemoryRouter>)
+  expect(screen.getByRole('group', { name: 'Figures' })).toBeInTheDocument()
 })

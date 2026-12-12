@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-12    Reserve a screen while loading    EPPE
 2026-12-12    Widen small link targets          EPPE
 2026-12-12    Use tabular figures               EPPE
+2026-12-12    Style the Work categories         EPPE
 2026-12-10    Style page sections and forms     EPPE
 2026-12-10    Style the Phase 2 sections        EPPE
 2026-12-10    Follow the reference layout       EPPE
@@ -49,6 +50,8 @@ Date          Description                       Programmer name
 2026-12-12    Calm borders, link pointer        EPPE
 2026-12-12    Order the contact page            EPPE
 2026-12-12    Widen the See it link target      EPPE
+2026-12-12    Style the full-size viewer        EPPE
+2026-12-12    Style the request bands           EPPE
 */
 
 /* Local typefaces */
@@ -807,7 +810,6 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .proof__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .proof__links li { display: block; }
 .proof__links a { display: inline-flex; align-items: center; min-height: 44px; }
-.proof__ask { justify-self: center; }
 @media (min-width: 64em) {
   .proof__top { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'head pages' 'body pages'; grid-template-rows: 1fr 1fr; column-gap: 4rem; }
   .proof h2 { align-self: end; }
@@ -962,3 +964,29 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 @media (min-width: 64em) {
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; grid-template-areas: "head form" "steps form"; gap: 2.5rem 4rem; }
 }
+
+/* Work page categories: a count beside each heading, a wide lead card, then a fold for the rest. */
+.work-groups { display: grid; gap: 3rem; }
+.work-group { display: grid; gap: 1rem; }
+.work-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--line); }
+.work-group__head h2, .work-group__head p { margin: 0 0 0.5rem; }
+.work-group__head p { color: var(--muted); font-variant-numeric: tabular-nums; }
+.work-more > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--field-border); border-radius: var(--radius-control); cursor: pointer; }
+.work-more[open] > summary { margin-bottom: 1rem; }
+@media (min-width: 48em) {
+  .project-grid--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-grid--lead > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
+}
+
+/* Full-size pictures: the page picture is a button, the dialog is as wide as the screen allows. */
+.zoom { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+.modal--viewer { width: min(80rem, calc(100% - 1rem)); }
+.modal--viewer .modal__body { padding: 0.75rem; }
+.viewer { display: grid; gap: 0.75rem; justify-items: center; }
+.viewer img { max-width: 100%; width: auto; height: auto; max-height: calc(100vh - 14rem); }
+.viewer__bar { justify-content: center; }
+.viewer__bar p { margin: 0; font-variant-numeric: tabular-nums; }
+.viewer__bar a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A thin band between long sections that holds only the request. */
+.cta-strip { display: flex; justify-content: center; padding: 1.25rem 1rem; background: var(--tint); border-block: 1px solid var(--line); }

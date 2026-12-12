@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Remove the questions block        EPPE
 2026-12-10    Restore the full approved report  EPPE
 2026-12-10    Show the report as pictures too   EPPE
+2026-12-12    Open pictures at full size        EPPE
 */
 
 import Block from '../components/Block'
@@ -21,7 +22,7 @@ import Icon from '../components/Icon'
 import { ReadingCharts, Checks, Snippets } from '../components/ReportVisuals'
 import { sampleReport, reportLinks } from '../data/sampleReport'
 import { faqs } from '../data/faqs'
-import { assetUrl } from '../utils/assetUrl'
+import { useViewer, ZoomPicture } from '../components/PictureViewer'
 
 // Sections listed beside the page.
 const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['contact-title', 'Phone and contact path'], ['search-title', 'Search basics'], ['next-title', 'What I would fix next'], ['faq-title', 'Questions']]
@@ -29,6 +30,18 @@ const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['cont
 // One icon per headline change and per speed change, in list order.
 const statIcons = ['gauge', 'time', 'phone']
 const changeIcons = ['phone', 'stack', 'page', 'cross']
+
+// Every screenshot on the page, in reading order, for the full-size viewer.
+const firstShot = ['gallery/samplefix-before-desktop.webp', 'Practice company home page on desktop before the fix', 'Before', 1440, 900]
+const reportShots = [
+  ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'Before: performance 78', 955, 607],
+  ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'After: performance 85', 955, 607],
+]
+const phoneShots = [
+  ['gallery/samplefix-before-phone.webp', 'The practice home page on a phone before the fix, with no enquiry button', 'Before', 780, 1688],
+  ['gallery/samplefix-after-phone.webp', 'The same page after the fix, with a Free Consultation button', 'After', 780, 1688],
+]
+const pictures = [firstShot, ...reportShots, ...phoneShots].map(([src, alt, , width, height]) => ({ src, alt, width, height }))
 
 // A table that scrolls on its own when a phone is too narrow for it.
 function Table({ label, head, rows }) {
@@ -42,10 +55,10 @@ function Table({ label, head, rows }) {
 }
 
 // Two screenshots with a caption each.
-function Pair({ className, items }) {
+function Pair({ className, items, onOpen }) {
   return <div className={className}>
-    {items.map(([src, alt, caption, width, height]) => <figure key={src}>
-      <img src={assetUrl(src)} alt={alt} width={width} height={height} loading="lazy" />
+    {items.map(([src, alt, caption, width, height], index) => <figure key={src}>
+      <ZoomPicture onOpen={() => onOpen(index)} src={src} alt={alt} width={width} height={height} loading="lazy" />
       <figcaption>{caption}</figcaption>
     </figure>)}
   </div>
@@ -54,6 +67,7 @@ function Pair({ className, items }) {
 // The report: what was tested, what moved, what did not and what is next.
 export default function SampleFixPage() {
   const { hero, summary, speed, contact, search, next } = sampleReport
+  const { open, viewer } = useViewer(pictures)
   return <>
     <Block>
       <div className="split">
@@ -64,7 +78,7 @@ export default function SampleFixPage() {
           <ul className="report__links">{reportLinks.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
         </div>
         <div className="stack">
-          <img className="shot" src={assetUrl('gallery/samplefix-before-desktop.webp')} alt="Practice company home page on desktop before the fix" width="1440" height="900" />
+          <ZoomPicture onOpen={() => open(0)} className="shot" src={firstShot[0]} alt={firstShot[1]} width={firstShot[3]} height={firstShot[4]} />
           <dl className="report__facts">{hero.facts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
         </div>
       </div>
@@ -85,10 +99,7 @@ export default function SampleFixPage() {
           <ReadingCharts />
           <ul className="report__changes">{speed.changes.map(([title, text], position) => <li key={title}><Icon name={changeIcons[position]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>
           <div className="report__warning"><h3>{speed.notImproved[0]}</h3><p>{speed.notImproved[1]}</p></div>
-          <Pair className="reports" items={[
-            ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'Before: performance 78', 955, 607],
-            ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'After: performance 85', 955, 607],
-          ]} />
+          <Pair className="reports" items={reportShots} onOpen={index => open(index + 1)} />
           <details className="report__more">
             <summary>See every phone and desktop reading</summary>
             <Table label="Phone readings" head={['Reading', 'Before', 'After']} rows={speed.phone} />
@@ -99,10 +110,7 @@ export default function SampleFixPage() {
         <Block white labelledBy="contact-title"><div className="stack">
           <h2 id="contact-title">{contact.title}</h2>
           <p>{contact.body}</p>
-          <Pair className="proof-pair" items={[
-            ['gallery/samplefix-before-phone.webp', 'The practice home page on a phone before the fix, with no enquiry button', 'Before', 780, 1688],
-            ['gallery/samplefix-after-phone.webp', 'The same page after the fix, with a Free Consultation button', 'After', 780, 1688],
-          ]} />
+          <Pair className="proof-pair" items={phoneShots} onOpen={index => open(index + 1 + reportShots.length)} />
           <Checks rows={contact.rows} />
           <p className="note">{contact.note}</p>
         </div></Block>
@@ -130,5 +138,6 @@ export default function SampleFixPage() {
       </div>
     </div>
     <FinalCta />
+    {viewer}
   </>
 }
