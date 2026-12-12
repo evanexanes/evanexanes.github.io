@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-11    Stub video playback for tests     EPPE
 */
 
 import { beforeEach, afterEach, vi } from 'vitest'
@@ -40,6 +41,10 @@ if (!HTMLDialogElement.prototype.showModal) {
     this.dispatchEvent(new Event('close'))
   }
 }
+
+// The test browser cannot play media, so give video quiet stand-ins.
+HTMLMediaElement.prototype.play = () => Promise.resolve()
+HTMLMediaElement.prototype.pause = () => {}
 
 // Reset component effects, preferences and spies between tests.
 afterEach(() => {

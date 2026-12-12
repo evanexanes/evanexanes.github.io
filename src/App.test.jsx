@@ -14,6 +14,9 @@ Date          Description                       Programmer name
 2026-12-10    Choose Dark from the menu         EPPE
 2026-12-10    Toggle from the header icon       EPPE
 2026-12-10    Allow both header icon copies     EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-12    Open a non-case-study project     EPPE
+2026-12-12    Open the Sample Fix dialog        EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -23,6 +26,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import { projects } from './data/projects'
+import { sampleFix } from './data/offer'
 import { navLinks, titleForPath } from './data/navLinks'
 
 // Render the real portfolio starting at a selected route.
@@ -41,10 +45,10 @@ it('shows one nav link per inNav entry', () => {
   expect(nav.getAllByRole('link')).toHaveLength(navLinks.filter(link => link.inNav).length)
   expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 })
-it('lazy-loads Gallery with a status fallback', async () => {
-  renderAt('/gallery')
+it('lazy-loads Credits with a status fallback', async () => {
+  renderAt('/credits')
   expect(screen.getByText('Loading page')).toHaveAttribute('role', 'status')
-  expect(await screen.findByRole('heading', { level: 1, name: /screenshots from my projects/i })).toBeVisible()
+  expect(await screen.findByRole('heading', { level: 1, name: /credits/i })).toBeVisible()
 })
 it('shows Not Found for an unknown path', () => {
   renderAt('/nope')
@@ -84,12 +88,12 @@ it('Work filter shows only school projects', async () => {
   expect(screen.getByText('Showing ' + count + ' of ' + projects.length + ' projects')).toHaveAttribute('role', 'status')
 })
 
-it('opens project details in the portal modal and closes it', async () => {
+it('opens the Sample Fix dialog in the portal modal and closes it', async () => {
   renderAt('/work')
-  const first = screen.getAllByRole('button', { name: 'Details' })[0]
-  await userEvent.click(first)
-  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: projects[0].title })
-  expect(dialog).toHaveTextContent(projects[0].summary)
+  // Every project now has a case study page, so the Work page opens its dialog from the Sample Fix card.
+  await userEvent.click(screen.getByRole('button', { name: 'Read the Sample Fix' }))
+  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: sampleFix.title })
+  expect(dialog).toHaveTextContent('made-up business')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
   expect(document.getElementById('modal-root')).toBeEmptyDOMElement()
 })

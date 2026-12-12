@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-10    Add case study pages              EPPE
 2026-12-10    Add two project pictures          EPPE
 2026-12-10    Picture the last two projects     EPPE
+2026-12-11    Add Home card stories             EPPE
 */
 
 // Approved work samples and their public destinations.
@@ -25,6 +26,12 @@ export const projects = [
     "year": 2026,
     "status": "completed",
     "summary": "An Elementor practice site for a fictional company. I used a copy of it to measure the Sample Fix.",
+    "card": {
+      "topic": "WordPress and Elementor",
+      "headline": "The company site behind my Sample Fix",
+      "text": "I built this site for a made-up company, then fixed a copy of it. Its PageSpeed score on a phone went from 78 to 85.",
+      "tags": ["Web design", "Page speed"]
+    },
     "tech": [
       "WordPress",
       "Elementor",
@@ -158,6 +165,12 @@ export const projects = [
     "year": 2026,
     "status": "completed",
     "summary": "A terminal app that puts the most overdue motorcycle service job first. Built with a classmate.",
+    "card": {
+      "topic": "Python",
+      "headline": "MotoPulse says which service job comes first",
+      "text": "A list of due services does not say which is most urgent. A classmate and I built a terminal app that puts the most overdue job at the top.",
+      "tags": ["Terminal app", "Priority queue"]
+    },
     "tech": [
       "Python",
       "heapq",
@@ -185,6 +198,12 @@ export const projects = [
     "year": 2026,
     "status": "completed",
     "summary": "A Java desktop bank simulator with account operations and a login lockout. Built with a classmate.",
+    "card": {
+      "topic": "Java Swing",
+      "headline": "A bank that locks after three wrong passwords",
+      "text": "A classmate and I built this desktop simulator with deposits, withdrawals, transfers and a transaction history.",
+      "tags": ["Desktop app", "Login lockout"]
+    },
     "tech": [
       "Java",
       "Swing"

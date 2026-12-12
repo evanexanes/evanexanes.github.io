@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-10    Add cookie settings               EPPE
 2026-12-10    Offer the theme on wide screens   EPPE
 2026-12-10    Remove the footer theme buttons   EPPE
+2026-12-11    Remove the Credits link           EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -25,8 +26,8 @@ import Logo from './Logo'
 import CookieSettings from './CookieSettings'
 import { links, sourceRepo } from '../data/links'
 
-// Pages listed in the footer, Credits included.
-const footerPages = [['/credits', 'Credits'], ['/privacy', 'Privacy']]
+// Pages listed in the footer; Credits is reached by its address.
+const footerPages = [['/privacy', 'Privacy']]
 
 // Keep footer contact details available from every route.
 export default function Footer() {

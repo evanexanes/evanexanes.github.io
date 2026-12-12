@@ -38,7 +38,6 @@ Use Node 26 and run `npm ci` to install the project.
 | `npm test` | Run the test suite |
 | `npm run lint` | Check source code |
 | `npm run check:headers` | Check file headers |
-| `npm run check:concepts` | Check the course concept list |
 | `npm run build` | Build the site and deep links |
 | `npm run preview` | Serve the production build locally |
 
@@ -46,6 +45,16 @@ The stylesheet uses Tailwind 3.4.19. The W3C CSS level 3 + SVG checker reported 
 
 ## Component map
 
-`App.jsx` connects the page routes. Page components live in `src/pages/` and shared components in `src/components/`. `ContactForm.jsx` implements the Guestbook form.
+`App.jsx` connects the page routes. Page components live in `src/pages/` and shared components in `src/components/`.
 
 Author: Evan Prens P. Exanes
+
+## Home video
+
+The Home video is drawn with Remotion from screenshots in `public/gallery/`. Its source is in `video/`, with its own dependencies. To render it again, run `npm install` and then `npm run render` inside `video/`.
+
+## Faults pictures
+
+The four pictures in `public/faults/` are generated desk scenes (`art/faults/scene-*.jpg`) with real screenshots from `public/` placed on the screens. To build them again, install Pillow and run `python3 art/faults/compose.py` from the repository root.
+
+The two report pages in `public/proof/report-page-*.webp` are drawn from `src/data/sampleReport.js`. To draw them again after a reading changes, run `python3 art/proof/pages.py` from the repository root (Pillow and Chrome or Chromium needed).

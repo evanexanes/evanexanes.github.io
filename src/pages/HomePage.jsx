@@ -13,139 +13,76 @@ Date          Description                       Programmer name
 2026-12-10    Keep only pictures that prove it  EPPE
 2026-12-10    Replace the FAQ with promises     EPPE
 2026-12-10    Add pictures and icons            EPPE
+2026-12-11    Show faults as picture cards      EPPE
+2026-12-11    Show outcomes as a scope sheet    EPPE
+2026-12-11    Drop the repeated report images   EPPE
+2026-12-11    Add a picture to each step        EPPE
+2026-12-11    Show proof as a two-tool sheet    EPPE
+2026-12-11    Show proof as report pages        EPPE
+2026-12-11    Shorten the figure strip          EPPE
+2026-12-11    Redesign work and audience        EPPE
+2026-12-12    Match About to the reference      EPPE
+2026-12-12    Link cards to case studies        EPPE
+2026-12-12    Use the cut-out portrait card     EPPE
+2026-12-12    Use typographic apostrophes       EPPE
+2026-12-12    Link by study address             EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Block from '../components/Block'
 import Hero from '../components/Hero'
-import Icon from '../components/Icon'
+import Faults from '../components/Faults'
+import Outcomes from '../components/Outcomes'
+import Steps from '../components/Steps'
+import Proof from '../components/Proof'
 import FigureStrip from '../components/FigureStrip'
 import ProjectCard from '../components/ProjectCard'
+import Audience from '../components/Audience'
 import PostCards from '../components/PostCards'
-import SampleFixCard from '../components/SampleFixCard'
 import FinalCta from '../components/FinalCta'
 import { projects } from '../data/projects'
-import { ladder, faults, outcomes, readings, audience } from '../data/site'
+import { caseStudyPath } from '../data/caseStudies'
 import { assetUrl } from '../utils/assetUrl'
 
-// Featured cards open the same details dialog as the Work page.
+// Featured cards link to their case study pages.
 const featured = projects.filter(project => project.featured)
 
-// One icon per outcome and per audience card, in list order.
-const outcomeIcons = ['gauge', 'phone', 'search', 'chart', 'shield']
-const audienceIcons = ['work', 'page', 'person', 'cross']
-
 // Offer first, then the problem, the steps, the proof and the questions.
-export default function HomePage({ onOpenProject = () => {} }) {
+export default function HomePage() {
   return <>
     <Hero />
-    <div className="wrap"><FigureStrip /></div>
+    <div className="wrap"><FigureStrip linked /></div>
 
     <Block white labelledBy="faults-title">
-      <div className="split">
-        <div className="panel">
-          <p className="kicker">Where small sites lose enquiries</p>
-          <h2 id="faults-title">Three faults that can cost you enquiries</h2>
-          <p>I found all three on a practice company site I built, and measured them before fixing it.</p>
-          <p className="note">From the inside, all three look like a quiet inbox.</p>
-          <img className="shot" src={assetUrl(faults[0].image)} alt={faults[0].alt} width="720" height="440" loading="lazy" />
-        </div>
-        <ul className="cards">
-          {faults.map(fault => <li className="card" key={fault.title}>
-            <div><h3>{fault.title}</h3><p>{fault.body}</p></div>
-          </li>)}
-        </ul>
-      </div>
+      <Faults />
     </Block>
 
     <Block labelledBy="outcome-title">
-      <div className="split">
-        <div className="stack">
-          <p className="kicker">What you get</p>
-          <h2 id="outcome-title">What the Website Fix gets you</h2>
-          <p>One fixed job on the site you already have. Every item is agreed in writing before you pay.</p>
-          <div className="proof-pair">
-            <figure>
-              <img src={assetUrl('gallery/samplefix-before-phone.webp')} alt="Practice company home page on a phone before the fix, with no enquiry button" width="780" height="1688" loading="lazy" />
-              <figcaption>Before: no way to enquire</figcaption>
-            </figure>
-            <figure>
-              <img src={assetUrl('gallery/samplefix-after-phone.webp')} alt="The same page after the fix, with a Free Consultation button" width="780" height="1688" loading="lazy" />
-              <figcaption>After: an enquiry button</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div className="stack">
-          <ul className="icon-rows">{outcomes.map((item, index) => <li key={item}><Icon name={outcomeIcons[index]} /><p>{item}</p></li>)}</ul>
-          <p className="note">I do not promise rankings or a set number of leads.</p>
-        </div>
-      </div>
+      <Outcomes />
     </Block>
 
     <Block white labelledBy="steps-title">
-      <div className="split">
-        <div className="stack">
-          <p className="kicker">How the work runs</p>
-          <h2 id="steps-title">Each step priced, and you can stop after the free check</h2>
-          <Link className="arrow-link" to="/services">See what each step includes</Link>
-        </div>
-        <div className="stack">
-          <ol className="timeline">
-            {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
-          </ol>
-          <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
-        </div>
-      </div>
+      <Steps />
     </Block>
 
     <Block labelledBy="proof-title">
-      <div className="split">
-        <div className="stack">
-          <p className="kicker">Proof you can check</p>
-          <h2 id="proof-title">Before and after, measured the same day</h2>
-          <p>Same practice site, same tests, 4 December 2026. Not everything improved, and the Sample Fix shows what did not.</p>
-          <Link className="arrow-link" to="/sample-fix">Read the whole Sample Fix</Link>
-        </div>
-        <SampleFixCard />
-      </div>
-      <div className="reports">
-        <figure>
-          <img src={assetUrl('proof/report-before.webp')} alt="PageSpeed Insights mobile report before the fix: performance 78, main content after 5.3 seconds" width="955" height="607" loading="lazy" />
-          <figcaption>Before: performance 78</figcaption>
-        </figure>
-        <figure>
-          <img src={assetUrl('proof/report-after.webp')} alt="PageSpeed Insights mobile report after the fix: performance 85, main content after 4.0 seconds" width="955" height="607" loading="lazy" />
-          <figcaption>After: performance 85</figcaption>
-        </figure>
-      </div>
-      <ul className="readings">
-        {readings.map(item => <li key={item.label}><strong>{item.before} → {item.after}</strong><span>{item.label}</span></li>)}
-      </ul>
-      <p className="note">PageSpeed Insights, one run each; single runs vary.</p>
+      <Proof />
     </Block>
 
     <Block white labelledBy="home-work-title">
-      <div className="stack">
-        <div className="band__head">
-          <h2 id="home-work-title">Work you can check</h2>
-          <Link className="arrow-link" to="/work">See all work</Link>
-        </div>
+      <div className="home-work">
+        <h2 id="home-work-title">Work you can check</h2>
         <div className="project-grid">
-          {featured.map(project => <ProjectCard key={project.slug} {...project}>
-            <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>
+          {featured.map(project => <ProjectCard key={project.slug} {...project} story={project.card}>
+            <Link className="link-button" aria-describedby={'story-' + project.slug} to={caseStudyPath(project.slug)}>Read the case study</Link>
           </ProjectCard>)}
         </div>
+        <Link className="arrow-link home-work__all" to="/work">See all work</Link>
       </div>
     </Block>
 
     <Block labelledBy="audience-title">
-      <div className="stack">
-        <p className="kicker">Who this is for</p>
-        <h2 id="audience-title">Owners whose website brings visitors but few enquiries</h2>
-        <ul className="cards cards--4">
-          {audience.map((item, index) => <li className="card" key={item.title}><div><Icon name={audienceIcons[index]} /><h3>{item.title}</h3><p>{item.body}</p></div></li>)}
-        </ul>
-      </div>
+      <Audience />
     </Block>
 
     <Block white labelledBy="home-blog-title">
@@ -159,14 +96,14 @@ export default function HomePage({ onOpenProject = () => {} }) {
     </Block>
 
     <Block labelledBy="home-about-title">
-      <div className="split">
+      <div className="split home-about">
         <div className="stack">
           <p className="kicker">About</p>
           <h2 id="home-about-title">I fix it on a copy first, not on your live site</h2>
-          <p>I'm Evan Exanes, a web developer and SEO specialist in Metro Manila, studying IT at Asia Pacific College while working evenings in junior web support. You deal with me directly, and every login stays yours.</p>
+          <p>I’m Evan Exanes, a web developer and SEO specialist in Metro Manila, studying IT at Asia Pacific College while working evenings in junior web support. You deal with me directly, and every login stays yours.</p>
           <Link className="arrow-link" to="/about">More about my background</Link>
         </div>
-        <img className="portrait" src={assetUrl('portrait/evan-exanes-720.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" loading="lazy" />
+        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-cutout.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" loading="lazy" /></div>
       </div>
     </Block>
 

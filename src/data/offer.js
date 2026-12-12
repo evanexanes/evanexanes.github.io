@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-12    Add the PageSpeed readings        EPPE
 */
 
 // The three steps a business owner can take, in order.
@@ -25,6 +26,8 @@ export const sampleFix = {
   tool: 'Lighthouse 13.6.0, median of 3 runs',
   before: 71,
   after: 81,
+  // The single PageSpeed Insights run on the same site, shown beside the Lighthouse medians.
+  pageSpeed: { before: 78, after: 85, mainBefore: '5.3 s', mainAfter: '4.0 s', tool: 'PageSpeed Insights, one run each' },
   commit: 'https://github.com/evanexanes/corporate-website/commit/a5bade3',
   rows: [
     ['Mobile performance score', '71', '81'],

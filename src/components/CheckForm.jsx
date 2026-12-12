@@ -8,14 +8,18 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add hints and required marks      EPPE
+2026-12-12    Add a next step after sending     EPPE
 */
 
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { validateCheck } from '../utils/validateCheck'
+import { links } from '../data/links'
 
 // Public form key of the Web3Forms service, safe to ship in the browser.
 const accessKey = 'dae31f1c-c049-45db-a905-1a70c41cd405'
+// The address the reply is sent from is the public email address of this site.
+const replyFrom = links.find(link => link.label === 'Email').value
 const fields = [
   { name: 'name', label: 'Name', type: 'text', auto: 'name', hint: 'Your name' },
   { name: 'email', label: 'Email address', type: 'email', auto: 'email', hint: 'you@yourbusiness.com' },
@@ -56,7 +60,16 @@ export default function CheckForm() {
     }
   }
 
-  if (status === 'sent') return <div className="form-card" role="status"><h2>Request sent</h2><p>I will check your site and email your readings within 2 working days.</p></div>
+  // After sending: repeat the promise, say where the reply comes from, and give the visitor something to read.
+  if (status === 'sent') return <div className="form-card" role="status">
+    <h2>Request sent</h2>
+    <p>I will check your site and email your readings within 2 working days.</p>
+    <p>The reply comes from {replyFrom}. If it is not in your inbox, look in your spam folder.</p>
+    <div className="actions">
+      <Link className="arrow-link" to="/sample-fix">Read the Sample Fix while you wait</Link>
+      <Link className="arrow-link" to="/work">See the case studies</Link>
+    </div>
+  </div>
   return <form ref={form} className="form form-card" onSubmit={handleSubmit} noValidate aria-label="Free site check">
     <p className="field__hint">* Required</p>
     {fields.map(field => <p className="field" key={field.name}>

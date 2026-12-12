@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-hero-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.js --public-dir=../public",
+    "render": "remotion render src/index.js Hero ../public/hero/before-after.mp4 --public-dir=../public --codec=h264 --crf=26 --muted && remotion still src/index.js Hero ../public/hero/before-after-poster.jpeg --public-dir=../public --frame=255 --image-format=jpeg --jpeg-quality=82 && remotion render src/index.js HeroTall ../public/hero/before-after-tall.mp4 --public-dir=../public --codec=h264 --crf=26 --muted && remotion still src/index.js HeroTall ../public/hero/before-after-tall-poster.jpeg --public-dir=../public --frame=255 --image-format=jpeg --jpeg-quality=82"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  }
+}

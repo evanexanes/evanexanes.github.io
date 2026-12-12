@@ -12,17 +12,22 @@ Date          Description                       Programmer name
 2026-12-10    Add the site check form           EPPE
 2026-12-10    Remove the questions block        EPPE
 2026-12-10    Answer questions before sending   EPPE
+2026-12-12    Put the form before the steps     EPPE
+2026-12-12    Lead with a result headline       EPPE
+2026-12-12    Link a real reading               EPPE
 */
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import ContactLinks from '../components/ContactLinks'
 import CheckForm from '../components/CheckForm'
 import Block from '../components/Block'
 import Faq from '../components/Faq'
 import { faqs } from '../data/faqs'
 import { links } from '../data/links'
+import { sampleFix } from '../data/offer'
 
-// The page is the action, so it ends without a closing band.
+// The page is the action, so it ends without a closing band. The form comes before the steps so a phone sees it first.
 export default function ContactPage() {
   const [copied, setCopied] = useState('')
   const email = links.find(link => link.label === 'Email').value
@@ -39,18 +44,19 @@ export default function ContactPage() {
 
   return <>
     <Block>
-      <div className="split">
-        <div className="stack">
+      <div className="contact-grid">
+        <div className="stack contact-head">
           <p className="kicker">Free site check</p>
-          <h1>Request a free site check</h1>
-          <p className="lead">I read only what any visitor can see, so there are no logins to share. I email your readings within 2 working days.</p>
-          <ol className="timeline">
-            <li><h2 className="price">Inspect live pages</h2><p>Mobile PageSpeed Insights, layout and search basics.</p></li>
-            <li><h2 className="price">Written readings</h2><p>The measured numbers by email, within 2 working days.</p></li>
-            <li><h2 className="price">Plain recommendation</h2><p>Whether the Fix fits, a rebuild fits, or nothing needs doing.</p></li>
-          </ol>
+          <h1>Get your website’s speed and search readings in 2 working days</h1>
+          <p className="lead">For small business websites. I read only what any visitor can see, so there are no logins to share.</p>
+          <p className="contact-proof">A real reading from my own practice site, not a client: the mobile PageSpeed score went from {sampleFix.pageSpeed.before} to {sampleFix.pageSpeed.after} ({sampleFix.pageSpeed.tool}). <Link className="arrow-link" to="/sample-fix">Read the Sample Fix</Link></p>
         </div>
         <CheckForm />
+        <ol className="timeline contact-steps">
+          <li><h2 className="price">Inspect live pages</h2><p>Mobile PageSpeed Insights, layout and search basics.</p></li>
+          <li><h2 className="price">Written readings</h2><p>The measured numbers by email, within 2 working days.</p></li>
+          <li><h2 className="price">Plain recommendation</h2><p>Whether the Fix fits, a rebuild fits, or nothing needs doing.</p></li>
+        </ol>
       </div>
     </Block>
     <Block white labelledBy="direct-title">

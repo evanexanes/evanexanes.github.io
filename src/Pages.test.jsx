@@ -8,6 +8,8 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Match the new Home page           EPPE
+2026-12-11    Expect no Credits in the footer   EPPE
+2026-12-12    Match typographic apostrophe      EPPE
 */
 
 import fs from 'node:fs'
@@ -43,7 +45,7 @@ it('Home has one h1 with Evan\'s name, role, tagline and a /work CTA', () => {
 it('About renders background copy and every skills.js group and item via SkillList', () => {
   renderIn(<AboutPage />)
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-  expect(screen.getByText(/I'm Evan Exanes/)).toBeInTheDocument()
+  expect(screen.getByText(/I’m Evan Exanes/)).toBeInTheDocument()
   for (const { group, items } of skills) {
     expect(screen.getByRole('heading', { level: 3, name: group })).toBeInTheDocument()
     for (const item of items) expect(screen.getAllByText(item).length).toBeGreaterThan(0)
@@ -59,9 +61,10 @@ it('Contact renders email, GitHub and LinkedIn and links.js has no tel: or .pdf'
   }
 })
 
-it('Footer renders route links including Credits plus GitHub and LinkedIn', () => {
+it('Footer renders route links without Credits, plus GitHub and LinkedIn', () => {
   renderIn(<Footer />)
-  expect(screen.getByRole('link', { name: 'Credits' })).toHaveAttribute('href', '/credits')
+  expect(screen.queryByRole('link', { name: 'Credits' })).toBeNull()
+  expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument()
 })

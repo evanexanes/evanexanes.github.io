@@ -13,6 +13,8 @@ Date          Description                       Programmer name
 2026-12-10    Match the new FAQ placement       EPPE
 2026-12-10    Expect questions on Sample Fix    EPPE
 2026-12-10    Expect a text-only privacy page   EPPE
+2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-11    Move the Sample Fix card to Work  EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -64,7 +66,7 @@ describe('phase 2', () => {
     expect(main().textContent).toContain('Please enter your website address.')
     expect(document.activeElement.getAttribute('name')).toBe('name')
   })
-  it.each(['/', '/work'])('D3 sample fix on %s', async path => {
+  it.each(['/work'])('D3 sample fix on %s', async path => {
     await at(path)
     screen.getByRole('heading', { name: 'One Website Fix, measured before and after' })
     expect(main().textContent).toContain('4-page practice site, 4 Dec 2026')
@@ -100,26 +102,6 @@ describe('phase 2', () => {
     expect(new Set(pdfs).size).toBe(33)
     for (const h of pdfs) expect(fs.existsSync('public/' + decodeURIComponent(h).replace(/^\//, ''))).toBe(true)
   })
-  it('D6 gallery', async () => {
-    await at('/gallery')
-    await userEvent.click(screen.getByRole('button', { name: 'Show all 37 screenshots' }))
-    const srcs = () => [...main().querySelectorAll('figure img')].map(i => i.getAttribute('src').split('/').pop())
-    expect(new Set(srcs()).size).toBe(37)
-    for (const s of srcs()) expect(fs.existsSync('public/gallery/' + s)).toBe(true)
-    for (const img of main().querySelectorAll('figure img')) {
-      expect(img.alt.length).toBeGreaterThan(15)
-      expect(img.closest('figure').querySelector('figcaption').textContent).not.toContain(img.alt)
-    }
-    await userEvent.click(screen.getByRole('button', { name: 'Sample Fix' }))
-    await waitFor(() => expect(srcs()).toHaveLength(7))
-    await userEvent.click(main().querySelector('figure button'))
-    const dialog = () => document.querySelector('dialog[open]')
-    const first = dialog().querySelector('img').getAttribute('src')
-    await userEvent.click(within(dialog()).getByRole('button', { name: 'Next picture' }))
-    expect(dialog().querySelector('img').getAttribute('src')).not.toBe(first)
-    await userEvent.keyboard('{ArrowLeft}')
-    expect(dialog().querySelector('img').getAttribute('src')).toBe(first)
-  })
   it('D8 contact', async () => {
     await at('/contact')
     screen.getByRole('button', { name: 'Copy email address' })
@@ -138,7 +120,7 @@ describe('phase 2', () => {
     expect(document.querySelectorAll('meta[name="description"]').length).toBeLessThanOrEqual(1)
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
   })
-  it.each(['/', '/work', '/about', '/gallery'])('D9 no questions block on %s', async path => {
+  it.each(['/', '/work', '/about'])('D9 no questions block on %s', async path => {
     await at(path)
     expect(main().querySelector('.faq')).toBeNull()
   })
