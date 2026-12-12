@@ -8,18 +8,21 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Remove the questions block        EPPE
+2026-12-12    Keep the topic in the address     EPPE
 */
 
-import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Block from '../components/Block'
 import PostCards from '../components/PostCards'
 import FinalCta from '../components/FinalCta'
-import { posts, topics } from '../data/blogPosts'
+import { posts, topics, sectionId } from '../data/blogPosts'
 
-// One pressed chip filters the list.
+// The chosen topic lives in the address, so a filtered list can be shared.
 export default function BlogPage() {
-  const [topic, setTopic] = useState('All')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const topic = topics.find(name => name !== 'All' && sectionId(name) === searchParams.get('topic')) ?? 'All'
   const shown = topic === 'All' ? posts : posts.filter(post => post.topic === topic)
+  const choose = name => setSearchParams(name === 'All' ? {} : { topic: sectionId(name) }, { replace: true })
   return <>
     <Block>
       <div className="stack">
@@ -27,10 +30,10 @@ export default function BlogPage() {
         <h1>Questions about your website, answered</h1>
         <p className="lead">Short notes from my own measured builds and site fixes.</p>
         <div className="filters" role="group" aria-label="Topics">
-          {topics.map(name => <button type="button" key={name} aria-pressed={topic === name} onClick={() => setTopic(name)}>{name}</button>)}
+          {topics.map(name => <button type="button" key={name} aria-pressed={topic === name} onClick={() => choose(name)}>{name}</button>)}
         </div>
         <h2 className="sr-only">Articles</h2>
-        <PostCards items={shown} />
+        <PostCards items={shown} lead columns={2} />
       </div>
     </Block>
     <FinalCta />

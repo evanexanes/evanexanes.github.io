@@ -15,6 +15,8 @@ Date          Description                       Programmer name
 2026-12-10    Let Privacy use full-width bands  EPPE
 2026-12-10    Give Privacy the plain layout     EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-12    Add the case study route          EPPE
+2026-12-12    Reserve a screen while loading    EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -50,6 +52,7 @@ const components = {
 const pages = Object.fromEntries(navLinks.map(({ path, label }) => [path, withLogger(components[path], label)]))
 
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 // These pages draw their own full-width bands.
 const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact']
 
@@ -76,22 +79,22 @@ export function PortfolioContent() {
   }, [pathname, hash])
   useSeo(pathname, hash)
   const path = pathname.replace(/\/$/, '') || '/'
-  const isWide = widePages.includes(path) || path.startsWith('/blog/')
+  const isWide = widePages.includes(path) || path.startsWith('/blog/') || path.startsWith('/work/')
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17181A' : '#F7F5F2'
   }, [theme])
   return <><Header />
     <main id="main" tabIndex={-1} className={isWide ? 'wide' : 'wrap section'}>
-      <Suspense fallback={<p role="status">Loading page</p>}>
+      <Suspense fallback={<div className="page-loading" role="status">Loading page</div>}>
         <Routes>
           {navLinks.map(({ path }) => {
             const Page = pages[path]
             let element = <Page />
             if (path === '/work') element = <Page projects={filtered} totalCount={projects.length} filter={filter} onFilterChange={handleFilterChange} isPending={isPending} listStyle={pendingStyle} onOpenProject={handleOpenProject} />
-            if (path === '/') element = <Page onOpenProject={handleOpenProject} />
             return <Route key={path} path={path} element={element} />
           })}
           <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/work/:slug" element={<CaseStudyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

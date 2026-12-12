@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-12    Use typographic apostrophes       EPPE
 */
 
 import { projects } from '../data/projects'
@@ -23,7 +24,7 @@ export default function RepoPanel() {
       <div className="repo-panel">
         <div className="repo-panel__intro">
           <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d={toolIcons.GitHub} /></svg>
-          <p className="kicker">Evan's code</p>
+          <p className="kicker">Evan’s code</p>
           <h2 id="repos-title">Public repositories</h2>
           <p>Read the code behind the work. The latest list comes live from GitHub, so it is always current.</p>
           <a href="https://github.com/evanexanes">Open my GitHub profile</a>

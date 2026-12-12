@@ -16,6 +16,10 @@ Date          Description                       Programmer name
 2026-12-10    Credit the school seals           EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-11    Credit the hero video             EPPE
+2026-12-11    Credit the faults pictures        EPPE
+2026-12-11    Credit the step pictures          EPPE
+2026-12-11    Credit the report pages           EPPE
+2026-12-11    Credit the fit card pictures      EPPE
 */
 
 // kind is one of package, font, learning, asset or tool.
@@ -43,10 +47,15 @@ export const credits = [
   { kind: 'learning', name: 'LinkedIn Learning: React Essential Training', usedFor: 'Components, props and state', licence: 'Course', url: 'https://www.linkedin.com/learning/search?keywords=React%20Essential%20Training' },
   { kind: 'asset', name: 'Simple Icons', usedFor: 'Tool logos on About', licence: 'CC0 1.0', url: 'https://simpleicons.org' },
   { kind: 'asset', name: 'Home video, drawn with Remotion from my screenshots', usedFor: 'Home hero', licence: 'Remotion free license for individuals', url: 'https://www.remotion.dev/docs/terms' },
+  { kind: 'asset', name: 'Four desk scenes generated with Canva, with my screenshots on the screens', usedFor: 'The four faults on Home', licence: 'Canva AI image', url: 'https://www.canva.com/' },
+  { kind: 'asset', name: 'Two desk scenes generated with Canva, one with my screenshot on the screen', usedFor: 'The Fix and rebuild steps on Home', licence: 'Canva AI image', url: 'https://www.canva.com/' },
+  { kind: 'asset', name: 'Four small business scenes generated with Canva, one with my screenshot on the screen', usedFor: 'Who this is for on Home', licence: 'Canva AI image', url: 'https://www.canva.com/' },
+  { kind: 'asset', name: 'Two report pages drawn from my own Sample Fix readings', usedFor: 'Proof section on Home', licence: 'My own work', url: 'https://github.com/evanexanes/corporate-website' },
   { kind: 'asset', name: 'Seals of Asia Pacific College and Monlimar Development Academy', usedFor: 'Education on About', licence: 'Property of each school', url: 'https://www.apc.edu.ph/' },
   { kind: 'asset', name: 'My portrait photograph', usedFor: 'Home and About', licence: 'My own photo', url: 'https://github.com/evanexanes' },
   { kind: 'asset', name: 'Screenshots of my own sites and school projects', usedFor: 'Work cards and page pictures', licence: 'My own work', url: 'https://github.com/evanexanes' },
   { kind: 'tool', name: 'rembg', usedFor: 'Removing the portrait background', licence: 'MIT License', url: 'https://github.com/danielgatis/rembg' },
+  { kind: 'tool', name: 'Pillow', usedFor: 'Placing screenshots on the desk scenes', licence: 'MIT-CMU', url: 'https://python-pillow.org/' },
   { kind: 'tool', name: 'GitHub Pages and GitHub Actions', usedFor: 'Hosting and the build pipeline', licence: 'Service', url: 'https://pages.github.com/' },
   { kind: 'tool', name: 'Vercel', usedFor: 'Second host for the same build', licence: 'Service', url: 'https://vercel.com/' },
   { kind: 'tool', name: 'W3C Markup and CSS validators', usedFor: 'Checking the HTML and CSS', licence: 'Service', url: 'https://validator.w3.org/' },

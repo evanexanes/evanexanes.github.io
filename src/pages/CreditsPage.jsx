@@ -11,6 +11,9 @@ Date          Description                       Programmer name
 2026-12-10    Add questions                     EPPE
 2026-12-10    Name the layout reference         EPPE
 2026-12-10    Remove the questions block        EPPE
+2026-12-11    Remove the layout reference line  EPPE
+2026-12-12    Name each table region            EPPE
+2026-12-12    Use typographic apostrophes       EPPE
 */
 
 import FinalCta from '../components/FinalCta'
@@ -33,7 +36,7 @@ export default function CreditsPage() {
       const titleId = 'credits-' + group.kind
       return <section key={group.kind} className="band" aria-labelledby={titleId}>
         <h2 id={titleId}>{group.title}</h2>
-        <div className="table-wrap" role="region" aria-labelledby={titleId} tabIndex={0}>
+        <div className="table-wrap" role="region" aria-label={group.title + ' table'} tabIndex={0}>
           <table>
             <caption className="sr-only">{group.title} used on this site</caption>
             <thead><tr><th scope="col">Name</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
@@ -49,8 +52,7 @@ export default function CreditsPage() {
       <h2 id="credits-help">How I used chat assistants</h2>
       <p>I used Claude, ChatGPT and Gemini to plan, write and test much of this code and to draft page text. I made the project decisions, including the design direction.</p>
       {chats.length > 0 ? <ul>{chats.map(chat => <li key={chat.href}><a href={chat.href}>{chat.label}</a>: {chat.usedFor}</li>)}</ul> : null}
-      <p>The page structure and visual style follow <a href="https://nocodealchemist.com/">nocodealchemist.com</a> as a reference. No text, code or images were taken from it.</p>
-      <p><a href={sourceRepo}>View this site's code on GitHub</a></p>
+      <p><a href={sourceRepo}>View this site’s code on GitHub</a></p>
     </section>
     <FinalCta />
   </>

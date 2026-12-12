@@ -18,6 +18,7 @@ Date          Description                       Programmer name
 2026-12-10    Match the reference order         EPPE
 2026-12-10    Use the repository panel          EPPE
 2026-12-10    Add the Education section         EPPE
+2026-12-12    Use typographic apostrophes       EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -73,7 +74,7 @@ export default function AboutPage() {
         <div className="stack">
           <p className="kicker">About Evan Exanes</p>
           <h1>I fix it on a copy first</h1>
-          <p className="lead">I'm Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
+          <p className="lead">I’m Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
           <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
         </div>
         <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-cutout.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" /></div>
@@ -82,11 +83,11 @@ export default function AboutPage() {
     </Block>
 
     <div className="stories">
-      <Story label="Evan's work" id="work-title" title="Evening web support for a Swiss agency">
+      <Story label="Evan’s work" id="work-title" title="Evening web support for a Swiss agency">
         <p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p>
         <p>When I look at your website, I read what any visitor can see, so there are no logins to share for the first check.</p>
       </Story>
-      <Story label="Evan's studies" id="studies-title" title="Education">
+      <Story label="Evan’s studies" id="studies-title" title="Education">
         <div>
           <LegacyBadge />
           <div className="school">
@@ -99,8 +100,8 @@ export default function AboutPage() {
           </div>
         </div>
       </Story>
-      <Story label="Evan's first code" id="code-title" title="MotoPulse taught me data structures">
-        <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python's heapq priority queue.</p>
+      <Story label="Evan’s first code" id="code-title" title="MotoPulse taught me data structures">
+        <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python’s heapq priority queue.</p>
         <p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p>
       </Story>
       <Story label="How Evan builds with AI tools" id="ai-title" title="How I build with AI tools">
@@ -109,7 +110,7 @@ export default function AboutPage() {
         <p className="story__tools">Claude, ChatGPT, Gemini, Git, GitHub, Vercel</p>
       </Story>
       <section className="story" aria-labelledby="skills-title">
-        <div className="wrap stack"><p className="kicker">Evan's toolkit</p><h2 id="skills-title">Tools I use</h2><SkillList groups={skills} /></div>
+        <div className="wrap stack"><p className="kicker">Evan’s toolkit</p><h2 id="skills-title">Tools I use</h2><SkillList groups={skills} /></div>
       </section>
       <RepoPanel />
     </div>
@@ -126,7 +127,7 @@ export default function AboutPage() {
 
     <Block id="certificates" labelledBy="certificates-title"><div className="stack">
       <div className="story__inner">
-        <div><p className="kicker">Evan's certificates</p><h2 id="certificates-title">Certificates and badges</h2></div>
+        <div><p className="kicker">Evan’s certificates</p><h2 id="certificates-title">Certificates and badges</h2></div>
         <p>I hold {certificates.length} course and training certificates, each with its PDF. The first two can be verified on Credly; the rest are the courses I completed.</p>
       </div>
       <CertificateList />

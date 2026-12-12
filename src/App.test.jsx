@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Toggle from the header icon       EPPE
 2026-12-10    Allow both header icon copies     EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-12    Open a non-case-study project     EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -24,6 +25,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import { projects } from './data/projects'
+import { hasCaseStudy } from './data/caseStudies'
 import { navLinks, titleForPath } from './data/navLinks'
 
 // Render the real portfolio starting at a selected route.
@@ -87,10 +89,12 @@ it('Work filter shows only school projects', async () => {
 
 it('opens project details in the portal modal and closes it', async () => {
   renderAt('/work')
+  // The three featured projects have case study pages; the rest open this dialog.
+  const project = projects.find(item => !hasCaseStudy(item.slug))
   const first = screen.getAllByRole('button', { name: 'Details' })[0]
   await userEvent.click(first)
-  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: projects[0].title })
-  expect(dialog).toHaveTextContent(projects[0].summary)
+  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: project.title })
+  expect(dialog).toHaveTextContent(project.summary)
   await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
   expect(document.getElementById('modal-root')).toBeEmptyDOMElement()
 })

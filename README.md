@@ -52,3 +52,9 @@ Author: Evan Prens P. Exanes
 ## Home video
 
 The Home video is drawn with Remotion from screenshots in `public/gallery/`. Its source is in `video/`, with its own dependencies. To render it again, run `npm install` and then `npm run render` inside `video/`.
+
+## Faults pictures
+
+The four pictures in `public/faults/` are generated desk scenes (`art/faults/scene-*.jpg`) with real screenshots from `public/` placed on the screens. To build them again, install Pillow and run `python3 art/faults/compose.py` from the repository root.
+
+The two report pages in `public/proof/report-page-*.webp` are drawn from `src/data/sampleReport.js`. To draw them again after a reading changes, run `python3 art/proof/pages.py` from the repository root (Pillow and Chrome or Chromium needed).

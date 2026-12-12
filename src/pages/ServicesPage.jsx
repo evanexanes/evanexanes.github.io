@@ -9,6 +9,8 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add the section list              EPPE
 2026-12-10    Show a real reading               EPPE
+2026-12-11    Mark the rebuild as a fallback    EPPE
+2026-12-12    Prioritise the first picture      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -39,7 +41,7 @@ export default function ServicesPage() {
           </div>
         </div>
         <figure className="plain">
-          <img className="shot" src={assetUrl('gallery/samplefix-after-pagespeed-mobile.webp')} alt="PageSpeed Insights mobile report for my practice site after the fix, scoring 85 for performance" width="1280" height="1000" />
+          <img className="shot" src={assetUrl('gallery/samplefix-after-pagespeed-mobile.webp')} alt="PageSpeed Insights mobile report for my practice site after the fix, scoring 85 for performance" width="1280" height="1000" fetchPriority="high" />
           <figcaption>The kind of reading you get: my practice site after its fix.</figcaption>
         </figure>
       </div>
@@ -56,7 +58,7 @@ export default function ServicesPage() {
               <p>Start with a free check of your live pages before paying anything.</p>
             </div>
             <ol className="timeline">
-              {ladder.map(step => <li key={step.title}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
+              {ladder.map(step => <li key={step.title} className={step.fallback ? 'timeline__else' : undefined}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
             </ol>
           </div>
         </Block>

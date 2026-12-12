@@ -16,7 +16,12 @@ Date          Description                       Programmer name
 2026-12-10    Describe the privacy notice       EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-11    Title with my name and role       EPPE
+2026-12-12    Title articles and case studies   EPPE
 */
+
+import { posts } from './blogPosts.js'
+import { caseStudies } from './caseStudies.js'
+import { projects } from './projects.js'
 
 // Header order follows the portfolio's reading order.
 export const navLinks = [
@@ -32,8 +37,14 @@ export const navLinks = [
 ]
 export const notFoundTitle = 'Page not found | Evan Exanes'
 
-// Accept directory-style URLs served by static hosting.
+// Accept directory-style URLs served by static hosting; articles and case studies carry their own titles.
 export function titleForPath(pathname) {
   const normalized = pathname.replace(/\/$/, '') || '/'
-  return navLinks.find(link => link.path === normalized)?.title ?? notFoundTitle
+  const fixed = navLinks.find(link => link.path === normalized)?.title
+  if (fixed) return fixed
+  const post = posts.find(item => normalized === '/blog/' + item.slug)
+  if (post) return post.title + ' | Evan Exanes'
+  const study = caseStudies.find(item => normalized === '/work/' + item.slug)
+  if (study) return projects.find(item => item.slug === study.slug).title + ': case study | Evan Exanes'
+  return notFoundTitle
 }

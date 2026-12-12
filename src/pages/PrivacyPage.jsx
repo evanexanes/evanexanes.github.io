@@ -12,13 +12,14 @@ Date          Description                       Programmer name
 2026-12-10    Rebuild the notice, answer first  EPPE
 2026-12-10    Make the notice plain text only   EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-12    Use typographic apostrophes       EPPE
 */
 
 // A plain notice: headings and paragraphs only.
 export default function PrivacyPage() {
   return <article className="legal">
     <h1>Privacy notice</h1>
-    <p>Last updated 10 December 2026. This notice covers this site's own pages, not the practice builds it links to, which are separate sites.</p>
+    <p>Last updated 10 December 2026. This notice covers this site’s own pages, not the practice builds it links to, which are separate sites.</p>
 
     <h2>No tracking</h2>
     <p>This site has no analytics, no advertising trackers and no cookies.</p>

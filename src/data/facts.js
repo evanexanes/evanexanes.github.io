@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Count figures from the data       EPPE
+2026-12-11    Add one-line Home labels          EPPE
 */
 
 import { projects } from './projects'
@@ -18,9 +19,9 @@ const countOf = kind => String(projects.filter(project => project.kind === kind)
 
 // Each figure is counted from this site's own data.
 export const figures = [
-  { value: String(certificates.length), label: 'certificates', meaning: 'Course and training certificates, each with its PDF.', to: '/about#certificates' },
-  { value: countOf('own-site'), label: 'sites of my own', meaning: 'Practice and personal sites, each with its code on GitHub.', to: '/work?category=own-site' },
-  { value: countOf('school'), label: 'school projects', meaning: 'Python, Java and web coursework, each linked to its code.', to: '/work?category=school' },
+  { value: String(certificates.length), label: 'certificates', line: 'certificates, each with its PDF', meaning: 'Course and training certificates, each with its PDF.', to: '/about#certificates' },
+  { value: countOf('own-site'), label: 'sites of my own', line: 'sites of my own, with public code', meaning: 'Practice and personal sites, each with its code on GitHub.', to: '/work?category=own-site' },
+  { value: countOf('school'), label: 'school projects', line: 'school projects, each linked to code', meaning: 'Python, Java and web coursework, each linked to its code.', to: '/work?category=school' },
 ]
 
 // The work history line, used word for word on every page.

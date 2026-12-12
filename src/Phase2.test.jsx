@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-10    Expect questions on Sample Fix    EPPE
 2026-12-10    Expect a text-only privacy page   EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
+2026-12-11    Move the Sample Fix card to Work  EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -65,7 +66,7 @@ describe('phase 2', () => {
     expect(main().textContent).toContain('Please enter your website address.')
     expect(document.activeElement.getAttribute('name')).toBe('name')
   })
-  it.each(['/', '/work'])('D3 sample fix on %s', async path => {
+  it.each(['/work'])('D3 sample fix on %s', async path => {
     await at(path)
     screen.getByRole('heading', { name: 'One Website Fix, measured before and after' })
     expect(main().textContent).toContain('4-page practice site, 4 Dec 2026')
