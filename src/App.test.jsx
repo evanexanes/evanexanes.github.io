@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-10    Allow both header icon copies     EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-12    Open a non-case-study project     EPPE
+2026-12-12    Open the Sample Fix dialog        EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -25,7 +26,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import { projects } from './data/projects'
-import { hasCaseStudy } from './data/caseStudies'
+import { sampleFix } from './data/offer'
 import { navLinks, titleForPath } from './data/navLinks'
 
 // Render the real portfolio starting at a selected route.
@@ -87,14 +88,12 @@ it('Work filter shows only school projects', async () => {
   expect(screen.getByText('Showing ' + count + ' of ' + projects.length + ' projects')).toHaveAttribute('role', 'status')
 })
 
-it('opens project details in the portal modal and closes it', async () => {
+it('opens the Sample Fix dialog in the portal modal and closes it', async () => {
   renderAt('/work')
-  // The three featured projects have case study pages; the rest open this dialog.
-  const project = projects.find(item => !hasCaseStudy(item.slug))
-  const first = screen.getAllByRole('button', { name: 'Details' })[0]
-  await userEvent.click(first)
-  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: project.title })
-  expect(dialog).toHaveTextContent(project.summary)
+  // Every project now has a case study page, so the Work page opens its dialog from the Sample Fix card.
+  await userEvent.click(screen.getByRole('button', { name: 'Read the Sample Fix' }))
+  const dialog = within(document.getElementById('modal-root')).getByRole('dialog', { name: sampleFix.title })
+  expect(dialog).toHaveTextContent('made-up business')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
   expect(document.getElementById('modal-root')).toBeEmptyDOMElement()
 })

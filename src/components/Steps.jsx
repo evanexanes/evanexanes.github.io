@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-11    Use three pictures, no text       EPPE
+2026-12-12    Share the step list               EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -39,6 +40,27 @@ function RebuildPhoto() {
 // One picture per step, in ladder order.
 const shots = [MailWindow, FixPhoto, RebuildPhoto]
 
+// The three steps, each with its picture. Links, when given, run in ladder order and send a step to the page or work that shows it.
+export function LadderList({ links = null }) {
+  return <ol className="timeline">
+    {ladder.map((step, index) => {
+      const Shot = shots[index]
+      return <li key={step.title} className={step.fallback ? 'timeline__else' : undefined}>
+        <div className="rung">
+          <div className="rung__text">
+            <h3>{step.title}</h3>
+            <p className="price">{step.price}</p>
+            <small>{step.when}</small>
+            <p>{step.body}</p>
+            {links && links[index] ? <div className="actions">{links[index].map(([to, label]) => <Link key={to} className="arrow-link" to={to}>{label}</Link>)}</div> : null}
+          </div>
+          <Shot />
+        </div>
+      </li>
+    })}
+  </ol>
+}
+
 // The heading column, then the steps with their pictures.
 export default function Steps() {
   return <div className="ladder-band">
@@ -49,22 +71,7 @@ export default function Steps() {
       <Link className="arrow-link" to="/services">See what each step includes</Link>
     </div>
     <div className="stack">
-      <ol className="timeline">
-        {ladder.map((step, index) => {
-          const Shot = shots[index]
-          return <li key={step.title} className={step.fallback ? 'timeline__else' : undefined}>
-            <div className="rung">
-              <div className="rung__text">
-                <h3>{step.title}</h3>
-                <p className="price">{step.price}</p>
-                <small>{step.when}</small>
-                <p>{step.body}</p>
-              </div>
-              <Shot />
-            </div>
-          </li>
-        })}
-      </ol>
+      <LadderList />
       <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
     </div>
   </div>

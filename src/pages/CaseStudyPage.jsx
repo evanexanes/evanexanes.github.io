@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Put headings in the article       EPPE
+2026-12-12    Show three related studies        EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -15,13 +16,13 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
-import { caseStudies, caseStudyForSlug } from '../data/caseStudies'
+import { caseStudyForSlug, relatedStudies } from '../data/caseStudies'
 import { assetUrl } from '../utils/assetUrl'
 
-// Cards for the other studies, shown under a case study.
+// Cards for three other studies, shown under a case study.
 function RelatedCards({ current }) {
-  return <ul className="cards cards--2">
-    {caseStudies.filter(study => study.slug !== current).map(study => <li className="card" key={study.slug}>
+  return <ul className="cards cards--3">
+    {relatedStudies(current).map(study => <li className="card" key={study.slug}>
       <img src={assetUrl(study.hero.src)} alt={study.hero.alt} width={study.hero.width} height={study.hero.height} loading="lazy" />
       <div>
         <p className="card__meta"><span className="topic-chip">{study.category}</span><span>{study.skills.join(', ')}</span></p>

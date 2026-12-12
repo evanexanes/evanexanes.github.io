@@ -17,10 +17,13 @@ Date          Description                       Programmer name
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-11    Title with my name and role       EPPE
 2026-12-12    Title articles and case studies   EPPE
+2026-12-12    Find the project of a study       EPPE
+2026-12-12    Title the service pages           EPPE
 */
 
 import { posts } from './blogPosts.js'
-import { caseStudies } from './caseStudies.js'
+import { caseStudies, projectSlugOf } from './caseStudies.js'
+import { servicePages } from './servicePages.js'
 import { projects } from './projects.js'
 
 // Header order follows the portfolio's reading order.
@@ -45,6 +48,8 @@ export function titleForPath(pathname) {
   const post = posts.find(item => normalized === '/blog/' + item.slug)
   if (post) return post.title + ' | Evan Exanes'
   const study = caseStudies.find(item => normalized === '/work/' + item.slug)
-  if (study) return projects.find(item => item.slug === study.slug).title + ': case study | Evan Exanes'
+  if (study) return projects.find(item => item.slug === projectSlugOf(study)).title + ': case study | Evan Exanes'
+  const service = servicePages.find(item => normalized === '/services/' + item.slug)
+  if (service) return service.name + ' | Evan Exanes'
   return notFoundTitle
 }

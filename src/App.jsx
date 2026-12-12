@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-12    Add the case study route          EPPE
 2026-12-12    Reserve a screen while loading    EPPE
+2026-12-12    Add the service page route       EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -53,6 +54,7 @@ const pages = Object.fromEntries(navLinks.map(({ path, label }) => [path, withLo
 
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
 // These pages draw their own full-width bands.
 const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact']
 
@@ -79,7 +81,7 @@ export function PortfolioContent() {
   }, [pathname, hash])
   useSeo(pathname, hash)
   const path = pathname.replace(/\/$/, '') || '/'
-  const isWide = widePages.includes(path) || path.startsWith('/blog/') || path.startsWith('/work/')
+  const isWide = widePages.includes(path) || path.startsWith('/blog/') || path.startsWith('/work/') || path.startsWith('/services/')
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17181A' : '#F7F5F2'
   }, [theme])
@@ -95,6 +97,7 @@ export function PortfolioContent() {
           })}
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/work/:slug" element={<CaseStudyPage />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

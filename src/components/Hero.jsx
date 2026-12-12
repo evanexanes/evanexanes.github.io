@@ -13,11 +13,13 @@ Date          Description                       Programmer name
 2026-12-10    Lead with a full-width photo      EPPE
 2026-12-10    Make the hero follow the theme    EPPE
 2026-12-11    Centre the hero and add video     EPPE
+2026-12-12    Show the readings above video     EPPE
 */
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { assetUrl } from '../utils/assetUrl'
+import { sampleFix } from '../data/offer'
 
 // Phones get the tall cut so the readings stay legible.
 const cuts = {
@@ -49,6 +51,7 @@ export default function Hero() {
         <Link className="button button--secondary" to="/sample-fix">See the Sample Fix</Link>
       </div>
       <p className="note">The check is free and you owe nothing afterwards.</p>
+      <p className="hero3__proof">My own practice site, not a client: on a phone the PageSpeed score went from {sampleFix.pageSpeed.before} to {sampleFix.pageSpeed.after}, and the main content from {sampleFix.pageSpeed.mainBefore} to {sampleFix.pageSpeed.mainAfter}.</p>
       <figure className="hero3__stage">
         <video ref={video} src={assetUrl(`hero/${cut.name}.mp4`)} poster={assetUrl(`hero/${cut.name}-poster.jpeg`)}
           width={cut.width} height={cut.height} muted loop playsInline preload="metadata"

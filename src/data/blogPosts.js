@@ -9,12 +9,13 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-12    Add dates and heading anchors     EPPE
 2026-12-12    Record each picture's size        EPPE
+2026-12-12    Derive read time from the text    EPPE
 */
 
 // Every figure comes from a practice site or this portfolio's own builds.
-export const posts = [
+const rawPosts = [
   {
-    slug: 'why-slow-wordpress-pages-lose-mobile-enquiries', topic: 'Speed and UX', minutes: 4, published: '2026-12-10',
+    slug: 'why-slow-wordpress-pages-lose-mobile-enquiries', topic: 'Speed and UX', published: '2026-12-10',
     title: 'Why a slow WordPress page loses mobile enquiries before visitors see your button',
     summary: 'On a measured four-page practice site, the main content took 5.3 seconds and the enquiry button led nowhere.',
     image: 'gallery/samplefix-after-pagespeed-mobile.webp', size: [1280, 1000], alt: 'PageSpeed Insights mobile result after the Sample Fix',
@@ -26,7 +27,7 @@ export const posts = [
     ],
   },
   {
-    slug: 'why-your-site-shows-no-description-in-google', topic: 'Technical SEO', minutes: 4, published: '2026-12-10',
+    slug: 'why-your-site-shows-no-description-in-google', topic: 'Technical SEO', published: '2026-12-10',
     title: 'Why Google shows blank or copied snippets for small business pages',
     summary: 'Missing descriptions, repeated titles and invalid structured data make a site harder for search engines to read.',
     image: 'gallery/portfolio-seo-urls-gate.webp', size: [1280, 800], alt: 'Terminal result of the address check on an earlier portfolio build',
@@ -38,7 +39,7 @@ export const posts = [
     ],
   },
   {
-    slug: 'how-to-fix-a-live-site-without-downtime', topic: 'Site Fixes', minutes: 3, published: '2026-12-10',
+    slug: 'how-to-fix-a-live-site-without-downtime', topic: 'Site Fixes', published: '2026-12-10',
     title: 'How to fix a live WordPress or Wix site without risking downtime',
     summary: 'A backup and a working copy let you inspect every change before anything switches live.',
     image: 'gallery/samplefix-after-phone.webp', size: [780, 1688], alt: 'Repaired practice page on a phone with a working enquiry button',
@@ -50,6 +51,13 @@ export const posts = [
     ],
   },
 ]
+
+// Whole minutes a visitor needs for a post at 200 words a minute, never less than one.
+// It counts the headings and paragraphs the page shows, so a figure typed by hand cannot go stale.
+const readMinutes = post => Math.max(1, Math.ceil(post.sections.flat().join(' ').split(/\s+/).filter(Boolean).length / 200))
+
+// The posts as the site uses them, each with its computed read time.
+export const posts = rawPosts.map(post => ({ ...post, minutes: readMinutes(post) }))
 
 // A heading becomes the anchor the contents list links to.
 export const sectionId = heading => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

@@ -11,6 +11,9 @@ Date          Description                       Programmer name
 2026-12-12    Test headings on every section    EPPE
 2026-12-12    Test first picture priority       EPPE
 2026-12-12    Test stripes, cursor, quotes      EPPE
+2026-12-12    Test all nine case studies        EPPE
+2026-12-12    Check every study outline         EPPE
+2026-12-12    Test service pages and steps      EPPE
 */
 
 import fs from 'node:fs'
@@ -21,7 +24,10 @@ import { MemoryRouter, useLocation } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import { posts, sectionId } from './data/blogPosts'
-import { caseStudies } from './data/caseStudies'
+import { caseStudies, caseStudyPath } from './data/caseStudies'
+import { projects } from './data/projects'
+import { servicePages, servicePath } from './data/servicePages'
+import { ladder } from './data/site'
 
 let where
 function Spy() { where = useLocation(); return null }
@@ -160,7 +166,7 @@ describe('case study pages', () => {
   it('lists the other case studies as related work and links the code', async () => {
     await at('/work/' + study.slug)
     const related = screen.getByRole('region', { name: 'Related work' })
-    expect(within(related).getAllByRole('link', { name: 'Read the case study' })).toHaveLength(caseStudies.length - 1)
+    expect(within(related).getAllByRole('link', { name: 'Read the case study' })).toHaveLength(3)
     expect(hrefs()).toContain(study.links.code)
   })
   it('sets the document title and Article data', async () => {
@@ -185,14 +191,24 @@ describe('case study pages', () => {
 describe('links to the case studies', () => {
   it('Home sends each featured project to its case study', async () => {
     await at('/')
-    for (const study of caseStudies) expect(hrefs()).toContain('/work/' + study.slug)
-    expect(screen.getAllByRole('link', { name: 'Read the case study' })).toHaveLength(caseStudies.length)
+    const featured = projects.filter(project => project.featured)
+    expect(featured.length).toBeGreaterThan(0)
+    for (const project of featured) expect(hrefs()).toContain(caseStudyPath(project.slug))
+    expect(screen.getAllByRole('link', { name: 'Read the case study' })).toHaveLength(featured.length)
   })
-  it('Work links the same three and keeps the details dialog for the rest', async () => {
+  it('Work links every project to its own case study and needs no details dialog', async () => {
     await at('/work')
-    for (const study of caseStudies) expect(hrefs()).toContain('/work/' + study.slug)
-    expect(screen.getAllByRole('link', { name: 'Read the case study' })).toHaveLength(caseStudies.length)
-    expect(screen.getAllByRole('button', { name: 'Details' }).length).toBeGreaterThan(0)
+    for (const project of projects) expect(hrefs()).toContain(caseStudyPath(project.slug))
+    expect(screen.getAllByRole('link', { name: 'Read the case study' })).toHaveLength(projects.length)
+    expect(screen.queryAllByRole('button', { name: 'Details' })).toHaveLength(0)
+  })
+  it('Work keeps the details dialog for a project that has no case study yet', async () => {
+    const calls = []
+    const stub = { slug: 'future-project', title: 'A future project', course: 'Independent project', kind: 'own-site', label: 'Practice site', featured: false, year: 2026, status: 'completed', summary: 'Not written up yet.', tech: ['HTML'], links: { live: null, code: null } }
+    const { default: WorkPage } = await import('./pages/WorkPage')
+    render(<MemoryRouter><WorkPage projects={[stub]} totalCount={1} filter="all" onFilterChange={() => {}} isPending={false} listStyle={{}} onOpenProject={slug => calls.push(slug)} /></MemoryRouter>)
+    await userEvent.click(screen.getByRole('button', { name: 'Details' }))
+    expect(calls).toEqual(['future-project'])
   })
 })
 
@@ -212,7 +228,7 @@ describe('loading placeholder', () => {
 })
 
 describe('document outline', () => {
-  const routes = ['/', '/services', '/contact', '/sample-fix', '/blog', '/blog/' + posts[0].slug, '/work/' + caseStudies[0].slug]
+  const routes = ['/', '/services', '/contact', '/sample-fix', '/blog', '/blog/' + posts[0].slug, ...caseStudies.map(study => '/work/' + study.slug)]
   it.each(routes)('%s has a heading in every section and article', async route => {
     await at(route)
     const outline = [...main().querySelectorAll('section, article')]
@@ -272,5 +288,88 @@ describe('finish details', () => {
     await at(route)
     const straight = (main().textContent.match(/\w'\w/g) || [])
     expect(straight, route).toEqual([])
+  })
+})
+
+describe('related work', () => {
+  it.each(caseStudies.map(study => study.slug))('/work/%s shows three other studies and never itself', async slug => {
+    await at('/work/' + slug)
+    const related = screen.getByRole('region', { name: 'Related work' })
+    const hrefList = within(related).getAllByRole('link', { name: 'Read the case study' }).map(link => link.getAttribute('href'))
+    expect(hrefList).toHaveLength(3)
+    expect(hrefList).not.toContain('/work/' + slug)
+    expect(new Set(hrefList).size).toBe(3)
+  })
+  it('puts studies from the same category first', async () => {
+    await at('/work/motopulse')
+    const related = screen.getByRole('region', { name: 'Related work' })
+    const first = within(related).getAllByRole('link', { name: 'Read the case study' })[0].getAttribute('href').replace('/work/', '')
+    expect(caseStudies.find(study => study.slug === first).category).toBe('School projects')
+  })
+})
+
+describe('service pages', () => {
+  it.each(servicePages.map(page => [page.slug, page]))('/services/%s opens with a back link, kicker, heading and the primary action', async (slug, page) => {
+    await at(servicePath(slug))
+    expect(screen.getByRole('link', { name: 'All services' })).toHaveAttribute('href', '/services')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(page.heading)
+    expect(main().textContent).toContain(page.kicker)
+    expect(screen.getAllByRole('link', { name: 'Request a free site check' }).some(link => link.getAttribute('href') === '/contact')).toBe(true)
+  })
+  it.each(servicePages.map(page => [page.slug, page]))('/services/%s shows every section heading and a contents list', async (slug, page) => {
+    await at(servicePath(slug))
+    for (const section of page.sections) expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeInTheDocument()
+    const contents = screen.getByRole('navigation', { name: 'On this page' })
+    for (const section of page.sections) expect(within(contents).getByRole('link', { name: section.heading })).toHaveAttribute('href', '#' + section.id)
+  })
+  it.each(servicePages.map(page => [page.slug, page]))('/services/%s lists its questions', async (slug, page) => {
+    await at(servicePath(slug))
+    for (const question of page.questions) expect(screen.getByText(question)).toBeInTheDocument()
+  })
+  it('titles each page and describes it for search and sharing', async () => {
+    for (const page of servicePages) {
+      const view = await at(servicePath(page.slug))
+      await waitFor(() => expect(document.title).toBe(page.name + ' | Evan Exanes'))
+      expect(document.querySelector('meta[name="description"]').content).toBe(page.description)
+      expect(new URL(document.querySelector('link[rel="canonical"]').href).pathname).toBe('/services/' + page.slug)
+      view.unmount()
+    }
+  })
+  it('ends with the free-check closing from the Services page', async () => {
+    await at('/services/website-fix')
+    expect(screen.getByRole('heading', { level: 2, name: 'Not sure the Website Fix fits your site?' })).toBeInTheDocument()
+  })
+  it('shows the not-found page for an unknown service', async () => {
+    await at('/services/not-a-service')
+    expect(main().textContent).toMatch(/not found/i)
+  })
+  it('keeps the browser history working between the pages', async () => {
+    await at('/services/website-fix')
+    await userEvent.click(screen.getByRole('link', { name: 'All services' }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Website Fix: USD 600')
+  })
+})
+
+describe('services steps', () => {
+  it('gives each of the three steps a picture', async () => {
+    await at('/services')
+    expect(main().querySelectorAll('.timeline > li .rung-shot')).toHaveLength(ladder.length)
+  })
+  it('links each step to the page or work that shows it', async () => {
+    await at('/services')
+    expect(hrefs()).toContain('/services/free-site-check')
+    expect(hrefs()).toContain('/services/website-fix')
+    expect(hrefs()).toContain('/sample-fix')
+    expect(hrefs()).toContain('/work/corporate-website')
+    expect(hrefs()).toContain('/work/blog-website')
+    expect(hrefs()).toContain('/work/ecommerce-website')
+  })
+  it('keeps the Home steps free of the extra links', async () => {
+    await at('/')
+    expect(hrefs()).not.toContain('/services/website-fix')
+  })
+  it('puts the new pages in the sitemap list of routes', async () => {
+    const { allRoutePaths } = await import('./data/routeMeta')
+    for (const page of servicePages) expect(allRoutePaths()).toContain(servicePath(page.slug))
   })
 })
