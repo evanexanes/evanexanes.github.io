@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+Program name : index.html
+Description  : Provide document metadata and apply the initial theme.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-12-10
+
+History
+Date          Description                       Programmer name
+2026-12-10    Initial Implementation            EPPE
+2026-12-10    Update title and preload font     EPPE
+2026-12-10    Preload the heading font          EPPE
+2026-12-11    Title with my name and role       EPPE
+-->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneStopShop WooCommerce store: case study | Evan Exanes</title>
+  <meta name="description" content="I built a practice shop in WordPress with WooCommerce: 30 products, 44 variations and Elementor theme-builder templates on the Hello Elementor theme. Brand and product names are sample data, and nothing is for sale.">
+  <meta name="theme-color" content="#F7F5F2">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Apply the saved or preferred theme before first paint. */
+    (function () {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('portfolio-spa:theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch {
+        /* Keep the device theme when storage is blocked. */
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-CGn5cxIW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/style-50fWeMBo.css">
+<link rel="canonical" href="https://evanexanes.github.io/work/ecommerce-website"><meta property="og:title" content="OneStopShop WooCommerce store: case study | Evan Exanes"><meta property="og:description" content="I built a practice shop in WordPress with WooCommerce: 30 products, 44 variations and Elementor theme-builder templates on the Hello Elementor theme. Brand and product names are sample data, and nothing is for sale."><meta property="og:image" content="https://evanexanes.github.io/gallery/shop-home-desktop.webp"><meta property="og:url" content="https://evanexanes.github.io/work/ecommerce-website"><meta property="og:type" content="article"><meta property="og:site_name" content="Evan Exanes"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@type":"Article","headline":"A WooCommerce store with 30 products and a template for each page type","description":"I built a practice shop in WordPress with WooCommerce: 30 products, 44 variations and Elementor theme-builder templates on the Hello Elementor theme. Brand and product names are sample data, and nothing is for sale.","image":"https://evanexanes.github.io/gallery/shop-home-desktop.webp","author":{"@type":"Person","name":"Evan Exanes","url":"https://evanexanes.github.io/about"},"mainEntityOfPage":"https://evanexanes.github.io/work/ecommerce-website"}</script></head>
+<body>
+  <div id="root"></div>
+  <div id="modal-root"></div>
+  <noscript>Enable JavaScript to view Evan's portfolio.</noscript>
+</body>
+</html>
