@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-12    Close the case study pages        EPPE
 2026-12-12    Use typographic apostrophes       EPPE
+2026-12-12    Close the service pages           EPPE
 */
 
 import { Link, useLocation } from 'react-router-dom'
@@ -38,6 +39,7 @@ export default function FinalCta() {
   let key = path
   if (path.startsWith('/blog')) key = '/blog'
   if (path.startsWith('/work/')) key = '/work/*'
+  if (path.startsWith('/services/')) key = '/services'
   const closing = closings[key]
   if (!closing) return null
   const [title, text, to, label, otherTo, otherLabel] = closing

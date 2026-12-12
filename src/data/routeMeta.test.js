@@ -7,11 +7,13 @@ Date Compiled: 2026-12-12
 History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
+2026-12-12    Find the project of a study       EPPE
 */
 
 import { describe, it, expect } from 'vitest'
 import { posts } from './blogPosts'
-import { caseStudies } from './caseStudies'
+import { caseStudies, projectSlugOf } from './caseStudies'
+import { servicePages } from './servicePages'
 import { projects } from './projects'
 import { navLinks, titleForPath, notFoundTitle } from './navLinks'
 import { liveSite } from './liveSite'
@@ -23,7 +25,7 @@ describe('document titles', () => {
   })
   it('names each case study by its project', () => {
     for (const study of caseStudies) {
-      const project = projects.find(item => item.slug === study.slug)
+      const project = projects.find(item => item.slug === projectSlugOf(study))
       expect(titleForPath('/work/' + study.slug)).toBe(project.title + ': case study | Evan Exanes')
     }
   })
@@ -40,7 +42,7 @@ describe('document titles', () => {
 describe('route list', () => {
   it('lists the fixed pages, every article and every case study once', () => {
     const paths = allRoutePaths()
-    expect(paths).toHaveLength(navLinks.length + posts.length + caseStudies.length)
+    expect(paths).toHaveLength(navLinks.length + posts.length + caseStudies.length + servicePages.length)
     expect(new Set(paths).size).toBe(paths.length)
   })
 })

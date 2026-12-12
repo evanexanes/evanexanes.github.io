@@ -25,6 +25,7 @@ Date          Description                       Programmer name
 2026-12-12    Link cards to case studies        EPPE
 2026-12-12    Use the cut-out portrait card     EPPE
 2026-12-12    Use typographic apostrophes       EPPE
+2026-12-12    Link by study address             EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -40,6 +41,7 @@ import Audience from '../components/Audience'
 import PostCards from '../components/PostCards'
 import FinalCta from '../components/FinalCta'
 import { projects } from '../data/projects'
+import { caseStudyPath } from '../data/caseStudies'
 import { assetUrl } from '../utils/assetUrl'
 
 // Featured cards link to their case study pages.
@@ -72,7 +74,7 @@ export default function HomePage() {
         <h2 id="home-work-title">Work you can check</h2>
         <div className="project-grid">
           {featured.map(project => <ProjectCard key={project.slug} {...project} story={project.card}>
-            <Link className="link-button" aria-describedby={'story-' + project.slug} to={'/work/' + project.slug}>Read the case study</Link>
+            <Link className="link-button" aria-describedby={'story-' + project.slug} to={caseStudyPath(project.slug)}>Read the case study</Link>
           </ProjectCard>)}
         </div>
         <Link className="arrow-link home-work__all" to="/work">See all work</Link>

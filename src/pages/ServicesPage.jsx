@@ -11,6 +11,8 @@ Date          Description                       Programmer name
 2026-12-10    Show a real reading               EPPE
 2026-12-11    Mark the rebuild as a fallback    EPPE
 2026-12-12    Prioritise the first picture      EPPE
+2026-12-12    Add step pictures and links       EPPE
+2026-12-12    Give the steps full width         EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -19,9 +21,17 @@ import FigureStrip from '../components/FigureStrip'
 import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
 import Contents from '../components/Contents'
-import { ladder, schedule, outcomes, audience } from '../data/site'
+import { LadderList } from '../components/Steps'
+import { schedule, outcomes, audience } from '../data/site'
 import { faqs } from '../data/faqs'
 import { assetUrl } from '../utils/assetUrl'
+
+// Where each step leads: its own page, then the work that shows it.
+const stepLinks = [
+  [['/services/free-site-check', 'What the free check covers']],
+  [['/services/website-fix', 'What the Fix covers'], ['/sample-fix', 'Read the Sample Fix'], ['/work/corporate-website', 'Read the case study']],
+  [['/work/blog-website', 'A travel blog I built'], ['/work/ecommerce-website', 'A shop I built']],
+]
 
 // Sections listed beside the page.
 const sections = [['ladder-title', 'Steps and prices'], ['covers-title', 'What is covered'], ['who-title', 'Who it is for'], ['faq-title', 'Questions']]
@@ -52,14 +62,10 @@ export default function ServicesPage() {
       <Contents items={sections} />
       <div className="with-contents__body">
         <Block white labelledBy="ladder-title">
-          <div className="split">
-            <div className="stack">
-              <h2 id="ladder-title">Each step priced before it starts</h2>
-              <p>Start with a free check of your live pages before paying anything.</p>
-            </div>
-            <ol className="timeline">
-              {ladder.map(step => <li key={step.title} className={step.fallback ? 'timeline__else' : undefined}><h3>{step.title}</h3><p className="price">{step.price}</p><small>{step.when}</small><p>{step.body}</p></li>)}
-            </ol>
+          <div className="stack">
+            <h2 id="ladder-title">Each step priced before it starts</h2>
+            <p>Start with a free check of your live pages before paying anything.</p>
+            <LadderList links={stepLinks} />
           </div>
         </Block>
 

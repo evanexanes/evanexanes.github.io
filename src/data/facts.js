@@ -9,10 +9,11 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Count figures from the data       EPPE
 2026-12-11    Add one-line Home labels          EPPE
+2026-12-12    Use .js import extensions         EPPE
 */
 
-import { projects } from './projects'
-import { certificates } from './certificates'
+import { projects } from './projects.js'
+import { certificates } from './certificates.js'
 
 // Count projects of one kind so the figure stays true when the list changes.
 const countOf = kind => String(projects.filter(project => project.kind === kind).length)
