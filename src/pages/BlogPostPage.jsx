@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Drop pictures that add nothing    EPPE
 2026-12-12    Build the full article template   EPPE
 2026-12-12    Put headings in the article       EPPE
+2026-12-12    Open the picture at full size     EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -17,6 +18,7 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import PostCards from '../components/PostCards'
+import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import NotFoundPage from './NotFoundPage'
 import { posts, relatedPosts, sectionId, longDate } from '../data/blogPosts'
 import { assetUrl } from '../utils/assetUrl'
@@ -33,6 +35,7 @@ function Author() {
 export default function BlogPostPage() {
   const { slug } = useParams()
   const post = posts.find(item => item.slug === slug)
+  const { open, viewer } = useViewer(post ? [{ src: post.image, alt: post.alt, width: post.size[0], height: post.size[1] }] : [])
   if (!post) return <div className="wrap section"><NotFoundPage /></div>
   return <>
     <Block>
@@ -45,7 +48,7 @@ export default function BlogPostPage() {
           <Author />
           <p><time dateTime={post.published}>{longDate(post.published)}</time><span>{post.minutes} min read</span></p>
         </div>
-        <figure className="article-figure"><img src={assetUrl(post.image)} alt={post.alt} width={post.size[0]} height={post.size[1]} fetchPriority="high" /></figure>
+        <figure className="article-figure"><ZoomPicture onOpen={() => open(0)} src={post.image} alt={post.alt} width={post.size[0]} height={post.size[1]} fetchPriority="high" /></figure>
       </div>
     </Block>
     <div className="with-contents">
@@ -80,5 +83,6 @@ export default function BlogPostPage() {
       </section>
     </Block>
     <FinalCta />
+    {viewer}
   </>
 }
