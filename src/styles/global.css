@@ -51,6 +51,7 @@ Date          Description                       Programmer name
 2026-12-12    Order the contact page            EPPE
 2026-12-12    Widen the See it link target      EPPE
 2026-12-12    Style the full-size viewer        EPPE
+2026-12-12    Style the request bands           EPPE
 */
 
 /* Local typefaces */
@@ -809,7 +810,6 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .proof__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .proof__links li { display: block; }
 .proof__links a { display: inline-flex; align-items: center; min-height: 44px; }
-.proof__ask { justify-self: center; }
 @media (min-width: 64em) {
   .proof__top { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'head pages' 'body pages'; grid-template-rows: 1fr 1fr; column-gap: 4rem; }
   .proof h2 { align-self: end; }
@@ -987,3 +987,6 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .viewer__bar { justify-content: center; }
 .viewer__bar p { margin: 0; font-variant-numeric: tabular-nums; }
 .viewer__bar a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A thin band between long sections that holds only the request. */
+.cta-strip { display: flex; justify-content: center; padding: 1.25rem 1rem; background: var(--tint); border-block: 1px solid var(--line); }

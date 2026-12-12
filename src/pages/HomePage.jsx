@@ -26,10 +26,12 @@ Date          Description                       Programmer name
 2026-12-12    Use the cut-out portrait card     EPPE
 2026-12-12    Use typographic apostrophes       EPPE
 2026-12-12    Link by study address             EPPE
+2026-12-12    Add two request bands             EPPE
 */
 
 import { Link } from 'react-router-dom'
 import Block from '../components/Block'
+import CtaStrip from '../components/CtaStrip'
 import Hero from '../components/Hero'
 import Faults from '../components/Faults'
 import Outcomes from '../components/Outcomes'
@@ -64,10 +66,12 @@ export default function HomePage() {
     <Block white labelledBy="steps-title">
       <Steps />
     </Block>
+    <CtaStrip />
 
     <Block labelledBy="proof-title">
       <Proof />
     </Block>
+    <CtaStrip />
 
     <Block white labelledBy="home-work-title">
       <div className="home-work">

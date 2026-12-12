@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-11    Show report pages and notes       EPPE
 2026-12-12    Use typographic apostrophes       EPPE
+2026-12-12    Move the request into a band      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -22,7 +23,7 @@ const pages = [
   ['proof__front', 'proof/report-page-1.webp', 'Report page 1, the cover: one Website Fix on my own practice site, measured on 4 December 2026.'],
 ]
 
-// Pitch and pages, then how to check it and what stayed slow, then the request.
+// Pitch and pages, then how to check it and what stayed slow.
 export default function Proof() {
   return <div className="proof">
     <div className="proof__top">
@@ -55,6 +56,5 @@ export default function Proof() {
         </div>
       </li>
     </ul>
-    <Link className="button button--primary proof__ask" to="/contact">Request a free site check</Link>
   </div>
 }

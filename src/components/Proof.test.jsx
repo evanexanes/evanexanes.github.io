@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-11    Expect pages and two columns      EPPE
+2026-12-12    Request moved to its own band     EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -52,10 +53,4 @@ it('links to the public reports, the old page and the code', () => {
   expect(hrefs.filter(url => url.startsWith('https://pagespeed.web.dev/'))).toHaveLength(2)
   expect(hrefs).toContain('https://evanexanes.github.io/corporate-website/before/')
   expect(hrefs).toContain('https://github.com/evanexanes/corporate-website/commit/a5bade3')
-})
-
-// The section ends with the same request the rest of the page uses.
-it('ends with the free site check', () => {
-  show()
-  expect(href('Request a free site check')).toBe('/contact')
 })

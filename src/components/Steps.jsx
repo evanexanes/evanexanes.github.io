@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-11    Use three pictures, no text       EPPE
 2026-12-12    Share the step list               EPPE
+2026-12-12    Move the request into a band      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -72,7 +73,6 @@ export default function Steps() {
     </div>
     <div className="stack">
       <LadderList />
-      <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
     </div>
   </div>
 }
