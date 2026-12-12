@@ -47,6 +47,8 @@ Date          Description                       Programmer name
 2026-12-11    Redesign two Home sections        EPPE
 2026-12-12    Match About to the reference      EPPE
 2026-12-12    Calm borders, link pointer        EPPE
+2026-12-12    Order the contact page            EPPE
+2026-12-12    Widen the See it link target      EPPE
 */
 
 /* Local typefaces */
@@ -325,7 +327,7 @@ main.wide { flex: 1; width: 100%; padding: 0; }
 .figures__value { margin-inline: auto; font: 500 2.5rem/1 var(--font-display); }
 .figures__label { margin-inline: auto; color: var(--muted); }
 .figures__meaning { margin-inline: auto; font-size: 0.9375rem; }
-.figures__meaning a { display: inline-flex; align-items: center; min-height: 44px; }
+.figures__meaning a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 
 /* Panel, picture cards and ticked lists */
 .panel { display: grid; gap: 1.25rem; align-content: center; padding: 2rem 1.5rem; background: var(--bg); }
@@ -948,3 +950,15 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 
 /* The three Home figures line up digit for digit. */
 .figures__value { font-variant-numeric: tabular-nums; }
+
+/* Contact page: head, then form, then steps, so a phone meets the form first; two columns on a wide screen. */
+.contact-grid { display: grid; gap: 2.5rem; align-items: start; grid-template-areas: "head" "form" "steps"; }
+.contact-grid > * { min-width: 0; }
+.contact-head { grid-area: head; }
+.contact-grid > .form-card { grid-area: form; }
+.contact-steps { grid-area: steps; }
+.contact-proof { max-width: 40rem; font-size: 0.9375rem; line-height: 1.5; }
+.hero3__proof { max-width: 44ch; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+@media (min-width: 64em) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; grid-template-areas: "head form" "steps form"; gap: 2.5rem 4rem; }
+}

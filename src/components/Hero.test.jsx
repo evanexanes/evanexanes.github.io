@@ -7,6 +7,7 @@ Date Compiled: 2026-12-11
 History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
+2026-12-12    Test the readings line            EPPE
 */
 
 import { it, expect, vi, afterEach } from 'vitest'
@@ -14,6 +15,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Hero from './Hero'
+import { sampleFix } from '../data/offer'
+import { sampleReport } from '../data/sampleReport'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -47,4 +50,29 @@ it('waits for the visitor when less motion is asked for', async () => {
   expect(play).toHaveBeenCalledOnce()
   fireEvent.play(video)
   screen.getByRole('button', { name: 'Pause video' })
+})
+
+it('shows the practice-site readings before the video, so a phone sees them on the first screen', () => {
+  media()
+  const { video } = show()
+  const line = document.querySelector('.hero3__proof')
+  expect(line).not.toBeNull()
+  const { before, after, mainBefore, mainAfter } = sampleFix.pageSpeed
+  for (const text of [String(before), String(after), mainBefore, mainAfter]) expect(line.textContent).toContain(text)
+  expect(line.textContent).toMatch(/my own practice site, not a client/i)
+  expect(line.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+it('comes after the free-check reassurance', () => {
+  media()
+  show()
+  const note = screen.getByText('The check is free and you owe nothing afterwards.')
+  expect(note.compareDocumentPosition(document.querySelector('.hero3__proof')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+it('uses the same readings as the Sample Fix report', () => {
+  const { before, after, mainBefore, mainAfter } = sampleFix.pageSpeed
+  const stats = JSON.stringify(sampleReport.summary.stats)
+  expect(stats).toContain(before + ' before → ' + after + ' after')
+  expect(stats).toContain(mainBefore + ' to ' + mainAfter)
 })

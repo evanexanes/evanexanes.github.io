@@ -7,8 +7,10 @@ Date Compiled: 2026-12-11
 History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
+2026-12-12    Test the See it target width      EPPE
 */
 
+import fs from 'node:fs'
 import { it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -30,4 +32,12 @@ it('shows one linked line under each Home figure', () => {
 it('keeps the sentence and the link elsewhere', () => {
   show()
   expect(screen.getAllByRole('link', { name: 'See it' })).toHaveLength(3)
+})
+
+// A short label such as "See it" must still be a full 44 px wide target on a phone, not only 44 px tall.
+it('gives the See it link a target at least 44 px wide and tall', () => {
+  const css = fs.readFileSync('src/styles/global.css', 'utf8')
+  const rule = css.match(/\.figures__meaning a\s*\{([^}]*)\}/)[1]
+  expect(rule).toMatch(/min-height:\s*44px/)
+  expect(rule).toMatch(/min-width:\s*44px/)
 })
