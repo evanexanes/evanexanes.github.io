@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-12    Prioritise the first picture      EPPE
 2026-12-12    Link every project study          EPPE
 2026-12-12    Group work by category            EPPE
+2026-12-12    Keep the heading order            EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -46,6 +47,7 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
       {Object.entries({ all: 'All', ...categories }).map(([value, label]) =>
         <button type="button" key={value} aria-pressed={filter === value} onClick={() => onFilterChange(value)}>{label}</button>)}
     </div>
+    <h2 className="sr-only">Measured example</h2>
     <SampleFixCard />
     <p role="status">Showing {projects.length} of {totalCount} projects</p>
     {projects.length === 0 ? <p>No projects in this category yet.</p> : null}

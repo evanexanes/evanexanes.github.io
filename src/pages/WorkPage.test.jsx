@@ -7,6 +7,7 @@ Date Compiled: 2026-12-12
 History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
+2026-12-12    Check the heading order           EPPE
 */
 
 import { render, screen, within } from '@testing-library/react'
@@ -45,4 +46,10 @@ test('leaves out an empty category and needs no fold for a short one', () => {
   show(projects.filter(project => project.kind === 'school').slice(0, 2))
   expect(screen.queryByRole('region', { name: 'Sites of my own' })).not.toBeInTheDocument()
   expect(document.querySelector('details')).toBeNull()
+})
+
+test('never skips a heading level', () => {
+  show(projects)
+  const levels = screen.getAllByRole('heading').map(heading => Number(heading.tagName[1]))
+  levels.forEach((level, index) => expect(level - (levels[index - 1] ?? 0)).toBeLessThanOrEqual(1))
 })
