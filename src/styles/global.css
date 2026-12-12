@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-12    Reserve a screen while loading    EPPE
 2026-12-12    Widen small link targets          EPPE
 2026-12-12    Use tabular figures               EPPE
+2026-12-12    Style the Work categories         EPPE
 2026-12-10    Style page sections and forms     EPPE
 2026-12-10    Style the Phase 2 sections        EPPE
 2026-12-10    Follow the reference layout       EPPE
@@ -961,4 +962,17 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 .hero3__proof { max-width: 44ch; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
 @media (min-width: 64em) {
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; grid-template-areas: "head form" "steps form"; gap: 2.5rem 4rem; }
+}
+
+/* Work page categories: a count beside each heading, a wide lead card, then a fold for the rest. */
+.work-groups { display: grid; gap: 3rem; }
+.work-group { display: grid; gap: 1rem; }
+.work-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--line); }
+.work-group__head h2, .work-group__head p { margin: 0 0 0.5rem; }
+.work-group__head p { color: var(--muted); font-variant-numeric: tabular-nums; }
+.work-more > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--field-border); border-radius: var(--radius-control); cursor: pointer; }
+.work-more[open] > summary { margin-bottom: 1rem; }
+@media (min-width: 48em) {
+  .project-grid--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-grid--lead > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
 }
