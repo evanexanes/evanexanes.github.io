@@ -14,6 +14,7 @@ Date          Description                       Programmer name
 2026-12-12    Test all nine case studies        EPPE
 2026-12-12    Check every study outline         EPPE
 2026-12-12    Test service pages and steps      EPPE
+2026-12-13    Allow the blog pictures folder    EPPE
 */
 
 import fs from 'node:fs'
@@ -112,7 +113,7 @@ describe('article page', () => {
   it('sets the document title, share image and BlogPosting data for this article', async () => {
     await at('/blog/' + post.slug)
     await waitFor(() => expect(document.title).toBe(post.title + ' | Evan Exanes'))
-    await waitFor(() => expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(/^https:\/\/evanexanes\.github\.io\/gallery\/.+\.webp$/))
+    await waitFor(() => expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(/^https:\/\/evanexanes\.github\.io\/blog\/.+\.webp$/))
     expect(document.querySelector('meta[property="og:title"]').getAttribute('content')).toBe(post.title + ' | Evan Exanes')
     expect(document.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image')
     const data = JSON.parse(document.querySelector('script#ld-page').textContent)

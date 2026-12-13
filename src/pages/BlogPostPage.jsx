@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-12    Build the full article template   EPPE
 2026-12-12    Put headings in the article       EPPE
 2026-12-12    Open the picture at full size     EPPE
+2026-12-13    Show lists, links, three cards    EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -18,6 +19,7 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import PostCards from '../components/PostCards'
+import RichText from '../components/RichText'
 import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import NotFoundPage from './NotFoundPage'
 import { posts, relatedPosts, sectionId, longDate } from '../data/blogPosts'
@@ -40,7 +42,7 @@ export default function BlogPostPage() {
   return <>
     <Block>
       <div className="stack article-head">
-        <Link className="arrow-link" to="/blog">All articles</Link>
+        <Link className="arrow-link arrow-link--back" to="/blog">All articles</Link>
         <p className="kicker"><span>Article</span><span className="topic-chip">{post.topic}</span></p>
         <h1>{post.title}</h1>
         <p className="lead">{post.summary}</p>
@@ -57,7 +59,12 @@ export default function BlogPostPage() {
         <Block white>
           <div className="wrap">
             <article className="article">
-              {post.sections.map(([heading, text]) => <div key={heading}><h2 id={sectionId(heading)}>{heading}</h2><p>{text}</p></div>)}
+              {post.sections.map(([heading, ...blocks]) => <div className="article__section" key={heading}>
+                <h2 id={sectionId(heading)}>{heading}</h2>
+                {blocks.map((block, index) => Array.isArray(block)
+                  ? <ul key={index}>{block.map(item => <li key={item}><RichText text={item} /></li>)}</ul>
+                  : <p key={index}><RichText text={block} /></p>)}
+              </div>)}
             </article>
             <aside className="help-row" aria-labelledby="help-title">
               <h2 id="help-title">How I help with this</h2>
@@ -79,7 +86,7 @@ export default function BlogPostPage() {
     <Block>
       <section aria-labelledby="related-title" className="stack">
         <h2 id="related-title">Related articles</h2>
-        <PostCards items={relatedPosts(post.slug)} columns={2} />
+        <PostCards items={relatedPosts(post.slug)} columns={3} />
       </section>
     </Block>
     <FinalCta />
