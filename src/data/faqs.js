@@ -13,6 +13,7 @@ Date          Description                       Programmer name
 2026-12-10    Add the Sample Fix questions      EPPE
 2026-12-12    Use typographic apostrophes       EPPE
 2026-12-13    Tighten two answers               EPPE
+2026-12-13    Reword the Fix promise            EPPE
 */
 
 // Answers come only from facts shown elsewhere on this site.
@@ -37,6 +38,6 @@ export const faqs = {
     { q: "What counts towards the 10 pages?", a: "Up to 10 standard pages on WordPress, Wix or a template builder. I confirm your page count during the free check, before any scope is agreed." },
     { q: "What if my site needs a rebuild instead?", a: "If the free check shows a Fix will not make your site fast and steady, I say so in my reply and send a separate written quote." },
     { q: "Can you promise top rankings or more enquiries?", a: "No. The work fixes faults in speed, layout, search basics and the contact path. Rankings and enquiries depend on your market and on Google." },
-    { q: "What happens if something breaks after going live?", a: "If something that worked on your backup stops working within 14 days because of the Fix, I restore it and repair it within 3 working days at no charge." },
+    { q: "What happens if something breaks after going live?", a: "If something that worked before the Fix stops working within 14 days because of the change, I restore it and repair it within 3 working days at no charge." },
   ],
 }
