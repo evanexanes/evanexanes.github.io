@@ -20,6 +20,7 @@ Date          Description                       Programmer name
 2026-12-10    Add the Education section         EPPE
 2026-12-12    Use typographic apostrophes       EPPE
 2026-12-13    Correct the checks and badges     EPPE
+2026-12-13    Link schools, remove the tag      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -94,7 +95,7 @@ export default function AboutPage() {
           <div className="school">
             <img className="school__logo" src={assetUrl('education/logo-mda.webp')} alt="" width="256" height="256" loading="lazy" />
             <div className="school__text">
-              <h3>Monlimar Development Academy</h3>
+              <h3><a href="https://www.facebook.com/Monlimar">Monlimar Development Academy</a></h3>
               <p>Senior High School, Information and Communications Technology (ICT) track</p>
               <p className="school__years">2023 to 2025</p>
             </div>

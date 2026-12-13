@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Remove the questions block        EPPE
 2026-12-12    Keep the topic in the address     EPPE
 2026-12-13    Explain what each article does    EPPE
+2026-12-13    Rewrite the blog heading          EPPE
 */
 
 import { useSearchParams } from 'react-router-dom'
@@ -28,8 +29,8 @@ export default function BlogPage() {
     <Block>
       <div className="stack">
         <p className="kicker">Blog</p>
-        <h1>Questions about your website, answered</h1>
-        <p className="lead">Each article answers one question a small business owner asks about their website, so you can check your own site. I write from my own measured builds and public sources.</p>
+        <h1>Website checks you can run yourself</h1>
+        <p className="lead">Each article starts with one problem: a slow page, a wrong search description, a risky fix or a layout that fails on a phone. I show how to check for it, using readings from my own practice site and linked public sources.</p>
         <div className="filters" role="group" aria-label="Topics">
           {topics.map(name => <button type="button" key={name} aria-pressed={topic === name} onClick={() => choose(name)}>{name}</button>)}
         </div>

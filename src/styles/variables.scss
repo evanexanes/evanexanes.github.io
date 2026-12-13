@@ -10,9 +10,9 @@ Date          Description                       Programmer name
 2026-12-10    Style badge toggle                EPPE
 2026-12-10    Redesign the school badge         EPPE
 2026-12-10    Lay out the two schools           EPPE
+2026-12-13    Link schools, remove the tag      EPPE
 */
 
-$apc-blue: #003366;
 $apc-gold: #F2A900;
 
 /* One ruled row per school: seal, then name, course and years. */
@@ -30,28 +30,8 @@ $apc-gold: #F2A900;
   &__years { color: var(--muted); font-size: 0.9375rem; }
 }
 
-/* School colours stay on the small APC tag. */
+/* School names are links; the APC one is underlined in the school gold. */
+.school h3 a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .apc-badge {
-  abbr {
-    display: inline-block;
-    margin-left: 0.25rem;
-    padding: 0 0.375rem;
-    border-radius: 4px;
-    background: $apc-blue;
-    color: $apc-gold;
-    font: 700 0.75rem/1.6 var(--font-body);
-    text-decoration: none;
-    vertical-align: middle;
-  }
-  &__toggle {
-    grid-column: 2;
-    justify-self: start;
-    min-height: 44px;
-    padding: 0.5rem 1rem;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--field-border);
-    border-radius: 4px;
-  }
-  &__details { grid-column: 2; margin: 0; color: var(--muted); }
+  h3 a { text-decoration-color: $apc-gold; text-decoration-thickness: 2px; }
 }

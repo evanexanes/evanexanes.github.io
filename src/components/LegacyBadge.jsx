@@ -9,39 +9,35 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Redesign the school badge         EPPE
 2026-12-10    Show APC as an education entry    EPPE
+2026-12-13    Link schools, remove the tag      EPPE
 */
 
 import { Component } from 'react'
 import '../styles/variables.scss'
 import { assetUrl } from '../utils/assetUrl'
 
-// A class component kept on purpose to show lifecycle methods.
+// A class component kept on purpose to show state and lifecycle methods.
 class LegacyBadge extends Component {
-  state = { expanded: false }
+  state = { logoFailed: false }
 
   // Log once when the badge first appears.
   componentDidMount() {
     console.info('[badge] mounted')
   }
 
-  // Flip the details open or closed.
-  handleToggle = () => {
-    this.setState(prev => ({ expanded: !prev.expanded }))
+  // Drop the seal if the picture cannot load, so no broken image shows.
+  handleLogoError = () => {
+    this.setState({ logoFailed: true })
   }
 
   render() {
-    const { expanded } = this.state
     return <div className="school apc-badge">
-      <img className="school__logo" src={assetUrl('education/logo-apc.webp')} alt="" width="256" height="256" loading="lazy" />
+      {this.state.logoFailed ? <span /> : <img className="school__logo" src={assetUrl('education/logo-apc.webp')} alt="" width="256" height="256" loading="lazy" onError={this.handleLogoError} />}
       <div className="school__text">
-        <h3>Asia Pacific College <abbr title="Asia Pacific College">APC</abbr></h3>
+        <h3><a href="https://www.apc.edu.ph">Asia Pacific College</a></h3>
         <p>Bachelor of Science in Information Technology (BSIT)</p>
         <p className="school__years">2025 to 2029, expected graduation</p>
       </div>
-      <button type="button" className="apc-badge__toggle" aria-expanded={expanded} aria-controls="apc-badge-details" onClick={this.handleToggle}>
-        {expanded ? 'Hide details' : 'Show details'}
-      </button>
-      {expanded ? <p id="apc-badge-details" className="apc-badge__details">Makati City. Second year, Term 2.</p> : null}
     </div>
   }
 }
