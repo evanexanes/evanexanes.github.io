@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Add the other six case studies    EPPE
+2026-12-13    Fix one log sentence              EPPE
 */
 
 // Each figure and date below comes from the project's public README or the Sample Fix page.
@@ -228,7 +229,7 @@ export const caseStudies = [
     steps: [
       ['28 September 2026', 'Added a canonical tag and Open Graph tags to every page, a sitemap, a robots file and two more JSON-LD blocks.'],
       ['5 October 2026', 'Measured the live pages with Lighthouse 12. Every page scored 99 or 100 in all four categories.'],
-      ['7 October 2026', 'Checked Google: its site: search listed 2 pages of the site and no case study yet, so I resubmitted the sitemap to Search Console.'],
+      ['7 October 2026', 'Checked Google: a site: search listed 2 pages of the site and no case study yet, so I resubmitted the sitemap to Search Console.'],
     ],
     results: [
       ['Canonical and Open Graph tags', 'None on the first build’s seven pages; on all 8 of 8 pages of the build live on 5 October'],

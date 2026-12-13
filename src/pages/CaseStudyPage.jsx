@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-12    Put headings in the article       EPPE
 2026-12-12    Show three related studies        EPPE
 2026-12-12    Open pictures at full size        EPPE
+2026-12-13    Share the study cards             EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -17,24 +18,9 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
+import StudyCards from '../components/StudyCards'
 import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import { caseStudyForSlug, relatedStudies } from '../data/caseStudies'
-import { assetUrl } from '../utils/assetUrl'
-
-// Cards for three other studies, shown under a case study.
-function RelatedCards({ current }) {
-  return <ul className="cards cards--3">
-    {relatedStudies(current).map(study => <li className="card" key={study.slug}>
-      <img src={assetUrl(study.hero.src)} alt={study.hero.alt} width={study.hero.width} height={study.hero.height} loading="lazy" />
-      <div>
-        <p className="card__meta"><span className="topic-chip">{study.category}</span><span>{study.skills.join(', ')}</span></p>
-        <h3>{study.title}</h3>
-        <p>{study.summary}</p>
-        <Link className="arrow-link" to={'/work/' + study.slug}>Read the case study</Link>
-      </div>
-    </li>)}
-  </ul>
-}
 
 // An unknown address shows the same not-found page as the rest of the site.
 export default function CaseStudyPage() {
@@ -105,7 +91,7 @@ export default function CaseStudyPage() {
     <Block white>
       <section className="wrap stack" aria-labelledby="related-work-title">
         <h2 id="related-work-title">Related work</h2>
-        <RelatedCards current={study.slug} />
+        <StudyCards studies={relatedStudies(study.slug)} />
       </section>
     </Block>
     <FinalCta />

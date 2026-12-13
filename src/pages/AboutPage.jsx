@@ -19,6 +19,7 @@ Date          Description                       Programmer name
 2026-12-10    Use the repository panel          EPPE
 2026-12-10    Add the Education section         EPPE
 2026-12-12    Use typographic apostrophes       EPPE
+2026-12-13    Correct the checks and badges     EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -104,9 +105,9 @@ export default function AboutPage() {
         <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python’s heapq priority queue.</p>
         <p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p>
       </Story>
-      <Story label="How Evan builds with AI tools" id="ai-title" title="How I build with AI tools">
+      <Story label="Evan’s process" id="ai-title" title="How I build with AI tools">
         <p>I use Claude, ChatGPT and Gemini to plan, write and test much of my code and to draft page text. I make the project decisions, including the design direction.</p>
-        <p>This site has automated tests and an HTML and CSS check, so a broken change shows up before you do.</p>
+        <p>Automated tests run before every deploy, so a broken change is stopped before it goes live. I also check the HTML and CSS with the W3C checker.</p>
         <p className="story__tools">Claude, ChatGPT, Gemini, Git, GitHub, Vercel</p>
       </Story>
       <section className="story" aria-labelledby="skills-title">
@@ -128,7 +129,7 @@ export default function AboutPage() {
     <Block id="certificates" labelledBy="certificates-title"><div className="stack">
       <div className="story__inner">
         <div><p className="kicker">Evan’s certificates</p><h2 id="certificates-title">Certificates and badges</h2></div>
-        <p>I hold {certificates.length} course and training certificates, each with its PDF. The first two can be verified on Credly; the rest are the courses I completed.</p>
+        <p>I hold {certificates.length} course and training certificates, each with its PDF. {certificates.filter(certificate => certificate.verifyUrl).length} of them have a verification link, including the two Credly badges at the top.</p>
       </div>
       <CertificateList />
     </div></Block>
