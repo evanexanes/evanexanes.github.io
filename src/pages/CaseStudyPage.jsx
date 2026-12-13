@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-12    Show three related studies        EPPE
 2026-12-12    Open pictures at full size        EPPE
 2026-12-13    Share the study cards             EPPE
+2026-12-13    Rebuild facts and file bands      EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -18,6 +19,7 @@ import Block from '../components/Block'
 import Contents from '../components/Contents'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
+import Icon from '../components/Icon'
 import StudyCards from '../components/StudyCards'
 import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import { caseStudyForSlug, relatedStudies } from '../data/caseStudies'
@@ -31,25 +33,29 @@ export default function CaseStudyPage() {
   if (!study) return <div className="wrap section"><NotFoundPage /></div>
   const { diagnosis } = study
   const contents = [['summary', 'In summary'], ['problem', 'The problem'], ...(diagnosis ? [['diagnosis', diagnosis.heading]] : []), ['did', 'What I did'], ['after', 'What came after'], ['files', 'From the project files']]
+  // Icon, label and value for the facts card.
+  const facts = [
+    ['category', 'Category', study.category],
+    ['calendar', 'Opened', study.opened],
+    ['person', 'My role', study.role],
+    ['work', 'Kind of work', study.kind],
+    ['stack', 'Tools', study.tools.join(', ')],
+  ]
   return <>
     <Block>
       <div className="wrap case-head">
         <div className="stack">
-          <Link className="arrow-link" to="/work">All work</Link>
+          <Link className="arrow-link arrow-link--back" to="/work">All work</Link>
           <p className="kicker">Case study: {study.category}</p>
           <h1>{study.title}</h1>
           <ul className="chips" aria-label="Skills used">{study.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
-          <div className="actions">
+          {study.links.live || study.links.code ? <div className="actions">
             {study.links.live ? <a className="button button--primary" href={study.links.live}>Open the live site</a> : null}
             {study.links.code ? <a className="button button--secondary" href={study.links.code}>Read the code</a> : null}
-          </div>
+          </div> : null}
         </div>
         <dl className="facts">
-          <div><dt>Category</dt><dd>{study.category}</dd></div>
-          <div><dt>Opened</dt><dd>{study.opened}</dd></div>
-          <div><dt>My role</dt><dd>{study.role}</dd></div>
-          <div><dt>Kind of work</dt><dd>{study.kind}</dd></div>
-          <div><dt>Tools</dt><dd>{study.tools.join(', ')}</dd></div>
+          {facts.map(([icon, term, value]) => <div key={term}><dt><Icon name={icon} />{term}</dt><dd>{value}</dd></div>)}
         </dl>
         <figure className="frame">
           {study.address ? <div className="frame__bar"><span className="frame__dots" aria-hidden="true" /><span className="frame__address">{study.address}</span></div> : null}
@@ -75,19 +81,19 @@ export default function CaseStudyPage() {
             </article>
           </div>
         </Block>
-        <Block>
-          <section className="wrap stack" aria-labelledby="files">
-            <h2 id="files">From the project files</h2>
-            <div className="gallery">
-              {study.gallery.map((item, index) => <figure key={item.src}>
-                <ZoomPicture onOpen={() => open(index + 1)} src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
-                <figcaption>{item.caption}</figcaption>
-              </figure>)}
-            </div>
-          </section>
-        </Block>
       </div>
     </div>
+    <Block>
+      <section className="wrap stack" aria-labelledby="files">
+        <h2 id="files">From the project files</h2>
+        <div className="gallery gallery--files">
+          {study.gallery.map((item, index) => <figure key={item.src}>
+            <ZoomPicture onOpen={() => open(index + 1)} src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
+            <figcaption>{item.caption}</figcaption>
+          </figure>)}
+        </div>
+      </section>
+    </Block>
     <Block white>
       <section className="wrap stack" aria-labelledby="related-work-title">
         <h2 id="related-work-title">Related work</h2>

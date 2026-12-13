@@ -17,6 +17,7 @@ Date          Description                       Programmer name
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-12    Open a non-case-study project     EPPE
 2026-12-12    Open the Sample Fix dialog        EPPE
+2026-12-13    Filter by type of work            EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -25,6 +26,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { PortfolioContent } from './App'
 import { ThemeProvider } from './context/ThemeContext'
+import { filterProjects } from './utils/filterProjects'
 import { projects } from './data/projects'
 import { sampleFix } from './data/offer'
 import { navLinks, titleForPath } from './data/navLinks'
@@ -80,10 +82,10 @@ it('updates the theme-color metadata when theme toggles', async () => {
 })
 
 // Filtering changes both the visible cards and the announced count.
-it('Work filter shows only school projects', async () => {
+it('Work filter shows only one type of work', async () => {
   renderAt('/work')
-  await userEvent.click(screen.getByRole('button', { name: 'School projects' }))
-  const count = projects.filter(p => p.kind === 'school').length
+  await userEvent.click(screen.getByRole('button', { name: 'Apps and programs' }))
+  const count = filterProjects(projects, 'apps').length
   expect(screen.getAllByRole('article')).toHaveLength(count)
   expect(screen.getByText('Showing ' + count + ' of ' + projects.length + ' projects')).toHaveAttribute('role', 'status')
 })

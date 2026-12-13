@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-12    Add the other six case studies    EPPE
 2026-12-13    Fix one log sentence              EPPE
 2026-12-13    Add second brain, group by type   EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 // Each figure and date below comes from the project's public README or the Sample Fix page.
@@ -346,7 +347,7 @@ export const caseStudyForSlug = slug => caseStudies.find(study => study.slug ===
 export const projectSlugOf = study => study.project || study.slug
 
 // Find the case study that belongs to a project, whether the address uses the project slug or its own.
-const studyForProject = projectSlug => caseStudies.find(study => projectSlugOf(study) === projectSlug)
+export const studyForProject = projectSlug => caseStudies.find(study => projectSlugOf(study) === projectSlug)
 export const hasCaseStudy = projectSlug => Boolean(studyForProject(projectSlug))
 
 // Give the address of a project's case study, or null when it has none.

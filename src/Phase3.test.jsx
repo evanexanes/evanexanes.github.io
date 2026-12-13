@@ -16,6 +16,7 @@ Date          Description                       Programmer name
 2026-12-12    Test service pages and steps      EPPE
 2026-12-13    Allow the blog pictures folder    EPPE
 2026-12-13    Add second brain, group by type   EPPE
+2026-12-13    Even article cards and byline     EPPE
 */
 
 import fs from 'node:fs'
@@ -61,12 +62,11 @@ describe('blog index', () => {
     expect(screen.getAllByRole('link', { name: 'Read the article' })).toHaveLength(posts.length)
     expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
   })
-  it('gives every card a picture, a topic and a date, and the first card the lead layout', async () => {
+  it('gives every card a picture, a topic and a date, all in the same layout', async () => {
     await at('/blog')
     const cards = [...main().querySelectorAll('li.card')]
     expect(cards).toHaveLength(posts.length)
-    expect(cards[0]).toHaveClass('card--lead')
-    expect(cards[1]).not.toHaveClass('card--lead')
+    expect(new Set(cards.map(card => card.className)).size).toBe(1)
     for (const [index, card] of cards.entries()) {
       expect(within(card).getByRole('img')).toHaveAccessibleName()
       expect(card.textContent).toContain(posts[index].topic)
@@ -246,15 +246,15 @@ describe('document outline', () => {
 
 describe('first picture priority', () => {
   const firstPicture = selector => main().querySelector(selector + ' img')
-  it('loads the lead article card at once with high priority', async () => {
+  it('loads the first article card at once with high priority', async () => {
     await at('/blog')
-    const picture = firstPicture('.card--lead')
+    const picture = firstPicture('li.card:first-child')
     expect(picture).toHaveAttribute('fetchpriority', 'high')
     expect(picture).not.toHaveAttribute('loading', 'lazy')
   })
   it('keeps the other article cards lazy', async () => {
     await at('/blog')
-    const others = [...main().querySelectorAll('.card:not(.card--lead) img')]
+    const others = [...main().querySelectorAll('li.card:not(:first-child) img')]
     expect(others.length).toBeGreaterThan(0)
     for (const picture of others) expect(picture).toHaveAttribute('loading', 'lazy')
   })

@@ -21,6 +21,7 @@ Date          Description                       Programmer name
 2026-12-12    Use typographic apostrophes       EPPE
 2026-12-13    Correct the checks and badges     EPPE
 2026-12-13    Link schools, remove the tag      EPPE
+2026-12-13    Add my habit and second brain     EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -72,7 +73,7 @@ function Story({ label, title, id, children }) {
 export default function AboutPage() {
   return <>
     <Block>
-      <div className="intro">
+      <div className="intro intro--about">
         <div className="stack">
           <p className="kicker">About Evan Exanes</p>
           <h1>I fix it on a copy first</h1>
@@ -85,6 +86,11 @@ export default function AboutPage() {
     </Block>
 
     <div className="stories">
+      <Story label="Evan’s background" id="habit-title" title="The habit I work by: change a copy first">
+        <p>I study Information Technology at Asia Pacific College, and I learn web work by building practice sites that I can break and repair without touching a real business.</p>
+        <p>On a practice site I copy the site, change the copy, and measure it before and after. My company practice site went from 71 to 81 on Lighthouse mobile performance with the speed fix alone.</p>
+        <p>I follow the same order on your site: a copy first, the readings next, and nothing goes live until you approve it.</p>
+      </Story>
       <Story label="Evan’s work" id="work-title" title="Evening web support for a Swiss agency">
         <p>{jobLine}. I work mostly in WordPress, Elementor and Wix, and I check every change on a copy before it touches a live page.</p>
         <p>When I look at your website, I read what any visitor can see, so there are no logins to share for the first check.</p>
@@ -106,8 +112,10 @@ export default function AboutPage() {
         <p>MotoPulse was a two-person first-year project. Its get_tasks_by_priority function orders overdue motorcycle maintenance with Python’s heapq priority queue.</p>
         <p><a href="https://github.com/evanexanes/motopulse">Read the MotoPulse code</a></p>
       </Story>
-      <Story label="Evan’s process" id="ai-title" title="How I build with AI tools">
+      <Story label="Evan’s process" id="ai-title" title="How I build with AI agents">
         <p>I use Claude, ChatGPT and Gemini to plan, write and test much of my code and to draft page text. I make the project decisions, including the design direction.</p>
+        <p>My projects live in a vault of linked notes. An agent reads the project’s overview before it starts and leaves a handoff note when it stops, so nothing depends on what a chat remembers.</p>
+        <p><Link to="/work/second-brain">See my second brain</Link></p>
         <p>Automated tests run before every deploy, so a broken change is stopped before it goes live. I also check the HTML and CSS with the W3C checker.</p>
         <p className="story__tools">Claude, ChatGPT, Gemini, Git, GitHub, Vercel</p>
       </Story>

@@ -10,17 +10,16 @@ Date          Description                       Programmer name
 2026-12-10    Drop the repeated project label   EPPE
 2026-12-11    Add the story card layout         EPPE
 2026-12-12    Prioritise the first picture      EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 import { assetUrl } from '../utils/assetUrl'
+import { studyForProject } from '../data/caseStudies'
 
 // Keep optional images and destinations out of the card when absent.
 // A `story` prop switches to the story layout used on Home.
 // A `priority` prop loads the picture at once, for the first card on a page.
-const ProjectCard = ({ slug, story, priority = false, title, course, label, year, status, summary, tech, links, image, children }) => {
-  let statusLabel = 'In progress'
-  if (status === 'completed') statusLabel = 'Completed'
-  const badgeClass = status === 'completed' ? 'badge--completed' : 'badge--progress'
+const ProjectCard = ({ slug, story, priority = false, title, label, year, status, summary, tech, links, image, children }) => {
   let size = image ? { aspectRatio: image.width + ' / ' + image.height } : { maxWidth: '100%' }
   if (story && image) size = { aspectRatio: '16 / 9' }
   const picture = image && <div style={size}><img src={assetUrl(image.src)} alt={image.alt} width={image.width} height={image.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} /></div>
@@ -40,13 +39,17 @@ const ProjectCard = ({ slug, story, priority = false, title, course, label, year
     </article>
   }
 
-  return <article className="project-card" style={image ? undefined : size}>
+  // Standard layout: type of work, name, summary, tags, start date, then the links.
+  const study = studyForProject(slug)
+  const tags = study?.skills ?? tech
+  return <article className="project-card project-card--work" style={image ? undefined : size}>
     {picture}
     <div className="project-body">
-      <small>{label}{course === label ? '' : ' · ' + course} · {year}</small>
+      <p className="work-card__type">{study?.category ?? label}</p>
       <h3>{title}</h3><p>{summary}</p>
-      <ul className="tech-list">{tech.map(tag => <li key={tag}>{tag}</li>)}</ul>
-      <small className={badgeClass}>{statusLabel}</small>
+      <ul className="story-tags">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+      <small className="story-year">{study ? 'Started ' + study.opened : year}</small>
+      {status === 'completed' ? null : <small className="badge--progress">In progress</small>}
       <div className="actions">{children}{links.code && <a href={links.code}>Code</a>}{links.live && <a href={links.live}>Live</a>}</div>
     </div>
   </article>

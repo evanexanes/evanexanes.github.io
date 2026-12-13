@@ -9,10 +9,13 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add contact icons                 EPPE
 2026-12-10    Add Home section icons            EPPE
+2026-12-13    Rebuild facts and file bands      EPPE
 */
 
 // One path per icon, all drawn with the same stroke.
 const paths = {
+  category: 'M4 4h8l8 8-8 8-8-8zM8.5 8.5v.01',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   title: 'M12 3l2.4 2 3.1-.2.9 3 2.6 1.7-1.1 2.9 1.1 2.9-2.6 1.7-.9 3-3.1-.2L12 21l-2.4-2-3.1.2-.9-3L3 14.5l1.1-2.9L3 8.7l2.6-1.7.9-3 3.1.2zM8.5 12l2.5 2.5 4.5-5',
   focus: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',
   work: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',

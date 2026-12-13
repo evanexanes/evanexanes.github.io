@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-12-12    Keep the topic in the address     EPPE
 2026-12-13    Explain what each article does    EPPE
 2026-12-13    Rewrite the blog heading          EPPE
+2026-12-13    Even article cards and byline     EPPE
 */
 
 import { useSearchParams } from 'react-router-dom'
@@ -35,7 +36,7 @@ export default function BlogPage() {
           {topics.map(name => <button type="button" key={name} aria-pressed={topic === name} onClick={() => choose(name)}>{name}</button>)}
         </div>
         <h2 className="sr-only">Articles</h2>
-        <PostCards items={shown} lead columns={2} />
+        <PostCards items={shown} priority columns={2} />
       </div>
     </Block>
     <FinalCta />
