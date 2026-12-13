@@ -9,12 +9,14 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Add hints and required marks      EPPE
 2026-12-12    Add a next step after sending     EPPE
+2026-12-13    Count a sent request             EPPE
 */
 
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { validateCheck } from '../utils/validateCheck'
 import { links } from '../data/links'
+import { countCheckRequest } from '../utils/analytics'
 
 // Public form key of the Web3Forms service, safe to ship in the browser.
 const accessKey = 'dae31f1c-c049-45db-a905-1a70c41cd405'
@@ -54,6 +56,7 @@ export default function CheckForm() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: accessKey, subject: 'Free site check request', ...values }),
       })
+      if (response.ok) countCheckRequest()
       setStatus(response.ok ? 'sent' : 'failed')
     } catch {
       setStatus('failed')

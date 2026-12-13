@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Test the phone grid areas         EPPE
+2026-12-13    Check the two halves match        EPPE
 */
 
 import fs from 'node:fs'
@@ -24,7 +25,7 @@ describe('contact page order, so a phone sees the form first', () => {
   it('puts the form before the three steps in the document', () => {
     show()
     const form = screen.getByRole('form', { name: 'Free site check' })
-    const steps = screen.getByRole('heading', { level: 2, name: 'Inspect live pages' })
+    const steps = screen.getByRole('heading', { level: 3, name: 'Inspect live pages' })
     expect(form.compareDocumentPosition(steps) & FOLLOWING).toBeTruthy()
   })
   it('puts the heading and lead before the form', () => {
@@ -42,6 +43,22 @@ describe('contact page order, so a phone sees the form first', () => {
     const css = fs.readFileSync('src/styles/global.css', 'utf8')
     expect(css).toMatch(/\.contact-grid\s*\{[^}]*grid-template-areas/)
     expect(css).toMatch(/"head form"\s+"steps form"/)
+  })
+})
+
+describe('contact page balance, two halves that end together', () => {
+  const css = fs.readFileSync('src/styles/global.css', 'utf8')
+  it('titles the three steps', () => {
+    show()
+    const title = screen.getByRole('heading', { level: 2, name: 'After you send your request' })
+    expect(title.compareDocumentPosition(screen.getByRole('heading', { level: 3, name: 'Inspect live pages' })) & FOLLOWING).toBeTruthy()
+  })
+  it('stretches the form to the height of the words beside it on a wide screen', () => {
+    expect(css).toMatch(/"head form"\s+"steps form";[^}]*align-items: stretch/)
+  })
+  it('gives the spare height to the notes box and lets the button fill the form', () => {
+    expect(css).toMatch(/\.contact-grid > \.form-card \{[^}]*flex-direction: column/)
+    expect(css).toMatch(/\.contact-grid \.form-card \.button \{[^}]*width: 100%/)
   })
 })
 

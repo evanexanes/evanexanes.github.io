@@ -17,6 +17,9 @@ Date          Description                       Programmer name
 2026-12-13    Allow the blog pictures folder    EPPE
 2026-12-13    Add second brain, group by type   EPPE
 2026-12-13    Even article cards and byline     EPPE
+2026-12-13    Follow the new service layout       EPPE
+2026-12-13    Match the document service pages  EPPE
+2026-12-13    Home needs a card story           EPPE
 */
 
 import fs from 'node:fs'
@@ -193,7 +196,7 @@ describe('case study pages', () => {
 describe('links to the case studies', () => {
   it('Home sends each featured project to its case study', async () => {
     await at('/')
-    const featured = projects.filter(project => project.featured)
+    const featured = projects.filter(project => project.featured && project.card)
     expect(featured.length).toBeGreaterThan(0)
     for (const project of featured) expect(hrefs()).toContain(caseStudyPath(project.slug))
     expect(screen.getAllByRole('link', { name: 'Read the case study' })).toHaveLength(featured.length)
@@ -265,11 +268,7 @@ describe('first picture priority', () => {
     expect(pictures[0]).not.toHaveAttribute('loading', 'lazy')
     for (const picture of pictures.slice(1)) expect(picture).toHaveAttribute('loading', 'lazy')
   })
-  it('gives the Services report picture high priority', async () => {
-    await at('/services')
-    expect(main().querySelector('img.shot')).toHaveAttribute('fetchpriority', 'high')
-  })
-  it.each(['/blog', '/work', '/services', '/about'])('%s marks only one picture as high priority', async route => {
+  it.each(['/blog', '/work', '/about'])('%s marks only one picture as high priority', async route => {
     await at(route)
     expect(main().querySelectorAll('img[fetchpriority="high"]').length).toBe(1)
   })
@@ -311,18 +310,15 @@ describe('related work', () => {
 })
 
 describe('service pages', () => {
-  it.each(servicePages.map(page => [page.slug, page]))('/services/%s opens with a back link, kicker, heading and the primary action', async (slug, page) => {
+  it.each(servicePages.map(page => [page.slug, page]))('/services/%s opens with a back link, heading and the primary action', async (slug, page) => {
     await at(servicePath(slug))
     expect(screen.getByRole('link', { name: 'All services' })).toHaveAttribute('href', '/services')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(page.heading)
-    expect(main().textContent).toContain(page.kicker)
     expect(screen.getAllByRole('link', { name: 'Request a free site check' }).some(link => link.getAttribute('href') === '/contact')).toBe(true)
   })
-  it.each(servicePages.map(page => [page.slug, page]))('/services/%s shows every section heading and a contents list', async (slug, page) => {
+  it.each(servicePages.map(page => [page.slug, page]))('/services/%s shows every area heading', async (slug, page) => {
     await at(servicePath(slug))
-    for (const section of page.sections) expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeInTheDocument()
-    const contents = screen.getByRole('navigation', { name: 'On this page' })
-    for (const section of page.sections) expect(within(contents).getByRole('link', { name: section.heading })).toHaveAttribute('href', '#' + section.id)
+    for (const area of page.areas) expect(screen.getByRole('heading', { level: 2, name: area.heading })).toBeInTheDocument()
   })
   it.each(servicePages.map(page => [page.slug, page]))('/services/%s lists its questions', async (slug, page) => {
     await at(servicePath(slug))
@@ -353,9 +349,9 @@ describe('service pages', () => {
 })
 
 describe('services steps', () => {
-  it('gives each of the three steps a picture', async () => {
+  it('gives each of the three steps a screenshot', async () => {
     await at('/services')
-    expect(main().querySelectorAll('.timeline > li .rung-shot')).toHaveLength(ladder.length)
+    for (const step of ladder) expect(screen.getByRole('region', { name: step.title }).querySelector('img')).not.toBeNull()
   })
   it('links each step to the page or work that shows it', async () => {
     await at('/services')

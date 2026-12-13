@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Add contact icons                 EPPE
 2026-12-10    Add Home section icons            EPPE
 2026-12-13    Rebuild facts and file bands      EPPE
+2026-12-13    Add status and check icons        EPPE
 */
 
 // One path per icon, all drawn with the same stroke.
@@ -37,6 +38,15 @@ const paths = {
   shield: 'M12 3l7 3v6c0 5-4 8-7 9-3-1-7-4-7-9V6z',
   cross: 'M6 6l12 12M18 6L6 18',
   person: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 15-5 16 0',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  half: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M12 8h6M12 12h8.5M12 16h6',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  link: 'M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2',
+  code: 'M9 8l-5 4 5 4M15 8l5 4-5 4',
+  map: 'M12 4v5M5 15v-3h14v3M3 15h4v5H3zM10 15h4v5h-4zM17 15h4v5h-4zM10 4h4',
+  hidden: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16',
+  help: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.01',
+  wrench: 'M15 4a5 5 0 00-4.6 7L4 17.5 6.5 20l6.4-6.4A5 5 0 0020 9l-3 3-3-1-1-3 3-3z',
 }
 
 // Decorative only: the text beside the icon carries the meaning.

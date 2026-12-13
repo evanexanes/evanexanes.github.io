@@ -8,16 +8,23 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-11    Stub video playback for tests     EPPE
+2026-12-13    Allow tests without a browser     EPPE
 */
 
 import { beforeEach, afterEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 
+// A build-time test runs with no window, so there is nothing to stand in for.
+const browser = typeof window !== 'undefined'
+
 // Supply browser APIs and shell elements outside the rendered React tree.
-window.scrollTo = vi.fn()
-window.matchMedia = vi.fn(() => ({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+if (browser) {
+  window.scrollTo = vi.fn()
+  window.matchMedia = vi.fn(() => ({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+}
 beforeEach(() => {
+  if (!browser) return
   if (!document.getElementById('modal-root')) {
     const root = document.createElement('div')
     root.id = 'modal-root'
@@ -31,7 +38,7 @@ beforeEach(() => {
 })
 
 // Model dialog state when the test browser lacks native modal methods.
-if (!HTMLDialogElement.prototype.showModal) {
+if (browser && !HTMLDialogElement.prototype.showModal) {
   HTMLDialogElement.prototype.showModal = function showModal() {
     if (this.hasAttribute('open')) throw new DOMException('Dialog is already open', 'InvalidStateError')
     this.setAttribute('open', '')
@@ -43,11 +50,14 @@ if (!HTMLDialogElement.prototype.showModal) {
 }
 
 // The test browser cannot play media, so give video quiet stand-ins.
-HTMLMediaElement.prototype.play = () => Promise.resolve()
-HTMLMediaElement.prototype.pause = () => {}
+if (browser) {
+  HTMLMediaElement.prototype.play = () => Promise.resolve()
+  HTMLMediaElement.prototype.pause = () => {}
+}
 
 // Reset component effects, preferences and spies between tests.
 afterEach(() => {
+  if (!browser) return
   cleanup()
   localStorage.clear()
   document.documentElement.removeAttribute('data-theme')

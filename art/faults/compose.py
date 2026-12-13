@@ -7,12 +7,14 @@
 # Date          Description                       Programmer name
 # 2026-12-11    Initial Implementation            EPPE
 # 2026-12-11    Allow the helpers to be reused    EPPE
+# 2026-12-13    Draw the menu ring in denim       EPPE
 #
 # Run from the repository root:  python3 art/faults/compose.py
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-RUST = (168, 67, 42)
+# The light shade of the site's denim, which shows on the dark header.
+RING = (143, 171, 212)
 
 # Card name, scene photo, screenshot, and the crop (left, top, width) in the photo.
 CARDS = [
@@ -79,9 +81,9 @@ def compose(name, scene, shot_path, crop):
     photo = Image.open(f'art/faults/{scene}').convert('RGB')
     shot = Image.open(f'public/{shot_path}').convert('RGB')
     if name == 'menu':
-        # One rust ring marks the button, which is too small to see otherwise.
+        # One denim ring marks the button, which is too small to see otherwise.
         x, y = MENU_BUTTON
-        ImageDraw.Draw(shot).ellipse([x - 52, y - 52, x + 52, y + 52], outline=RUST, width=12)
+        ImageDraw.Draw(shot).ellipse([x - 52, y - 52, x + 52, y + 52], outline=RING, width=12)
     mask = green_mask(photo)
     quad = corners(mask, 1.012)
     screen = warp(shot, quad, photo.size)

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-12
 History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
+2026-12-13    Count six Sample Fix pictures     EPPE
 */
 
 import { render, screen, within } from '@testing-library/react'
@@ -47,9 +48,9 @@ test('steps through a case study, wraps around and returns focus', async () => {
 
 test('lets every Sample Fix screenshot open full size', async () => {
   show('/sample-fix', '/sample-fix', <SampleFixPage />)
-  expect(openers()).toHaveLength(5)
-  await userEvent.click(openers()[4])
-  expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('5 of 5')
+  expect(openers()).toHaveLength(6)
+  await userEvent.click(openers()[5])
+  expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('6 of 6')
 })
 
 test('shows one article picture without Previous and Next', async () => {

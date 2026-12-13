@@ -1,6 +1,6 @@
 /*
 Program name : SampleFixPage.jsx
-Description  : Show one Website Fix with its readings and pictures.
+Description  : Show one Website Fix as a single report.
 Author       : Exanes, Evan Prens
 Date Compiled: 2026-12-10
 
@@ -12,131 +12,154 @@ Date          Description                       Programmer name
 2026-12-10    Restore the full approved report  EPPE
 2026-12-10    Show the report as pictures too   EPPE
 2026-12-12    Open pictures at full size        EPPE
+2026-12-13    Add findings, marks and ranking   EPPE
+2026-12-13    Draw the report as pictures       EPPE
+2026-12-13    Rebuild as one plain report       EPPE
+2026-12-13    Share the report parts            EPPE
 */
 
+import { Link } from 'react-router-dom'
 import Block from '../components/Block'
-import Faq from '../components/Faq'
 import FinalCta from '../components/FinalCta'
-import Contents from '../components/Contents'
-import Icon from '../components/Icon'
-import { ReadingCharts, Checks, Snippets } from '../components/ReportVisuals'
+import Report, { Figure, Part, Table } from '../components/Report'
 import { sampleReport, reportLinks } from '../data/sampleReport'
-import { faqs } from '../data/faqs'
+import { ladder } from '../data/site'
 import { useViewer, ZoomPicture } from '../components/PictureViewer'
 
-// Sections listed beside the page.
-const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['contact-title', 'Phone and contact path'], ['search-title', 'Search basics'], ['next-title', 'What I would fix next'], ['faq-title', 'Questions']]
+// Sections listed beside the report.
+const sections = [['summary-title', 'Summary'], ['speed-title', 'Speed'], ['contact-title', 'Phone and contact path'], ['search-title', 'Search basics'], ['next-title', 'What I would fix next'], ['offer-title', 'One offer']]
 
-// One icon per headline change and per speed change, in list order.
-const statIcons = ['gauge', 'time', 'phone']
-const changeIcons = ['phone', 'stack', 'page', 'cross']
-
-// Every screenshot on the page, in reading order, for the full-size viewer.
-const firstShot = ['gallery/samplefix-before-desktop.webp', 'Practice company home page on desktop before the fix', 'Before', 1440, 900]
+// Every screenshot in the report, in reading order, for the full-size viewer: file, description, caption, size.
 const reportShots = [
-  ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'Before: performance 78', 955, 607],
-  ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'After: performance 85', 955, 607],
+  ['proof/report-before.webp', 'PageSpeed Insights mobile report before the fix, performance 78', 'PageSpeed Insights before the fix: performance 78', 955, 607],
+  ['proof/report-after.webp', 'PageSpeed Insights mobile report after the fix, performance 85', 'PageSpeed Insights after the fix: performance 85', 955, 607],
 ]
 const phoneShots = [
   ['gallery/samplefix-before-phone.webp', 'The practice home page on a phone before the fix, with no enquiry button', 'Before', 780, 1688],
   ['gallery/samplefix-after-phone.webp', 'The same page after the fix, with a Free Consultation button', 'After', 780, 1688],
 ]
-const pictures = [firstShot, ...reportShots, ...phoneShots].map(([src, alt, , width, height]) => ({ src, alt, width, height }))
+const sourceShots = [
+  ['proof/source-before.webp', 'Page source before the fix: the title reads Corporate Website and there is no description line', 'Home page source before the fix: a generic title and no description', 920, 140],
+  ['proof/source-after.webp', 'Page source after the fix: a title naming the services and a meta description line', 'Home page source after the fix (commit a5bade3): a named title and a description', 920, 230],
+]
+const shots = [...reportShots, ...phoneShots, ...sourceShots]
+const pictures = shots.map(([src, alt, , width, height]) => ({ src, alt, width, height }))
 
-// A table that scrolls on its own when a phone is too narrow for it.
-function Table({ label, head, rows }) {
-  return <div className="table-wrap" role="region" aria-label={label} tabIndex={0}>
-    <table>
-      <caption className="report__caption">{label}</caption>
-      <thead><tr>{head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
-      <tbody>{rows.map(row => <tr key={row[0]}>{row.map((cell, column) => column === 0 ? <th key={head[column]} scope="row">{cell}</th> : <td key={head[column]}>{cell}</td>)}</tr>)}</tbody>
-    </table>
-  </div>
+// Where each problem sits on the before picture, as a share of its width and height.
+const marks = [
+  [50, 57, 'No button to enquire anywhere on the first screen.'],
+  [83, 11.8, 'The menu button measured 12 by 18 pixels.'],
+  [19, 3.6, 'The email in the header was plain text, not a link.'],
+]
+
+// The three problems that lead the summary: which finding and which line of the ranking.
+const topThree = [[1, 0], [0, 1], [3, 3]]
+
+// The screenshot at one position of the reading order.
+const shot = index => {
+  const [src, alt, caption, width, height] = shots[index]
+  return { src, alt, caption, width, height }
 }
 
-// Two screenshots with a caption each.
-function Pair({ className, items, onOpen }) {
-  return <div className={className}>
-    {items.map(([src, alt, caption, width, height], index) => <figure key={src}>
-      <ZoomPicture onOpen={() => onOpen(index)} src={src} alt={alt} width={width} height={height} loading="lazy" />
-      <figcaption>{caption}</figcaption>
-    </figure>)}
-  </div>
+// The before screen with a numbered mark on each problem, named underneath.
+function Annotated({ index, open }) {
+  const [src, alt, , width, height] = shots[index]
+  return <figure className="annotated">
+    <div className="annotated__screen">
+      <ZoomPicture onOpen={() => open(index)} src={src} alt={alt} width={width} height={height} loading="lazy" />
+      {marks.map(([left, top], mark) => <span key={mark} className="annotated__mark" style={{ left: left + '%', top: top + '%' }} aria-hidden="true">{mark + 1}</span>)}
+    </div>
+    <figcaption>Before<ol>{marks.map(([, , text]) => <li key={text}>{text}</li>)}</ol></figcaption>
+  </figure>
 }
 
-// The report: what was tested, what moved, what did not and what is next.
+// Each finding is read the same way: what was there, why it matters, the change and the result.
+function Findings({ items, first }) {
+  return <ol className="findings" start={first}>
+    {items.map((item, index) => <li className="finding" key={item.title}>
+      <span className="finding__number" aria-hidden="true">{first + index}</span>
+      <h3>{item.title}</h3>
+      <dl>
+        {[['What I saw', item.saw], ['Why it matters', item.why], ['What I changed', item.changed], ['Result', item.result]].map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </li>)}
+  </ol>
+}
+
 export default function SampleFixPage() {
-  const { hero, summary, speed, contact, search, next } = sampleReport
+  const { hero, summary, speed, contact, search, next, findings, ranked } = sampleReport
   const { open, viewer } = useViewer(pictures)
+  const fix = ladder[1]
   return <>
     <Block>
-      <div className="split">
+      <div className="cover">
         <div className="stack">
-          <p className="kicker">{hero.kicker}</p>
           <h1>{hero.title}</h1>
-          <p className="lead">{hero.intro}</p>
+          <p className="cover-note">{hero.intro}</p>
           <ul className="report__links">{reportLinks.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
         </div>
-        <div className="stack">
-          <ZoomPicture onOpen={() => open(0)} className="shot" src={firstShot[0]} alt={firstShot[1]} width={firstShot[3]} height={firstShot[4]} />
-          <dl className="report__facts">{hero.facts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-        </div>
+        <dl className="report__facts">{hero.facts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
       </div>
     </Block>
 
-    <div className="with-contents">
-      <Contents items={sections} />
-      <div className="with-contents__body">
-        <Block white labelledBy="summary-title"><div className="stack">
-          <h2 id="summary-title">{summary.title}</h2>
-          <p>{summary.body}</p>
-          <ul className="report__stats">{summary.stats.map(([label, value, note], position) => <li key={label}><Icon name={statIcons[position]} /><span>{label}</span><strong>{value}</strong><small>{note}</small></li>)}</ul>
-        </div></Block>
+    <Report sections={sections}>
+          <Part id="summary-title" title={summary.title}>
+            <p>{summary.body}</p>
+            <ol className="top-three">
+              {topThree.map(([finding, line], index) => <li key={line}>
+                <span className="rank" aria-hidden="true">{index + 1}</span>
+                <p><strong>{findings[finding].title}</strong> <span>{ranked[line][1]}. {ranked[line][2]}</span></p>
+              </li>)}
+            </ol>
+          </Part>
 
-        <Block labelledBy="speed-title"><div className="stack">
-          <h2 id="speed-title">{speed.title}</h2>
-          <p>{speed.body}</p>
-          <ReadingCharts />
-          <ul className="report__changes">{speed.changes.map(([title, text], position) => <li key={title}><Icon name={changeIcons[position]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>
-          <div className="report__warning"><h3>{speed.notImproved[0]}</h3><p>{speed.notImproved[1]}</p></div>
-          <Pair className="reports" items={reportShots} onOpen={index => open(index + 1)} />
-          <details className="report__more">
-            <summary>See every phone and desktop reading</summary>
+          <Part id="speed-title" icon="gauge" title={speed.title} question={speed.question}>
+            <p>{speed.body}</p>
+            <div className="shot-pair">
+              <Figure picture={shot(0)} onOpen={() => open(0)} />
+              <Figure picture={shot(1)} onOpen={() => open(1)} />
+            </div>
+            <Findings items={findings.slice(0, 1)} first={1} />
+            <ul className="part__list">{speed.changes.map(([title, text]) => <li key={title}><strong>{title}.</strong> {text}</li>)}</ul>
+            <p><strong>{speed.notImproved[0]}.</strong> {speed.notImproved[1]}</p>
             <Table label="Phone readings" head={['Reading', 'Before', 'After']} rows={speed.phone} />
             <Table label="Desktop readings" head={['Reading', 'Before', 'After']} rows={speed.desktop} />
-          </details>
-        </div></Block>
+          </Part>
 
-        <Block white labelledBy="contact-title"><div className="stack">
-          <h2 id="contact-title">{contact.title}</h2>
-          <p>{contact.body}</p>
-          <Pair className="proof-pair" items={phoneShots} onOpen={index => open(index + 1 + reportShots.length)} />
-          <Checks rows={contact.rows} />
-          <p className="note">{contact.note}</p>
-        </div></Block>
+          <Part id="contact-title" icon="phone" title={contact.title} question={contact.question}>
+            <p>{contact.body}</p>
+            <div className="before-after">
+              <Annotated index={2} open={open} />
+              <Figure picture={shot(3)} onOpen={() => open(3)} />
+            </div>
+            <Findings items={findings.slice(1, 3)} first={2} />
+            <Table label="Phone and contact checks" head={['Check', 'Before', 'After']} rows={contact.rows} />
+            <p className="note">{contact.note}</p>
+          </Part>
 
-        <Block labelledBy="search-title"><div className="stack">
-          <h2 id="search-title">{search.title}</h2>
-          <p>{search.body}</p>
-          <Snippets />
-          <Checks rows={search.facts} />
-          <details className="report__more">
-            <summary>See all seven page titles</summary>
-            <Table label="Page titles" head={['Page', 'Before', 'After']} rows={search.titles} />
-          </details>
-        </div></Block>
+          <Part id="search-title" icon="search" title={search.title} question={search.question}>
+            <p>{search.body}</p>
+            <Figure picture={shot(4)} onOpen={() => open(4)} className="shot-figure--source" />
+            <Figure picture={shot(5)} onOpen={() => open(5)} className="shot-figure--source" />
+            <Findings items={findings.slice(3)} first={4} />
+            <Table label="Search checks" head={['Check', 'Before', 'After']} rows={search.facts} />
+            <Table label="Page titles, before and after" head={['Page', 'Before', 'After']} rows={search.titles} />
+          </Part>
 
-        <Block white labelledBy="next-title"><div className="stack">
-          <h2 id="next-title">{next.title}</h2>
-          <p>{next.outside}</p>
-          <p>{next.body}</p>
-          <ol className="timeline">{next.items.map(([order, item, why]) => <li key={order}><h3 className="report__next">{item}</h3><p>{why}</p></li>)}</ol>
-          <p className="report__warning">{next.excluded}</p>
-        </div></Block>
+          <Part id="next-title" title={next.title}>
+            <p>{next.body}</p>
+            <Table className="ranked" label="Problems ranked, with what happened to each" head={['Rank', 'Problem', 'Status', 'Note']}
+              rows={ranked.map(([problem, status, note], index) => [<span className="rank">{index + 1}</span>, problem, status, note])} />
+            <p>{next.outside}</p>
+            <p className="note">{next.excluded}</p>
+          </Part>
 
-        <Block><Faq items={faqs['/sample-fix']} title="Questions about this Sample Fix" /></Block>
-      </div>
-    </div>
+          <Part id="offer-title" title="One offer">
+            <p>The free site check reads your own pages the same way. If it finds faults like these, the Website Fix is {fix.price}: {fix.body.charAt(0).toLowerCase() + fix.body.slice(1)} {fix.when}</p>
+            <p>This practice copy is a static export, so it shows file weight, fonts, layout, search tags and contact links. On your live WordPress, Wix or template site I also back up the full site and test plugins on a separate working copy.</p>
+            <Link className="arrow-link" to="/services/website-fix">What the Website Fix covers</Link>
+          </Part>
+    </Report>
     <FinalCta />
     {viewer}
   </>

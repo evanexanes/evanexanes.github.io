@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Add Auto that follows the device  EPPE
 2026-12-10    Drop the unused choice value      EPPE
 2026-12-10    Remove the unused clear action    EPPE
+2026-12-13    Run without a browser window      EPPE
 */
 
 import { createContext, useEffect, useReducer, useState } from 'react'
@@ -22,6 +23,7 @@ const rememberKey = 'portfolio-spa:remember'
 
 // Remembering is on unless the visitor switched it off.
 function wantsMemory() {
+  if (typeof window === 'undefined') return true
   try { return localStorage.getItem(rememberKey) !== 'no' } catch { return true }
 }
 
@@ -36,11 +38,12 @@ export function themeReducer(state, action) {
 
 // Read the browser's own colour preference.
 function deviceTheme() {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 // Read a saved choice, if storage allows it.
 function savedTheme() {
+  if (typeof window === 'undefined') return null
   try {
     const choice = localStorage.getItem(storageKey)
     if (choice === 'light' || choice === 'dark') return choice

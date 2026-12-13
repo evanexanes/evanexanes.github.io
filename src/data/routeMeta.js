@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Find the project of a study       EPPE
 2026-12-12    Describe the service pages        EPPE
+2026-12-13    Describe services as data         EPPE
 */
 
 import { navLinks } from './navLinks.js'
@@ -34,7 +35,12 @@ export function metaForPath(pathname) {
   if (page) return { title: page.title, description: page.description, image: liveSite + defaultImage, type: 'website' }
 
   const service = servicePages.find(item => path === '/services/' + item.slug)
-  if (service) return { title: service.name + ' | Evan Exanes', description: service.description, image: liveSite + defaultImage, type: 'website' }
+  if (service) {
+    return {
+      title: service.name + ' | Evan Exanes', description: service.description, image: liveSite + defaultImage, type: 'website',
+      jsonLd: { '@context': 'https://schema.org', '@type': 'Service', name: service.name, description: service.description, provider: author, url: liveSite + 'services/' + service.slug },
+    }
+  }
 
   const post = posts.find(item => path === '/blog/' + item.slug)
   if (post) {

@@ -9,6 +9,7 @@ Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-11    Show the report in a laptop       EPPE
 2026-12-13    Name the tools in the alt text    EPPE
+2026-12-13    Describe the new report capture   EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -45,7 +46,7 @@ export default function Outcomes() {
       <div className="device__frame">
         <picture>
           <source media="(max-width: 39.99em)" srcSet={assetUrl('proof/samplefix-report-phone.webp')} width="390" height="760" />
-          <img src={assetUrl('proof/samplefix-report-laptop.webp')} alt="The Sample Fix report: PageSpeed mobile score 78 before and 85 after, Lighthouse largest paint 5.3 and 3.1 seconds, and a new first-screen enquiry button" width="1280" height="800" loading="lazy" />
+          <img src={assetUrl('proof/samplefix-report-laptop.webp')} alt="The Sample Fix report summary: no enquiry button on the first phone screen, fixed; main content after 5.3 seconds, 3.1 in Lighthouse, partly fixed; no page descriptions, all 7 now described" width="1280" height="800" loading="lazy" />
         </picture>
       </div>
       <figcaption>

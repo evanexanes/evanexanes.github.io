@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Find the project of a study       EPPE
+2026-12-13    Describe services as data           EPPE
 */
 
 import { describe, it, expect } from 'vitest'
@@ -88,6 +89,15 @@ describe('structured data', () => {
     expect(data['@type']).toBe('Article')
     expect(data.headline).toBe(study.title)
     expect(data.author.name).toBe('Evan Exanes')
+  })
+  it('describes each service page as a Service offered by me', () => {
+    for (const page of servicePages) {
+      const data = metaForPath('/services/' + page.slug).jsonLd
+      expect(data['@type']).toBe('Service')
+      expect(data.name).toBe(page.name)
+      expect(data.provider.name).toBe('Evan Exanes')
+      expect(data.url).toBe(liveSite + 'services/' + page.slug)
+    }
   })
   it('adds none to a fixed page', () => {
     expect(metaForPath('/about').jsonLd).toBeUndefined()
