@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-10    Add two project pictures          EPPE
 2026-12-10    Picture the last two projects     EPPE
 2026-12-11    Add Home card stories             EPPE
+2026-12-13    Add second brain, group by type   EPPE
 */
 
 // Approved work samples and their public destinations.
@@ -270,6 +271,25 @@ export const projects = [
       "alt": "Home page of the Term by Term blog with its course map",
       "width": 1280,
       "height": 800
+    }
+  },
+  {
+    "slug": "second-brain",
+    "title": "Second brain with AI agents",
+    "course": "Independent project",
+    "kind": "own-system",
+    "label": "My own system",
+    "featured": false,
+    "year": 2026,
+    "status": "completed",
+    "summary": "Linked notes in Obsidian that AI agents read before they work on a project and update when they stop.",
+    "tech": ["Obsidian", "Claude Code", "Git", "Python"],
+    "links": { "live": null, "code": null },
+    "image": {
+      "src": "gallery/second-brain-graph-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Obsidian graph view of my notes vault"
     }
   }
 ]

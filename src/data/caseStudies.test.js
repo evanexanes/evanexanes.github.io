@@ -7,6 +7,7 @@ Date Compiled: 2026-12-12
 History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
+2026-12-13    Add second brain, group by type   EPPE
 */
 
 import fs from 'node:fs'
@@ -57,7 +58,7 @@ describe.each(caseStudies.map(study => [study.slug, study]))('%s', (slug, study)
     expect(study.gallery.length).toBeGreaterThan(0)
   })
   it('names a category the Work filter knows', () => {
-    expect(['Websites', 'School projects']).toContain(study.category)
+    expect(['Websites', 'Search', 'Apps and programs', 'Automation and AI']).toContain(study.category)
   })
   it('points at pictures that exist, with size, description and caption', () => {
     for (const picture of [study.hero, ...study.gallery]) {

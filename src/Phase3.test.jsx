@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-12    Check every study outline         EPPE
 2026-12-12    Test service pages and steps      EPPE
 2026-12-13    Allow the blog pictures folder    EPPE
+2026-12-13    Add second brain, group by type   EPPE
 */
 
 import fs from 'node:fs'
@@ -305,7 +306,7 @@ describe('related work', () => {
     await at('/work/motopulse')
     const related = screen.getByRole('region', { name: 'Related work' })
     const first = within(related).getAllByRole('link', { name: 'Read the case study' })[0].getAttribute('href').replace('/work/', '')
-    expect(caseStudies.find(study => study.slug === first).category).toBe('School projects')
+    expect(caseStudies.find(study => study.slug === first).category).toBe('Apps and programs')
   })
 })
 
