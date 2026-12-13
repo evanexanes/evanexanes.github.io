@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-12    Put headings in the article       EPPE
 2026-12-12    Open the picture at full size     EPPE
 2026-12-13    Show lists, links, three cards    EPPE
+2026-12-13    Even article cards and byline     EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -22,6 +23,7 @@ import PostCards from '../components/PostCards'
 import RichText from '../components/RichText'
 import { useViewer, ZoomPicture } from '../components/PictureViewer'
 import NotFoundPage from './NotFoundPage'
+import Icon from '../components/Icon'
 import { posts, relatedPosts, sectionId, longDate } from '../data/blogPosts'
 import { assetUrl } from '../utils/assetUrl'
 
@@ -29,7 +31,7 @@ import { assetUrl } from '../utils/assetUrl'
 function Author() {
   return <p className="byline">
     <img src={assetUrl('portrait/evan-exanes-720.webp')} alt="" width="720" height="900" />
-    <span><strong>Evan Exanes</strong><span>Web developer and SEO specialist</span></span>
+    <span><strong>Written by Evan Exanes</strong><span>Web developer and SEO specialist</span></span>
   </p>
 }
 
@@ -48,7 +50,10 @@ export default function BlogPostPage() {
         <p className="lead">{post.summary}</p>
         <div className="article-meta">
           <Author />
-          <p><time dateTime={post.published}>{longDate(post.published)}</time><span>{post.minutes} min read</span></p>
+          <ul className="article-meta__facts">
+            <li><Icon name="calendar" /><span><span>Published</span><time dateTime={post.published}>{longDate(post.published)}</time></span></li>
+            <li><Icon name="time" /><span><span>Reading time</span><strong>{post.minutes} min read</strong></span></li>
+          </ul>
         </div>
         <figure className="article-figure"><ZoomPicture onOpen={() => open(0)} src={post.image} alt={post.alt} width={post.size[0]} height={post.size[1]} fetchPriority="high" /></figure>
       </div>

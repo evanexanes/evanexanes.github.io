@@ -9,6 +9,8 @@ Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Add the other six case studies    EPPE
 2026-12-13    Fix one log sentence              EPPE
+2026-12-13    Add second brain, group by type   EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 // Each figure and date below comes from the project's public README or the Sample Fix page.
@@ -51,7 +53,7 @@ export const caseStudies = [
   {
     slug: 'motopulse',
     title: 'A terminal app that ranks open motorcycle jobs by how overdue they are',
-    category: 'School projects',
+    category: 'Apps and programs',
     skills: ['Python', 'Priority queue'],
     opened: 'October 2026',
     role: 'Co-author with a classmate',
@@ -82,7 +84,7 @@ export const caseStudies = [
   {
     slug: 'nctn-bank-java',
     title: 'A Java bank simulator that locks an account after three wrong passwords',
-    category: 'School projects',
+    category: 'Apps and programs',
     skills: ['Java', 'Swing'],
     opened: 'October 2026',
     role: 'Co-author with a classmate',
@@ -215,7 +217,7 @@ export const caseStudies = [
     slug: 'technical-seo-on-my-portfolio',
     project: 'evanexanes.github.io',
     title: 'Technical SEO on my own portfolio, and the numbers that could not show it',
-    category: 'Websites',
+    category: 'Search',
     skills: ['Technical SEO', 'Structured data'],
     opened: 'September 2026',
     role: 'Solo: planning, build and measurement',
@@ -248,7 +250,7 @@ export const caseStudies = [
   {
     slug: 'webprog-activity4-bootstrap',
     title: 'My portfolio prototype rebuilt in Bootstrap 5, ten pages with no outside requests',
-    category: 'School projects',
+    category: 'Websites',
     skills: ['Bootstrap 5', 'Accessibility'],
     opened: 'December 2026',
     role: 'Solo',
@@ -278,7 +280,7 @@ export const caseStudies = [
   {
     slug: 'webprog-activity3-term-by-term',
     title: 'A ten-article blog about my second year, laid out with CSS Grid from a 320 px phone up',
-    category: 'School projects',
+    category: 'Websites',
     skills: ['CSS Grid', 'Mobile first'],
     opened: 'November 2026',
     role: 'Solo',
@@ -305,6 +307,37 @@ export const caseStudies = [
     ],
     links: { live: 'https://evanexanes.github.io/webprog-activity3-term-by-term/', code: 'https://github.com/evanexanes/webprog-activity3-term-by-term' },
   },
+  {
+    slug: 'second-brain',
+    title: 'My second brain: linked notes that AI agents read before they start work',
+    category: 'Automation and AI',
+    skills: ['Obsidian', 'AI agents'],
+    opened: 'July 2026',
+    role: 'Builder and daily user',
+    kind: 'My own system, with private notes',
+    tools: ['Obsidian', 'Claude Code', 'Antigravity', 'Git', 'Python'],
+    address: null,
+    hero: picture('second-brain-graph-desktop', 'Obsidian graph view of my notes vault: thousands of dots joined into clusters, with no note names shown'),
+    summary: 'I keep my notes in one Obsidian vault of linked Markdown files. AI agents read the notes for a project before they touch it, and write down what they changed when they stop.',
+    problem: 'A chat with an AI tool forgets everything when it closes. Without written notes, each new session starts by guessing what was already decided.',
+    diagnosis: { heading: 'How it keeps projects on track', text: 'Each project has one overview note with its goal and open problems. Each working session ends with a handoff note, so the next one starts from the last. Python scripts check that links still work and that my two computers match.' },
+    steps: [
+      ['8 July 2026', 'Started the history of the vault in Git.'],
+      ['13 December 2026', 'Took the graph view pictures on this page.'],
+    ],
+    results: [
+      ['Size', 'Over 2,000 Markdown files linked in one vault'],
+      ['Two computers', 'A laptop and a desktop share the vault through Git'],
+      ['Checks', 'Scripts report broken links and settings that differ between the computers'],
+    ],
+    source: 'Counted in the vault on 13 December 2026. The notes are private, so there is no code or live link, and the pictures show no note names.',
+    gallery: [
+      { ...picture('second-brain-graph-desktop', 'The whole graph view of the vault'), caption: 'The whole vault. Each dot is a file and each line is a link.' },
+      { ...picture('second-brain-hub-desktop', 'Close view of the largest cluster in the graph'), caption: 'The largest cluster, where many notes link to one index note.' },
+      { ...picture('second-brain-clusters-desktop', 'Close view of several smaller clusters in the graph'), caption: 'Smaller clusters, mostly one per project or subject.' },
+    ],
+    links: { live: null, code: null },
+  },
 ]
 
 // Look up one case study by the slug in the address.
@@ -314,7 +347,7 @@ export const caseStudyForSlug = slug => caseStudies.find(study => study.slug ===
 export const projectSlugOf = study => study.project || study.slug
 
 // Find the case study that belongs to a project, whether the address uses the project slug or its own.
-const studyForProject = projectSlug => caseStudies.find(study => projectSlugOf(study) === projectSlug)
+export const studyForProject = projectSlug => caseStudies.find(study => projectSlugOf(study) === projectSlug)
 export const hasCaseStudy = projectSlug => Boolean(studyForProject(projectSlug))
 
 // Give the address of a project's case study, or null when it has none.

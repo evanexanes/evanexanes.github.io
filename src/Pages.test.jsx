@@ -10,12 +10,12 @@ Date          Description                       Programmer name
 2026-12-10    Match the new Home page           EPPE
 2026-12-11    Expect no Credits in the footer   EPPE
 2026-12-12    Match typographic apostrophe      EPPE
+2026-12-13    Link schools, remove the tag      EPPE
 */
 
 import fs from 'node:fs'
 import { it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
@@ -69,13 +69,11 @@ it('Footer renders route links without Credits, plus GitHub and LinkedIn', () =>
   expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument()
 })
 
-it('LegacyBadge expands its details', async () => {
+it('LegacyBadge links the college with no toggle and no tag', () => {
   render(<LegacyBadge />)
-  const toggle = screen.getByRole('button')
-  expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  await userEvent.click(toggle)
-  expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  expect(screen.getByText('APC')).toHaveAttribute('title', 'Asia Pacific College')
+  expect(screen.getByRole('link', { name: 'Asia Pacific College' })).toHaveAttribute('href', 'https://www.apc.edu.ph')
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(screen.queryByText('APC')).toBeNull()
 })
 
 it('credits every package in package.json and has non-empty font, learning, asset and tool groups', () => {

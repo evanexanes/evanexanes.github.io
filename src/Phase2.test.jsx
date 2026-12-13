@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-10    Expect a text-only privacy page   EPPE
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-11    Move the Sample Fix card to Work  EPPE
+2026-12-13    Filter by type of work            EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -85,8 +86,9 @@ describe('phase 2', () => {
     await at('/work?category=school')
     expect(main().textContent).toContain('MotoPulse')
     expect(main().textContent).not.toContain('Travel blog in WordPress')
-    await userEvent.click(screen.getByRole('button', { name: /Sites of my own/ }))
-    await waitFor(() => expect(where.search).toBe('?category=own-site'))
+    expect(screen.getByRole('button', { name: 'School projects' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(screen.getByRole('button', { name: 'Websites' }))
+    await waitFor(() => expect(where.search).toBe('?category=websites'))
   })
   it('D4 unknown category shows all', async () => {
     await at('/work?category=nope')

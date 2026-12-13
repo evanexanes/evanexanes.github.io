@@ -15,6 +15,7 @@ Date          Description                       Programmer name
 2026-12-12    Link every project study          EPPE
 2026-12-12    Group work by category            EPPE
 2026-12-12    Keep the heading order            EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -22,50 +23,48 @@ import ProjectCard from '../components/ProjectCard'
 import { caseStudyPath } from '../data/caseStudies'
 import SampleFixCard from '../components/SampleFixCard'
 import FinalCta from '../components/FinalCta'
+import { categories, categoryOf, kinds } from '../utils/filterProjects'
 
-// The sections and their order match the filter buttons.
-const categories = { school: 'School projects', 'own-site': 'Sites of my own' }
-// Cards shown before the rest fold away: one lead and two beside each other.
-const shownCount = 3
-const plural = count => count === 1 ? 'project' : 'projects'
+// Every type of work, plus a last group for a project not written up yet.
+const labels = [...categories.map(([, label]) => label), 'Other']
+const groupId = label => 'work-' + label.toLowerCase().replaceAll(' ', '-')
 
-// Offer one pressed control per category and announce the visible total.
 export default function WorkPage({ projects, totalCount, filter, onFilterChange, isPending, listStyle, onOpenProject }) {
-  // Featured projects lead their category; the others keep their order.
-  const groups = Object.entries(categories)
-    .map(([kind, label]) => ({ kind, label, items: projects.filter(project => project.kind === kind).sort((a, b) => Number(b.featured) - Number(a.featured)) }))
+  const groups = labels
+    .map(label => ({ label, items: projects.filter(project => categoryOf(project) === label).sort((a, b) => Number(b.featured) - Number(a.featured)) }))
     .filter(group => group.items.length > 0)
-  const card = (project, priority) => <ProjectCard key={project.slug} {...project} priority={priority}>
-    {caseStudyPath(project.slug)
-      ? <Link className="button button--secondary" to={caseStudyPath(project.slug)}>Read the case study</Link>
-      : <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>}
-  </ProjectCard>
-  return <><section className="page-stack">
-    <h1>Work you can check</h1>
-    <p className="lead">School projects and sites of my own, with links to the code.</p>
-    <div className="filters" aria-label="Project categories" role="group">
-      {Object.entries({ all: 'All', ...categories }).map(([value, label]) =>
-        <button type="button" key={value} aria-pressed={filter === value} onClick={() => onFilterChange(value)}>{label}</button>)}
+  // The school and own-site buttons show only while a Home link has that filter on.
+  const buttons = [['all', 'All'], ...categories, ...(Object.hasOwn(kinds, filter) ? [[filter, kinds[filter]]] : [])]
+  return <><section className="page-stack work-page">
+    <div className="work-hero">
+      <p className="kicker">Work by Evan Exanes</p>
+      <h1>Work you can check</h1>
+      <p className="lead">School projects, sites of my own and the note system I work from. Code is linked where it is public.</p>
+      <p className="work-hero__label">Filter by type of work</p>
+      <div className="filters filters--links" aria-label="Project categories" role="group">
+        {buttons.map(([value, label]) =>
+          <button type="button" key={value} aria-pressed={filter === value} onClick={() => onFilterChange(value)}>{label}</button>)}
+      </div>
+    </div>
+    <p role="status" className="work-count">Showing {projects.length} of {totalCount} projects</p>
+    {projects.length === 0 ? <p>No projects in this category yet.</p> : null}
+    <div className="work-groups" style={listStyle} aria-busy={isPending}>
+      {groups.map(({ label, items }, groupIndex) => <section key={label} className="work-group" aria-labelledby={groupId(label)}>
+        <div className="work-group__head">
+          <h2 id={groupId(label)}>{label}</h2>
+          <p>Entries: {items.length}</p>
+        </div>
+        <div className="project-grid">
+          {items.map((project, index) => <ProjectCard key={project.slug} {...project} priority={groupIndex === 0 && index === 0}>
+            {caseStudyPath(project.slug)
+              ? <Link className="arrow-link" to={caseStudyPath(project.slug)}>Read the case study</Link>
+              : <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>}
+          </ProjectCard>)}
+        </div>
+      </section>)}
     </div>
     <h2 className="sr-only">Measured example</h2>
     <SampleFixCard />
-    <p role="status">Showing {projects.length} of {totalCount} projects</p>
-    {projects.length === 0 ? <p>No projects in this category yet.</p> : null}
-    <div className="work-groups" style={listStyle} aria-busy={isPending}>
-      {groups.map(({ kind, label, items }, groupIndex) => <section key={kind} className="work-group" aria-labelledby={'work-' + kind}>
-        <div className="work-group__head">
-          <h2 id={'work-' + kind}>{label}</h2>
-          <p>{items.length} {plural(items.length)}</p>
-        </div>
-        <div className="project-grid project-grid--lead">
-          {items.slice(0, shownCount).map((project, index) => card(project, groupIndex === 0 && index === 0))}
-        </div>
-        {items.length > shownCount ? <details className="work-more">
-          <summary>{items.length - shownCount} more {plural(items.length - shownCount)}</summary>
-          <div className="project-grid">{items.slice(shownCount).map(project => card(project, false))}</div>
-        </details> : null}
-      </section>)}
-    </div>
   </section>
     <FinalCta />
   </>

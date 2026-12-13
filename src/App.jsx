@@ -18,6 +18,7 @@ Date          Description                       Programmer name
 2026-12-12    Add the case study route          EPPE
 2026-12-12    Reserve a screen while loading    EPPE
 2026-12-12    Add the service page route       EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -26,7 +27,7 @@ import { ThemeContext, ThemeProvider } from './context/ThemeContext'
 import { navLinks, titleForPath } from './data/navLinks'
 import { routerBasename } from './utils/assetUrl'
 import { projects } from './data/projects'
-import { filterProjects } from './utils/filterProjects'
+import { filterProjects, categories, kinds } from './utils/filterProjects'
 import { withLogger } from './hoc/withLogger'
 import { useSeo } from './hooks/useSeo'
 import Header from './components/Header'
@@ -63,7 +64,8 @@ export function PortfolioContent() {
   // The Work filter lives in the address, so a filtered list can be linked.
   const [searchParams, setSearchParams] = useSearchParams()
   const category = searchParams.get('category')
-  const filter = category === 'school' || category === 'own-site' ? category : 'all'
+  const known = Object.hasOwn(kinds, category ?? '') || categories.some(([value]) => value === category)
+  const filter = known ? category : 'all'
   const [openSlug, setOpenSlug] = useState(null)
   const [isPending, startTransition] = useTransition()
   const filtered = useMemo(() => filterProjects(projects, filter), [filter])

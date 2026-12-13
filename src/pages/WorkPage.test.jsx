@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Check the heading order           EPPE
+2026-12-13    Group the work by type            EPPE
 */
 
 import { render, screen, within } from '@testing-library/react'
@@ -22,30 +23,29 @@ function show(list) {
 }
 const titles = region => within(region).getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)
 
-test('gives each category a section with its count, featured project first', () => {
+test('gives each type of work a section with its count, featured project first', () => {
   show(projects)
-  const school = screen.getByRole('region', { name: 'School projects' })
-  const own = screen.getByRole('region', { name: 'Sites of my own' })
-  expect(within(school).getByText('4 projects')).toBeInTheDocument()
-  expect(within(own).getByText('5 projects')).toBeInTheDocument()
-  expect(titles(school)[0]).toBe('MotoPulse')
-  expect(titles(own)[0]).toBe('Company site in Elementor')
+  const counts = { Websites: 6, Search: 1, 'Apps and programs': 2, 'Automation and AI': 1 }
+  for (const [name, count] of Object.entries(counts)) expect(within(screen.getByRole('region', { name })).getByText('Entries: ' + count)).toBeInTheDocument()
+  expect(titles(screen.getByRole('region', { name: 'Websites' }))[0]).toBe('Company site in Elementor')
+  expect(titles(screen.getByRole('region', { name: 'Apps and programs' }))[0]).toBe('MotoPulse')
 })
 
-test('folds the projects after the third into a closed "more" list', () => {
+test('shows every project at once, with no fold', () => {
   show(projects)
-  const own = screen.getByRole('region', { name: 'Sites of my own' })
-  const fold = own.querySelector('details')
-  expect(fold.open).toBe(false)
-  expect(fold.querySelector('summary').textContent).toBe('2 more projects')
-  expect(titles(fold)).toHaveLength(2)
-  expect(screen.getByRole('region', { name: 'School projects' }).querySelector('summary').textContent).toBe('1 more project')
-})
-
-test('leaves out an empty category and needs no fold for a short one', () => {
-  show(projects.filter(project => project.kind === 'school').slice(0, 2))
-  expect(screen.queryByRole('region', { name: 'Sites of my own' })).not.toBeInTheDocument()
   expect(document.querySelector('details')).toBeNull()
+  expect(document.querySelectorAll('.project-card')).toHaveLength(projects.length)
+})
+
+test('offers one button for all and one for each type', () => {
+  show(projects)
+  const group = screen.getByRole('group', { name: 'Project categories' })
+  expect(within(group).getAllByRole('button').map(button => button.textContent)).toEqual(['All', 'Websites', 'Search', 'Apps and programs', 'Automation and AI'])
+})
+
+test('leaves out an empty type', () => {
+  show(projects.filter(project => project.kind === 'school').slice(0, 2))
+  expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
 })
 
 test('never skips a heading level', () => {
