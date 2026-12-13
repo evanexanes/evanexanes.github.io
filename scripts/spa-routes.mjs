@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-10    Copy the blog note routes         EPPE
 2026-12-12    Write each route's head tags      EPPE
 2026-12-12    Write the sitemap                 EPPE
+2026-12-13    Write each page into its file     EPPE
 */
 
 import fs from 'node:fs'
@@ -75,6 +76,26 @@ export function writeRouteMeta(distDir, paths) {
   return written
 }
 
+// Put each known route's rendered page inside its own files. The error page stays empty on purpose.
+export async function writeRouteBody(distDir, paths, render) {
+  const empty = '<div id="root"></div>'
+  const written = []
+  for (const route of paths) {
+    if (route.includes(':')) continue
+    const name = route.slice(1)
+    const targets = route === '/' ? ['index.html'] : [name + '/index.html', name + '.html']
+    const body = await render(route)
+    for (const target of targets) {
+      const destination = path.join(distDir, target)
+      const html = fs.readFileSync(destination, 'utf8')
+      if (!html.includes(empty)) throw new Error('no empty root in ' + target)
+      fs.writeFileSync(destination, html.replace(empty, () => '<div id="root" data-route="' + escapeHtml(route) + '">' + body + '</div>'))
+      written.push(target)
+    }
+  }
+  return written
+}
+
 // List every real route once, as an absolute address, in the sitemap format search engines read.
 export function sitemapXml(paths) {
   const urls = paths.filter(route => !route.includes(':')).map(route => '  <url><loc>' + escapeHtml(liveSite + route.replace(/^\//, '')) + '</loc></url>')
@@ -92,5 +113,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const copies = writeRouteCopies('dist', routes).length
   const tagged = writeRouteMeta('dist', routes).length
   writeSitemap('dist', routes)
-  console.log('route copies: ' + copies + ', head tags written: ' + tagged + ', sitemap routes: ' + routes.length)
+  // Built by the second Vite run; loaded here so the tests of this file need no build.
+  const { render } = await import(pathToFileURL(path.resolve('dist-server/entry-server.js')).href)
+  const filled = (await writeRouteBody('dist', routes, render)).length
+  console.log('route copies: ' + copies + ', head tags written: ' + tagged + ', pages filled: ' + filled + ', sitemap routes: ' + routes.length)
 }

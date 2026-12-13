@@ -19,6 +19,8 @@ Date          Description                       Programmer name
 2026-12-12    Reserve a screen while loading    EPPE
 2026-12-12    Add the service page route       EPPE
 2026-12-13    Group the work by type            EPPE
+2026-12-13    Add back to top, fix bar colour   EPPE
+2026-12-13    Let Work run full width           EPPE
 */
 
 import { lazy, Suspense, useState, useCallback, useMemo, useTransition, useContext, useEffect } from 'react'
@@ -32,6 +34,7 @@ import { withLogger } from './hoc/withLogger'
 import { useSeo } from './hooks/useSeo'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import BackToTop from './components/BackToTop'
 import Modal from './components/Modal'
 import ProjectDetails from './components/ProjectDetails'
 import HomePage from './pages/HomePage'
@@ -57,7 +60,7 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 const ServicePage = lazy(() => import('./pages/ServicePage'))
 // These pages draw their own full-width bands.
-const widePages = ['/', '/services', '/blog', '/sample-fix', '/about', '/contact']
+const widePages = ['/', '/work', '/services', '/blog', '/sample-fix', '/about', '/contact']
 
 // Update the browser chrome and render the requested page.
 export function PortfolioContent() {
@@ -85,7 +88,7 @@ export function PortfolioContent() {
   const path = pathname.replace(/\/$/, '') || '/'
   const isWide = widePages.includes(path) || path.startsWith('/blog/') || path.startsWith('/work/') || path.startsWith('/services/')
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17181A' : '#F7F5F2'
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0B1322' : '#F7F5F2'
   }, [theme])
   return <><Header />
     <main id="main" tabIndex={-1} className={isWide ? 'wide' : 'wrap section'}>
@@ -105,6 +108,7 @@ export function PortfolioContent() {
       </Suspense>
     </main>
     <Footer />
+    <BackToTop />
     <Modal isOpen={openProject !== null} onClose={handleCloseProject} title={openProject ? openProject.title : ''}>
       {openProject ? <ProjectDetails project={openProject} /> : null}
     </Modal>

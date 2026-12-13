@@ -13,10 +13,33 @@ Date          Description                       Programmer name
 2026-12-10    Picture the last two projects     EPPE
 2026-12-11    Add Home card stories             EPPE
 2026-12-13    Add second brain, group by type   EPPE
+2026-12-13    Add this portfolio                EPPE
 */
 
 // Approved work samples and their public destinations.
 export const projects = [
+  {
+    "slug": "portfolio",
+    "title": "My portfolio in React",
+    "course": "Independent project",
+    "kind": "own-site",
+    "label": "My own site",
+    "featured": true,
+    "year": 2026,
+    "status": "completed",
+    "summary": "This site. A React app with its own colour system, pre-rendered pages and a test suite.",
+    "tech": ["React", "React Router", "Vite", "Vitest"],
+    "links": {
+      "live": "https://evanexanes.github.io/",
+      "code": "https://github.com/evanexanes/evanexanes.github.io"
+    },
+    "image": {
+      "src": "gallery/portfolio-home-desktop.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Home page of my portfolio"
+    }
+  },
   {
     "slug": "corporate-website",
     "title": "Company site in Elementor",

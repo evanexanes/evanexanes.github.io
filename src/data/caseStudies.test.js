@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-13    Add second brain, group by type   EPPE
+2026-12-13    Check case study depth            EPPE
 */
 
 import fs from 'node:fs'
@@ -83,5 +84,18 @@ describe.each(caseStudies.map(study => [study.slug, study]))('%s', (slug, study)
   })
   it('writes every date in full, in the same style as the first three studies', () => {
     for (const [when] of study.steps) expect(when).toMatch(/^(Last update, )?(\d{1,2} )?(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/)
+  })
+})
+
+// The approved pilot set the depth: a fuller problem and method, dated steps and several results.
+describe.each(caseStudies.map(study => [study.slug, study]))('%s depth', (slug, study) => {
+  const sentences = text => text.split(/[.?]\s+(?=[A-Z0-9])/).length
+  it('tells the problem and the method in full', () => {
+    expect(sentences(study.problem), 'problem').toBeGreaterThanOrEqual(3)
+    expect(sentences(study.diagnosis.text), 'method').toBeGreaterThanOrEqual(3)
+  })
+  it('gives at least three dated steps and four results', () => {
+    expect(study.steps.length).toBeGreaterThanOrEqual(3)
+    expect(study.results.length).toBeGreaterThanOrEqual(4)
   })
 })

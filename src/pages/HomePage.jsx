@@ -28,6 +28,8 @@ Date          Description                       Programmer name
 2026-12-12    Link by study address             EPPE
 2026-12-12    Add two request bands             EPPE
 2026-12-13    Move request into its section     EPPE
+2026-12-13    Answer seven questions on Home    EPPE
+2026-12-13    Show only cards with a story      EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -43,12 +45,14 @@ import ProjectCard from '../components/ProjectCard'
 import Audience from '../components/Audience'
 import PostCards from '../components/PostCards'
 import FinalCta from '../components/FinalCta'
+import Faq from '../components/Faq'
+import { faqs } from '../data/faqs'
 import { projects } from '../data/projects'
 import { caseStudyPath } from '../data/caseStudies'
 import { assetUrl } from '../utils/assetUrl'
 
-// Featured cards link to their case study pages.
-const featured = projects.filter(project => project.featured)
+// Home shows the featured projects that carry a Home story, each linked to its case study.
+const featured = projects.filter(project => project.featured && project.card)
 
 // Offer first, then the problem, the steps, the proof and the questions.
 export default function HomePage() {
@@ -112,18 +116,8 @@ export default function HomePage() {
       </div>
     </Block>
 
-    <Block white labelledBy="reassure-title">
-      <div className="split">
-        <div className="stack">
-          <h2 id="reassure-title">Before you start</h2>
-          <Link className="arrow-link" to="/services#faq-title">Read all the questions</Link>
-        </div>
-        <ul className="ticks">
-          <li>Nothing is edited on your live site until you approve the copy.</li>
-          <li>USD 300 when we agree the scope, USD 300 at handover.</li>
-          <li>If something in the scope is not done by the agreed day, you do not pay the second half.</li>
-        </ul>
-      </div>
+    <Block white>
+      <Faq items={faqs['/']} title="Before you start" />
     </Block>
     <FinalCta />
   </>

@@ -9,11 +9,14 @@ Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Check the heading order           EPPE
 2026-12-13    Group the work by type            EPPE
+2026-12-13    Cover the jump to the list        EPPE
+2026-12-13    Expect the portfolio card first   EPPE
+2026-12-13    Expect the Sample Fix first       EPPE
 */
 
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import WorkPage from './WorkPage'
 import { projects } from '../data/projects'
 
@@ -25,9 +28,9 @@ const titles = region => within(region).getAllByRole('heading', { level: 3 }).ma
 
 test('gives each type of work a section with its count, featured project first', () => {
   show(projects)
-  const counts = { Websites: 6, Search: 1, 'Apps and programs': 2, 'Automation and AI': 1 }
+  const counts = { Websites: 7, Search: 1, 'Apps and programs': 2, 'Automation and AI': 1 }
   for (const [name, count] of Object.entries(counts)) expect(within(screen.getByRole('region', { name })).getByText('Entries: ' + count)).toBeInTheDocument()
-  expect(titles(screen.getByRole('region', { name: 'Websites' }))[0]).toBe('Company site in Elementor')
+  expect(titles(screen.getByRole('region', { name: 'Websites' }))[0]).toBe('My portfolio in React')
   expect(titles(screen.getByRole('region', { name: 'Apps and programs' }))[0]).toBe('MotoPulse')
 })
 
@@ -52,4 +55,28 @@ test('never skips a heading level', () => {
   show(projects)
   const levels = screen.getAllByRole('heading').map(heading => Number(heading.tagName[1]))
   levels.forEach((level, index) => expect(level - (levels[index - 1] ?? 0)).toBeLessThanOrEqual(1))
+})
+
+test('takes the reader down to the list when a type is pressed', () => {
+  const scroll = vi.fn()
+  Element.prototype.scrollIntoView = scroll
+  show(projects)
+  fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+  expect(scroll).toHaveBeenCalledOnce()
+  delete Element.prototype.scrollIntoView
+})
+
+// The portfolio leads its own Work page and opens its case study.
+test('leads the websites with this portfolio and links to its case study', () => {
+  show(projects)
+  const first = within(screen.getByRole('region', { name: 'Websites' })).getAllByRole('article')[0]
+  expect(within(first).getAllByRole('link').map(link => link.getAttribute('href'))).toContain('/work/portfolio')
+})
+
+// The measured example sits above the first group of projects.
+test('shows the Sample Fix before the project list', () => {
+  show(projects)
+  const card = screen.getByRole('heading', { name: 'Measured example' })
+  const list = screen.getByRole('region', { name: 'Websites' })
+  expect(card.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })

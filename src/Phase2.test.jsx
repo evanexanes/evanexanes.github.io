@@ -16,6 +16,10 @@ Date          Description                       Programmer name
 2026-12-11    Remove gallery and guestbook      EPPE
 2026-12-11    Move the Sample Fix card to Work  EPPE
 2026-12-13    Filter by type of work            EPPE
+2026-12-13    Sample Fix has no questions now   EPPE
+2026-12-13    Expect seven questions per page   EPPE
+2026-12-13    Count my sixth own site           EPPE
+2026-12-13    Expect a full band on Work        EPPE
 */
 
 // Open the whole app at one address and wait for its heading.
@@ -36,7 +40,7 @@ async function at(path) {
 }
 const main = () => document.getElementById('main')
 const hrefs = () => [...main().querySelectorAll('a')].map(a => a.getAttribute('href'))
-const FAQ_PATHS = ['/services', '/contact', '/sample-fix']
+const FAQ_PATHS = ['/', '/services', '/services/free-site-check', '/services/website-fix', '/services/search-and-ai-answers']
 
 describe('phase 2', () => {
   it('D1 figures', async () => {
@@ -44,8 +48,16 @@ describe('phase 2', () => {
     for (const h of ['/about#certificates', '/work?category=own-site', '/work?category=school']) expect(hrefs()).toContain(h)
     const t = main().textContent
     expect(t).toMatch(/33\s*certificates/i)
-    expect(t).toMatch(/5\s*sites of my own/i)
+    expect(t).toMatch(/6\s*sites of my own/i)
     expect(t).toMatch(/4\s*school projects/i)
+  })
+  it('keeps three work cards on Home', async () => {
+    await at('/')
+    expect(main().querySelectorAll('.home-work article')).toHaveLength(3)
+  })
+  it('runs the closing band the full width of Work', async () => {
+    await at('/work')
+    expect(document.querySelector('.final-cta').closest('.wrap')).toBeNull()
   })
   it('D2 services and prices', async () => {
     await at('/services')
@@ -106,14 +118,14 @@ describe('phase 2', () => {
   })
   it('D8 contact', async () => {
     await at('/contact')
-    screen.getByRole('button', { name: 'Copy email address' })
+    expect(screen.queryByRole('button', { name: 'Copy email address' })).toBeNull()
     screen.getByRole('form', { name: 'Free site check' })
   })
   it.each(FAQ_PATHS)('D9 faq on %s', async path => {
     const { faqs } = await import('./data/faqs')
     await at(path)
-    expect(faqs[path].length).toBeGreaterThanOrEqual(5)
-    expect(faqs[path].length).toBeLessThanOrEqual(6)
+    expect(faqs[path]).toHaveLength(7)
+    expect(main().querySelectorAll('.faq details')).toHaveLength(7)
     for (const { q } of faqs[path]) expect(main().textContent).toContain(q)
     const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join('')
     expect(ld).toContain('FAQPage')
@@ -122,7 +134,7 @@ describe('phase 2', () => {
     expect(document.querySelectorAll('meta[name="description"]').length).toBeLessThanOrEqual(1)
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
   })
-  it.each(['/', '/work', '/about'])('D9 no questions block on %s', async path => {
+  it.each(['/contact', '/work', '/about'])('D9 no questions block on %s', async path => {
     await at(path)
     expect(main().querySelector('.faq')).toBeNull()
   })

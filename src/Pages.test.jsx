@@ -11,6 +11,8 @@ Date          Description                       Programmer name
 2026-12-11    Expect no Credits in the footer   EPPE
 2026-12-12    Match typographic apostrophe      EPPE
 2026-12-13    Link schools, remove the tag      EPPE
+2026-12-13    Contact has no link list now      EPPE
+2026-12-13    Expect the new headlines          EPPE
 */
 
 import fs from 'node:fs'
@@ -37,7 +39,7 @@ it('Home has one h1 with Evan\'s name, role, tagline and a /work CTA', () => {
   renderIn(<HomePage />)
   const h1s = screen.getAllByRole('heading', { level: 1 })
   expect(h1s).toHaveLength(1)
-  expect(h1s[0]).toHaveTextContent('Your website fixed in 14 days, on a copy first')
+  expect(h1s[0]).toHaveTextContent('Visitors find your website, but few get in touch. Free site check in 2 working days')
   expect(screen.getByText(/then show you the readings before and after/)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'See all work' })).toHaveAttribute('href', '/work')
 })
@@ -45,6 +47,7 @@ it('Home has one h1 with Evan\'s name, role, tagline and a /work CTA', () => {
 it('About renders background copy and every skills.js group and item via SkillList', () => {
   renderIn(<AboutPage />)
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('You can check every number I give you')
   expect(screen.getByText(/I’m Evan Exanes/)).toBeInTheDocument()
   for (const { group, items } of skills) {
     expect(screen.getByRole('heading', { level: 3, name: group })).toBeInTheDocument()
@@ -52,9 +55,10 @@ it('About renders background copy and every skills.js group and item via SkillLi
   }
 })
 
-it('Contact renders email, GitHub and LinkedIn and links.js has no tel: or .pdf', () => {
+it('Contact keeps its form and links.js has no tel: or .pdf', () => {
   renderIn(<ContactPage />)
-  for (const label of ['Email', 'LinkedIn', 'GitHub']) expect(screen.getByText(label)).toBeInTheDocument()
+  expect(screen.getByRole('form', { name: 'Free site check' })).toBeInTheDocument()
+  expect(links.map(link => link.label)).toEqual(expect.arrayContaining(['Email', 'LinkedIn', 'GitHub']))
   for (const link of links) {
     expect(link.href).toMatch(/^(mailto:|https:)/)
     expect(link.href).not.toMatch(/tel:|\.pdf/)

@@ -16,8 +16,13 @@ Date          Description                       Programmer name
 2026-12-12    Group work by category            EPPE
 2026-12-12    Keep the heading order            EPPE
 2026-12-13    Group the work by type            EPPE
+2026-12-13    Jump to the list after a filter   EPPE
+2026-12-13    Show the Sample Fix first         EPPE
+2026-12-13    Let the closing band run full     EPPE
+2026-12-13    Rewrite the Work heading         EPPE
 */
 
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import ProjectCard from '../components/ProjectCard'
 import { caseStudyPath } from '../data/caseStudies'
@@ -35,18 +40,28 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
     .filter(group => group.items.length > 0)
   // The school and own-site buttons show only while a Home link has that filter on.
   const buttons = [['all', 'All'], ...categories, ...(Object.hasOwn(kinds, filter) ? [[filter, kinds[filter]]] : [])]
-  return <><section className="page-stack work-page">
+  // A press filters the list and takes the reader down to it, as the arrow says.
+  const listTop = useRef(null)
+  const choose = value => {
+    onFilterChange(value)
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    listTop.current?.scrollIntoView?.({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  }
+  return <><section className="wrap section page-stack work-page">
     <div className="work-hero">
       <p className="kicker">Work by Evan Exanes</p>
-      <h1>Work you can check</h1>
+      <h1 className="hook-title">Each reading here can be rerun in free Google tools.</h1>
       <p className="lead">School projects, sites of my own and the note system I work from. Code is linked where it is public.</p>
       <p className="work-hero__label">Filter by type of work</p>
       <div className="filters filters--links" aria-label="Project categories" role="group">
         {buttons.map(([value, label]) =>
-          <button type="button" key={value} aria-pressed={filter === value} onClick={() => onFilterChange(value)}>{label}</button>)}
+          <button type="button" key={value} aria-pressed={filter === value} onClick={() => choose(value)}>{label}</button>)}
       </div>
     </div>
-    <p role="status" className="work-count">Showing {projects.length} of {totalCount} projects</p>
+    {/* The measured example comes first, ahead of the project list. */}
+    <h2 className="sr-only">Measured example</h2>
+    <SampleFixCard />
+    <p ref={listTop} role="status" className="work-count">Showing {projects.length} of {totalCount} projects</p>
     {projects.length === 0 ? <p>No projects in this category yet.</p> : null}
     <div className="work-groups" style={listStyle} aria-busy={isPending}>
       {groups.map(({ label, items }, groupIndex) => <section key={label} className="work-group" aria-labelledby={groupId(label)}>
@@ -63,8 +78,6 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
         </div>
       </section>)}
     </div>
-    <h2 className="sr-only">Measured example</h2>
-    <SampleFixCard />
   </section>
     <FinalCta />
   </>

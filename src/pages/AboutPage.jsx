@@ -22,6 +22,8 @@ Date          Description                       Programmer name
 2026-12-13    Correct the checks and badges     EPPE
 2026-12-13    Link schools, remove the tag      EPPE
 2026-12-13    Add my habit and second brain     EPPE
+2026-12-13    Lead with checkable numbers       EPPE
+2026-12-13    Use the clean white portrait     EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -76,11 +78,11 @@ export default function AboutPage() {
       <div className="intro intro--about">
         <div className="stack">
           <p className="kicker">About Evan Exanes</p>
-          <h1>I fix it on a copy first</h1>
+          <h1>You can check every number I give you</h1>
           <p className="lead">I’m Evan Exanes, a web developer and SEO specialist in Metro Manila. I fix slow, fragile WordPress, Wix and template websites, and nothing goes live until you approve it.</p>
           <div className="actions"><Link className="button button--primary" to="/contact">Request a free site check</Link></div>
         </div>
-        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-cutout.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" fetchPriority="high" /></div>
+        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-about.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="871" fetchPriority="high" /></div>
       </div>
       <FigureStrip plain />
     </Block>

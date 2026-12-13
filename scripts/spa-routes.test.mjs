@@ -9,13 +9,14 @@ Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-12    Test per-route head metadata      EPPE
 2026-12-12    Test sitemap and robots.txt       EPPE
+2026-12-13    Test the written page bodies      EPPE
 */
 
 import { afterEach, beforeEach, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
-import { writeRouteCopies, writeRouteMeta, escapeHtml, sitemapXml, writeSitemap } from './spa-routes.mjs'
+import { writeRouteCopies, writeRouteMeta, writeRouteBody, escapeHtml, sitemapXml, writeSitemap } from './spa-routes.mjs'
 import { navLinks, titleForPath, notFoundTitle } from '../src/data/navLinks.js'
 import { posts } from '../src/data/blogPosts.js'
 import { caseStudies } from '../src/data/caseStudies.js'
@@ -119,4 +120,24 @@ it('ships a robots.txt that allows crawling and names the sitemap', () => {
   expect(robots).toMatch(/^User-agent: \*$/m)
   expect(robots).toMatch(/^Allow: \/$/m)
   expect(robots).toContain('Sitemap: ' + liveSite + 'sitemap.xml')
+})
+
+it('writes each route its own body and leaves the error page empty', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'body-'))
+  fs.writeFileSync(path.join(dir, 'index.html'), '<head></head><body><div id="root"></div></body>')
+  writeRouteCopies(dir, ['/', '/about'])
+  const written = await writeRouteBody(dir, ['/', '/about', '/blog/:slug'], async route => '<h1>$& ' + route + '</h1>')
+  expect(written).toEqual(['index.html', 'about/index.html', 'about.html'])
+  const read = file => fs.readFileSync(path.join(dir, file), 'utf8')
+  expect(read('index.html')).toContain('<div id="root" data-route="/"><h1>$& /</h1></div>')
+  expect(read('about.html')).toContain('<div id="root" data-route="/about"><h1>$& /about</h1></div>')
+  expect(read('404.html')).toContain('<div id="root"></div>')
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
+it('refuses a page with no empty root to fill', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'body-'))
+  fs.writeFileSync(path.join(dir, 'index.html'), '<body></body>')
+  await expect(writeRouteBody(dir, ['/'], async () => '<h1>x</h1>')).rejects.toThrow(/root/)
+  fs.rmSync(dir, { recursive: true, force: true })
 })

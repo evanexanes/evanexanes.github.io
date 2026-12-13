@@ -10,6 +10,7 @@ Date          Description                       Programmer name
 2026-12-11    Use three pictures, no text       EPPE
 2026-12-12    Share the step list               EPPE
 2026-12-12    Move the request into a band      EPPE
+2026-12-13    Share the step pictures           EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -39,13 +40,13 @@ function RebuildPhoto() {
 }
 
 // One picture per step, in ladder order.
-const shots = [MailWindow, FixPhoto, RebuildPhoto]
+export const stepShots = [MailWindow, FixPhoto, RebuildPhoto]
 
 // The three steps, each with its picture. Links, when given, run in ladder order and send a step to the page or work that shows it.
 export function LadderList({ links = null }) {
   return <ol className="timeline">
     {ladder.map((step, index) => {
-      const Shot = shots[index]
+      const Shot = stepShots[index]
       return <li key={step.title} className={step.fallback ? 'timeline__else' : undefined}>
         <div className="rung">
           <div className="rung__text">

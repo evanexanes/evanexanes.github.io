@@ -12,6 +12,7 @@ Date          Description                       Programmer name
 2026-12-12    Open pictures at full size        EPPE
 2026-12-13    Share the study cards             EPPE
 2026-12-13    Rebuild facts and file bands      EPPE
+2026-12-13    Key each step by what was done    EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -72,7 +73,7 @@ export default function CaseStudyPage() {
               <div><h2 id="summary">In summary</h2><p>{study.summary}</p></div>
               <div><h2 id="problem">The problem</h2><p>{study.problem}</p></div>
               {diagnosis ? <div><h2 id="diagnosis">{diagnosis.heading}</h2><p>{diagnosis.text}</p>{diagnosis.link ? <Link className="arrow-link" to={diagnosis.link.to}>{diagnosis.link.label}</Link> : null}</div> : null}
-              <div><h2 id="did">What I did</h2><ol className="dated">{study.steps.map(([when, what]) => <li key={when}><strong>{when}</strong><span>{what}</span></li>)}</ol></div>
+              <div><h2 id="did">What I did</h2><ol className="dated">{study.steps.map(([when, what]) => <li key={what}><strong>{when}</strong><span>{what}</span></li>)}</ol></div>
               <div>
                 <h2 id="after">What came after</h2>
                 <ul className="results">{study.results.map(([label, value]) => <li key={label}><strong>{label}</strong><span>{value}</span></li>)}</ul>

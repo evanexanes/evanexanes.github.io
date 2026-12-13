@@ -18,6 +18,10 @@ Date          Description                       Programmer name
 2026-12-12    Open a non-case-study project     EPPE
 2026-12-12    Open the Sample Fix dialog        EPPE
 2026-12-13    Filter by type of work            EPPE
+2026-12-13    Cover the phone menu sheet        EPPE
+2026-12-13    Keep pages inside the menu        EPPE
+2026-12-13    Open services with the arrow      EPPE
+2026-12-13    Expect the new Home headline      EPPE
 */
 
 import { it, expect } from 'vitest'
@@ -39,7 +43,7 @@ it('renders Home at /', () => {
   renderAt('/')
   const headings = screen.getAllByRole('heading', { level: 1 })
   expect(headings).toHaveLength(1)
-  expect(headings[0]).toHaveTextContent(/Your website fixed/)
+  expect(headings[0]).toHaveTextContent(/Visitors find your website/)
 })
 it('shows one nav link per inNav entry', () => {
   renderAt('/')
@@ -98,4 +102,25 @@ it('opens the Sample Fix dialog in the portal modal and closes it', async () => 
   expect(dialog).toHaveTextContent('made-up business')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
   expect(document.getElementById('modal-root')).toBeEmptyDOMElement()
+})
+it('opens a sheet with the service pages and locks the page behind it', async () => {
+  renderAt('/')
+  const nav = () => within(screen.getByRole('navigation', { name: 'Main' }))
+  expect(nav().queryByRole('link', { name: 'Website Fix' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+  expect(nav().queryByRole('link', { name: 'Website Fix' })).not.toBeInTheDocument()
+  await userEvent.click(nav().getByRole('button', { name: 'Service pages' }))
+  expect(nav().getByRole('link', { name: 'Website Fix' })).toHaveAttribute('href', '/services/website-fix')
+  expect(nav().getByRole('link', { name: 'Free site check' })).toHaveAttribute('href', '/services/free-site-check')
+  expect(screen.getByRole('main')).toHaveAttribute('inert')
+  expect(document.body.style.overflow).toBe('hidden')
+  await userEvent.click(screen.getByTestId('menu-scrim'))
+  expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('main')).not.toHaveAttribute('inert')
+  expect(document.body.style.overflow).toBe('')
+})
+it('keeps every page inside the menu, with no second check button in the header', () => {
+  renderAt('/')
+  const header = within(screen.getByRole('banner'))
+  expect(header.getAllByRole('link', { name: 'Request a free site check' })).toHaveLength(1)
 })
