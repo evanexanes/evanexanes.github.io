@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-13    Say the form note plainly         EPPE
 */
 
 // Every reading was taken on 4 December 2026 at commit a5bade3.
@@ -185,7 +186,7 @@ export const sampleReport = {
         "0 errors"
       ]
     ],
-    "note": "Honest check: the rebuilt Contact form routes through Web3Forms with four labelled fields, and a live delivery test message has not been logged yet."
+    "note": "The rebuilt Contact form sends through Web3Forms with four labelled fields. I have not logged a live delivery test yet."
   },
   "search": {
     "title": "Search basics: titles, descriptions, sitemap and structured data",

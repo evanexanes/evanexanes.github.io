@@ -52,6 +52,7 @@ Date          Description                       Programmer name
 2026-12-12    Widen the See it link target      EPPE
 2026-12-12    Style the full-size viewer        EPPE
 2026-12-12    Style the request bands           EPPE
+2026-12-13    Mark the current price card       EPPE
 */
 
 /* Local typefaces */
@@ -990,3 +991,9 @@ header .logo-mark { margin-right: 0.5rem; color: var(--accent); }
 
 /* A thin band between long sections that holds only the request. */
 .cta-strip { display: flex; justify-content: center; padding: 1.25rem 1rem; background: var(--tint); border-block: 1px solid var(--line); }
+
+/* The price card for the page being read. */
+.card--current, .block--white .card--current { border: 2px solid var(--accent); }
+
+/* A lone wide picture sits in the middle, not in half a grid. */
+.reports > figure:only-child { grid-column: 1 / -1; justify-self: center; max-width: 40rem; }

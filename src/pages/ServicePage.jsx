@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Show the figures band             EPPE
+2026-12-13    Add proof, past work and prices   EPPE
 */
 
 import { Link, useParams } from 'react-router-dom'
@@ -17,6 +18,10 @@ import Faq from '../components/Faq'
 import FigureStrip from '../components/FigureStrip'
 import FinalCta from '../components/FinalCta'
 import NotFoundPage from './NotFoundPage'
+import PriceCards from '../components/PriceCards'
+import StudyCards from '../components/StudyCards'
+import { useViewer, ZoomPicture } from '../components/PictureViewer'
+import { caseStudyForSlug } from '../data/caseStudies'
 import { servicePageForSlug } from '../data/servicePages'
 import { faqs } from '../data/faqs'
 
@@ -31,12 +36,39 @@ function Section({ section }) {
   </div>
 }
 
+// Phone screenshots first, then the wide ones; each opens in the shared viewer at its own position.
+function ProofPictures({ proof }) {
+  const tall = proof.pictures.filter(picture => picture.tall)
+  const wide = proof.pictures.filter(picture => !picture.tall)
+  const ordered = [...tall, ...wide]
+  const { open, viewer } = useViewer(ordered)
+  // One group of figures, offset by how many pictures come before it.
+  const group = (className, items, offset) => items.length ? <div className={className}>
+    {items.map((picture, index) => <figure key={picture.src}>
+      <ZoomPicture onOpen={() => open(offset + index)} src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" />
+      <figcaption>{picture.caption}</figcaption>
+    </figure>)}
+  </div> : null
+  return <div className="stack">
+    <h2 id="pictures-title">{proof.heading}</h2>
+    <p>{proof.note}</p>
+    {group('proof-pair', tall, 0)}
+    {group('reports', wide, tall.length)}
+    {viewer}
+  </div>
+}
+
 // An unknown address shows the same not-found page as the rest of the site.
 export default function ServicePage() {
   const { slug } = useParams()
   const page = servicePageForSlug(slug)
   if (!page) return <div className="wrap section"><NotFoundPage /></div>
-  const contents = page.sections.map(section => [section.id, section.heading])
+  const contents = [
+    ...page.sections.map(section => [section.id, section.heading]),
+    ['pictures-title', page.proof.heading],
+    ['work-title', 'Past work in this area'],
+    ['cost-title', 'What it costs'],
+  ]
   const questions = faqs['/services'].filter(item => page.questions.includes(item.q))
   return <>
     <Block>
@@ -65,7 +97,16 @@ export default function ServicePage() {
             {page.sections.map(section => <Section key={section.id} section={section} />)}
           </article>
         </Block>
-        <Block><Faq items={questions} title="Questions about this step" /></Block>
+        <Block labelledBy="pictures-title"><ProofPictures key={page.slug} proof={page.proof} /></Block>
+        <Block white labelledBy="work-title"><div className="stack">
+          <h2 id="work-title">Past work in this area</h2>
+          <StudyCards studies={page.work.map(caseStudyForSlug)} columns={page.work.length} />
+        </div></Block>
+        <Block labelledBy="cost-title"><div className="stack">
+          <h2 id="cost-title">What it costs</h2>
+          <PriceCards current={page.slug} />
+        </div></Block>
+        <Block white><Faq items={questions} title="Questions about this step" /></Block>
       </div>
     </div>
     <FinalCta />

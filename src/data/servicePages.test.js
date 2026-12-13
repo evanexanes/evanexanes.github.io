@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-12    Initial Implementation            EPPE
 2026-12-12    Test build-safe data imports      EPPE
+2026-12-13    Test proof and past work          EPPE
 */
 
 import { describe, it, expect } from 'vitest'
@@ -16,6 +17,7 @@ import { servicePages, servicePageForSlug, servicePath } from './servicePages'
 import { ladder, schedule, outcomes } from './site'
 import { faqs } from './faqs'
 import { sampleFix } from './offer'
+import { caseStudyForSlug } from './caseStudies'
 
 const text = page => JSON.stringify(page)
 
@@ -87,6 +89,24 @@ describe('the Website Fix page', () => {
     const body = text(page)
     expect(body).toContain(sampleFix.before + ' before')
     expect(body).toContain(sampleFix.after + ' after')
+  })
+})
+
+// Proof and past work point at real files and real case studies.
+describe('proof pictures and past work', () => {
+  it.each(servicePages.map(page => [page.slug, page]))('%s shows pictures that exist in public', (slug, page) => {
+    expect(page.proof.pictures.length).toBeGreaterThanOrEqual(2)
+    for (const picture of page.proof.pictures) {
+      expect(fs.existsSync('public/' + picture.src), picture.src).toBe(true)
+      for (const key of ['alt', 'caption', 'width', 'height']) expect(picture[key], picture.src + ' ' + key).toBeTruthy()
+    }
+  })
+  it.each(servicePages.map(page => [page.slug, page]))('%s lists only case studies that exist', (slug, page) => {
+    expect(page.work.length).toBeGreaterThanOrEqual(2)
+    for (const study of page.work) expect(caseStudyForSlug(study), study).toBeTruthy()
+  })
+  it('says the pictures come from a practice site', () => {
+    for (const page of servicePages) expect(page.proof.note).toMatch(/my own practice site/)
   })
 })
 
