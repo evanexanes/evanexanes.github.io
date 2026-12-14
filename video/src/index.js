@@ -7,6 +7,7 @@ Date Compiled: 2026-12-11
 History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
+2026-12-14    Add room under the tall cut       EPPE
 */
 
 import { createElement, Fragment } from 'react'
@@ -18,7 +19,7 @@ function Root() {
   const shared = { component: Hero, durationInFrames: DURATION, fps: FPS }
   return createElement(Fragment, null,
     createElement(Composition, { ...shared, id: 'Hero', width: 1280, height: 720, defaultProps: { tall: false } }),
-    createElement(Composition, { ...shared, id: 'HeroTall', width: 720, height: 1100, defaultProps: { tall: true } }))
+    createElement(Composition, { ...shared, id: 'HeroTall', width: 720, height: 1160, defaultProps: { tall: true } }))
 }
 
 registerRoot(Root)

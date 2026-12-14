@@ -18,6 +18,8 @@ Date          Description                       Programmer name
 2026-12-13    Lead with the owner's problem     EPPE
 2026-12-14    Style with Tailwind utilities     EPPE
 2026-12-14    Fix video size and screen swap    EPPE
+2026-12-14    Fit the taller phone video        EPPE
+2026-12-14    Match the phone video frame       EPPE
 */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -28,7 +30,7 @@ import { sampleFix } from '../data/offer'
 // Phones get the tall cut so the readings stay legible.
 const cuts = {
   wide: { name: 'before-after', width: 1280, height: 720 },
-  tall: { name: 'before-after-tall', width: 720, height: 1100 },
+  tall: { name: 'before-after-tall', width: 720, height: 1160 },
 }
 const matches = query => window.matchMedia?.(query).matches ?? false
 // Choose again when the screen crosses the phone width, such as on rotation.
@@ -65,7 +67,7 @@ export default function Hero() {
       <p className="note">The check is free and you owe nothing afterwards.</p>
       <p className="hero3__proof max-w-[44ch] text-pretty text-[0.9375rem] leading-[1.5]">My own practice site, not a client: on a phone the PageSpeed score went from {sampleFix.pageSpeed.before} to {sampleFix.pageSpeed.after}, and the main content from {sampleFix.pageSpeed.mainBefore} to {sampleFix.pageSpeed.mainAfter}.</p>
       <figure className="mx-0 mb-0 mt-4 w-full max-w-[62rem]">
-        <video className="[display:block] aspect-video h-auto w-full rounded-[12px] bg-[var(--denim)] shadow-[0_24px_60px_-24px_rgba(20,35,61,0.55)] max-[40em]:mx-auto max-[40em]:aspect-[720/1100] max-[40em]:max-w-[24rem]" ref={video} src={cut ? assetUrl(`hero/${cut.name}.mp4`) : undefined} poster={cut ? assetUrl(`hero/${cut.name}-poster.jpeg`) : undefined}
+        <video className="[display:block] aspect-video h-auto w-full rounded-[12px] bg-[var(--denim)] shadow-[0_24px_60px_-24px_rgba(20,35,61,0.55)] max-[40em]:mx-auto max-[40em]:aspect-[720/1160] max-[40em]:max-w-[24rem]" ref={video} src={cut ? assetUrl(`hero/${cut.name}.mp4`) : undefined} poster={cut ? assetUrl(`hero/${cut.name}-poster.jpeg`) : undefined}
           width={cut?.width} height={cut?.height} muted loop playsInline preload="metadata"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
           aria-label="Practice company website before and after the fix. The PageSpeed score on a phone goes from 78 to 85, the main content shows after 4.0 seconds instead of 5.3, and an enquiry button appears on the first screen." />
