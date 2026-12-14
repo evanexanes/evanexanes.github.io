@@ -8,10 +8,11 @@ History
 Date          Description                       Programmer name
 2026-12-11    Initial Implementation            EPPE
 2026-12-12    Test the readings line            EPPE
+2026-12-14    Fix video size and screen swap    EPPE
 */
 
 import { it, expect, vi, afterEach } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Hero from './Hero'
@@ -35,6 +36,27 @@ it('names the owner and plays the wide cut', () => {
   screen.getByText('Evan Exanes, web developer and SEO specialist')
   expect(video.getAttribute('src')).toMatch(/hero\/before-after\.mp4$/)
   expect(play).toHaveBeenCalledOnce()
+})
+
+it('keeps the page-section padding off the video', () => {
+  media()
+  // `.block` is this site's section class, so the video must not carry it.
+  expect(show().video.classList.contains('block')).toBe(false)
+})
+
+it('changes cut when the screen crosses the phone width', () => {
+  let phone = false
+  const listeners = new Set()
+  vi.stubGlobal('matchMedia', query => ({
+    matches: query.includes('max-width') && phone,
+    addEventListener: (type, listener) => listeners.add(listener),
+    removeEventListener: (type, listener) => listeners.delete(listener),
+  }))
+  const { video } = show()
+  expect(video.getAttribute('src')).toMatch(/before-after\.mp4$/)
+  phone = true
+  act(() => listeners.forEach(listener => listener()))
+  expect(video.getAttribute('src')).toMatch(/before-after-tall\.mp4$/)
 })
 
 it('uses the tall cut on a phone', () => {
