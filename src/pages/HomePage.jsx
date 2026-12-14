@@ -30,6 +30,7 @@ Date          Description                       Programmer name
 2026-12-13    Move request into its section     EPPE
 2026-12-13    Answer seven questions on Home    EPPE
 2026-12-13    Show only cards with a story      EPPE
+2026-12-14    Use the About portrait on Home    EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -112,7 +113,7 @@ export default function HomePage() {
           <p>I’m Evan Exanes, a web developer and SEO specialist in Metro Manila, studying IT at Asia Pacific College while working evenings in junior web support. You deal with me directly, and every login stays yours.</p>
           <Link className="arrow-link" to="/about">More about my background</Link>
         </div>
-        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-cutout.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="900" loading="lazy" /></div>
+        <div className="portrait-card"><img src={assetUrl('portrait/evan-exanes-about.webp')} alt="Evan Exanes in a dark jacket and white shirt" width="720" height="871" loading="lazy" /></div>
       </div>
     </Block>
 
