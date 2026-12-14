@@ -8,6 +8,7 @@ History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
 2026-12-10    Follow the reference layout       EPPE
+2026-12-14    Style with Tailwind utilities     EPPE
 */
 
 // Match the names shared by utility classes and the active theme.
@@ -21,6 +22,7 @@ export default {
     borderOpacity: false, divideOpacity: false, placeholderOpacity: false, ringOpacity: false,
   },
   theme: {
+    screens: { sm: '40em', md: '48em', lg: '64em' },
     extend: {
       colors: Object.fromEntries(palette.map(name => [name, 'var(--' + name + ')'])),
       fontFamily: { display: ['var(--font-display)'], body: ['var(--font-body)'] },

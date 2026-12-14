@@ -31,6 +31,7 @@ Date          Description                       Programmer name
 2026-12-13    Answer seven questions on Home    EPPE
 2026-12-13    Show only cards with a story      EPPE
 2026-12-14    Use the About portrait on Home    EPPE
+2026-12-14    Style with Tailwind utilities     EPPE
 */
 
 import { Link } from 'react-router-dom'
@@ -82,7 +83,7 @@ export default function HomePage() {
     <Block white labelledBy="home-work-title">
       <div className="home-work">
         <h2 id="home-work-title">Work you can check</h2>
-        <div className="project-grid">
+        <div className="project-grid grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featured.map(project => <ProjectCard key={project.slug} {...project} story={project.card}>
             <Link className="link-button" aria-describedby={'story-' + project.slug} to={caseStudyPath(project.slug)}>Read the case study</Link>
           </ProjectCard>)}

@@ -7,6 +7,7 @@ Date Compiled: 2026-12-10
 History
 Date          Description                       Programmer name
 2026-12-10    Initial Implementation            EPPE
+2026-12-14    Style with Tailwind utilities     EPPE
 */
 
 import { useEffect, useState } from 'react'
@@ -58,12 +59,12 @@ export default function RepoList({ username = 'evanexanes', limit = 6 }) {
   return <div className="repos" aria-live="polite">
     {status === 'loading' ? <p role="status">Loading repositories from GitHub</p> : null}
     {status === 'empty' ? <p role="status">No public repositories yet.</p> : null}
-    {status === 'error' ? <div className="repos__error">
+    {status === 'error' ? <div className="grid justify-items-start gap-3">
       <p role="status">Could not load the list. {message}</p>
       <button type="button" className="button button--secondary" onClick={() => setAttempt(count => count + 1)}>Try again</button>
     </div> : null}
-    {status === 'success' ? <ul className="repos__list">
-      {repos.map(repo => <li key={repo.id}>
+    {status === 'success' ? <ul className="m-0 grid list-none gap-3 p-0">
+      {repos.map(repo => <li key={repo.id} className="grid gap-1 rounded-[var(--radius-control)] border border-solid border-line bg-surface p-4 text-ink">
         <a href={repo.html_url}>{repo.name}</a>
         {repo.description ? <p>{repo.description}</p> : null}
         <small>{repo.language ?? 'No main language'} · updated {formatDate(repo.updated_at)}</small>

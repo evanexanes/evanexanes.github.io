@@ -20,6 +20,7 @@ Date          Description                       Programmer name
 2026-12-13    Show the Sample Fix first         EPPE
 2026-12-13    Let the closing band run full     EPPE
 2026-12-13    Rewrite the Work heading         EPPE
+2026-12-14    Style with Tailwind utilities     EPPE
 */
 
 import { useRef } from 'react'
@@ -47,7 +48,7 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     listTop.current?.scrollIntoView?.({ behavior: still ? 'auto' : 'smooth', block: 'start' })
   }
-  return <><section className="wrap section page-stack work-page">
+  return <><section className="wrap section page-stack gap-8">
     <div className="work-hero">
       <p className="kicker">Work by Evan Exanes</p>
       <h1 className="hook-title">Each reading here can be rerun in free Google tools.</h1>
@@ -61,18 +62,18 @@ export default function WorkPage({ projects, totalCount, filter, onFilterChange,
     {/* The measured example comes first, ahead of the project list. */}
     <h2 className="sr-only">Measured example</h2>
     <SampleFixCard />
-    <p ref={listTop} role="status" className="work-count">Showing {projects.length} of {totalCount} projects</p>
+    <p ref={listTop} role="status" className="m-0 scroll-mt-[calc(var(--header-h)_+_1rem)] text-[0.9375rem] text-muted">Showing {projects.length} of {totalCount} projects</p>
     {projects.length === 0 ? <p>No projects in this category yet.</p> : null}
-    <div className="work-groups" style={listStyle} aria-busy={isPending}>
-      {groups.map(({ label, items }, groupIndex) => <section key={label} className="work-group" aria-labelledby={groupId(label)}>
-        <div className="work-group__head">
-          <h2 id={groupId(label)}>{label}</h2>
-          <p>Entries: {items.length}</p>
+    <div className="grid gap-12" style={listStyle} aria-busy={isPending}>
+      {groups.map(({ label, items }, groupIndex) => <section key={label} className="grid gap-4" aria-labelledby={groupId(label)}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-0 border-b border-solid border-line">
+          <h2 className="mx-0 mb-2 mt-0" id={groupId(label)}>{label}</h2>
+          <p className="mx-0 mb-2 mt-0 tabular-nums text-muted">Entries: {items.length}</p>
         </div>
-        <div className="project-grid">
+        <div className="project-grid grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((project, index) => <ProjectCard key={project.slug} {...project} priority={groupIndex === 0 && index === 0}>
             {caseStudyPath(project.slug)
-              ? <Link className="arrow-link" to={caseStudyPath(project.slug)}>Read the case study</Link>
+              ? <Link className="arrow-link !no-underline hover:!underline" to={caseStudyPath(project.slug)}>Read the case study</Link>
               : <button type="button" onClick={() => onOpenProject(project.slug)}>Details</button>}
           </ProjectCard>)}
         </div>
