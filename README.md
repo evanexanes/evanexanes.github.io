@@ -4,15 +4,15 @@
 
 <p>This is the <code>feature/2_EPPE_customize_my_website</code> branch: deployed on <b>Vercel</b><br>MOBPROG midterm</p>
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://evan-exanes-portfolio.vercel.app/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://evan-exanes-portfolio-git-feature-2eppecusto-96a274-evan-exanes.vercel.app/)
 
-**Live site: [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/)**
+**Live site: [MOBPROG on Vercel](https://evan-exanes-portfolio-git-feature-2eppecusto-96a274-evan-exanes.vercel.app/)**
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8)
 
-<a href="https://evan-exanes-portfolio.vercel.app/"><img src="docs/readme-home.webp" alt="Home page of Evan Exanes' portfolio" width="860"></a>
+<a href="https://evan-exanes-portfolio-git-feature-2eppecusto-96a274-evan-exanes.vercel.app/"><img src="docs/readme-home.webp" alt="Home page of Evan Exanes' portfolio" width="860"></a>
 
 </div>
 
@@ -21,7 +21,7 @@
 | Branch | Hosted on | Used for | Live site |
 | --- | --- | --- | --- |
 | [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) | GitHub Pages | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
-| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) **(you are here)** | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) **(you are here)** | Vercel | MOBPROG | [MOBPROG site](https://evan-exanes-portfolio-git-feature-2eppecusto-96a274-evan-exanes.vercel.app/) |
 
 ## How this branch is deployed
 
