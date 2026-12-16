@@ -16,8 +16,8 @@
 
 | Branch | What it holds | Hosted on | Live site |
 | --- | --- | --- | --- |
-| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) | Source code (WEBPROG and professional website) | Published through `gh-pages` | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) | Source code (WEBPROG and professional website) | GitHub Pages (through `gh-pages`) and Vercel | [evanexanes.github.io](https://evanexanes.github.io/) · [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
 | [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) **(you are here)** | Built files only | GitHub Pages | [evanexanes.github.io](https://evanexanes.github.io/) |
-| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | MOBPROG midterm | Vercel | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | MOBPROG midterm submission (`mobprog-midterm-submitted`) | Archived branch | — |
 
 > **Do not edit this branch by hand.** Every push to `main` rebuilds and replaces it. Change the code on `main` through a pull request.

@@ -20,9 +20,9 @@
 
 | Branch | Hosting | Used for | Live site |
 | --- | --- | --- | --- |
-| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | Published through `gh-pages` | Source code: WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) **(you are here)** | GitHub Pages (through `gh-pages`) and Vercel | Source code: WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) · [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
 | [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) | GitHub Pages | Built files only, created automatically | [evanexanes.github.io](https://evanexanes.github.io/) |
-| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) | Archived branch (`mobprog-midterm-submitted`) | MOBPROG midterm submission | — |
 
 ## How this branch is deployed
 
