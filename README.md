@@ -2,17 +2,17 @@
 
 # Evan Exanes | Developer portfolio
 
-<p>This is the <code>feature/2_EPPE_customize_my_website</code> branch: deployed on <b>Vercel</b><br>MOBPROG midterm</p>
+<p>This is the <code>feature/2_EPPE_customize_my_website</code> branch: archived <b>MOBPROG midterm</b> submission (<code>mobprog-midterm-submitted</code>)<br>Live deployments now serve <a href="https://github.com/evanexanes/evanexanes.github.io/tree/main"><code>main</code></a></p>
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://evan-exanes-portfolio.vercel.app/)
+[![Live site](https://img.shields.io/badge/Live_site-evanexanes.github.io-222222?style=for-the-badge&logo=github&logoColor=white)](https://evanexanes.github.io/)
 
-**Live site: [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/)**
+**Live site (`main`): [evanexanes.github.io](https://evanexanes.github.io/) · [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/)**
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8)
 
-<a href="https://evan-exanes-portfolio.vercel.app/"><img src="docs/readme-home.webp" alt="Home page of Evan Exanes' portfolio" width="860"></a>
+<img src="docs/readme-home.webp" alt="Home page of Evan Exanes' MOBPROG midterm portfolio" width="860">
 
 </div>
 
@@ -20,12 +20,13 @@
 
 | Branch | Hosted on | Used for | Live site |
 | --- | --- | --- | --- |
-| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) | GitHub Pages | WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) |
-| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) **(you are here)** | Vercel | MOBPROG midterm | [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+| [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main) | GitHub Pages (through `gh-pages`) and Vercel | Source code: WEBPROG and professional website | [evanexanes.github.io](https://evanexanes.github.io/) · [evan-exanes-portfolio.vercel.app](https://evan-exanes-portfolio.vercel.app/) |
+| [`gh-pages`](https://github.com/evanexanes/evanexanes.github.io/tree/gh-pages) | GitHub Pages | Built files only, created automatically | [evanexanes.github.io](https://evanexanes.github.io/) |
+| [`feature/2_EPPE_customize_my_website`](https://github.com/evanexanes/evanexanes.github.io/tree/feature/2_EPPE_customize_my_website) **(you are here)** | Archived branch (`mobprog-midterm-submitted`) | MOBPROG midterm submission | — |
 
-## How this branch is deployed
+## Branch status
 
-Vercel builds this branch. [`vercel.json`](vercel.json) sends every route to `index.html`, so a page still loads when it is opened or refreshed directly.
+This branch holds the submitted MOBPROG midterm snapshot (`mobprog-midterm-submitted`). Production on both GitHub Pages and Vercel (`evan-exanes-portfolio.vercel.app`) now serves [`main`](https://github.com/evanexanes/evanexanes.github.io/tree/main); [`vercel.json`](vercel.json) sends every route to `index.html`, so a page still loads when opened or refreshed directly.
 
 ## Development
 
